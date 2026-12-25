@@ -1,0 +1,28 @@
+{
+ "name": "TrashCan",
+ "surface": "Metal",
+ "collider": "convex",
+ "size": [
+  0.7732658386230469,
+  0.906157374382019,
+  0.5490131974220276
+ ],
+ "tris": [
+  2599,
+  1169,
+  389
+ ],
+ "source": "polyhaven:metal_trash_can",
+ "materials": [
+  {
+   "alpha": "OPAQUE",
+   "cutoff": 0.5,
+   "doubleSided": true,
+   "source": "metal_trash_can_rust",
+   "bc": "T_TrashCan_BC.jpg",
+   "n": "T_TrashCan_N.png",
+   "mas": "T_TrashCan_MAS.png",
+   "name": "M_TrashCan"
+  }
+ ]
+}

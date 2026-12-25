@@ -1,0 +1,26 @@
+{
+ "name": "WetFloorSign",
+ "surface": "Wood",
+ "collider": "none",
+ "size": [
+  0.3000548481941223,
+  0.6295440196990967,
+  0.3585093021392822
+ ],
+ "tris": [
+  228
+ ],
+ "source": "polyhaven:WetFloorSign_01",
+ "materials": [
+  {
+   "alpha": "OPAQUE",
+   "cutoff": 0.5,
+   "doubleSided": true,
+   "source": "WetFloorSign_01",
+   "bc": "T_WetFloorSign_BC.jpg",
+   "n": "T_WetFloorSign_N.png",
+   "mas": "T_WetFloorSign_MAS.png",
+   "name": "M_WetFloorSign"
+  }
+ ]
+}

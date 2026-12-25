@@ -1,0 +1,59 @@
+{
+ "name": "Forklift",
+ "surface": "Metal",
+ "collider": "convex",
+ "size": [
+  1.235048532485962,
+  2.1200003623962402,
+  3.37028169631958
+ ],
+ "tris": [
+  9600,
+  4320,
+  1440
+ ],
+ "source": "sketchfab:060f3f8bc7de4e6ca2f348d414702e9d",
+ "materials": [
+  {
+   "alpha": "OPAQUE",
+   "cutoff": 0.5,
+   "doubleSided": true,
+   "source": "forkAforklift_body_ASG1",
+   "bc": "T_Forklift_0_BC.jpg",
+   "n": "T_Forklift_0_N.png",
+   "mas": "T_Forklift_0_MAS.png",
+   "name": "M_Forklift_0"
+  },
+  {
+   "alpha": "OPAQUE",
+   "cutoff": 0.5,
+   "doubleSided": true,
+   "source": "forkAinitialShadingGroup1",
+   "bc": "T_Forklift_1_BC.jpg",
+   "n": "T_Forklift_1_N.png",
+   "mas": "T_Forklift_1_MAS.png",
+   "e": "T_Forklift_1_E.jpg",
+   "emission": [
+    0.504954268292683,
+    0.504954268292683,
+    0.504954268292683
+   ],
+   "name": "M_Forklift_1"
+  },
+  {
+   "alpha": "OPAQUE",
+   "cutoff": 0.5,
+   "doubleSided": true,
+   "source": "lambert3",
+   "bc": "T_Forklift_2_BC.jpg",
+   "n": "T_Forklift_2_N.png",
+   "mas": "T_Forklift_2_MAS.png",
+   "name": "M_Forklift_2"
+  }
+ ],
+ "toned": [
+  "T_Forklift_1_BC.jpg",
+  "T_Forklift_0_BC.jpg",
+  "T_Forklift_2_BC.jpg"
+ ]
+}

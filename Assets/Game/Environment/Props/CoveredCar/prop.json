@@ -1,0 +1,28 @@
+{
+ "name": "CoveredCar",
+ "surface": "Fabric",
+ "collider": "convex",
+ "size": [
+  1.788962960243225,
+  1.4111130237579346,
+  4.38025426864624
+ ],
+ "tris": [
+  5000,
+  2250,
+  750
+ ],
+ "source": "polyhaven:covered_car",
+ "materials": [
+  {
+   "alpha": "OPAQUE",
+   "cutoff": 0.5,
+   "doubleSided": true,
+   "source": "covered_car",
+   "bc": "T_CoveredCar_BC.jpg",
+   "n": "T_CoveredCar_N.png",
+   "mas": "T_CoveredCar_MAS.png",
+   "name": "M_CoveredCar"
+  }
+ ]
+}

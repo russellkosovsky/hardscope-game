@@ -1,0 +1,1 @@
+{ "name": "Hardscope.Haptics", "rootNamespace": "Hardscope", "references": ["Hardscope.Core"], "allowUnsafeCode": true, "autoReferenced": true }

@@ -1,0 +1,8 @@
+{
+ "name": "WoodWeathered",
+ "surface": "Wood",
+ "metres": 1.2,
+ "normal": 1.0,
+ "height": true,
+ "source": "polyhaven:rough_wood"
+}

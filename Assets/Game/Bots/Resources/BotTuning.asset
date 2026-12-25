@@ -1,0 +1,122 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6bf5662383cbf93880aaa260415a377b, type: 3}
+  m_Name: BotTuning
+  m_EditorClassIdentifier: Hardscope.Bots::Hardscope.BotTuning
+  recruit:
+    reaction: 0.95
+    reactionSpread: 0.2
+    firstDamage: 0.35
+    sightRange: 75
+    fieldOfView: 84
+    hearing: 0.65
+    memory: 4.5
+    latency: 0.26
+    aimFrequency: 1.6
+    aimDamping: 0.55
+    maxTurnRate: 280
+    aimError: 2
+    trackingError: 0.06
+    recoilControl: 0.2
+    headshots: 0
+    burstPause: {x: 0.7, y: 1.4}
+    sniperPause: {x: 1, y: 2}
+    quickscope: 0.1
+    aggression: 0.35
+    strafe: 0.22
+    strafeSpeed: 0.5
+    strafeTime: {x: 0.9, y: 1.8}
+    jumpShot: 0
+    dropShot: 0
+    slide: 0.05
+    grenadeEvery: 26
+  regular:
+    reaction: 0.54
+    reactionSpread: 0.2
+    firstDamage: 0.35
+    sightRange: 90
+    fieldOfView: 88
+    hearing: 0.75
+    memory: 6.5
+    latency: 0.16
+    aimFrequency: 2
+    aimDamping: 0.6
+    maxTurnRate: 400
+    aimError: 0.85
+    trackingError: 0.035
+    recoilControl: 0.5
+    headshots: 0.06
+    burstPause: {x: 0.36, y: 0.78}
+    sniperPause: {x: 0.7, y: 1.4}
+    quickscope: 0.4
+    aggression: 0.5
+    strafe: 0.55
+    strafeSpeed: 0.72
+    strafeTime: {x: 0.65, y: 1.3}
+    jumpShot: 0.04
+    dropShot: 0.01
+    slide: 0.2
+    grenadeEvery: 19
+  hardened:
+    reaction: 0.28
+    reactionSpread: 0.2
+    firstDamage: 0.25
+    sightRange: 105
+    fieldOfView: 96
+    hearing: 0.9
+    memory: 8.5
+    latency: 0.11
+    aimFrequency: 3
+    aimDamping: 0.66
+    maxTurnRate: 580
+    aimError: 0.4
+    trackingError: 0.016
+    recoilControl: 0.7
+    headshots: 0.16
+    burstPause: {x: 0.16, y: 0.37}
+    sniperPause: {x: 0.4, y: 0.95}
+    quickscope: 0.65
+    aggression: 0.62
+    strafe: 0.8
+    strafeSpeed: 0.9
+    strafeTime: {x: 0.38, y: 0.86}
+    jumpShot: 0.12
+    dropShot: 0.06
+    slide: 0.4
+    grenadeEvery: 14
+  veteran:
+    reaction: 0.19
+    reactionSpread: 0.2
+    firstDamage: 0.25
+    sightRange: 120
+    fieldOfView: 115
+    hearing: 1.1
+    memory: 10
+    latency: 0.085
+    aimFrequency: 4.2
+    aimDamping: 0.74
+    maxTurnRate: 820
+    aimError: 0.3
+    trackingError: 0.01
+    recoilControl: 0.85
+    headshots: 0.3
+    burstPause: {x: 0.09, y: 0.22}
+    sniperPause: {x: 0.1, y: 0.4}
+    quickscope: 0.85
+    aggression: 0.72
+    strafe: 0.95
+    strafeSpeed: 1
+    strafeTime: {x: 0.3, y: 0.75}
+    jumpShot: 0.26
+    dropShot: 0.18
+    slide: 0.55
+    grenadeEvery: 10

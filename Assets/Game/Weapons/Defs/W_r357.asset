@@ -1,0 +1,110 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4ec9efd7443774d018f6f3c0f38e01d8, type: 3}
+  m_Name: W_r357
+  m_EditorClassIdentifier: Hardscope.Core::Hardscope.WeaponDef
+  id: r357
+  displayName: R-357
+  weaponClass: 5
+  icon: {fileID: 21300000, guid: 53e4a0edc8dd841e3ba1dd437759398c, type: 3}
+  isSecondary: 1
+  inMultiplayer: 1
+  fireMode: 1
+  rpm: 170
+  burstCount: 3
+  pellets: 1
+  magSize: 6
+  reserveAmmo: 30
+  damageByRange:
+  - range: 0
+    damage: 58
+  - range: 20
+    damage: 58
+  - range: 38
+    damage: 38
+  - range: 60
+    damage: 34
+  headMul: 1.8
+  neckMul: 1.3
+  chestMul: 1
+  stomachMul: 1
+  armMul: 0.9
+  legMul: 0.88
+  penetrationCm: 34
+  maxPierce: 2
+  maxRange: 400
+  adsInTime: 0.17
+  adsOutTime: 0.13
+  sprintOutTime: 0.13
+  drawTime: 0.32
+  holsterTime: 0.2
+  reloadTime: 3
+  reloadEmptyTime: 3
+  reloadCommit: 0.7
+  rechamberTime: 0
+  shellReload: 1
+  shellStartTime: 0.55
+  shellLoopTime: 0.34
+  shellEndTime: 0.42
+  moveScale: 1
+  adsMoveScale: 0.82
+  hipSpread: 2.1
+  hipSpreadMax: 6
+  spreadPerShot: 1.6
+  spreadRecovery: 9
+  moveSpreadAdd: 0.9
+  airSpreadAdd: 1.4
+  crouchSpreadMul: 0.75
+  adsSpread: 0
+  pelletSpread: 3
+  recoilPattern:
+  - {x: 0.15, y: 2.2}
+  - {x: -0.3, y: 2.2}
+  - {x: 0.3, y: 2.2}
+  recoilNoise: {x: 0.2, y: 0.2}
+  hipRecoilMul: 0.8
+  recoilRecovery: 13
+  gunKick: {x: 0.05, y: 7, z: 2}
+  cameraShake: 0.45
+  triggerWeight: 1.42
+  triggerReset: 0.45
+  hapticKick: 0.76
+  hapticTail: 0.16
+  adsZoom: 1.2
+  adsZoom2: 0
+  scopeOverlay: 0
+  scopeInAt: 0.7
+  accurateAt: 0.8
+  swayDegrees: 0
+  swayDelay: 0.6
+  projectilePrefab: {fileID: 0}
+  projectileSpeed: 60
+  blastRadius: 0
+  blastDamage: 0
+  viewmodelPrefab: {fileID: 7633011727811271525, guid: 9651dd57ae84d48848824a35a6e14a92, type: 3}
+  worldPrefab: {fileID: 2805040474166403403, guid: 1c82ebeb9e3dd42ea969fdd0bc6e4eb3, type: 3}
+  audioId: r357
+  muzzleFx: muzzle/pistol
+  tracerFx: tracer/default
+  shellFx: 
+  loudness: 65
+  botRange: {x: 4, y: 28}
+  botBurst: {x: 1, y: 2}
+  wallCost: 900
+  inCrate: 1
+  boxWeight: 0.9
+  zombiesDamageMul: 5
+  zombiesReserve: 60
+  forgeName: Six Feet Under
+  forgeDamageMul: 2.2
+  forgeMagMul: 2
+  forgeReserveMul: 1.5

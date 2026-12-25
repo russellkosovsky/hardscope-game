@@ -1,0 +1,29 @@
+{
+ "name": "CementBag",
+ "surface": "Fabric",
+ "collider": "none",
+ "size": [
+  0.4624738097190857,
+  0.1799098700284958,
+  0.6995841264724731
+ ],
+ "tris": [
+  700
+ ],
+ "source": "polyhaven:cement_bag",
+ "materials": [
+  {
+   "alpha": "OPAQUE",
+   "cutoff": 0.5,
+   "doubleSided": true,
+   "source": "cement_bag",
+   "bc": "T_CementBag_BC.jpg",
+   "n": "T_CementBag_N.png",
+   "mas": "T_CementBag_MAS.png",
+   "name": "M_CementBag"
+  }
+ ],
+ "toned": [
+  "T_CementBag_BC.jpg"
+ ]
+}

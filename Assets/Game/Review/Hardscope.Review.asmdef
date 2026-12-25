@@ -1,0 +1,1 @@
+{ "name": "Hardscope.Review", "rootNamespace": "Hardscope", "references": ["Hardscope.Core", "Hardscope.Harness", "Hardscope.Player", "Hardscope.Player.Scenarios", "Hardscope.Bots", "Hardscope.Multiplayer", "Hardscope.Zombies", "Hardscope.UI", "Hardscope.Vfx", "Hardscope.Trackpad", "Unity.InputSystem", "UnityEngine.UI"], "autoReferenced": true }

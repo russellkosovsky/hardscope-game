@@ -1,0 +1,36 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 73ad63ab260514fbb8225e283a5cae2d, type: 3}
+  m_Name: WeaponCatalog
+  m_EditorClassIdentifier: Hardscope.Core::Hardscope.WeaponCatalog
+  weapons:
+  - {fileID: 11400000, guid: b3d17025c58f04228a2fc4d06a3aed40, type: 2}
+  - {fileID: 11400000, guid: 184315dae966743959fce7887b65fddc, type: 2}
+  - {fileID: 11400000, guid: bd4075c5dc0ef43e88a6e0370a4e06b3, type: 2}
+  - {fileID: 11400000, guid: b1933b3594d4f4900a26520abb2b5a6e, type: 2}
+  - {fileID: 11400000, guid: 027efaf9009f64262bf1fbfbaaa87e04, type: 2}
+  - {fileID: 11400000, guid: 252b1f819159043539f2058ec2319df2, type: 2}
+  - {fileID: 11400000, guid: b7f0f3f87dd8b433ab4d3c58288c0fad, type: 2}
+  - {fileID: 11400000, guid: c6e27d725192a4cc8b0f67d6ebe267e5, type: 2}
+  - {fileID: 11400000, guid: 469e2ddaf740a4821b0f6c172cd90f6d, type: 2}
+  - {fileID: 11400000, guid: 731f9b0ba4fa44950b244ed1b1202c71, type: 2}
+  - {fileID: 11400000, guid: c28d00da0ae534e0fb7d8f5ecc26b979, type: 2}
+  - {fileID: 11400000, guid: 708aa8971aa734148b50bf89eca6a808, type: 2}
+  - {fileID: 11400000, guid: 3f348d1514ae44e059599b52be8da48b, type: 2}
+  - {fileID: 11400000, guid: a37852d64b8704ca08f0878e0e2fb0f7, type: 2}
+  - {fileID: 11400000, guid: af6f61050f90b47a996bb845b69dd179, type: 2}
+  - {fileID: 11400000, guid: 09e8addc528c9497d913f7fea9caf029, type: 2}
+  grenades:
+  - {fileID: 11400000, guid: 42537e34e08d140eba60510652aa83da, type: 2}
+  - {fileID: 11400000, guid: 6fa629971f3e94d48b481eadb670b8c3, type: 2}
+  - {fileID: 11400000, guid: 3a4a28efb471f46d4b488ea2f970ce13, type: 2}
+  - {fileID: 11400000, guid: 3425d5dd6a91445faafc8e0dc92b11ca, type: 2}

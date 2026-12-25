@@ -1,0 +1,28 @@
+{
+ "name": "Weeds",
+ "surface": "Grass",
+ "collider": "none",
+ "size": [
+  2.1252529621124268,
+  0.07507292926311493,
+  0.2909194231033325
+ ],
+ "tris": [
+  1800,
+  809,
+  460
+ ],
+ "source": "polyhaven:weed_plant_02",
+ "materials": [
+  {
+   "alpha": "MASK",
+   "cutoff": 0.5,
+   "doubleSided": true,
+   "source": "weed_plant_02",
+   "bc": "T_Weeds_BC.png",
+   "n": "T_Weeds_N.png",
+   "mas": "T_Weeds_MAS.png",
+   "name": "M_Weeds"
+  }
+ ]
+}

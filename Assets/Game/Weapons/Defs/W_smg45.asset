@@ -1,0 +1,120 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4ec9efd7443774d018f6f3c0f38e01d8, type: 3}
+  m_Name: W_smg45
+  m_EditorClassIdentifier: Hardscope.Core::Hardscope.WeaponDef
+  id: smg45
+  displayName: SMG-45
+  weaponClass: 1
+  icon: {fileID: 21300000, guid: cb0712a9a984e46569cd50dedeb80071, type: 3}
+  isSecondary: 0
+  inMultiplayer: 1
+  fireMode: 0
+  rpm: 720
+  burstCount: 3
+  pellets: 1
+  magSize: 25
+  reserveAmmo: 125
+  damageByRange:
+  - range: 0
+    damage: 30
+  - range: 12
+    damage: 30
+  - range: 24
+    damage: 21
+  - range: 45
+    damage: 17
+  headMul: 1.45
+  neckMul: 1.2
+  chestMul: 1
+  stomachMul: 1
+  armMul: 0.95
+  legMul: 0.9
+  penetrationCm: 18
+  maxPierce: 1
+  maxRange: 400
+  adsInTime: 0.18
+  adsOutTime: 0.14
+  sprintOutTime: 0.12
+  drawTime: 0.36
+  holsterTime: 0.22
+  reloadTime: 1.75
+  reloadEmptyTime: 2.25
+  reloadCommit: 0.6656249
+  rechamberTime: 0
+  shellReload: 0
+  shellStartTime: 0.4
+  shellLoopTime: 0.5
+  shellEndTime: 0.45
+  moveScale: 1
+  adsMoveScale: 0.8
+  hipSpread: 1.9
+  hipSpreadMax: 4.8
+  spreadPerShot: 0.26
+  spreadRecovery: 14
+  moveSpreadAdd: 0.7
+  airSpreadAdd: 1.1
+  crouchSpreadMul: 0.75
+  adsSpread: 0
+  pelletSpread: 3
+  recoilPattern:
+  - {x: 0, y: 0.42}
+  - {x: -0.05, y: 0.4}
+  - {x: -0.1, y: 0.38}
+  - {x: -0.08, y: 0.35}
+  - {x: 0.04, y: 0.32}
+  - {x: 0.14, y: 0.3}
+  - {x: 0.18, y: 0.29}
+  - {x: 0.1, y: 0.28}
+  - {x: -0.04, y: 0.28}
+  - {x: -0.15, y: 0.28}
+  - {x: -0.12, y: 0.28}
+  - {x: 0.06, y: 0.28}
+  - {x: 0.14, y: 0.28}
+  recoilNoise: {x: 0.08, y: 0.05}
+  hipRecoilMul: 0.8
+  recoilRecovery: 16
+  gunKick: {x: 0.026, y: 1, z: 1}
+  cameraShake: 0.2
+  triggerWeight: 0.92
+  triggerReset: 0.63
+  hapticKick: 0.36
+  hapticTail: 0.05
+  adsZoom: 1.2
+  adsZoom2: 0
+  scopeOverlay: 0
+  scopeInAt: 0.7
+  accurateAt: 0.8
+  swayDegrees: 0
+  swayDelay: 0.6
+  projectilePrefab: {fileID: 0}
+  projectileSpeed: 60
+  blastRadius: 0
+  blastDamage: 0
+  viewmodelPrefab: {fileID: 2842345605081378672, guid: 3daf392dc546842c6b0347be7309cdf3, type: 3}
+  worldPrefab: {fileID: 3027990948192269595, guid: 397a799697b4f44c7a3552461128eb0a, type: 3}
+  audioId: smg45
+  muzzleFx: muzzle/smg
+  tracerFx: tracer/default
+  shellFx: shell/pistol
+  loudness: 50
+  botRange: {x: 3, y: 22}
+  botBurst: {x: 4, y: 9}
+  wallCost: 1000
+  inCrate: 1
+  boxWeight: 1
+  zombiesDamageMul: 2.8
+  zombiesReserve: 200
+  forgeName: Forty-Five Alive
+  forgeDamageMul: 2.2
+  forgeMagMul: 1.6
+  forgeReserveMul: 1.5

@@ -1,0 +1,38 @@
+{
+ "name": "SecurityCamera",
+ "surface": "Metal",
+ "collider": "none",
+ "size": [
+  0.1695517897605896,
+  0.28604644536972046,
+  0.5536718368530273
+ ],
+ "tris": [
+  1500,
+  675,
+  224
+ ],
+ "source": "polyhaven:security_camera_01",
+ "materials": [
+  {
+   "alpha": "OPAQUE",
+   "cutoff": 0.5,
+   "doubleSided": true,
+   "source": "security_camera_01",
+   "bc": "T_SecurityCamera_0_BC.jpg",
+   "n": "T_SecurityCamera_0_N.png",
+   "mas": "T_SecurityCamera_0_MAS.png",
+   "name": "M_SecurityCamera_0"
+  },
+  {
+   "alpha": "BLEND",
+   "cutoff": 0.5,
+   "doubleSided": true,
+   "source": "security_camera_01_glass",
+   "bc": "T_SecurityCamera_1_BC.png",
+   "n": "T_SecurityCamera_1_N.png",
+   "mas": "T_SecurityCamera_1_MAS.png",
+   "name": "M_SecurityCamera_1"
+  }
+ ]
+}

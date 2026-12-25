@@ -1,0 +1,8 @@
+{
+ "name": "Plywood",
+ "surface": "Wood",
+ "metres": 2.4,
+ "normal": 1.0,
+ "height": true,
+ "source": "polyhaven:plywood"
+}

@@ -1,0 +1,28 @@
+{
+ "name": "PropaneTank",
+ "surface": "Metal",
+ "collider": "convex",
+ "size": [
+  0.3373616933822632,
+  0.5537950396537781,
+  0.3373616933822632
+ ],
+ "tris": [
+  1500,
+  674,
+  225
+ ],
+ "source": "polyhaven:propane_tank",
+ "materials": [
+  {
+   "alpha": "OPAQUE",
+   "cutoff": 0.5,
+   "doubleSided": false,
+   "source": "propane_tank",
+   "bc": "T_PropaneTank_BC.jpg",
+   "n": "T_PropaneTank_N.png",
+   "mas": "T_PropaneTank_MAS.png",
+   "name": "M_PropaneTank"
+  }
+ ]
+}

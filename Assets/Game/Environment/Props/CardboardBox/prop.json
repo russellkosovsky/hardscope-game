@@ -1,0 +1,29 @@
+{
+ "name": "CardboardBox",
+ "surface": "Fabric packed",
+ "collider": "box",
+ "size": [
+  0.38702359795570374,
+  0.3417995572090149,
+  0.5158704519271851
+ ],
+ "tris": [
+  900
+ ],
+ "source": "polyhaven:cardboard_box_01",
+ "materials": [
+  {
+   "alpha": "OPAQUE",
+   "cutoff": 0.5,
+   "doubleSided": true,
+   "source": "cardboard_box_01",
+   "bc": "T_CardboardBox_BC.jpg",
+   "n": "T_CardboardBox_N.png",
+   "mas": "T_CardboardBox_MAS.png",
+   "name": "M_CardboardBox"
+  }
+ ],
+ "toned": [
+  "T_CardboardBox_BC.jpg"
+ ]
+}

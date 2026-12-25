@@ -1,0 +1,31 @@
+{
+ "name": "RoadBarrier",
+ "surface": "Concrete",
+ "collider": "convex",
+ "size": [
+  1.5654094219207764,
+  1.1119529008865356,
+  0.44214197993278503
+ ],
+ "tris": [
+  1800,
+  810,
+  270
+ ],
+ "source": "polyhaven:concrete_road_barrier_02",
+ "materials": [
+  {
+   "alpha": "OPAQUE",
+   "cutoff": 0.5,
+   "doubleSided": true,
+   "source": "concrete_road_barrier_02",
+   "bc": "T_RoadBarrier_BC.jpg",
+   "n": "T_RoadBarrier_N.png",
+   "mas": "T_RoadBarrier_MAS.png",
+   "name": "M_RoadBarrier"
+  }
+ ],
+ "toned": [
+  "T_RoadBarrier_BC.jpg"
+ ]
+}

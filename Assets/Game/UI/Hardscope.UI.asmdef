@@ -1,0 +1,1 @@
+{ "name": "Hardscope.UI", "rootNamespace": "Hardscope", "references": ["Hardscope.Core", "UnityEngine.UI", "Unity.TextMeshPro", "Unity.InputSystem", "Unity.InputSystem.ForUI", "Unity.RenderPipelines.Universal.Runtime", "Unity.RenderPipelines.Core.Runtime"], "autoReferenced": true }

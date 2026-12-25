@@ -1,0 +1,1 @@
+{ "name": "Hardscope.Impact.Scenarios", "rootNamespace": "Hardscope", "references": ["Hardscope.Core", "Hardscope.Impact", "Hardscope.Haptics", "Hardscope.Harness", "Hardscope.Bots", "Hardscope.Multiplayer", "Hardscope.Zombies"], "autoReferenced": true }

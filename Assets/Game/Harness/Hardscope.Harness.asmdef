@@ -1,0 +1,1 @@
+{ "name": "Hardscope.Harness", "rootNamespace": "Hardscope", "references": ["Hardscope.Core", "Hardscope.Rendering", "Unity.InputSystem", "Unity.RenderPipelines.Universal.Runtime", "Unity.RenderPipelines.Core.Runtime", "UnityEngine.UI"], "autoReferenced": true }

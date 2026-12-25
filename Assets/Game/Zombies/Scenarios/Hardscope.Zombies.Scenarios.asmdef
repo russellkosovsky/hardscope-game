@@ -1,0 +1,14 @@
+{
+    "name": "Hardscope.Zombies.Scenarios",
+    "rootNamespace": "Hardscope",
+    "references": [
+        "Hardscope.Core",
+        "Hardscope.Harness",
+        "Hardscope.Zombies", "Hardscope.Characters", "Hardscope.Characters.Scenarios",
+        "Hardscope.Player", "Hardscope.Vfx", "Hardscope.Vfx.Gallery", "Hardscope.Rendering",
+        "Unity.AI.Navigation",
+        "Unity.RenderPipelines.Universal.Runtime",
+        "Unity.RenderPipelines.Core.Runtime"
+    ],
+    "autoReferenced": true
+}

@@ -1,0 +1,8 @@
+{
+ "name": "Burlap",
+ "surface": "Fabric",
+ "metres": 0.45,
+ "normal": 1.0,
+ "height": true,
+ "source": "polyhaven:hessian_230"
+}

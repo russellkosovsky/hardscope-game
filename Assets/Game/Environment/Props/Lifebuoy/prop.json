@@ -1,0 +1,28 @@
+{
+ "name": "Lifebuoy",
+ "surface": "Fabric",
+ "collider": "none",
+ "size": [
+  0.7831282019615173,
+  0.841193437576294,
+  0.15511851012706757
+ ],
+ "tris": [
+  1499,
+  674,
+  224
+ ],
+ "source": "polyhaven:lifebuoy",
+ "materials": [
+  {
+   "alpha": "OPAQUE",
+   "cutoff": 0.5,
+   "doubleSided": true,
+   "source": "lifebuoy",
+   "bc": "T_Lifebuoy_BC.jpg",
+   "n": "T_Lifebuoy_N.png",
+   "mas": "T_Lifebuoy_MAS.png",
+   "name": "M_Lifebuoy"
+  }
+ ]
+}

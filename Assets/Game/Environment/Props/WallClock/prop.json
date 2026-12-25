@@ -1,0 +1,40 @@
+{
+ "name": "WallClock",
+ "surface": "Metal",
+ "collider": "none",
+ "size": [
+  0.3204909861087799,
+  0.3204909861087799,
+  0.04722309485077858
+ ],
+ "tris": [
+  900
+ ],
+ "source": "polyhaven:wall_clock",
+ "materials": [
+  {
+   "alpha": "OPAQUE",
+   "cutoff": 0.5,
+   "doubleSided": true,
+   "source": "wall_clock",
+   "bc": "T_WallClock_0_BC.jpg",
+   "n": "T_WallClock_0_N.png",
+   "mas": "T_WallClock_0_MAS.png",
+   "name": "M_WallClock_0"
+  },
+  {
+   "alpha": "BLEND",
+   "cutoff": 0.5,
+   "doubleSided": true,
+   "source": "wall_clock_glass",
+   "color": [
+    0.9063317593127924,
+    0.9063317593127924,
+    0.9063317593127924,
+    0.4000000059604645
+   ],
+   "mas": "T_WallClock_1_MAS.png",
+   "name": "M_WallClock_1"
+  }
+ ]
+}

@@ -1,0 +1,45 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f7d4de7b3590f4bfc904d65aabd246bb, type: 3}
+  m_Name: MapCatalog
+  m_EditorClassIdentifier: Hardscope.Core::Hardscope.MapCatalog
+  maps:
+  - scene: MP_Drydock
+    displayName: Drydock
+    description: Container port after rain. One long quay, one tight maze.
+    zombies: 0
+    preview: {fileID: 21300000, guid: 552aeaa70db9e422191d2d826ac9bc9b, type: 3}
+    suggestedBots: 6
+  - scene: MP_Outpost
+    displayName: Outpost
+    description: Desert camp at noon. Long sight lines, high towers.
+    zombies: 0
+    preview: {fileID: 21300000, guid: b9b97f859f9de4c55b45a9f828578eff, type: 3}
+    suggestedBots: 6
+  - scene: MP_Highline
+    displayName: Highline
+    description: Two half-built towers over a city at dusk. Snipers welcome.
+    zombies: 0
+    preview: {fileID: 21300000, guid: b1afe9d745db240338fa8f48f225988c, type: 3}
+    suggestedBots: 6
+  - scene: ZM_Blackridge
+    displayName: Blackstone
+    description: An asylum on a hill, at night, in a storm.
+    zombies: 1
+    preview: {fileID: 21300000, guid: 1723936fefa704d549be1d3dc84aef28, type: 3}
+    suggestedBots: 0
+  - scene: ZM_WhiteHouse
+    displayName: White House
+    description: The last gala was three weeks ago. The guests stayed.
+    zombies: 1
+    preview: {fileID: 21300000, guid: 3769bb9e7833944ffa528f875fc479e2, type: 3}
+    suggestedBots: 0

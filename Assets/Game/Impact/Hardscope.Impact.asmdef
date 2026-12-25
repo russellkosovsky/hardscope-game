@@ -1,0 +1,1 @@
+{ "name": "Hardscope.Impact", "rootNamespace": "Hardscope", "references": ["Hardscope.Core"], "autoReferenced": true }

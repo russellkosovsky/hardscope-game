@@ -1,0 +1,31 @@
+{
+ "name": "PlasticTub",
+ "surface": "Wood",
+ "collider": "box",
+ "size": [
+  0.45716285705566406,
+  0.4188220500946045,
+  0.6314878463745117
+ ],
+ "tris": [
+  1500,
+  675,
+  225
+ ],
+ "source": "polyhaven:industrial_pastic_container",
+ "materials": [
+  {
+   "alpha": "OPAQUE",
+   "cutoff": 0.5,
+   "doubleSided": true,
+   "source": "industrial_pastic_container",
+   "bc": "T_PlasticTub_BC.jpg",
+   "n": "T_PlasticTub_N.png",
+   "mas": "T_PlasticTub_MAS.png",
+   "name": "M_PlasticTub"
+  }
+ ],
+ "toned": [
+  "T_PlasticTub_BC.jpg"
+ ]
+}

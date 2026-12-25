@@ -1,0 +1,108 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4ec9efd7443774d018f6f3c0f38e01d8, type: 3}
+  m_Name: W_warden
+  m_EditorClassIdentifier: Hardscope.Core::Hardscope.WeaponDef
+  id: warden
+  displayName: Warden 98
+  weaponClass: 2
+  icon: {fileID: 21300000, guid: 109da2671b6cf4f3387f74722be09fcb, type: 3}
+  isSecondary: 0
+  inMultiplayer: 1
+  fireMode: 3
+  rpm: 70
+  burstCount: 3
+  pellets: 1
+  magSize: 6
+  reserveAmmo: 30
+  damageByRange:
+  - range: 0
+    damage: 104
+  - range: 55
+    damage: 104
+  - range: 75
+    damage: 94
+  - range: 140
+    damage: 88
+  headMul: 1.6
+  neckMul: 1.35
+  chestMul: 1
+  stomachMul: 0.8
+  armMul: 0.7
+  legMul: 0.65
+  penetrationCm: 50
+  maxPierce: 2
+  maxRange: 600
+  adsInTime: 0.2
+  adsOutTime: 0.14
+  sprintOutTime: 0.16
+  drawTime: 0.4
+  holsterTime: 0.2
+  reloadTime: 2.5
+  reloadEmptyTime: 3.25
+  reloadCommit: 0.7065978
+  rechamberTime: 0.75
+  shellReload: 0
+  shellStartTime: 0.4
+  shellLoopTime: 0.5
+  shellEndTime: 0.45
+  moveScale: 0.98
+  adsMoveScale: 0.64
+  hipSpread: 4
+  hipSpreadMax: 7
+  spreadPerShot: 2
+  spreadRecovery: 11
+  moveSpreadAdd: 1
+  airSpreadAdd: 1.4
+  crouchSpreadMul: 0.75
+  adsSpread: 0
+  pelletSpread: 3
+  recoilPattern:
+  - {x: -0.25, y: 2.4}
+  recoilNoise: {x: 0.2, y: 0.25}
+  hipRecoilMul: 0.9
+  recoilRecovery: 12
+  gunKick: {x: 0.06, y: 3.6, z: 2}
+  cameraShake: 0.6
+  triggerWeight: 0.75
+  triggerReset: 0.68
+  hapticKick: 0.72
+  hapticTail: 0.22
+  adsZoom: 4.5
+  adsZoom2: 0
+  scopeOverlay: 1
+  scopeInAt: 0.7
+  accurateAt: 0.8
+  swayDegrees: 0.28
+  swayDelay: 0.6
+  projectilePrefab: {fileID: 0}
+  projectileSpeed: 60
+  blastRadius: 0
+  blastDamage: 0
+  viewmodelPrefab: {fileID: 5665649689403900427, guid: b58952e326a6046f4a2bf64b8d3c6252, type: 3}
+  worldPrefab: {fileID: 8024258307983405998, guid: 2467259aba69c48f183f268fd31a136c, type: 3}
+  audioId: warden
+  muzzleFx: muzzle/sniper
+  tracerFx: tracer/sniper
+  shellFx: shell/sniper
+  loudness: 85
+  botRange: {x: 14, y: 70}
+  botBurst: {x: 1, y: 1}
+  wallCost: 1200
+  inCrate: 1
+  boxWeight: 0.8
+  zombiesDamageMul: 7
+  zombiesReserve: 48
+  forgeName: Parole Denied
+  forgeDamageMul: 2.2
+  forgeMagMul: 1.7
+  forgeReserveMul: 1.5

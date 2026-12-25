@@ -1,0 +1,28 @@
+{
+ "name": "Barrel",
+ "surface": "Metal",
+ "collider": "box",
+ "size": [
+  0.5630351305007935,
+  0.8799999952316284,
+  0.563035249710083
+ ],
+ "tris": [
+  1498,
+  674,
+  223
+ ],
+ "source": "polyhaven:Barrel_01",
+ "materials": [
+  {
+   "alpha": "OPAQUE",
+   "cutoff": 0.5,
+   "doubleSided": true,
+   "source": "Barrel_01",
+   "bc": "T_Barrel_BC.jpg",
+   "n": "T_Barrel_N.png",
+   "mas": "T_Barrel_MAS.png",
+   "name": "M_Barrel"
+  }
+ ]
+}

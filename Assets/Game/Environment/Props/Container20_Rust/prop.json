@@ -1,0 +1,48 @@
+{
+ "name": "Container20_Rust",
+ "surface": "Metal",
+ "collider": "box",
+ "size": [
+  6.059999942779541,
+  2.7959227561950684,
+  3.158158540725708
+ ],
+ "tris": [
+  4999,
+  2249,
+  749
+ ],
+ "source": "sketchfab:2b787d1a02174d0bbca9eac34eb3a486",
+ "materials": [
+  {
+   "alpha": "OPAQUE",
+   "cutoff": 0.5,
+   "doubleSided": true,
+   "source": "front_doors",
+   "bc": "T_Container20_Rust_0_BC.jpg",
+   "n": "T_Container20_Rust_0_N.png",
+   "mas": "T_Container20_Rust_0_MAS.png",
+   "name": "M_Container20_Rust_0"
+  },
+  {
+   "alpha": "OPAQUE",
+   "cutoff": 0.5,
+   "doubleSided": true,
+   "source": "frame",
+   "bc": "T_Container20_Rust_1_BC.jpg",
+   "n": "T_Container20_Rust_1_N.png",
+   "mas": "T_Container20_Rust_1_MAS.png",
+   "name": "M_Container20_Rust_1"
+  },
+  {
+   "alpha": "OPAQUE",
+   "cutoff": 0.5,
+   "doubleSided": true,
+   "source": "corrugated_sides",
+   "bc": "T_Container20_Rust_2_BC.jpg",
+   "n": "T_Container20_Rust_2_N.png",
+   "mas": "T_Container20_Rust_2_MAS.png",
+   "name": "M_Container20_Rust_2"
+  }
+ ]
+}

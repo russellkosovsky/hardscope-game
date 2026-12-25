@@ -1,0 +1,168 @@
+{
+ "sensitivity": 5.0,
+ "adsSensitivity": 0.9,
+ "scopeSensitivity": 0.8,
+ "gamepadSensitivity": 1.0,
+ "invertY": false,
+ "toggleAds": false,
+ "toggleCrouch": true,
+ "autoSprint": true,
+ "aimAssist": true,
+ "fov": 80.0,
+ "trackpadScheme": 0,
+ "trackpadSpeed": 1.0,
+ "trackpadPrecision": 1.0,
+ "trackpadEdgeGlide": true,
+ "trackpadCoast": true,
+ "trackpadFlick": 2,
+ "trackpadSteadyPress": true,
+ "trackpadTapToFire": true,
+ "trackpadBlockGestures": true,
+ "trackpadHaptics": 0.9,
+ "trackpadFirmness": 3,
+ "trackpadAimFirmness": 2,
+ "trackpadClick": 3,
+ "trackpadWeaponTriggers": true,
+ "trackpadSilenceClick": true,
+ "trackpadRumble": 0.9,
+ "trackpadAssist": 2,
+ "trackpadRecoil": 2,
+ "quickscopeBuffer": 0.12,
+ "master": 0.8,
+ "sfx": 0.9,
+ "music": 0.7,
+ "voice": 0.95,
+ "vsync": true,
+ "fpsCap": 120,
+ "fullscreen": true,
+ "motionBlur": true,
+ "filmGrain": false,
+ "showFps": true,
+ "bloodAndGore": true,
+ "streamerCrosshair": true,
+ "hudScale": 0.8,
+ "brightness": 0.3,
+ "bindings": "{\"list\":[{\"id\":\"sprint\",\"path\":\"<Keyboard>/leftShift\",\"pad\":false},{\"id\":\"crouch\",\"path\":\"<Keyboard>/leftCtrl\",\"pad\":false},{\"id\":\"prone\",\"path\":\"<Keyboard>/c\",\"pad\":false},{\"id\":\"melee\",\"path\":\"<Keyboard>/v\",\"pad\":false},{\"id\":\"lethal\",\"path\":\"<Keyboard>/q\",\"pad\":false},{\"id\":\"tactical\",\"path\":\"<Keyboard>/g\",\"pad\":false},{\"id\":\"weapon1\",\"path\":\"<Keyboard>/2\",\"pad\":false},{\"id\":\"weapon2\",\"path\":\"<Keyboard>/3\",\"pad\":false},{\"id\":\"inspect\",\"path\":\"<Keyboard>/i\",\"pad\":false},{\"id\":\"use\",\"path\":\"<Keyboard>/e\",\"pad\":false},{\"id\":\"streak1\",\"path\":\"<Keyboard>/1\",\"pad\":false},{\"id\":\"streak2\",\"path\":\"<Keyboard>/4\",\"pad\":false},{\"id\":\"streak3\",\"path\":\"<Keyboard>/5\",\"pad\":false}]}",
+ "classes": [
+  {
+   "name": "Quickscope",
+   "primary": "longbow",
+   "secondary": "p9",
+   "lethal": 2,
+   "tactical": 1,
+   "perks": [
+    "steady",
+    "swift",
+    "sleight"
+   ],
+   "primaryGear": {
+    "sight": "",
+    "muzzle": "brake",
+    "magazine": "extended",
+    "camo": "winter"
+   },
+   "secondaryGear": {
+    "sight": "",
+    "muzzle": "brake",
+    "magazine": "extended",
+    "camo": "carbon"
+   }
+  },
+  {
+   "name": "Assault",
+   "primary": "carbine",
+   "secondary": "p9",
+   "lethal": 1,
+   "tactical": 1,
+   "perks": [
+    "swift",
+    "sleight",
+    "scavenger"
+   ],
+   "primaryGear": {
+    "sight": "",
+    "muzzle": "brake",
+    "magazine": "extended",
+    "camo": ""
+   },
+   "secondaryGear": {
+    "sight": "",
+    "muzzle": "",
+    "magazine": "",
+    "camo": ""
+   }
+  },
+  {
+   "name": "Rusher",
+   "primary": "smg9",
+   "secondary": "sawnoff",
+   "lethal": 2,
+   "tactical": 1,
+   "perks": [
+    "swift",
+    "sleight",
+    "ghost"
+   ],
+   "primaryGear": {
+    "sight": "",
+    "muzzle": "",
+    "magazine": "",
+    "camo": ""
+   },
+   "secondaryGear": {
+    "sight": "",
+    "muzzle": "",
+    "magazine": "",
+    "camo": ""
+   }
+  },
+  {
+   "name": "Breacher",
+   "primary": "spx",
+   "secondary": "r357",
+   "lethal": 1,
+   "tactical": 2,
+   "perks": [
+    "swift",
+    "padded",
+    "ghost"
+   ],
+   "primaryGear": {
+    "sight": "",
+    "muzzle": "",
+    "magazine": "",
+    "camo": ""
+   },
+   "secondaryGear": {
+    "sight": "",
+    "muzzle": "",
+    "magazine": "",
+    "camo": ""
+   }
+  },
+  {
+   "name": "Overwatch",
+   "primary": "lmg",
+   "secondary": "r357",
+   "lethal": 1,
+   "tactical": 2,
+   "perks": [
+    "steady",
+    "padded",
+    "scavenger"
+   ],
+   "primaryGear": {
+    "sight": "",
+    "muzzle": "",
+    "magazine": "",
+    "camo": ""
+   },
+   "secondaryGear": {
+    "sight": "",
+    "muzzle": "",
+    "magazine": "",
+    "camo": ""
+   }
+  }
+ ]
+}

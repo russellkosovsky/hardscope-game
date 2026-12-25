@@ -1,0 +1,28 @@
+{
+ "name": "UtilityBoxSmall",
+ "surface": "Metal",
+ "collider": "box",
+ "size": [
+  0.5200002193450928,
+  1.1203334331512451,
+  0.43199998140335083
+ ],
+ "tris": [
+  1800,
+  810,
+  270
+ ],
+ "source": "polyhaven:utility_box_01",
+ "materials": [
+  {
+   "alpha": "OPAQUE",
+   "cutoff": 0.5,
+   "doubleSided": true,
+   "source": "utility_box_01",
+   "bc": "T_UtilityBoxSmall_BC.jpg",
+   "n": "T_UtilityBoxSmall_N.png",
+   "mas": "T_UtilityBoxSmall_MAS.png",
+   "name": "M_UtilityBoxSmall"
+  }
+ ]
+}

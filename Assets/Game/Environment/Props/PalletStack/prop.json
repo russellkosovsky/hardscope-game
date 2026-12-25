@@ -1,0 +1,28 @@
+{
+ "name": "PalletStack",
+ "surface": "Wood",
+ "collider": "box",
+ "size": [
+  1.285179615020752,
+  1.0499999523162842,
+  1.0902936458587646
+ ],
+ "tris": [
+  2940,
+  1323,
+  441
+ ],
+ "source": "made here from sketchfab:d30bd5cc3eeb4052904fd85988402868",
+ "materials": [
+  {
+   "alpha": "OPAQUE",
+   "cutoff": 0.5,
+   "doubleSided": true,
+   "source": "material_0",
+   "bc": "T_PalletStack_BC.jpg",
+   "n": "T_PalletStack_N.png",
+   "mas": "T_PalletStack_MAS.png",
+   "name": "M_PalletStack"
+  }
+ ]
+}

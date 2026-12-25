@@ -1,0 +1,109 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4ec9efd7443774d018f6f3c0f38e01d8, type: 3}
+  m_Name: W_sawnoff
+  m_EditorClassIdentifier: Hardscope.Core::Hardscope.WeaponDef
+  id: sawnoff
+  displayName: Double Deuce
+  weaponClass: 3
+  icon: {fileID: 21300000, guid: 8f12f96f3583341be8c6e7a7b1e90e88, type: 3}
+  isSecondary: 1
+  inMultiplayer: 1
+  fireMode: 1
+  rpm: 300
+  burstCount: 3
+  pellets: 10
+  magSize: 2
+  reserveAmmo: 20
+  damageByRange:
+  - range: 0
+    damage: 18
+  - range: 4
+    damage: 18
+  - range: 9
+    damage: 9
+  - range: 15
+    damage: 3
+  headMul: 1.2
+  neckMul: 1.1
+  chestMul: 1
+  stomachMul: 1
+  armMul: 0.95
+  legMul: 0.9
+  penetrationCm: 6
+  maxPierce: 1
+  maxRange: 40
+  adsInTime: 0.16
+  adsOutTime: 0.13
+  sprintOutTime: 0.12
+  drawTime: 0.32
+  holsterTime: 0.2
+  reloadTime: 2.1
+  reloadEmptyTime: 2.35
+  reloadCommit: 0.74527466
+  rechamberTime: 0
+  shellReload: 0
+  shellStartTime: 0.4
+  shellLoopTime: 0.5
+  shellEndTime: 0.45
+  moveScale: 1.01
+  adsMoveScale: 0.85
+  hipSpread: 0.5
+  hipSpreadMax: 1.8
+  spreadPerShot: 0.5
+  spreadRecovery: 12
+  moveSpreadAdd: 0.3
+  airSpreadAdd: 0.5
+  crouchSpreadMul: 0.75
+  adsSpread: 0
+  pelletSpread: 5
+  recoilPattern:
+  - {x: 0.5, y: 3.4}
+  - {x: -0.8, y: 3.8}
+  recoilNoise: {x: 0.3, y: 0.3}
+  hipRecoilMul: 0.8
+  recoilRecovery: 12
+  gunKick: {x: 0.095, y: 7, z: 4.5}
+  cameraShake: 0.95
+  triggerWeight: 1.2
+  triggerReset: 0.5
+  hapticKick: 1
+  hapticTail: 0.26
+  adsZoom: 1.1
+  adsZoom2: 0
+  scopeOverlay: 0
+  scopeInAt: 0.7
+  accurateAt: 0.8
+  swayDegrees: 0
+  swayDelay: 0.6
+  projectilePrefab: {fileID: 0}
+  projectileSpeed: 60
+  blastRadius: 0
+  blastDamage: 0
+  viewmodelPrefab: {fileID: 5228655745042092002, guid: ef9afabe1f2a6444cbe55c8d56f12478, type: 3}
+  worldPrefab: {fileID: 8467516924373562395, guid: 2e4d0e668cb424c589509b7660ba8aef, type: 3}
+  audioId: sawnoff
+  muzzleFx: muzzle/shotgun
+  tracerFx: tracer/default
+  shellFx: shell/shotgun
+  loudness: 75
+  botRange: {x: 0, y: 7}
+  botBurst: {x: 1, y: 2}
+  wallCost: 750
+  inCrate: 1
+  boxWeight: 0.8
+  zombiesDamageMul: 6
+  zombiesReserve: 40
+  forgeName: Double Jeopardy
+  forgeDamageMul: 3
+  forgeMagMul: 1
+  forgeReserveMul: 1.5

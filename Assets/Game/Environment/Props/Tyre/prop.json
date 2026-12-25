@@ -1,0 +1,28 @@
+{
+ "name": "Tyre",
+ "surface": "Fabric",
+ "collider": "convex",
+ "size": [
+  0.6000000238418579,
+  0.6000000238418579,
+  0.16499999165534973
+ ],
+ "tris": [
+  1400,
+  629,
+  210
+ ],
+ "source": "polyhaven:old_tyre",
+ "materials": [
+  {
+   "alpha": "OPAQUE",
+   "cutoff": 0.5,
+   "doubleSided": true,
+   "source": "old_tyre",
+   "bc": "T_Tyre_BC.jpg",
+   "n": "T_Tyre_N.png",
+   "mas": "T_Tyre_MAS.png",
+   "name": "M_Tyre"
+  }
+ ]
+}

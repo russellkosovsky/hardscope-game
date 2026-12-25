@@ -1,0 +1,28 @@
+{
+ "name": "LpgTank",
+ "surface": "Metal",
+ "collider": "convex",
+ "size": [
+  0.4100192189216614,
+  0.6419749855995178,
+  0.4091912806034088
+ ],
+ "tris": [
+  2199,
+  989,
+  329
+ ],
+ "source": "polyhaven:small_lpg_tank",
+ "materials": [
+  {
+   "alpha": "OPAQUE",
+   "cutoff": 0.5,
+   "doubleSided": true,
+   "source": "small_lpg_tank",
+   "bc": "T_LpgTank_BC.jpg",
+   "n": "T_LpgTank_N.png",
+   "mas": "T_LpgTank_MAS.png",
+   "name": "M_LpgTank"
+  }
+ ]
+}

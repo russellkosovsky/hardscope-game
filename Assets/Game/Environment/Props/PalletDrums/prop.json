@@ -1,0 +1,38 @@
+{
+ "name": "PalletDrums",
+ "surface": "Wood",
+ "collider": "box",
+ "size": [
+  1.1999999284744263,
+  1.0299999713897705,
+  1.133076786994934
+ ],
+ "tris": [
+  4016,
+  1807,
+  602
+ ],
+ "source": "made here from sketchfab:d30bd5cc3eeb4052904fd85988402868, polyhaven:barrel_03",
+ "materials": [
+  {
+   "alpha": "OPAQUE",
+   "cutoff": 0.5,
+   "doubleSided": true,
+   "source": "material_0",
+   "bc": "T_PalletDrums_0_BC.jpg",
+   "n": "T_PalletDrums_0_N.png",
+   "mas": "T_PalletDrums_0_MAS.png",
+   "name": "M_PalletDrums_0"
+  },
+  {
+   "alpha": "OPAQUE",
+   "cutoff": 0.5,
+   "doubleSided": true,
+   "source": "barrel_03",
+   "bc": "T_PalletDrums_1_BC.jpg",
+   "n": "T_PalletDrums_1_N.png",
+   "mas": "T_PalletDrums_1_MAS.png",
+   "name": "M_PalletDrums_1"
+  }
+ ]
+}

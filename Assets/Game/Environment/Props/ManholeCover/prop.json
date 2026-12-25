@@ -1,0 +1,26 @@
+{
+ "name": "ManholeCover",
+ "surface": "Metal",
+ "collider": "none",
+ "size": [
+  0.6907604932785034,
+  0.06761780381202698,
+  0.6907604932785034
+ ],
+ "tris": [
+  900
+ ],
+ "source": "polyhaven:water_manhole_cover",
+ "materials": [
+  {
+   "alpha": "OPAQUE",
+   "cutoff": 0.5,
+   "doubleSided": true,
+   "source": "water_manhole_cover",
+   "bc": "T_ManholeCover_BC.jpg",
+   "n": "T_ManholeCover_N.png",
+   "mas": "T_ManholeCover_MAS.png",
+   "name": "M_ManholeCover"
+  }
+ ]
+}

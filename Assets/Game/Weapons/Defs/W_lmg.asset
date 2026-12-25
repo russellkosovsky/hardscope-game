@@ -1,0 +1,122 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4ec9efd7443774d018f6f3c0f38e01d8, type: 3}
+  m_Name: W_lmg
+  m_EditorClassIdentifier: Hardscope.Core::Hardscope.WeaponDef
+  id: lmg
+  displayName: HMG-60
+  weaponClass: 4
+  icon: {fileID: 21300000, guid: 4b283926e33e742238c919711825eb85, type: 3}
+  isSecondary: 0
+  inMultiplayer: 1
+  fireMode: 0
+  rpm: 600
+  burstCount: 3
+  pellets: 1
+  magSize: 100
+  reserveAmmo: 200
+  damageByRange:
+  - range: 0
+    damage: 34
+  - range: 60
+    damage: 34
+  - range: 90
+    damage: 27
+  headMul: 1.4
+  neckMul: 1.2
+  chestMul: 1
+  stomachMul: 1
+  armMul: 1
+  legMul: 0.9
+  penetrationCm: 60
+  maxPierce: 2
+  maxRange: 400
+  adsInTime: 0.37
+  adsOutTime: 0.24
+  sprintOutTime: 0.3
+  drawTime: 0.7
+  holsterTime: 0.34
+  reloadTime: 3.9
+  reloadEmptyTime: 5
+  reloadCommit: 0.5315697
+  rechamberTime: 0
+  shellReload: 0
+  shellStartTime: 0.4
+  shellLoopTime: 0.5
+  shellEndTime: 0.45
+  moveScale: 0.86
+  adsMoveScale: 0.42
+  hipSpread: 3.8
+  hipSpreadMax: 7
+  spreadPerShot: 0.2
+  spreadRecovery: 9
+  moveSpreadAdd: 1.8
+  airSpreadAdd: 2.4
+  crouchSpreadMul: 0.6
+  adsSpread: 0
+  pelletSpread: 3
+  recoilPattern:
+  - {x: 0.05, y: 0.68}
+  - {x: 0.1, y: 0.56}
+  - {x: 0.14, y: 0.46}
+  - {x: 0.1, y: 0.38}
+  - {x: 0, y: 0.32}
+  - {x: -0.12, y: 0.28}
+  - {x: -0.2, y: 0.26}
+  - {x: -0.22, y: 0.25}
+  - {x: -0.14, y: 0.24}
+  - {x: 0, y: 0.24}
+  - {x: 0.15, y: 0.24}
+  - {x: 0.23, y: 0.24}
+  - {x: 0.2, y: 0.24}
+  - {x: 0.08, y: 0.24}
+  - {x: -0.08, y: 0.24}
+  - {x: -0.2, y: 0.24}
+  - {x: -0.2, y: 0.24}
+  recoilNoise: {x: 0.12, y: 0.08}
+  hipRecoilMul: 0.8
+  recoilRecovery: 10
+  gunKick: {x: 0.046, y: 1.7, z: 1.8}
+  cameraShake: 0.5
+  triggerWeight: 1.15
+  triggerReset: 0.45
+  hapticKick: 0.6
+  hapticTail: 0.09
+  adsZoom: 1.3
+  adsZoom2: 0
+  scopeOverlay: 0
+  scopeInAt: 0.7
+  accurateAt: 0.8
+  swayDegrees: 0
+  swayDelay: 0.6
+  projectilePrefab: {fileID: 0}
+  projectileSpeed: 60
+  blastRadius: 0
+  blastDamage: 0
+  viewmodelPrefab: {fileID: 2934599835928968095, guid: 9134b8ab904a84e3c9be666028430843, type: 3}
+  worldPrefab: {fileID: 2612626294164635623, guid: fb82d9a088a4643bc99971ba1dc576b7, type: 3}
+  audioId: lmg
+  muzzleFx: muzzle/lmg
+  tracerFx: tracer/default
+  shellFx: shell/rifle
+  loudness: 80
+  botRange: {x: 8, y: 60}
+  botBurst: {x: 6, y: 16}
+  wallCost: 2500
+  inCrate: 1
+  boxWeight: 0.8
+  zombiesDamageMul: 4
+  zombiesReserve: 300
+  forgeName: Belt & Suspenders
+  forgeDamageMul: 2.2
+  forgeMagMul: 1.5
+  forgeReserveMul: 1.5

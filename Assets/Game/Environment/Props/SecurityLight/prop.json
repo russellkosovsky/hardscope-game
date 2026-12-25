@@ -1,0 +1,48 @@
+{
+ "name": "SecurityLight",
+ "surface": "Metal",
+ "collider": "none",
+ "size": [
+  0.32314473390579224,
+  0.5309766530990601,
+  0.4172230362892151
+ ],
+ "tris": [
+  1499,
+  674,
+  224
+ ],
+ "source": "polyhaven:security_light",
+ "materials": [
+  {
+   "alpha": "OPAQUE",
+   "cutoff": 0.5,
+   "doubleSided": true,
+   "source": "security_light",
+   "bc": "T_SecurityLight_0_BC.jpg",
+   "n": "T_SecurityLight_0_N.png",
+   "mas": "T_SecurityLight_0_MAS.png",
+   "name": "M_SecurityLight_0"
+  },
+  {
+   "alpha": "OPAQUE",
+   "cutoff": 0.5,
+   "doubleSided": true,
+   "source": "security_light_bulb",
+   "bc": "T_SecurityLight_1_BC.jpg",
+   "n": "T_SecurityLight_1_N.png",
+   "mas": "T_SecurityLight_1_MAS.png",
+   "name": "M_SecurityLight_1"
+  },
+  {
+   "alpha": "BLEND",
+   "cutoff": 0.5,
+   "doubleSided": true,
+   "source": "security_light_glass",
+   "bc": "T_SecurityLight_2_BC.png",
+   "n": "T_SecurityLight_2_N.png",
+   "mas": "T_SecurityLight_2_MAS.png",
+   "name": "M_SecurityLight_2"
+  }
+ ]
+}

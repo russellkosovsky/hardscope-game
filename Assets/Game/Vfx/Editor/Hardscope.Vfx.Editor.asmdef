@@ -1,0 +1,1 @@
+{ "name": "Hardscope.Vfx.Editor", "rootNamespace": "Hardscope.EditorTools", "references": ["Hardscope.Core", "Hardscope.Vfx", "Hardscope.Harness", "Hardscope.Harness.Editor", "Hardscope.Rendering", "Hardscope.Rendering.Editor", "Unity.RenderPipelines.Universal.Runtime", "Unity.RenderPipelines.Core.Runtime"], "includePlatforms": ["Editor"], "autoReferenced": true }

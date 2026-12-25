@@ -1,0 +1,26 @@
+{
+ "name": "TrashBag",
+ "surface": "Fabric",
+ "collider": "none",
+ "size": [
+  0.5280700922012329,
+  0.5749993920326233,
+  0.462893009185791
+ ],
+ "tris": [
+  1100
+ ],
+ "source": "polyhaven:trashbag",
+ "materials": [
+  {
+   "alpha": "OPAQUE",
+   "cutoff": 0.5,
+   "doubleSided": true,
+   "source": "trashbag",
+   "bc": "T_TrashBag_BC.jpg",
+   "n": "T_TrashBag_N.png",
+   "mas": "T_TrashBag_MAS.png",
+   "name": "M_TrashBag"
+  }
+ ]
+}

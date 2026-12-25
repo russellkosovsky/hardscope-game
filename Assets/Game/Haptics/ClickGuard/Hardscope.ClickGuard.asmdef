@@ -1,0 +1,1 @@
+{ "name": "Hardscope.ClickGuard", "rootNamespace": "Hardscope", "references": ["Hardscope.Core"], "autoReferenced": true }

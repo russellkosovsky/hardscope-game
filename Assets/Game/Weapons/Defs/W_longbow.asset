@@ -1,0 +1,106 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4ec9efd7443774d018f6f3c0f38e01d8, type: 3}
+  m_Name: W_longbow
+  m_EditorClassIdentifier: Hardscope.Core::Hardscope.WeaponDef
+  id: longbow
+  displayName: Longbow .338
+  weaponClass: 2
+  icon: {fileID: 21300000, guid: 1a29ffbb772b7482b9a2d83b235f2d5b, type: 3}
+  isSecondary: 0
+  inMultiplayer: 1
+  fireMode: 3
+  rpm: 62
+  burstCount: 3
+  pellets: 1
+  magSize: 5
+  reserveAmmo: 25
+  damageByRange:
+  - range: 0
+    damage: 112
+  - range: 120
+    damage: 112
+  - range: 200
+    damage: 104
+  headMul: 1.6
+  neckMul: 1.4
+  chestMul: 1
+  stomachMul: 0.84
+  armMul: 0.8
+  legMul: 0.74
+  penetrationCm: 70
+  maxPierce: 3
+  maxRange: 600
+  adsInTime: 0.24
+  adsOutTime: 0.16
+  sprintOutTime: 0.2
+  drawTime: 0.48
+  holsterTime: 0.24
+  reloadTime: 2.2
+  reloadEmptyTime: 2.9
+  reloadCommit: 0.6866664
+  rechamberTime: 0.85
+  shellReload: 0
+  shellStartTime: 0.4
+  shellLoopTime: 0.5
+  shellEndTime: 0.45
+  moveScale: 0.94
+  adsMoveScale: 0.55
+  hipSpread: 4.6
+  hipSpreadMax: 8
+  spreadPerShot: 2
+  spreadRecovery: 10
+  moveSpreadAdd: 1.2
+  airSpreadAdd: 1.6
+  crouchSpreadMul: 0.75
+  adsSpread: 0
+  pelletSpread: 3
+  recoilPattern:
+  - {x: 0.35, y: 3.1}
+  recoilNoise: {x: 0.25, y: 0.3}
+  hipRecoilMul: 0.9
+  recoilRecovery: 11
+  gunKick: {x: 0.075, y: 4.5, z: 2.5}
+  cameraShake: 0.75
+  triggerWeight: 0.8
+  triggerReset: 0.65
+  hapticKick: 0.84
+  hapticTail: 0.3
+  adsZoom: 5
+  adsZoom2: 8
+  scopeOverlay: 1
+  scopeInAt: 0.7
+  accurateAt: 0.8
+  swayDegrees: 0.32
+  swayDelay: 0.6
+  projectilePrefab: {fileID: 0}
+  projectileSpeed: 60
+  blastRadius: 0
+  blastDamage: 0
+  viewmodelPrefab: {fileID: 376558431821766583, guid: 2840d7100cdf64d0e91336f631334ac9, type: 3}
+  worldPrefab: {fileID: 401894328351371842, guid: 883568d47a5c44c5f957597b1f663e1b, type: 3}
+  audioId: longbow
+  muzzleFx: muzzle/sniper
+  tracerFx: tracer/sniper
+  shellFx: shell/sniper
+  loudness: 95
+  botRange: {x: 18, y: 90}
+  botBurst: {x: 1, y: 1}
+  wallCost: 1500
+  inCrate: 1
+  boxWeight: 0.9
+  zombiesDamageMul: 9
+  zombiesReserve: 45
+  forgeName: Agincourt
+  forgeDamageMul: 2.2
+  forgeMagMul: 1.6
+  forgeReserveMul: 1.5

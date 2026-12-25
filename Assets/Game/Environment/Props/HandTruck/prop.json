@@ -1,0 +1,28 @@
+{
+ "name": "HandTruck",
+ "surface": "Metal",
+ "collider": "none",
+ "size": [
+  0.5932528972625732,
+  1.402512788772583,
+  0.6925271153450012
+ ],
+ "tris": [
+  2800,
+  1260,
+  420
+ ],
+ "source": "polyhaven:hand_truck",
+ "materials": [
+  {
+   "alpha": "OPAQUE",
+   "cutoff": 0.5,
+   "doubleSided": true,
+   "source": "hand_truck",
+   "bc": "T_HandTruck_BC.jpg",
+   "n": "T_HandTruck_N.png",
+   "mas": "T_HandTruck_MAS.png",
+   "name": "M_HandTruck"
+  }
+ ]
+}

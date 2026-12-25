@@ -1,0 +1,30 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fa4bdb71928f44e56a53ecf1d4da2ccc, type: 3}
+  m_Name: UiTheme
+  m_EditorClassIdentifier: Hardscope.UI::Hardscope.UiTheme
+  display: {fileID: 11400000, guid: dc332c3eccd2344328592099570c8dc9, type: 2}
+  text: {fileID: 11400000, guid: 7ab0013b86199438197320a1f300f3fc, type: 2}
+  numerals: {fileID: 11400000, guid: 337940ebe68ea4d4b9f80d87d4544d01, type: 2}
+  displayWorld: {fileID: 2100000, guid: 46e7a736dde8042a1801a6488d6eae50, type: 2}
+  textWorld: {fileID: 2100000, guid: 50c083a61787647b9a1795dad4163e7e, type: 2}
+  numeralsWorld: {fileID: 2100000, guid: fd83f9b7e58b54edbae5aa15dfc73bfa, type: 2}
+  displayWorn: {fileID: 2100000, guid: 7904c6d978a0b45a1a76ad01203c210b, type: 2}
+  numeralsWorn: {fileID: 2100000, guid: e8059293826bf403e9007f2d06cfca25, type: 2}
+  shape: {fileID: 2100000, guid: 50684730411eb4a8a89b35ecba6d2338, type: 2}
+  medal: {fileID: 2100000, guid: 0ee4f796adb2048d48df67f6eca64fe2, type: 2}
+  tally: {fileID: 2100000, guid: e7cfa4ab56b80450093849321ad8dd59, type: 2}
+  hurt: {fileID: 2100000, guid: 5a5ad7e8b2e6a4e7eb36ca1fa0a936c4, type: 2}
+  map: {fileID: 2100000, guid: 69617337c85ef47afbe530016c392351, type: 2}
+  strokes: {fileID: 2800000, guid: a5b6351a3c02a4389858dd53d8fb9b19, type: 3}
+  blood: {fileID: 2800000, guid: 03f4ec0f3e23143e7832cd44ac8b52c4, type: 3}
+  range: {fileID: 21300000, guid: b5704a506e08e4121a15ea126a9187c0, type: 3}

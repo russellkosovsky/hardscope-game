@@ -1,0 +1,1 @@
+{ "name": "Hardscope.Multiplayer.Scenarios", "rootNamespace": "Hardscope", "references": ["Hardscope.Core", "Hardscope.Bots", "Hardscope.Vfx", "Hardscope.Net", "Hardscope.Multiplayer", "Hardscope.Harness", "Unity.RenderPipelines.Universal.Runtime", "Unity.RenderPipelines.Core.Runtime"], "autoReferenced": true }

@@ -1,0 +1,50 @@
+{
+ "name": "WallLamp",
+ "surface": "Metal",
+ "collider": "none",
+ "size": [
+  0.2734608054161072,
+  0.42990660667419434,
+  0.1403784453868866
+ ],
+ "tris": [
+  1800,
+  810,
+  270
+ ],
+ "source": "polyhaven:industrial_wall_lamp",
+ "materials": [
+  {
+   "alpha": "OPAQUE",
+   "cutoff": 0.5,
+   "doubleSided": true,
+   "source": "industrial_wall_lamp",
+   "bc": "T_WallLamp_0_BC.jpg",
+   "n": "T_WallLamp_0_N.png",
+   "mas": "T_WallLamp_0_MAS.png",
+   "e": "T_WallLamp_0_E.jpg",
+   "emission": [
+    12,
+    12,
+    12
+   ],
+   "name": "M_WallLamp_0"
+  },
+  {
+   "alpha": "BLEND",
+   "cutoff": 0.5,
+   "doubleSided": true,
+   "source": "industrial_wall_lamp_glass",
+   "bc": "T_WallLamp_1_BC.png",
+   "n": "T_WallLamp_1_N.png",
+   "mas": "T_WallLamp_1_MAS.png",
+   "color": [
+    1,
+    1,
+    1,
+    0.25
+   ],
+   "name": "M_WallLamp_1"
+  }
+ ]
+}

@@ -1,0 +1,1 @@
+{ "name": "Hardscope.Rendering", "rootNamespace": "Hardscope", "references": ["Hardscope.Core", "Unity.RenderPipelines.Universal.Runtime", "Unity.RenderPipelines.Core.Runtime"], "autoReferenced": true }

@@ -1,0 +1,41 @@
+{
+ "name": "PalletSacks",
+ "surface": "Sand",
+ "collider": "box",
+ "size": [
+  1.243829369544983,
+  1.0149999856948853,
+  1.043748140335083
+ ],
+ "tris": [
+  6000,
+  2700,
+  900
+ ],
+ "source": "made here from sketchfab:d30bd5cc3eeb4052904fd85988402868, polyhaven:cement_bag",
+ "materials": [
+  {
+   "alpha": "OPAQUE",
+   "cutoff": 0.5,
+   "doubleSided": true,
+   "source": "material_0",
+   "bc": "T_PalletSacks_0_BC.jpg",
+   "n": "T_PalletSacks_0_N.png",
+   "mas": "T_PalletSacks_0_MAS.png",
+   "name": "M_PalletSacks_0"
+  },
+  {
+   "alpha": "OPAQUE",
+   "cutoff": 0.5,
+   "doubleSided": true,
+   "source": "cement_bag",
+   "bc": "T_PalletSacks_1_BC.jpg",
+   "n": "T_PalletSacks_1_N.png",
+   "mas": "T_PalletSacks_1_MAS.png",
+   "name": "M_PalletSacks_1"
+  }
+ ],
+ "toned": [
+  "T_PalletSacks_1_BC.jpg"
+ ]
+}

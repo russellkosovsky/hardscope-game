@@ -1,0 +1,8 @@
+{
+ "name": "ConcreteWorn",
+ "surface": "Concrete",
+ "metres": 2.5,
+ "normal": 1.0,
+ "height": true,
+ "source": "polyhaven:concrete_floor_worn_001"
+}

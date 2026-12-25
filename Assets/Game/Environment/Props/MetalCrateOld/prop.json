@@ -1,0 +1,28 @@
+{
+ "name": "MetalCrateOld",
+ "surface": "Metal",
+ "collider": "box",
+ "size": [
+  0.8153856992721558,
+  0.3009328246116638,
+  0.5376246571540833
+ ],
+ "tris": [
+  2999,
+  1349,
+  449
+ ],
+ "source": "polyhaven:old_military_crate",
+ "materials": [
+  {
+   "alpha": "OPAQUE",
+   "cutoff": 0.5,
+   "doubleSided": true,
+   "source": "military_crate_m_01",
+   "bc": "T_MetalCrateOld_BC.jpg",
+   "n": "T_MetalCrateOld_N.png",
+   "mas": "T_MetalCrateOld_MAS.png",
+   "name": "M_MetalCrateOld"
+  }
+ ]
+}

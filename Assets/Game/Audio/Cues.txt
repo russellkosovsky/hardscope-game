@@ -1,0 +1,297 @@
+# The mixing desk. One row per cue or pattern (* matches anything); the LAST row that matches wins, so go from general to special.
+# Clips are loudness-matched offline, so dB here is the mix. Nothing may be above 0 dB: turn the others down instead.
+#   +-dB, +-st   random change of level (dB) and pitch (semitones) per play
+#   near, far    metres: full level up to near, silent at far. "-" = 2D
+#   prio 0-9     who loses its voice first when 48 play at once.     max: voices of this cue at once.     gap: ms in which a repeat is ignored
+#   verb 0-1     send to the room reverb
+#   options      order=8 (clips play in order, first one again after 8 s: open / close) | loop | delay (sound travels) | clear (never dulled by walls or a roof) | duck=6 (dB everything else drops) | far=cue@from-to (cross-fade to another cue between these metres)
+#
+# cue                    bus    dB    +-dB  +-st  near  far   prio max  gap   verb  options
+
+# --- guns: first person --------------------------------------------------------------------------
+weapon/*                 sfx    -8    0.8   0.4   2.5   26    5    3    0     0.25
+weapon/sawnoff/bolt      sfx    -8    0.5   0.3   2.5   26    5    3    0     0.25  order=6
+weapon/gl6/bolt          sfx    -8    0.5   0.3   2.5   26    5    3    0     0.25  order=9
+weapon/lmg/bolt          sfx    -7    0.5   0.3   2.5   26    5    3    0     0.25  order=5
+weapon/*/pin             sfx    -13   0.8   0.5   2.5   12    5    2    0     0.1
+weapon/*/release         sfx    -13   0.8   0.5   2.5   12    5    2    0     0.1
+weapon/*/fire            sfx    -4    0.4   0.25  -     -     9    4    0     0
+weapon/longbow/fire      sfx    -2    0.3   0.2   -     -     9    3    0     0     duck=7
+weapon/warden/fire       sfx    -2.5  0.3   0.2   -     -     9    3    0     0     duck=6
+weapon/reaper/fire       sfx    -1    0.3   0.2   -     -     9    3    0     0     duck=8
+weapon/spx/fire          sfx    -3    0.4   0.3   -     -     9    3    0     0     duck=4
+weapon/sawnoff/fire      sfx    -2    0.4   0.3   -     -     9    3    0     0     duck=5
+weapon/r357/fire         sfx    -3    0.4   0.3   -     -     9    3    0     0     duck=3
+weapon/gl6/fire          sfx    -5    0.4   0.3   -     -     9    3    0     0
+tail/*                   sfx    -6    0.5   0.4   -     -     7    3    0     0
+tail/sniper/*            sfx    -3    0.4   0.3   -     -     8    3    0     0
+weapon/inferno/fire      sfx    -6    0.6   0.6   -     -     9    3    0     0
+weapon/arc/fire          sfx    -3    0.6   0.6   -     -     9    3    0     0     duck=3
+suppressed/*/fire        sfx    -5    0.5   0.4   -     -     9    4    0     0
+forge/*/fire             sfx    -3    0.5   0.5   -     -     8    3    0     0
+
+# --- guns: everyone else ---------------------------------------------------------------------------
+weapon/*/fire_3p         sfx    -3    0.8   0.5   10    170   7    14   0     0.35  delay far=weapon/*/fire_far@22-60
+weapon/*/fire_far        sfx    -1    0.8   0.5   26    320   6    12   0     0.1
+weapon/longbow/fire_3p   sfx    -1    0.6   0.4   12    220   8    6    0     0.4   delay far=weapon/*/fire_far@22-60
+weapon/warden/fire_3p    sfx    -1    0.6   0.4   12    220   8    6    0     0.4   delay far=weapon/*/fire_far@22-60
+weapon/reaper/fire_3p    sfx    -0    0.6   0.4   13    240   8    6    0     0.4   delay far=weapon/*/fire_far@22-60
+suppressed/*/fire_3p     sfx    -9    0.8   0.5   3     45    6    8    0     0.3
+forge/*/fire_3p          sfx    -7    0.8   0.5   5     60    5    6    0     0.3
+bullet/whiz              sfx    -7    1.5   2     2     12    8    3    45    0.1
+bullet/crack             sfx    -5    1     0.8   2     16    8    3    45    0.2
+
+# --- hits ------------------------------------------------------------------------------------------
+impact/*                 sfx    -9    1.5   1     2.5   45    3    8    12    0.35
+impact/body              sfx    -9    1.5   1     3     35    5    5    25    0.15
+impact/headshot          sfx    -6    1     0.6   4     45    7    3    25    0.2
+impact/ricochet          sfx    -13   2     2     4     55    2    3    90    0.4
+impact/shell*            sfx    -17   2     1     1     12    1    6    25    0.3
+
+glass/crack              sfx    -11   1.5   1     2.5   40    5    5    15    0.3
+glass/craze              sfx    -7    1     0.6   3     55    6    4    30    0.35
+glass/burst              sfx    -4    1     0.8   4     80    7    4    40    0.4
+glass/rain               sfx    -5    1     0.6   4     70    6    4    40    0.4
+glass/fall               sfx    -8    1.5   1     3     45    5    4    50    0.35
+
+# --- feet and body ---------------------------------------------------------------------------------
+foot/*                   sfx    -2    1.5   0.7   2     30    4    14   25    0.3
+foot/gear                sfx    -15   2     1     1.5   10    2    3    60    0
+player/*                 sfx    -9    1     0.5   -     -     6    2    80    0
+player/hurt              sfx    -5    1     0.5   -     -     8    2    90    0
+player/death             voice  -4    0.5   0.3   -     -     9    1    500   0.2
+player/heartbeat         sfx    -6    0     0     -     -     8    2    200   0
+player/tinnitus          sfx    -13   0     0     -     -     9    1    300   0
+player/ads_*             sfx    -18   1     0.5   -     -     5    2    30    0
+player/scope_in          sfx    -11   0.5   0.3   -     -     7    2    30    0
+player/melee             sfx    -9    1     0.6   -     -     7    2    60    0
+player/melee_hit         sfx    -4    0.8   0.5   3     30    8    3    40    0.2
+voice/soldier_*          voice  -8    1.5   0.6   3     40    5    3    60    0.35
+
+# --- grenades and explosions -----------------------------------------------------------------------
+grenade/*                sfx    -11   1     0.6   2     28    6    4    30    0.3
+grenade/bounce           sfx    -9    1.5   0.8   2.5   34    7    6    30    0.4
+explosion/near           sfx    -1    0.5   0.4   9     170   9    5    60    0.5   duck=10 delay far=explosion/far@24-65
+explosion/far            sfx    -3    0.6   0.5   26    420   8    5    60    0.2
+explosion/flash          sfx    -2    0.4   0.3   7     120   9    3    60    0.5   duck=6
+explosion/smoke          sfx    -7    0.8   0.4   4     50    6    3    60    0.3
+
+# --- interface and rewards -------------------------------------------------------------------------
+ui/*                     ui     -9    0     0     -     -     8    2    25    0
+ui/hit                   ui     -3    0.4   0.3   -     -     9    3    30    0
+ui/hit_head              ui     -2.5   0.3   0.15  -     -     9    2    40    0
+ui/kill                  ui     -1.5   0.3   0.2   -     -     9    3    40    0
+ui/medal                 ui     -9    0     0     -     -     8    3    60    0
+ui/hover                 ui     -8    0.5   0.4   -     -     5    2    25    0
+ui/match_start           ui     -5    0     0     -     -     9    1    300   0
+ui/streak                ui     -7    0     0     -     -     9    1    300   0
+mode/*                   ui     -10   0     0     -     -     7    1    100   0
+
+# --- killstreaks -----------------------------------------------------------------------------------
+streak/uav               sfx    -8    0     0     -     -     8    1    500   0
+streak/mortar_incoming   sfx    -5    0.6   0.6   10    160   9    5    60    0.3
+streak/heli_loop         sfx    -5    0     0     16    230   8    2    0     0.15  loop
+streak/heli_gun          sfx    -5    0.6   0.4   12    230   8    4    0     0.3
+streak/nuke_siren        sfx    -5    0     0     -     -     9    1    1000  0
+# everything after the flash in one clip: silence, the ground, a breath, the wave 3.7 s after the light
+streak/nuke_blast        sfx    0     0     0     -     -     9    1    1000  0     duck=14
+
+# --- zombies ---------------------------------------------------------------------------------------
+zm/*                     sfx    -7    0.8   0.4   4     45    6    3    60    0.35
+zm/bottle_out            sfx    -8    1     0.5   2.5   24    5    3    0     0.3
+zm/bottle_open           sfx    -9    1     0.5   2     16    4    2    0     0.2
+zm/gulp                  sfx    -9    1     0.6   1.5   12    4    4    0     0.2
+zm/bottle_break          sfx    -9    1     0.8   3     34    4    4    0     0.35
+zm/round_*               ui     -5    0     0     -     -     9    1    500   0
+zm/game_over             ui     -4    0     0     -     -     9    1    500   0
+zm/hound_round           ui     -5    0     0     -     -     9    1    500   0
+zm/idle                  voice  -13   1.5   0.8   2.5   26    3    3    250   0.45
+zm/chase                 voice  -9    1.5   0.8   3     34    5    6    120   0.45
+zm/attack                voice  -6    1     0.7   3.5   32    7    4    80    0.35
+zm/pain                  voice  -9    1.2   0.8   3     30    4    3    90    0.35
+zm/death                 voice  -7    1.2   0.8   3.5   36    5    4    60    0.45
+zm/brute_roar            voice  -3    0.5   0.4   7     80    9    2    300   0.5   duck=4
+zm/brute_step            sfx    -5    0.8   0.4   5     50    7    3    60    0.4
+zm/hound                 voice  -6    1     0.6   4     45    6    4    120   0.4
+zm/board_*               sfx    -6    1     0.7   3     38    6    4    40    0.4
+zm/purchase              ui     -8    0     0     -     -     8    2    60    0
+zm/perk_idle             sfx    -16   0     0     1.5   11    2    6    0     0.2   loop
+zm/power_hum             sfx    -15   0     0     2.5   20    2    3    0     0.2   loop
+zm/powerup_loop          sfx    -11   0     0     2     20    5    3    0     0.2   loop
+zm/powerup_*             sfx    -6    0     0     6     70    8    2    60    0.2
+zm/powerup_loop          sfx    -11   0     0     2     20    5    3    0     0.2   loop
+zm/power_on              sfx    -3    0     0     20    150   9    1    500   0.5
+zm/relay                 sfx    -2    1     0.4   9     80    8    5    0     0.5   clear
+zm/neon                  sfx    -11   1     0.4   3     28    5    3    0     0.3
+zm/nuke                  sfx    -2    0     0     -     -     9    1    300   0     duck=8
+zm/trap_loop             sfx    -6    0     0     4     45    7    2    0     0.3   loop
+zm/arc                   sfx    -5    0.8   0.6   5     60    8    4    40    0.3
+zm/box_*                 sfx    -7    0     0     4     40    7    2    60    0.35
+weapon/inferno/loop      sfx    -5    0     0     4     50    8    3    0     0.15  loop
+
+# --- White House: the secret. What the house says must be heard, but never as loud as what kills you -------------
+quest/*                  sfx    -6    0.6   0.3   3     34    6    2    40    0.35
+quest/right              ui     -3    0     0     -     -     9    1    300   0
+quest/sigh               sfx    -2    0     0     8     60    9    1    300   0.4   clear
+quest/step_done          ui     -4    0     0     -     -     9    1    500   0
+quest/hint_*             sfx    -7    1     0.5   4     30    6    2    200   0.35
+quest/clock_tick         sfx    -4    0     0     2.5   22    5    4    0     0.35  loop
+quest/clock_turn         sfx    -7    1     0.5   2     16    6    3    0     0.35
+quest/clock_strike       sfx    -4    0     0.2   6     60    7    4    0     0.5   clear
+quest/clocks_together    sfx    -3    0     0     -     -     9    1    500   0
+quest/canvas_burn        sfx    -4    0     0     4     34    7    1    0     0.35  loop
+quest/lantern_loop       sfx    -10   0     0     1.5   14    7    2    0     0.1   loop
+quest/lantern_low        sfx    -6    0     0     1.5   16    8    2    0     0.1   loop
+quest/lantern_feed       sfx    -6    1     0.6   4     28    6    3    60    0.3
+quest/phone_ring         sfx    -3    0     0     14    95    8    1    0     0.4   loop clear
+quest/phone_static       sfx    -5    0     0     2     9     8    1    0     0     loop
+quest/plug_*             sfx    -6    0.6   0.4   2     16    7    3    0     0.25
+quest/bell_*             sfx    -4    0     0     3     30    8    3    0     0.2
+quest/line_*             sfx    -3    0     0     2.5   12    9    2    0     0     clear
+quest/line_open          sfx    -3    0     0     -     -     9    1    500   0
+quest/ash_in             sfx    -5    1     0.6   5     40    6    4    40    0.35
+quest/eagle_*            sfx    -4    0.5   0.3   6     50    8    2    60    0.45
+quest/wall_grind         sfx    -5    0     0     -     -     9    1    500   0
+quest/lever              sfx    -3    0     0     6     60    8    2    0     0.5
+quest/lamp_green         sfx    -5    0     0     5     40    7    2    0     0.4
+quest/blast_door         sfx    -3    0     0     9     80    8    1    500   0.5
+quest/oath_begin         sfx    -4    0     0     8     60    9    1    500   0.4
+quest/oath_done          sfx    -4    0     0     -     -     9    1    500   0
+quest/oath_failed        sfx    -4    0     0     -     -     9    1    500   0
+quest/era_1814           sfx    -2    0     0     -     -     9    1    500   0     duck=6
+quest/dawn               sfx    -4    0     0     -     -     9    1    500   0
+quest/brazier_light      sfx    -4    0.6   0.5   5     40    7    4    40    0.4
+quest/brazier_burn       sfx    -9    0     0     2.5   20    4    4    0     0.25  loop
+quest/brazier_low        sfx    0     0     0     8     34    9    4    0     0.2   loop clear
+quest/brazier_out        sfx    -2    0     0     8     46    9    4    40    0.35  clear
+quest/valve_gurgle       sfx    0     0     0     9     40    8    1    0     0.2   loop clear
+quest/valve_burst        sfx    -3    0     0     8     70    8    2    60    0.3
+quest/douse              sfx    -2    0     0     10    80    9    2    60    0.3
+quest/standard_plant     sfx    -3    0     0     8     70    8    3    60    0.4
+quest/standard_loop      sfx    -5    0     0     4     36    6    3    0     0.25  loop
+quest/standard_pull      sfx    -4    0     0     5     40    8    3    60    0.35
+quest/ember_ready        ui     -7    0     0     -     -     8    1    500   0
+quest/ember              sfx    -2    0.5   0.3   6     70    9    2    60    0.4   duck=5
+
+# --- White House: undead and bosses. Warnings (warn, breath, fuse) reach the ear through a horde: high priority, near stays far, others step back
+wh/*                     sfx    -5    0.8   0.4   4     45    6    3    60    0.35
+wh/chandelier_fall       sfx    -2    0     0     9     90    9    1    300   0.4   duck=5
+wh/chandelier_winch      sfx    -9    0     0     3     30    4    1    0     0.3   loop
+wh/detail_step           sfx    -4    0.8   0.4   5     40    7    4    60    0.4
+wh/detail_radio          voice  -5    1     0.5   4     36    7    2    300   0.35
+wh/detail_plate          sfx    -4    1     0.6   5     45    6    4    25    0.2
+wh/detail_break          sfx    -1    0.5   0.4   8     55    8    2    60    0.35  duck=3
+wh/burster_hiss          sfx    -1.5  0     0     6     36    7    3    0     0.2   loop
+wh/burster_fuse          sfx    -1.5  0     0.2   6     36    9    3    0     0.15  clear duck=3
+wh/burster_burst         sfx    -2    0.5   0.5   7     70    8    3    40    0.4   duck=4
+wh/burster_gas           sfx    -6    0     0     3     22    5    3    0     0.2   loop
+wh/wailer_hum            voice  -3    1     0.6   6     48    7    2    300   0.6   clear
+wh/wailer_breath         voice  -1    0     0     12    60    9    3    0     0.25  clear duck=4
+wh/wailer_scream         voice  -2    0.4   0.3   10    90    9    2    0     0.5   duck=6
+wh/wailer_choke          voice  -3    0.5   0.5   8     50    8    2    0     0.35
+wh/lamp_burst            sfx    -6    1     0.6   4     40    6    6    0     0.4
+wh/lamps_back            sfx    -8    0     0     6     36    5    1    300   0.35
+wh/boss_vanish           sfx    -3    0     0     6     50    8    1    0     0.4
+wh/boss_appear           sfx    -1    0     0     10    60    9    1    0     0.3   clear duck=4
+wh/*_comes               voice  -2    0     0     30    200   9    1    500   0.3   clear duck=6
+wh/*_step                sfx    -3    0.8   0.4   6     55    7    3    60    0.45
+wh/detail_step           sfx    -4    0.8   0.4   5     40    7    4    60    0.4
+wh/*_voice               voice  -4    0.6   0.4   6     60    7    2    300   0.45
+wh/*_warn                sfx    -1    0     0.2   12    60    9    2    0     0.15  clear duck=5
+wh/*_part                voice  -2    0     0     14    110   9    1    300   0.45  duck=6
+wh/*_death               voice  -2    0     0     16    130   9    1    500   0.4   duck=6
+wh/butler_blow           sfx    -3    0.5   0.4   6     50    8    2    0     0.35
+wh/butler_bell           sfx    -3    0     0     10    80    8    1    300   0.45  clear
+wh/butler_open           voice  -2    0     0     8     60    9    1    0     0.35
+wh/tray_block            sfx    -4    1     0.8   6     50    7    3    40    0.3
+wh/tray_throw            sfx    0     0     0     8     60    9    2    0     0.3   duck=3
+wh/tray_fly              sfx    -1    0     0     7     40    9    2    0     0.2   loop clear
+wh/tray_knocked          sfx    -2    0     0     8     60    9    1    0     0.35  duck=3
+wh/*_slam                sfx    -2    0     0     9     80    9    2    0     0.4   duck=5
+wh/gardener_drag         sfx    -5    0     0     4     34    7    1    0     0.35  loop
+wh/gardener_shears       sfx    -3    0.4   0.4   7     55    8    2    0     0.3
+wh/roots                 sfx    -3    0.6   0.5   6     50    8    4    40    0.35
+wh/gardener_ground       sfx    -3    0     0     8     60    8    1    0     0.35
+wh/gardener_furrow       sfx    -3    0     0     8     60    8    2    0     0.3
+wh/general_fire          sfx    -4    0     0     5     44    8    1    0     0.25  loop
+wh/general_deflect       sfx    -6    1     0.8   5     44    6    3    50    0.2
+wh/general_sabre         sfx    -3    0.4   0.4   7     60    8    2    0     0.3
+wh/general_steam         sfx    -6    1     0.5   6     44    6    2    200   0.2
+wh/general_doused        voice  -2    0     0     12    90    9    1    300   0.35  duck=5
+wh/general_relight       voice  -2    0     0     12    90    9    1    300   0.35  duck=4
+wh/general_lunge         sfx    -2    0     0     10    60    9    2    0     0.25  duck=3
+wh/general_brand         sfx    -3    0     0     8     50    8    3    0     0.2
+wh/general_burnt         voice  -2    0     0     14    90    9    1    500   0.35  duck=5
+
+# --- White House: the ruin, scares, events, second Forge step, small secrets ---------------------------------------
+wh/pane_wind             sfx    -5    0     0     2     16    3    3    0     0.3   loop
+wh/curtain               sfx    -5    0     0     2     13    3    3    0     0.25  loop
+wh/drip                  sfx    -4    0     0     2     14    3    3    0     0.4   loop
+wh/barrel_fire           sfx    -6    0     0     2.5   20    4    4    0     0.25  loop
+wh/lamp_swing            sfx    -5    0     0     2.5   16    3    3    0     0.35  loop
+wh/engine_start          sfx    -1    0     0     9     90    9    1    1000  0.35  duck=3
+wh/house_siren           sfx    -4    0     0     30    300   8    1    1000  0.5   clear
+wh/sparks                sfx    -8    1.5   0.8   3     26    4    2    100   0.35
+wh/plaster_fall          sfx    -8    1     0.6   4     34    5    2    200   0.4
+wh/scare_*               sfx    -7    1     0.5   6     50    6    1    1000  0.4   clear
+wh/scare_shadow          sfx    -7    0     0.3   -     -     6    1    1000  0
+wh/dread                 sfx    -4    0     0     -     -     9    1    1000  0
+wh/blackout              sfx    -4    0     0     -     -     9    1    1000  0
+wh/siege                 sfx    -4    0     0     -     -     9    1    1000  0
+wh/whiteout              sfx    -4    0     0     -     -     9    1    1000  0
+wh/dinner_bell           sfx    -3    0     0     -     -     9    1    1000  0
+wh/event_over            sfx    -5    0     0     -     -     9    1    1000  0
+wh/wave                  sfx    -2    0     0     -     -     9    1    1000  0
+wh/*_loop                ambience -5  0     0     -     -     2    1    0     0     loop
+wh/whiteout_loop         ambience 0   0     0     -     -     2    1    0     0     loop
+wh/*_near                sfx    -1    0     0     -     -     9    1    1000  0
+wh/boss_nears            sfx    0     0     0     14    110   9    2    0     0.4   clear
+wh/butler_drinks         sfx    -3    0     0     7     50    8    1    0     0.35  clear
+wh/gardener_hedge        sfx    -3    0     0     8     60    8    2    0     0.35
+wh/forge_again           sfx    -5    0     0     5     50    8    2    0     0.35
+wh/forge_draw            sfx    -5    0     0     4     36    8    1    0     0.3
+wh/shot_*                sfx    -8    1     0.8   5     44    5    4    60    0.3
+wh/shot_burst            sfx    -7    1     0.8   6     50    5    4    60    0.3
+wh/frost_break           sfx    -6    1     0.8   5     44    5    3    60    0.35
+quest/collar             sfx    -6    0     0     3     20    7    1    0     0.25
+quest/boy_*              voice  -5    0.8   0.4   4     40    6    2    100   0.35
+quest/boy_come           voice  -3    0     0     10    80    8    1    500   0.4   clear
+quest/boy_pant           voice  -8    0     0     2     14    4    1    0     0.2   loop
+quest/box_wind           sfx    -5    0     0     2.5   20    7    1    0     0.25
+quest/box_1              sfx    -2    0     0     2     16    6    1    0     0.35  loop
+quest/box_2              sfx    -2    0     0     2     16    6    1    0     0.35  loop
+quest/box_3              sfx    -2    0     0     2     16    6    1    0     0.35  loop
+quest/waltz              music  0     0     0     -     -     9    1    1000  0
+quest/dance_end          sfx    -5    0     0     -     -     8    1    500   0
+quest/eye_move           sfx    -9    1     0.8   2.5   14    5    2    150   0.2
+quest/eye_burst          sfx    -4    1     0.6   5     40    7    3    40    0.3
+quest/painting_open      sfx    -4    0     0     5     40    8    1    300   0.35
+
+# --- places and music ------------------------------------------------------------------------------
+amb/*                    ambience -11 0     0     -     -     1    1    0     0     loop
+amb/fire                 ambience -9  0     0     2     22    2    6    0     0.15  loop
+amb/steam                ambience -12 0     0     2     18    2    4    0     0.15  loop
+amb/*_far                ambience -9  3     1.5   30    150   2    3    0     0.5
+amb/*_near               ambience -14 3     1.5   6     40    2    3    0     0.5
+amb/thunder              ambience -1  1     0.8   100   400   7    2    800   0.2   duck=3
+amb/thunder_far          ambience -7  1.5   1     100   400   5    2    800   0.2
+amb/blackridge           ambience -4  0     0     -     -     1    1    0     0     loop
+amb/blackridge_in        ambience -7  0     0     -     -     1    1    0     0     loop
+amb/blackridge_far       ambience -4  2     1.5   30    150   2    3    0     0.6   clear
+amb/blackridge_near      ambience -9  2.5   1.5   6     40    2    3    0     0.6
+music/*                  music  0     0     0     -     -     9    1    0     0     loop
+music/menu               music  -3    0     0     -     -     9    1    0     0     loop
+music/victory            music  0     0     0     -     -     9    1    0     0
+music/defeat             music  0     0     0     -     -     9    1    0     0
+# The White House, wing by wing (HouseAmbience). The bed is quiet: footsteps in the next room are the point
+amb/wh_*                 ambience -6  0     0     -     -     1    1    0     0     loop
+amb/wh_*_near            ambience -10 2.5   1.5   5     36    2    3    0     0.5
+amb/wh_*_far             ambience -7  2.5   1.5   28    140   2    3    0     0.6   clear
+amb/wh_snow_far          ambience -3  2.5   1.5   28    140   2    3    0     0.6   clear
+amb/wh_1814_far          ambience -2  2     1     28    140   3    3    0     0.6   clear
+amb/wh_city              ambience -3  2     0.6   28    150  2    2    0     0.6   clear
+amb/wh_waltz             ambience -2  0     0     10    90    3    1    0     0.7   clear
+amb/wh_musicbox          ambience -3  0     0     4     40    3    1    0     0.6
+amb/wh_1814              ambience -4  0     0     -     -     1    1    0     0     loop
+amb/wh_1814_in           ambience -5  0     0     -     -     1    1    0     0     loop
+music/wh_morning         music  -1    0     0     -     -     9    1    0     0

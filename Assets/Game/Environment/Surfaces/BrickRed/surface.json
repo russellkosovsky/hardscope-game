@@ -1,0 +1,8 @@
+{
+ "name": "BrickRed",
+ "surface": "Brick",
+ "metres": 1.6,
+ "normal": 1.0,
+ "height": true,
+ "source": "polyhaven:red_brick_03"
+}

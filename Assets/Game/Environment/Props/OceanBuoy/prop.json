@@ -1,0 +1,37 @@
+{
+ "name": "OceanBuoy",
+ "surface": "Metal",
+ "collider": "convex",
+ "size": [
+  1.066610336303711,
+  2.6562342643737793,
+  0.9521479606628418
+ ],
+ "tris": [
+  3500,
+  1575,
+  525
+ ],
+ "source": "polyhaven:ocean_buoy",
+ "materials": [
+  {
+   "alpha": "OPAQUE",
+   "cutoff": 0.5,
+   "doubleSided": true,
+   "source": "buoy",
+   "bc": "T_OceanBuoy_BC.jpg",
+   "n": "T_OceanBuoy_N.png",
+   "mas": "T_OceanBuoy_MAS.png",
+   "e": "T_OceanBuoy_E.jpg",
+   "emission": [
+    1.2,
+    1.2,
+    1.2
+   ],
+   "name": "M_OceanBuoy"
+  }
+ ],
+ "toned": [
+  "T_OceanBuoy_BC.jpg"
+ ]
+}

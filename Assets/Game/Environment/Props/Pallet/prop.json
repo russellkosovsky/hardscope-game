@@ -1,0 +1,26 @@
+{
+ "name": "Pallet",
+ "surface": "Wood",
+ "collider": "box",
+ "size": [
+  1.2000000476837158,
+  0.15000000596046448,
+  0.9999999403953552
+ ],
+ "tris": [
+  699
+ ],
+ "source": "sketchfab:d30bd5cc3eeb4052904fd85988402868",
+ "materials": [
+  {
+   "alpha": "OPAQUE",
+   "cutoff": 0.5,
+   "doubleSided": true,
+   "source": "material_0",
+   "bc": "T_Pallet_BC.jpg",
+   "n": "T_Pallet_N.png",
+   "mas": "T_Pallet_MAS.png",
+   "name": "M_Pallet"
+  }
+ ]
+}

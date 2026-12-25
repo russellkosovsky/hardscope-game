@@ -1,0 +1,750 @@
+# HARDSCOPE
+Every model, sound, texture and typeface below is used under an open licence. Changes made for this game are noted beside each work. The full licence texts are inside the app, in Contents/Resources/Licences.txt. Built with Unity.
+# CC BY 4.0
+https://creativecommons.org/licenses/by/4.0/
+@ 3d game artist lab
+Steel Locker    (modified for this game)    https://sketchfab.com/3d-models/7a3386def79e4c728f077907a9a27a71
+@ 3ddominator
+Bathtub    (modified for this game)    https://sketchfab.com/3d-models/3350f81025974c53808a2efd2b31d4fd
+@ Alexandr Zhilkin
+BTR 80A    (modified for this game)    https://sketchfab.com/3d-models/5e4b7a1b18c04ac68fcd76036feebfc8
+@ alexyquest42
+Chain Rattle    (modified for this game)    https://freesound.org/s/630447/
+@ AlfonsoToro
+Harp    (modified for this game)    https://sketchfab.com/3d-models/30eb1bb7c1ae48fa97a500fe4e8faf66
+@ Amiel Goco
+Rusty Filing Cabinet    (modified for this game)    https://sketchfab.com/3d-models/619484b78fbe449ea5c0cdb68e8f2bd6
+@ andree
+Pallet    (modified for this game)    https://sketchfab.com/3d-models/d30bd5cc3eeb4052904fd85988402868
+@ Apokalips123
+Old antenna    (modified for this game)    https://sketchfab.com/3d-models/5f0844c0fc704fbea51b34c05c61ee08
+@ Arseny Lavrukhin
+Statue of a woman    (modified for this game)    https://sketchfab.com/3d-models/89cc764f02d6475f909c7dd7a41990ce
+@ Ashkelon
+Gaz-66    (modified for this game)    https://sketchfab.com/3d-models/7ded7bb56ffc4f8c9a3ab68de876073e
+@ Ashley Aslett
+Hind Attack Helicopter    (modified for this game)    https://sketchfab.com/3d-models/bb65bdfde2c54007a52dfbe1d91d930d
+@ avhatar
+Ammo Crate PBR    (modified for this game)    https://sketchfab.com/3d-models/4c1ae64a96934083b0250752cac78595
+@ Batuhan13
+Generator Trailer    (modified for this game)    https://sketchfab.com/3d-models/c07a679eadb64c15b26cb063b8a736ae
+@ Benboncan
+Boxing Bell 1    (modified for this game)    https://freesound.org/s/66952/
+Ricochet 1 2    (modified for this game)    https://freesound.org/s/78090/
+@ Berk Gedik
+Abandoned Toilet Cabin (Low Poly)    (modified for this game)    https://sketchfab.com/3d-models/8083b3d2134f4e98a34d891fa7915dcc
+Old Tires - Dirt (Low Poly)    (modified for this game)    https://sketchfab.com/3d-models/1929673829054c2b8085d743e652acab
+@ Brout
+Ural 4320    (modified for this game)    https://sketchfab.com/3d-models/f953c51a5dbc4a15949f4dcc0905c4e8
+@ CGEffex
+HugeThunder 00    (modified for this game)    https://freesound.org/s/158982/
+HugeThunder 01    (modified for this game)    https://freesound.org/s/158981/
+HugeThunder 02    (modified for this game)    https://freesound.org/s/158980/
+HugeThunder 03    (modified for this game)    https://freesound.org/s/158986/
+HugeThunder 04    (modified for this game)    https://freesound.org/s/158985/
+HugeThunder 05    (modified for this game)    https://freesound.org/s/158984/
+HugeThunder 06    (modified for this game)    https://freesound.org/s/158983/
+HugeThunder 07    (modified for this game)    https://freesound.org/s/158988/
+HugeThunder 08    (modified for this game)    https://freesound.org/s/158987/
+HugeThunder 09    (modified for this game)    https://freesound.org/s/158989/
+Large thunder clap    (modified for this game)    https://freesound.org/s/121568/
+Ricochet metal    (modified for this game)    https://freesound.org/s/96629/
+Ricochet metal2    (modified for this game)    https://freesound.org/s/96630/
+Ricochet metal4    (modified for this game)    https://freesound.org/s/96632/
+Shell .30-06 Winchester 01    (modified for this game)    https://freesound.org/s/158993/
+Shell .30-06 Winchester 02    (modified for this game)    https://freesound.org/s/158998/
+Shell .30-06 Winchester 03    (modified for this game)    https://freesound.org/s/158997/
+Shell .30-06 Winchester 04    (modified for this game)    https://freesound.org/s/159001/
+Shell 9mm luger 01    (modified for this game)    https://freesound.org/s/158999/
+Shell 9mm luger 02    (modified for this game)    https://freesound.org/s/159003/
+Shell 9mm luger 03    (modified for this game)    https://freesound.org/s/159008/
+Shell 9mm luger 04    (modified for this game)    https://freesound.org/s/159005/
+@ Daniel Gryningstjerna
+Ivy    (modified for this game)    https://sketchfab.com/3d-models/d8991bd2a8c84e96b15a721a833bd4c3
+@ daveincamas
+BigChain    (modified for this game)    https://freesound.org/s/44076/
+@ DC_knights
+Wooden Toy Train    (modified for this game)    https://sketchfab.com/3d-models/603e2997eaa24f8283ac7692e47e71f5
+@ DJMaesen
+Arms throwing    (Re-rigged, re-cut animation, repacked textures, LODs)    https://sketchfab.com/3d-models/1f9a5c717aae4d0f9b77232b7da4b875
+flamethrower Animated    (Re-rigged, re-cut animation, repacked textures, LODs)    https://sketchfab.com/3d-models/642643c436914386b7f4c662246a9cd9
+fps 50cal    (Re-rigged, re-cut animation, repacked textures, LODs)    https://sketchfab.com/3d-models/8f9b2ed393f7445995dbb02ff40d462f
+fps AK animated    (Re-rigged, re-cut animation, repacked textures, LODs)    https://sketchfab.com/3d-models/b0b1bae40337449189483f6187cf7af7
+fps animated carbine    (Re-rigged, re-cut animation, repacked textures, LODs, thinner housing of the sight)    https://sketchfab.com/3d-models/62977bb4c53047a185b9f3a0cdf56b87
+fps animated smg    (Re-rigged, re-cut animation, repacked textures, LODs)    https://sketchfab.com/3d-models/ea3dad7478624495a5a46f40127b0579
+fps pistol Animated    (Re-rigged, re-cut animation, repacked textures, LODs)    https://sketchfab.com/3d-models/a8cdd6c2e936484aaf67e1786c8320d9
+fps smg9 animated    (Re-rigged, re-cut animation, repacked textures, LODs, thinner housing of the sight)    https://sketchfab.com/3d-models/e77e2cd81dc048b998fd4652da644eb0
+Grenade    (Re-rigged, re-cut animation, repacked textures, LODs)    https://sketchfab.com/3d-models/0d3ae94a74b747c7b725479acdd4fea2
+Grenadelauncher animated    (Re-rigged, re-cut animation, repacked textures, LODs)    https://sketchfab.com/3d-models/f05bbd6934c84c1eac6053e0513e3b16
+knife Animated    (Re-rigged, re-cut animation, repacked textures, LODs)    https://sketchfab.com/3d-models/f3140db917cc43389c14b5b2536c1dc8
+lmg animated    (Re-rigged, re-cut animation, repacked textures, LODs)    https://sketchfab.com/3d-models/c02dc6663f344008a502148e751c9974
+revolver animated    (Re-rigged, re-cut animation, repacked textures, LODs)    https://sketchfab.com/3d-models/a34b6d0ddc774744bc3567d6afc0878f
+sawnoff animated    (Re-rigged, re-cut animation, repacked textures, LODs)    https://sketchfab.com/3d-models/806f8327bed34fc3b0e3911d01f0566d
+SciFi Pistol    (Re-rigged, re-cut animation, repacked textures, LODs)    https://sketchfab.com/3d-models/ad563e0f84734e9890a69869e39ec4bc
+shotgun animated    (Re-rigged, re-cut animation, repacked textures, LODs)    https://sketchfab.com/3d-models/226237e0f49c4f69a9fc5a78df6a236c
+sniper animated    (Re-rigged, re-cut animation, repacked textures, LODs)    https://sketchfab.com/3d-models/b48999a250b2433da59f705c371a49b2
+sniper animated    (Re-rigged, re-cut animation, repacked textures, LODs)    https://sketchfab.com/3d-models/eae1ba5b43ae4bc89b0647fb5d8a2d27
+@ Dmytro Dobrovolskyi
+Soviet Vintage Filmstrip projector "Firefly"    (modified for this game)    https://sketchfab.com/3d-models/20522093ca104af39e00fcdcaa400e0b
+@ dobroide
+20091216.port.10    (modified for this game)    https://freesound.org/s/86737/
+@ Ellie
+Game Prop: Mental Asylum Gurney    (modified for this game)    https://sketchfab.com/3d-models/43736bb6a0b64fe8a824542bdbace6bc
+@ emran.bayati
+Jersey Barrier    (modified for this game)    https://sketchfab.com/3d-models/b52246c9611a42a99a03b425535a0237
+@ Evan Petrov
+Autopsy Lab - Assets    (modified for this game)    https://sketchfab.com/3d-models/5ceaaa4482a84774b9922366cfb228e7
+Doctor's Office - Assets    (modified for this game)    https://sketchfab.com/3d-models/3facd48dff0945f7b96f95ad31c4beb5
+@ farhad.Guli
+Grand Piano    (modified for this game)    https://sketchfab.com/3d-models/371090c279ff4e77a59acdebc25b5892
+@ ferofluid
+Laboratory / Hospital Troly    (modified for this game)    https://sketchfab.com/3d-models/7a520914b8cd429fb5972b01ee219814
+@ filthycent
+bunk bed    (modified for this game)    https://sketchfab.com/3d-models/ea60847abaaf4662b5f7c75b44f3ce9d
+@ Francesco Coldesina
+Water Tank    (modified for this game)    https://sketchfab.com/3d-models/a221c6525dc24dd89cf86a2967d65148
+@ Geoffroy.Sainte.Catherine
+Old Ammo Crate    (modified for this game)    https://sketchfab.com/3d-models/320d935472354cc79590bc35ade9d855
+@ giantSwing
+Possessed undead    (modified for this game)    https://sketchfab.com/3d-models/7394bdf26d664810b42b83153411cf74
+@ giddster
+Monster roar 3    (modified for this game)    https://freesound.org/s/464952/
+Monster roar 4    (modified for this game)    https://freesound.org/s/464951/
+Monster roar 5    (modified for this game)    https://freesound.org/s/464950/
+@ Glowbox 3D
+Theater Chair - Red Velvet    (modified for this game)    https://sketchfab.com/3d-models/87815e72aa35450198e1cd98e888d68f
+@ Gunnar Correa
+Transmission antennas    (modified for this game)    https://sketchfab.com/3d-models/4025af156efb4e999e44ae0ed6546a6a
+@ Ian Mason, Sebastian Starke, Taku Komura
+100STYLE motion capture dataset    (modified for this game)    https://www.ianxmason.com/100style/
+@ IDALGAME
+Radiostation (rf5800 mp)    (modified for this game)    https://sketchfab.com/3d-models/847e08faf97d498da3697b95f7b2c37e
+@ irs1182
+Helicopter    (modified for this game)    https://sketchfab.com/3d-models/91366449ce6842f784748a914e29d641
+@ Ivan Norman
+Military box with ammunition PG-7V    (modified for this game)    https://sketchfab.com/3d-models/d3049e1b629b4af2a0cc62025cd7eee0
+@ Julia Lemke
+Christmas Tree    (modified for this game)    https://sketchfab.com/3d-models/f1c1e890de674fccabcad59e16e8e4d5
+@ Karabas Studio
+Meaty zombie    (modified for this game)    https://sketchfab.com/3d-models/a024c6592c85493ea36f66e74903736f
+@ KIFIR
+Old dirty mattress    (modified for this game)    https://sketchfab.com/3d-models/e914df64a021484a91613b38c28ee538
+Old Gramophone    (Fewer triangles, detail levels, smaller textures; the record and its label painted by us (Moth & Lantern, an invented company))    https://sketchfab.com/3d-models/5e892fc786db4ca1b36738ab5e40e64d
+@ Kigha
+Grave Stone Collection    (modified for this game)    https://sketchfab.com/3d-models/216711532d5a4078b9c0d5020af01eb1
+@ klankbeeld
+NightCity hum 01 130212    (modified for this game)    https://freesound.org/s/182872/
+train over river bridge 03 150811 0727    (modified for this game)    https://freesound.org/s/557464/
+@ Klasy
+Vintage Microphone    (modified for this game)    https://sketchfab.com/3d-models/a5986b39102f47c5b32b212365dd7276
+@ krambulini
+Light Tower    (modified for this game)    https://sketchfab.com/3d-models/9addea6a4129438b83a1fc3ed4a784ec
+PE-77-D Generator    (modified for this game)    https://sketchfab.com/3d-models/05cb0187751541f195d8b7cf3c4736ef
+@ Kuutti Siitonen
+Metal Bed Frame    (modified for this game)    https://sketchfab.com/3d-models/5e22458c087f499fad020ffdb47454f3
+@ Kwon_Hyuk
+pallet truck    (modified for this game)    https://sketchfab.com/3d-models/0419ee072fa4427aaadc2afbcae2894d
+@ Leandro Andrade
+Abandoned Car    (modified for this game)    https://sketchfab.com/3d-models/c25ccc5a116342218d02dd57607e3f71
+@ LittleRobotSoundFactory
+Zombie 01    (modified for this game)    https://freesound.org/s/270480/
+Zombie 01    (modified for this game)    https://freesound.org/s/316194/
+Zombie 02    (modified for this game)    https://freesound.org/s/270479/
+Zombie 02    (modified for this game)    https://freesound.org/s/316193/
+Zombie 03    (modified for this game)    https://freesound.org/s/270472/
+Zombie 03    (modified for this game)    https://freesound.org/s/316192/
+Zombie 06    (modified for this game)    https://freesound.org/s/316197/
+Zombie 08    (modified for this game)    https://freesound.org/s/316201/
+Zombie 09    (modified for this game)    https://freesound.org/s/316200/
+Zombie 10    (modified for this game)    https://freesound.org/s/316240/
+Zombie 11    (modified for this game)    https://freesound.org/s/316239/
+Zombie 12    (modified for this game)    https://freesound.org/s/316238/
+Zombie 13    (modified for this game)    https://freesound.org/s/316237/
+Zombie 16    (modified for this game)    https://freesound.org/s/316242/
+Zombie 17    (modified for this game)    https://freesound.org/s/316241/
+Zombie 18    (modified for this game)    https://freesound.org/s/316247/
+Zombie 19    (modified for this game)    https://freesound.org/s/316246/
+Zombie 20    (modified for this game)    https://freesound.org/s/316219/
+Zombie 22    (modified for this game)    https://freesound.org/s/316217/
+Zombie 23    (modified for this game)    https://freesound.org/s/316218/
+Zombie 25    (modified for this game)    https://freesound.org/s/316224/
+Zombie 26    (modified for this game)    https://freesound.org/s/316221/
+Zombie 27    (modified for this game)    https://freesound.org/s/316222/
+Zombie 28    (modified for this game)    https://freesound.org/s/316211/
+Zombie 29    (modified for this game)    https://freesound.org/s/316212/
+Zombie 30    (modified for this game)    https://freesound.org/s/316258/
+Zombie 31    (modified for this game)    https://freesound.org/s/316257/
+Zombie 34    (modified for this game)    https://freesound.org/s/316262/
+Zombie 36    (modified for this game)    https://freesound.org/s/316264/
+Zombie 37    (modified for this game)    https://freesound.org/s/316263/
+Zombie 38    (modified for this game)    https://freesound.org/s/316251/
+Zombie 39    (modified for this game)    https://freesound.org/s/316250/
+Zombie 40    (modified for this game)    https://freesound.org/s/316209/
+Zombie 41    (modified for this game)    https://freesound.org/s/316210/
+Zombie 42    (modified for this game)    https://freesound.org/s/316208/
+Zombie 43    (modified for this game)    https://freesound.org/s/316231/
+Zombie 45    (modified for this game)    https://freesound.org/s/316214/
+Zombie 46    (modified for this game)    https://freesound.org/s/316215/
+Zombie 49    (modified for this game)    https://freesound.org/s/316233/
+Zombie 50    (modified for this game)    https://freesound.org/s/316234/
+Zombie 52    (modified for this game)    https://freesound.org/s/316254/
+Zombie 53    (modified for this game)    https://freesound.org/s/316249/
+Zombie 54    (modified for this game)    https://freesound.org/s/316245/
+Zombie 55    (modified for this game)    https://freesound.org/s/316232/
+Zombie 57    (modified for this game)    https://freesound.org/s/316203/
+Zombie 58    (modified for this game)    https://freesound.org/s/316226/
+Zombie 60    (modified for this game)    https://freesound.org/s/316255/
+Zombie 62    (modified for this game)    https://freesound.org/s/316229/
+Zombie 63    (modified for this game)    https://freesound.org/s/316248/
+Zombie 64    (modified for this game)    https://freesound.org/s/316230/
+@ louis-muir
+Forklift Truck    (modified for this game)    https://sketchfab.com/3d-models/060f3f8bc7de4e6ca2f348d414702e9d
+@ loxfear
+Hospital Bed    (modified for this game)    https://sketchfab.com/3d-models/f8c13a19e84343e7b644c19f7b9488d3
+Rusty Radiator    (modified for this game)    https://sketchfab.com/3d-models/37aedf976c6c4264a122f30562ca2aac
+@ LuddePudde
+Rusty airbase fuel tank    (modified for this game)    https://sketchfab.com/3d-models/5ac257aee23e47e0a0f91a4e07a40692
+@ M.Reslan
+Pile of Books    (modified for this game)    https://sketchfab.com/3d-models/468f4357f36c444c807125c7d3f64ed7
+@ marlenegrol313
+Whiteboard    (modified for this game)    https://sketchfab.com/3d-models/999f7b6bb4a44a6e933aeb59e68c38ef
+@ Mateusz Woliński
+FSB Operator    (modified for this game)    https://sketchfab.com/3d-models/43a561e941704eefb1ab0614be4f0049
+Pick-up Truck Improvised Fighting Vehicle    (modified for this game)    https://sketchfab.com/3d-models/bc5604e0a7b341909de1077d0b3bc176
+SWAT operator    (modified for this game)    https://sketchfab.com/3d-models/9e82fabf26194896b5ad4a364d864eab
+@ matousekfoto
+Appartment debris    (modified for this game)    https://sketchfab.com/3d-models/71c9803031f04a4c8082bba516b2e672
+Heap of construction old debris bricks    (modified for this game)    https://sketchfab.com/3d-models/f76f6ec4e06f4e5d9e1f7273a5bff619
+Rusty steel scrap pile    (modified for this game)    https://sketchfab.com/3d-models/c04d941a7ff344dd8ddec9a76b772c7e
+@ Matt LeMoine
+Crutch and IV Drip    (modified for this game)    https://sketchfab.com/3d-models/5cc65c6aed374220b67f7d60e679153e
+@ Maxence Rouillet
+Wheelchair    (modified for this game)    https://sketchfab.com/3d-models/54911b7d81a44991804c87c6fc58c4df
+@ Maxim Mavrichev
+Vintage Telephone    (modified for this game)    https://sketchfab.com/3d-models/5b5d2f1ece3745279f2129fff13933d5
+@ Maycho
+Hospital Door Olddy    (modified for this game)    https://sketchfab.com/3d-models/0220e494274a497c86f0fd0704801102
+@ mervemacit
+Rocking Horse    (modified for this game)    https://sketchfab.com/3d-models/cef5f4c0aece4e8f8d670c0f27114d69
+@ MysteryPancake
+Glass Smash 11    (modified for this game)    https://freesound.org/s/434438/
+Glass Smash 12    (modified for this game)    https://freesound.org/s/434437/
+Glass Smash 13    (modified for this game)    https://freesound.org/s/434444/
+Glass Smash 14    (modified for this game)    https://freesound.org/s/434443/
+Glass Smash 15    (modified for this game)    https://freesound.org/s/434442/
+Glass Smash 2    (modified for this game)    https://freesound.org/s/434441/
+Glass Smash 4    (modified for this game)    https://freesound.org/s/434445/
+Glass Smash 5    (modified for this game)    https://freesound.org/s/434450/
+Glass Smash 6    (modified for this game)    https://freesound.org/s/434449/
+Glass Smash 8    (modified for this game)    https://freesound.org/s/434447/
+Glass Smash 9    (modified for this game)    https://freesound.org/s/434451/
+@ Odlab
+Stretcher    (modified for this game)    https://sketchfab.com/3d-models/bd69f5a963714cb2b2c08ee098a03aab
+Washbasin    (modified for this game)    https://sketchfab.com/3d-models/06292c9fb8cc46058a7e0a9d3e69d012
+@ Oliver Triplett
+Rusty Folding Chairs    (modified for this game)    https://sketchfab.com/3d-models/636b1ae89d9449b8bcd670adbb7eb173
+@ Outlier Spa
+Electrical Boxes    (modified for this game)    https://sketchfab.com/3d-models/e5a058d5210448e5b2640cdb3fbcb163
+@ pxltiger
+Zombie    (modified for this game)    https://sketchfab.com/3d-models/73ef58af341e46afba1da53366ed79cf
+@ Quadra3D
+Dead Trees Demo    (modified for this game)    https://sketchfab.com/3d-models/9bdd36641ef541adb51f0d01ddb07b2c
+@ raeganmaddox
+Coat Rack & Bowler Hat    (modified for this game)    https://sketchfab.com/3d-models/7818b79c9c87488287c9a1cf62bf1548
+@ Renafox
+International-Harvester Van (Nelson, NV)    (modified for this game)    https://sketchfab.com/3d-models/1f23c05032164ab9b0c520ece4cf9a5a
+M725 Military Ambulance    (modified for this game)    https://sketchfab.com/3d-models/fbeafdb305114e4eb331d1b69d5fe094
+@ schmoldt.art
+Teddy Bear    (modified for this game)    https://sketchfab.com/3d-models/f7f6c575184e4b95b43f2e5fd9cebe4c
+@ Shedmon
+Dirty Toilet    (modified for this game)    https://sketchfab.com/3d-models/389d5427a1f344c4aa4883ec5a6aaf05
+Grid Door    (modified for this game)    https://sketchfab.com/3d-models/cfe0126c1cfb4e8e8fcded1b796b4d51
+Jerrycan    (modified for this game)    https://sketchfab.com/3d-models/573c8ad93e2d4e7cad73cb6cf0ca1476
+Old Sink    (modified for this game)    https://sketchfab.com/3d-models/4e8ce1e067b6426494cf724dbe4e0f71
+@ SoundFlakes
+Demon - Roar - 02    (modified for this game)    https://freesound.org/s/492516/
+Demon - Roar - 03    (modified for this game)    https://freesound.org/s/492502/
+@ Sousinho
+Freight shipping container - Rusted    (modified for this game)    https://sketchfab.com/3d-models/2b787d1a02174d0bbca9eac34eb3a486
+@ SuperMopsek
+Old Ammo Crate    (modified for this game)    https://sketchfab.com/3d-models/6a834e917e4f4194a29e9f66e6915d8a
+@ Tetiana_Andronova
+Typewriter    (modified for this game)    https://sketchfab.com/3d-models/22536ec10cc2462db661e5279d83ab7e
+@ thethieme
+Old Radiator    (modified for this game)    https://sketchfab.com/3d-models/8a1a2e0263aa401591c1e87d824a79ef
+@ TooManyDemons
+Filing Cabinets    (modified for this game)    https://sketchfab.com/3d-models/7ef1ca295ff14af2abcbe0ae0168a241
+@ tris.blend
+Old hospital bed (PBR|GR)    (modified for this game)    https://sketchfab.com/3d-models/3b2ccb0cc5fc4dda8c929300ccd3d49c
+@ Troutpack
+glass fall break    (modified for this game)    https://freesound.org/s/590126/
+@ Viktor Kiseliov
+Old Bed    (modified for this game)    https://sketchfab.com/3d-models/6251708b41514ee6b4fec0e3955c4b69
+@ Vincent074
+Dusty Piano    (modified for this game)    https://sketchfab.com/3d-models/fe58e81e5fa940319e79796e23053182
+@ wojciechmiedziocha
+zombie monster    (modified for this game)    https://sketchfab.com/3d-models/d2f9be4f379a410f8c88745921bde6a0
+@ wolfgar74
+Medieval Fountain Empty (Free)    (modified for this game)    https://sketchfab.com/3d-models/952a9c257db641229902c36abb97e8bc
+@ YleArkisto
+Puhelinlangat vonkuvat / Telephone wires howling, humming in the wind    (modified for this game)    https://freesound.org/s/362121/
+Räjähdys, käsikranaatti / Explosion, hand grenade, an echoing explosion further away, exterior    (modified for this game)    https://freesound.org/s/256295/
+@ Yoni Van Gucht
+Military Ammunition Case    (modified for this game)    https://sketchfab.com/3d-models/aed8b83d10dc4e0bb99b7ac5a2ee6d0b
+# CC BY 3.0
+https://creativecommons.org/licenses/by/3.0/
+@ deleted_user_1692518
+bottlecap1    (modified for this game)    https://freesound.org/s/100725/
+@ deleted_user_3424813
+ANGRY DOG BARK SNARL with Reverb    (modified for this game)    https://freesound.org/s/260777/
+@ dwightsabeast
+AK 47 Action Rack 3    (modified for this game)    https://freesound.org/s/543594/
+@ DWOBoyle
+Footsteps-Tile-01    (modified for this game)    https://freesound.org/s/458287/
+Footsteps-Tile-03    (modified for this game)    https://freesound.org/s/458285/
+Footsteps-Tile-04    (modified for this game)    https://freesound.org/s/458284/
+Footsteps-Tile-05    (modified for this game)    https://freesound.org/s/458291/
+Footsteps-Tile-07    (modified for this game)    https://freesound.org/s/458289/
+Footsteps-Tile-09    (modified for this game)    https://freesound.org/s/458293/
+Footsteps-Tile-10    (modified for this game)    https://freesound.org/s/458292/
+Footsteps-Tile-12    (modified for this game)    https://freesound.org/s/458341/
+Footsteps-Tile-13    (modified for this game)    https://freesound.org/s/458340/
+Footsteps-Tile-14    (modified for this game)    https://freesound.org/s/458339/
+Footsteps-Tile-15    (modified for this game)    https://freesound.org/s/458346/
+Footsteps-Tile-16    (modified for this game)    https://freesound.org/s/458345/
+Footsteps-Tile-17    (modified for this game)    https://freesound.org/s/458344/
+Footsteps-Tile-18    (modified for this game)    https://freesound.org/s/458343/
+Footsteps-Tile-19    (modified for this game)    https://freesound.org/s/458349/
+Footsteps-Tile-22    (modified for this game)    https://freesound.org/s/458322/
+@ ermfilm
+AK47 RELOAD 96kHz-24bit    (modified for this game)    https://freesound.org/s/162535/
+@ GET_Accel
+28) Meaty punch    (modified for this game)    https://freesound.org/s/427241/
+@ Jordishaw
+Hammering a nail into a wooden block    (modified for this game)    https://freesound.org/s/490752/
+@ NoiseCollector
+bulletimpact bone1    (modified for this game)    https://freesound.org/s/237440/
+bulletimpact bone2    (modified for this game)    https://freesound.org/s/237439/
+bulletimpact metal1    (modified for this game)    https://freesound.org/s/237438/
+bulletimpact metal2    (modified for this game)    https://freesound.org/s/237437/
+bulletimpact metal3    (modified for this game)    https://freesound.org/s/237444/
+bulletimpact wood1    (modified for this game)    https://freesound.org/s/237448/
+bulletimpact wood2    (modified for this game)    https://freesound.org/s/237447/
+@ PaulOcone
+Metal Structure Creaking    (modified for this game)    https://freesound.org/s/460235/
+@ Pjkasinski3
+M4 Bolt Release 1    (modified for this game)    https://freesound.org/s/174060/
+M4 Charging Handle 1    (modified for this game)    https://freesound.org/s/174059/
+M4 mag dump 1    (modified for this game)    https://freesound.org/s/174062/
+M4 mag dump 2    (modified for this game)    https://freesound.org/s/174061/
+M4 Mag insert 1    (modified for this game)    https://freesound.org/s/174057/
+# SIL Open Font License 1.1
+https://openfontlicense.org
+@ Astigmatic
+Righteous (font, lettering on the zombies machines)    https://fonts.google.com/specimen/Righteous
+@ Delve Withrington, Dave Bailey, Thomas Jockin
+Overpass (font, lettering in BLACKSTONE)    https://fonts.google.com/specimen/Overpass
+@ Hector Gatti, Omnibus-Type
+Saira Condensed (font, lettering on DRYDOCK and HIGHLINE)    https://fonts.google.com/specimen/Saira+Condensed
+@ Igino Marini
+IM Fell English (font, old print and handwriting in the White House)    https://fonts.google.com/specimen/IM+Fell+English
+@ Impallari Type
+Lobster Two (font, lettering in Zombies)    https://fonts.google.com/specimen/Lobster+Two
+@ James Grieshaber
+Reenie Beanie (font, handwriting on the papers of the White House)    https://fonts.google.com/specimen/Reenie+Beanie
+@ Jeremy Tribby
+Barlow Condensed (font, lettering on the maps and grenades)    https://fonts.google.com/specimen/Barlow+Condensed
+@ JM Solé
+Alfa Slab One (font, lettering in Zombies)    https://fonts.google.com/specimen/Alfa+Slab+One
+@ Kimberly Geswein
+Architects Daughter (font, handwriting on the papers of the White House)    https://fonts.google.com/specimen/Architects+Daughter
+Cedarville Cursive (font, handwriting on the papers of the White House)    https://fonts.google.com/specimen/Cedarville+Cursive
+Covered By Your Grace (font, handwriting on the papers of the White House)    https://fonts.google.com/specimen/Covered+By+Your+Grace
+Gloria Hallelujah (font, handwriting on the papers of the White House)    https://fonts.google.com/specimen/Gloria+Hallelujah
+Just Me Again Down Here (font, handwriting on the papers of the White House)    https://fonts.google.com/specimen/Just+Me+Again+Down+Here
+La Belle Aurore (font, handwriting on the papers of the White House)    https://fonts.google.com/specimen/La+Belle+Aurore
+Nothing You Could Do (font, handwriting on the papers of the White House)    https://fonts.google.com/specimen/Nothing+You+Could+Do
+Over the Rainbow (font, handwriting on the papers of the White House)    https://fonts.google.com/specimen/Over+the+Rainbow
+Shadows Into Light (font, handwriting on the papers of the White House)    https://fonts.google.com/specimen/Shadows+Into+Light
+Zeyada (font, handwriting on the papers of the White House)    https://fonts.google.com/specimen/Zeyada
+@ Omnibus-Type (The Archivo Project Authors)
+Archivo    https://github.com/Omnibus-Type/Archivo
+@ Patrick Wagesreiter
+Patrick Hand (font, handwriting on the papers of the White House)    https://fonts.google.com/specimen/Patrick+Hand
+@ Ryoichi Tsunekawa
+Bebas Neue (font, lettering on the zombies machines)    https://fonts.google.com/specimen/Bebas+Neue
+@ Sandoll Communication
+Nanum Pen Script (font, handwriting on the papers of the White House)    https://fonts.google.com/specimen/Nanum+Pen+Script
+@ Sorkin Type
+Dekko (font, handwriting on the papers of the White House)    https://fonts.google.com/specimen/Dekko
+@ Vernon Adams
+Oswald (font, lettering in BLACKSTONE and the White House)    https://fonts.google.com/specimen/Oswald
+Stardos Stencil (font, lettering in Zombies and on HIGHLINE)    https://fonts.google.com/specimen/Stardos+Stencil
+# Apache 2.0
+https://www.apache.org/licenses/LICENSE-2.0
+@ Astigmatic
+Special Elite (font, lettering in Zombies)    https://fonts.google.com/specimen/Special+Elite
+Yellowtail (font, lettering in Zombies and on HIGHLINE)    https://fonts.google.com/specimen/Yellowtail
+# MIT
+https://opensource.org/license/mit
+Copyright (c) Microsoft Corporation. Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files (the "Software"), to deal in the Software without restriction, including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom the Software is furnished to do so, subject to the following conditions: The above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software. THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
+@ Microsoft
+Microsoft Rocketbox Avatar Library    https://github.com/microsoft/Microsoft-Rocketbox
+# CC0 1.0
+https://creativecommons.org/publicdomain/zero/1.0/
+@ 13FPanska_Beringer_David
+Jack in
+@ 15GPanskaBokstefflova_Nicola
+dog scratching door 2
+@ 16GPanskaToman_Kristian
+Hammer, wood
+@ 16HPanskaZavadovsky_Igor
+11-Scratching wood
+@ 45t
+wet splat squish 01
+@ 775noise
+Shop door bell
+@ 7778
+Roaring House Fire Wall Fall In
+@ abhisheky948
+Animal Dog Bark And Growl 01
+@ AdmNaismith
+Growling and Barking Dog
+@ alec_mackay
+metal scaffolding ring
+@ Angellu16
+Dog Bark, Dog Panting
+@ antwerpsounddesign
+Drip drops leaky basement
+@ Archeos
+WomanScream
+@ Artmasterrich
+Punch 01
+@ athenspublic
+open-door-and-shut
+@ AugustSandberg
+Bolt Action Rifle Reload, Pump Action Shotgun Reload, Revolver Reload, Ventilation
+@ aunrea
+Dog Bark, Floor Creak
+@ BBQGiraffe
+Distant Explosion
+@ Ben Jaszczak and contributors (Still North Media)
+The Free Firearm Sound Library
+@ BenjaminNelan
+Paper Rustle
+@ BennettFilmTeacher
+Heavy Door Open Close
+@ black_trillium
+Dog Growls
+@ BOAAY
+Glass Break
+@ breadparticles
+fabric rustling and sliding
+@ bsumusictech
+Gurgle
+@ CanineFangSounds
+banshie scream
+@ carroll27
+Drawer opened
+@ catnapmog
+door slam 1
+@ cclaretc
+Wood Creak
+@ clothespeg
+210106 0049 wind and rain
+@ corkob
+Ambience EXT day flagpoles in wind close
+@ craigsmith
+G26-11a-Metal Tray Drop, G55-08-Stormy Wind, R09-58-Large Fire with Debris, R09-63-Large Building Fire, R27-25-Large Fire Burning, R27-28-Big Cold Winter Wind, R28-11-Glass Windows Break
+@ Danjocross
+Great echoing foghorn
+@ davijust213
+Office Fan Ambient White Noise
+@ Deathscyp
+Wood Break
+@ deleted_user_2104797
+Bird Flap B 01, Car horn long, Water splash 1, Water splash 2, Water splash 4, Water splash 5, Water splash 6
+@ deleted_user_229898
+helicopter4 distant
+@ Department64
+tree creak
+@ derjuli
+zombie breath
+@ domiscz
+05-2 Hammer with nail
+@ Drakulla
+bottle open
+@ DylanTheFish
+Monster Growl
+@ ecfike
+Ice Crack 6
+@ EminYILDIRIM
+Punching Impact Sound
+@ EpicSoundEffects
+ESE - Foot Step - Concrete 1, ESE - Foot Step - Concrete 10, ESE - Foot Step - Concrete 11, ESE - Foot Step - Concrete 12, ESE - Foot Step - Concrete 13, ESE - Foot Step - Concrete 14, ESE - Foot Step - Concrete 15, ESE - Foot Step - Concrete 4, ESE - Foot Step - Concrete 5, ESE - Foot Step - Concrete 6
+@ esperri
+Dog Whine 5
+@ Faranta
+sleighbells3
+@ Fasolt
+wind howling 02
+@ felix.blume
+Boat Horn, Flag flapping in the wind, cable knocking on the mast
+@ fennelliott
+hammer and nail
+@ fernandogisbert
+TIJERAS PODAR PRUNING SHEARS
+@ FilmmakersManual
+Ammo Loaded Into Magazine (1), Bolt Sliding Back (1) - Sniper Rifle, Bolt Sliding Back (3) - Sniper Rifle, Bolt Sliding Back (4) - Sniper Rifle, Bolt Sliding Back (5) - Sniper Rifle, Bolt Sliding Back - Sniper Rifle (2), Bolt Sliding Forward (1) - Sniper Rifle, Bolt Sliding Forward (2) - Sniper Rifle, Bolt Sliding Forward (3) - Sniper Rifle, Bolt Sliding Forward (4) - Sniper Rifle, Bolt Sliding Forward (5) - Sniper Rifle, Bolt Sliding Forward (6) - Sniper Rifle, Bullet - Concrete Hit (1), Bullet - Concrete Hit (2), Bullet - Concrete Hit (4), Bullet - Dirt Hit (2), Bullet - Dirt Hit (3), Bullet - Dirt Hit (4), Bullet - Dirt Hit (5), Bullet - Dirt Hit (6), Bullet - Hit Body  (1), Bullet - Hit Body (6), Bullet - Hit Body (7), Bullet - Hit Body (8), Bullet - Hit Body (9), Bullet - Metal Hit (1), Bullet - Metal Hit (2), Bullet - Metal Hit (3), Bullet - Metal Hit (4), Bullet - Ricochet (1), Bullet - Ricochet (2), Bullet - Ricochet (3), Bullet - Wood Hit (1), Bullet - Wood Hit (2), Bullet - Wood Hit (3), Bullet - Wood Hit (4), Bullet Hit - Body (10), Bullet Hit - Body (3), Bullet Hit - Body - 4, Bullet Hit - Body - 5, Bullet Hit - Dirt (1), Bullet Hit - Dirt (7), Bullet Hit - Glass (1), Bullet Hit - Glass (2), Bullet Hit - Glass (3), Bullet Hit - Glass (4), Bullet Hit - Glass (6), Bullet Hit - Glass (7), Bullet Hit - Glass - 5, Fully Automatic Pistol (UZI) - Pistol Slide Cocking (1), Fully Automatic Pistol (UZI) - Pistol Slide Cocking (2), Gun Dry Firing (1), Gun Dry Firing (11), Gun Dry Firing (12), Gun Dry Firing (13), Gun Dry Firing (2), Gun Dry Firing (3), Gun Dry Firing (4), Gun Dry Firing (5), Gun Dry Firing (6), Gun Dry Firing (7), Gun Dry Firing (9), Hammer Cocking Back on Pistol (1), Hammer Cocking Back on Pistol (3), Hammer Cocking Back on Pistol (8), Light Machine Gun (M249) - Cocking Gun (2), Pistol Hammer Cocking Back (5), Semi Auto Pistol - Pistol Slide Cocking (1), Semi Auto Pistol - Pistol Slide Cocking (4), Shotgun - Cocking (1), Shotgun - Cocking (2)
+@ FlashTrauma
+Clock Tick, Reception Bell
+@ flood-mix
+RADIATOR - Metallic clanging, water spouting
+@ florianreichelt
+Huge Explosion
+@ fthgurdy
+Metal bowl
+@ GemstoneProductions99
+Taking Large Gulps of Water
+@ gerainsan
+Heavy Rain - Metal Roof
+@ gilligan_itm
+Fluorescent lamp start 8
+@ GiocoSound
+Footstep Metal 1, Footstep Metal 2, Footstep Metal 3, Footstep Metal 4, Footstep Metal 5, Footstep Metal Crouch 3, Footstep Metal Crouch 4, Footstep Metal Crouch 5
+@ hnhnh
+fire-whoosh
+@ HugoLuman
+HorrifyingScreams
+@ humanoide9000
+Ice break
+@ iamadam19
+banging on door
+@ igroglaz
+tree fall
+@ ihitokage
+Bone break/crack 4, Electric sparks
+@ ivolipa
+Dog Bark, Dog Bark Agressive, Harbour Seagulls Day
+@ J.R.Mythical
+Sword Draw
+@ j1987
+generator room
+@ Jace
+Dog Whining
+@ jaimage
+VendingMachine,Quarter,Drop
+@ jakobhandersen
+Trains passing in Helsinki - xy -8
+@ jameswrowles
+Small Diesel Generator
+@ JarredGibb
+IMP + Gore 1, Impact with gore 2, Impact with gore 3, Impact with gore 4, Impact with gore 5, Impact with gore 6, Impact with gore 7, Impact with gore 8, Impact with gore 9, Saw with gore
+@ jbdelgado
+sizzle
+@ jc.sg
+Lightbulb Break 1, Plate Break 1, Plate Break 2
+@ jdaudioproductions
+BANG ON DOOR 
+@ jedg
+dog whine
+@ JeffWojo
+Generator StartUp, Run, Shutdown
+@ Joao_Janz
+Bone Cracking 1 2, Boots Dirt Footstep 1 1, Boots Dirt Footstep 1 10, Boots Dirt Footstep 1 11, Boots Dirt Footstep 1 13, Boots Dirt Footstep 1 14, Boots Dirt Footstep 1 15, Boots Dirt Footstep 1 16, Boots Dirt Footstep 1 17, Boots Dirt Footstep 1 18, Boots Dirt Footstep 1 19, Boots Dirt Footstep 1 2, Boots Dirt Footstep 1 20, Boots Dirt Footstep 1 21, Boots Dirt Footstep 1 22, Boots Dirt Footstep 1 23, Boots Dirt Footstep 1 24, Boots Gravel Footstep 1 1, Boots Gravel Footstep 1 10, Boots Gravel Footstep 1 11, Boots Gravel Footstep 1 12, Boots Gravel Footstep 1 14, Boots Gravel Footstep 1 15, Boots Gravel Footstep 1 16, Boots Gravel Footstep 1 17, Boots Gravel Footstep 1 18, Boots Gravel Footstep 1 19, Boots Gravel Footstep 1 2, Boots Gravel Footstep 1 20, Boots Gravel Footstep 1 21, Boots Gravel Footstep 1 22, Boots Soft Gravel Footstep 1 1, Boots Soft Gravel Footstep 1 10, Boots Soft Gravel Footstep 1 11, Boots Soft Gravel Footstep 1 13, Boots Soft Gravel Footstep 1 14, Boots Soft Gravel Footstep 1 15, Boots Soft Gravel Footstep 1 16, Boots Soft Gravel Footstep 1 2, Boots Soft Gravel Footstep 1 3, Boots Soft Gravel Footstep 1 4, Boots Soft Gravel Footstep 1 5, Boots Soft Gravel Footstep 1 6, Boots Soft Gravel Footstep 1 7, Clothes Rustling Movement 13 17, Clothes Rustling Movement 9 5, Clothes Shaking Movement 5 2, Creature Long Growl 1 4, Creature Long Growl 1 5, Creature Long Growl 2 1, Creature Long Growl 3 1, Creature Long Growl 3 7, Sneaker Shoes Forest Footstep 1 1, Sneaker Shoes Forest Footstep 1 10, Sneaker Shoes Forest Footstep 1 11, Sneaker Shoes Forest Footstep 1 12, Sneaker Shoes Forest Footstep 1 13, Sneaker Shoes Forest Footstep 1 14, Sneaker Shoes Forest Footstep 1 15, Sneaker Shoes Forest Footstep 1 16, Sneaker Shoes Forest Footstep 1 3, Sneaker Shoes Forest Footstep 1 4, Sneaker Shoes Forest Footstep 1 5, Sneaker Shoes Forest Footstep 1 6, Sneaker Shoes Forest Footstep 1 7, Sneaker Shoes Forest Footstep 1 8, Sneaker Shoes Forest Footstep 1 9, Sneaker Shoes Quick Forest Footstep 1 10, Wood Floor Classic Shoe Footstep 1 1, Wood Floor Classic Shoe Footstep 1 10, Wood Floor Classic Shoe Footstep 1 12, Wood Floor Classic Shoe Footstep 1 13, Wood Floor Classic Shoe Footstep 1 14, Wood Floor Classic Shoe Footstep 1 2, Wood Floor Classic Shoe Footstep 1 3, Wood Floor Classic Shoe Footstep 1 4, Wood Floor Classic Shoe Footstep 1 5, Wood Floor Classic Shoe Footstep 1 6, Wood Floor Classic Shoe Footstep 1 7, Wood Floor Classic Shoe Footstep 1 8, Wood Floor Classic Shoe Footstep 1 9, Wood Floor Creaking 1 12, Wood Floor Creaking Long 3 4, Wood Floor Loud Rubber Shoe Footstep 1 1, Wood Floor Loud Rubber Shoe Footstep 1 2, Wood Floor Loud Rubber Shoe Footstep 1 3
+@ JohnsonBrandEditing
+human male scream small crowd panic fear
+@ JuandreSound
+Dog Bark
+@ j_p_higgins
+Ice Crack 2
+@ karlis.stigis
+Ice Cracks
+@ katzlbt
+knock door
+@ kvgarlic
+RiverWavesLappingBargeJune22012
+@ kyles
+material flapping quickly in heavy wind like flag EQd, shower door heavy glass slide open close thud slam
+@ ladytoo
+Heavy Metal Door
+@ ldezem
+Torch - Ignite flame on
+@ locontrario23
+Very angry dog
+@ lucabia
+Sword Unsheath
+@ LucasDuff
+Squelch
+@ Mafon2
+Girl Scream
+@ martian
+walking on glass
+@ martinimeniscus
+Foot Steps on Glass FF194
+@ matt_ratz
+Shattering Chandelier
+@ mealwyrm
+key drop
+@ Mediapaja2009
+metal chain
+@ MichelleGrobler
+Metal warehouse door opened with chains
+@ mikewest
+Hand cranked siren
+@ moosegravy
+Distant shot 
+@ MootMcnoodles
+Phone Pick Up
+@ morganpurkis
+Distant Gunshot 1, Distant Gunshot 3
+@ MrFossy
+Voice AdultMale DeathScream 01, Voice AdultMale DeathScream 02, Voice AdultMale DeathScream 03, Voice AdultMale DeathScream 05, Voice AdultMale DeathScream 07, Voice AdultMale DeathScream 10, Voice AdultMale PainGrunts 01, Voice AdultMale PainGrunts 02, Voice AdultMale PainGrunts 04, Voice AdultMale PainGrunts 05, Voice AdultMale PainGrunts 06, Voice AdultMale PainGrunts 07, Voice AdultMale PainGrunts 08, Voice AdultMale PainGrunts 09, Voice AdultMale PainGrunts 10, Voice AdultMale PainGrunts 11
+@ Mrtenant
+alarm bell
+@ MTJohnson
+Bird Flapping
+@ mycompasstv
+Old Rotary Phone Ringing - Western Electric Bell 500 phone
+@ Mystikuum
+dog growling mono 4824
+@ NachtmahrTV
+Draging bag on Floor
+@ nebulasnails
+Wet Splat 1
+@ nick121087
+glass break
+@ NicknameLarry
+Monster Roar
+@ nickyg11p
+DogPlaySnarls01
+@ NightVoice
+Old Clock Chimes
+@ nknverpacker
+watersplash02, watersplash04
+@ orestes910
+Ratchet1
+@ o_ciz
+Boiler room 2(dripping water)
+@ paulfabb
+Sword Drawing 1
+@ peridactyloptrix
+Kung Fu punch 4
+@ Pfannkuchn
+Calm wind at a marina, rattling at masts and rigging of the yachts
+@ PhilllChabbb
+Glass Chandelier Rattle
+@ pillonoise
+lightbulb smash
+@ Pjkasinski3
+Bersa Draw 1, Bersa Draw 2, Bersa Holster 2, Bersa Holster1, Draw1, Holster 1, Mag Reload 1, Rem 870 Pump 2, Rem870 Pump3, Remington 700 Safety, Wasr RPK Charge Back1, Wasr RPK Check Clear, Wasr RPK Dust Cover Removal 
+@ Poly Haven
+ammo box, antique ceramic vase 01, ArmChair 01, asphalt 02, bark brown 02, Barrel 01, Barrel 02, barrel 03, belfast sunset puresky, bench vice 01, binder notebook, book encyclopedia set 01, boulder 01, box profile metal sheet, brass candleholders, brass vase 01, brass vase 03, brown leather, brown mud leaves 01, burned ground 01, caged hanging light, cardboard box 01, cement bag, Chandelier 01, Chandelier 02, checkered pavement tiles, classic laptop, ClassicConsole 01, clipboard, cobblestone floor 04, concrete floor 02, concrete floor worn 001, concrete layers 02, concrete road barrier, concrete road barrier 02, concrete wall 007, concrete wall 008, corrugated iron 02, covered car, cracked concrete wall, damaged plaster, dead quiver trunk, dead tree trunk, dead tree trunk 02, desk lamp arm 01, dining chair 02, dining table, dirt aerial 03, dirt floor, drill press 01, dry branches medium 01, dry ground rocks, exterior aircon unit, factory brick, factory wall, fir sapling medium, forest leaves 03, gothic statue, GothicBed 01, GothicCabinet 01, GothicCommode 01, grass medium 01, grass medium 02, gravel concrete 03, green metal rust, GreenChair 01, hand truck, hanging industrial lamp, herringbone parquet, hessian 230, horse head, horse statue 01, industrial pastic container, industrial storage cart, industrial wall lamp, industrial wall sconce, kloppenheim 05 puresky, korean fire extinguisher 01, Lantern 01, lantern chandelier 01, large iron gate, lifebuoy, long white tiles, mantel clock 01, marble bust 01, medical box, medieval blocks 03, medieval red brick, metal jerrycan green, metal office desk, metal plate, metal stool 01, metal stool 02, metal tool chest, metal toolbox, metal trash can, mounted fluorescent lights, namaqualand boulder 02, namaqualand boulder 03, namaqualand boulder 04, namaqualand boulder 05, namaqualand boulder 06, namaqualand boulders 01, namaqualand rocks 01, namaqualand stones 01, nettle plant, ocean buoy, old bed frame, old military compressor, old military crate, old tyre, old wood floor, ornate mirror 01, Ottoman 01, painted metal shutter, painted plaster wall, painted wooden bench, painted wooden cabinet, painted wooden chair 02, painted wooden nightstand, painted wooden table, pine roots, pipe wrench, plastic crate 01, plastic monobloc chair 01, plywood, poly wool herringbone, portable generator, portable searchlight, potted plant 02, power box 01, propane tank, qwantani late afternoon puresky, red brick 03, red bricks 04, rock face 03, rock moss set 01, Rockingchair 01, roof slates 03, rosewood veneer1, rough linen, rough wood, round wooden table 01, rust coarse 01, rusted spade 01, rusty metal 02, rusty metal 04, sandy gravel 02, sapele veneer, searsia lucida, security camera 01, security light, sledgehammer 01, small lpg tank, snow 03, Sofa 01, sofa 02, steel frame shelves 01, steel frame shelves 02, street lamp 01, table mountain 2 puresky, trashbag, tree stump 01, utility box 01, utility box 02, velour velvet, vintage cabinet 01, vintage crutches 01, vintage day bed, vintage grandfather clock 01, vintage oil lamp, vintage radio transceiver, wall clock, water manhole cover, weathered brown planks, weed plant 02, WetFloorSign 01, white plaster 02, white rough plaster, wild rooibos bush, wood floor worn, wood peeling paint weathered, wood planks grey, wooden bookshelf worn, wooden bucket 01, wooden crate 01, wooden crate 02, wooden military crate, worn corrugated iron, worn metal rack, worn planks, worn tile floor
+@ qubodup
+Big Water Splash, Metal Radiator Hit Bang Impact 96kHz
+@ rabban625
+pound door
+@ RangoAnimations
+window breaking
+@ Reitanna
+gasp
+@ relachi
+gulp
+@ Resaural
+Distant Gunshot
+@ Rooms_Boxes
+stone sliding
+@ ross_sinc
+Dog Growling and Running
+@ Roxis_Boy
+Chain Rattling - 2
+@ sagetyrtle
+scratch door
+@ SamsterBirdies
+Cannon explosion sound 2, Huge explosion
+@ Samulis
+zap (zap3, zap (zap7
+@ sandb1ns
+Fluorescent Lightbulb Break
+@ SaxOman7
+Squish
+@ seth-m
+wood creaks
+@ SGAK
+gulps
+@ Sheyvan
+Creaking Wood, Gravel Stone Dirt Debris Falling Small 1 1, Gravel Stone Dirt Debris Falling Small 1 11, Gravel Stone Dirt Debris Falling Small 1 12, Gravel Stone Dirt Debris Falling Small 1 13, Gravel Stone Dirt Debris Falling Small 1 2, Gravel Stone Dirt Debris Falling Small 1 3, Gravel Stone Dirt Debris Falling Small 1 4, Gravel Stone Dirt Debris Falling Small 1 6, Gravel Stone Dirt Debris Falling Small 1 7, Gravel Stone Dirt Debris Falling Small 1 8, Gravel Stone Dirt Debris Falling Small 1 9, Stone Impact Rubble Debris 1, Stone Impact Rubble Debris 10, Stone Impact Rubble Debris 11, Stone Impact Rubble Debris 12, Stone Impact Rubble Debris 13, Stone Impact Rubble Debris 14, Stone Impact Rubble Debris 2, Stone Impact Rubble Debris 3, Stone Impact Rubble Debris 4, Stone Impact Rubble Debris 5, Stone Impact Rubble Debris 6, Stone Impact Rubble Debris 7, Stone Impact Rubble Debris 8, Stone Impact Rubble Debris 9, Wood Break Planks Multiple 1, Wood Break Planks Multiple 2, Wood Break Planks Multiple 3, Wood Break Planks Multiple 4, Wood Break Planks Multiple 5, Wood Break Planks Multiple 6, Wood Break Planks Multiple 7, Wood Break Planks Multiple 8, Wood Break Planks Multiple 9, Wood Break Planks Single 1, Wood Break Planks Single 2, Wood Break Planks Single 3, Wood Break Planks Single 5, Wood Impact Multiple Planks 1 1, Wood Impact Multiple Planks 1 10, Wood Impact Multiple Planks 1 11, Wood Impact Multiple Planks 1 12, Wood Impact Multiple Planks 1 14, Wood Impact Multiple Planks 1 15, Wood Impact Multiple Planks 1 16, Wood Impact Multiple Planks 1 17, Wood Impact Multiple Planks 1 4
+@ sifujordan
+Big Splash
+@ sinewave1kHz
+church bell
+@ slugzilla
+Ghostbreath1
+@ slv1
+Dog agressive growling, Dog barking from long distance, Dog scratching floor
+@ Snake16547
+Dog collar
+@ Soojay
+Seagulls / gaviotas clean wildtrack
+@ SpaceJoe
+Growling Dog 2
+@ spenceomatic
+Hammering Nails
+@ Splushionsindasky
+barefoot hall running
+@ Spyboticer
+Sheets flapping
+@ squashy555
+wind whistling spooky haunted howling
+@ StarTowerStudio
+paper rustle 1
+@ starvingpony
+Cowbell
+@ sthran
+Wood Floor Creak
+@ strongbot
+Dog snarl
+@ takeabeat
+Scratching wood
+@ ThunderQuads
+Phone Hangup
+@ titsher
+Scary Breath
+@ tonsil5
+Zombie Death 1, Zombie Death 2, Zombie Growl 1, Zombie Growl 2, Zombie Hit 1, Zombie Hit 2, Zombie Pain 1, Zombie Pain 2, Zombie Pain 3, Zombie Pain 4, Zombie Pain 5
+@ TristanLuigi
+HUGE Explosion
+@ TRP
+180521 Police siren distant good reflections roof fireworks ms, 181109 Electric buzz hum light fluorescent drone Dance Studio TORONTO, 200217 Helicopter slow distant pass outside TORONTO, Gas hiss 09, Sirens, fire, police, close pass, distant, urban, CALGARY, 2011, Strong Wind int window 09, wind howl window, slow 08
+@ unfa
+Big Far Explosion, Plug IN, Plug OUT
+@ Unity Technologies (Unity Labs Paris)
+Free VFX image sequences and flipbooks
+@ unreadpages
+STE-022 flapping plastic
+@ UrsaDaBear
+Winter Winds
+@ vacuumfan7072
+car horns
+@ Vidrik
+Woman scream
+@ voho
+swing squeak
+@ Wakerone
+Electric Arc Sparks
+@ wavesy
+Bike bell
+@ Wdomino
+Fire Ignition
+@ WeakWero
+Knock wood
+@ WebbFilmsUK
+Hand Bell
+@ werrie.f_
+Walking on glass with boots (online-audio-converter.com)
+@ xkeril
+Scaffold in the wind
+@ XPLOman
+Distant Church Bells
+@ _stubb
+Wing Flap 1

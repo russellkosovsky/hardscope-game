@@ -1,0 +1,124 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4ec9efd7443774d018f6f3c0f38e01d8, type: 3}
+  m_Name: W_ak
+  m_EditorClassIdentifier: Hardscope.Core::Hardscope.WeaponDef
+  id: ak
+  displayName: KR-74
+  weaponClass: 0
+  icon: {fileID: 21300000, guid: aa105597634e14ae18391e1f2389ee20, type: 3}
+  isSecondary: 0
+  inMultiplayer: 1
+  fireMode: 0
+  rpm: 640
+  burstCount: 3
+  pellets: 1
+  magSize: 30
+  reserveAmmo: 120
+  damageByRange:
+  - range: 0
+    damage: 32
+  - range: 55
+    damage: 32
+  - range: 75
+    damage: 25
+  - range: 110
+    damage: 22
+  headMul: 1.4
+  neckMul: 1.2
+  chestMul: 1
+  stomachMul: 1
+  armMul: 0.95
+  legMul: 0.9
+  penetrationCm: 38
+  maxPierce: 1
+  maxRange: 400
+  adsInTime: 0.25
+  adsOutTime: 0.18
+  sprintOutTime: 0.21
+  drawTime: 0.46
+  holsterTime: 0.26
+  reloadTime: 2.05
+  reloadEmptyTime: 2.7
+  reloadCommit: 0.7605553
+  rechamberTime: 0
+  shellReload: 0
+  shellStartTime: 0.4
+  shellLoopTime: 0.5
+  shellEndTime: 0.45
+  moveScale: 0.95
+  adsMoveScale: 0.62
+  hipSpread: 3
+  hipSpreadMax: 6.8
+  spreadPerShot: 0.4
+  spreadRecovery: 12
+  moveSpreadAdd: 1.2
+  airSpreadAdd: 1.7
+  crouchSpreadMul: 0.75
+  adsSpread: 0
+  pelletSpread: 3
+  recoilPattern:
+  - {x: 0.05, y: 0.72}
+  - {x: -0.08, y: 0.68}
+  - {x: -0.18, y: 0.63}
+  - {x: -0.26, y: 0.57}
+  - {x: -0.22, y: 0.52}
+  - {x: -0.06, y: 0.48}
+  - {x: 0.14, y: 0.45}
+  - {x: 0.3, y: 0.42}
+  - {x: 0.36, y: 0.4}
+  - {x: 0.28, y: 0.38}
+  - {x: 0.1, y: 0.38}
+  - {x: -0.14, y: 0.38}
+  - {x: -0.28, y: 0.38}
+  - {x: -0.26, y: 0.38}
+  - {x: -0.06, y: 0.38}
+  - {x: 0.2, y: 0.38}
+  - {x: 0.26, y: 0.38}
+  recoilNoise: {x: 0.1, y: 0.07}
+  hipRecoilMul: 0.8
+  recoilRecovery: 13
+  gunKick: {x: 0.042, y: 1.7, z: 1.4}
+  cameraShake: 0.36
+  triggerWeight: 1.1
+  triggerReset: 0.52
+  hapticKick: 0.5
+  hapticTail: 0.07
+  adsZoom: 1.25
+  adsZoom2: 0
+  scopeOverlay: 0
+  scopeInAt: 0.7
+  accurateAt: 0.8
+  swayDegrees: 0
+  swayDelay: 0.6
+  projectilePrefab: {fileID: 0}
+  projectileSpeed: 60
+  blastRadius: 0
+  blastDamage: 0
+  viewmodelPrefab: {fileID: 6682866446675314076, guid: fe95d94b68ae0458fbc1d410e8fd74a5, type: 3}
+  worldPrefab: {fileID: 8964301078257966479, guid: b491dc3c047ee4ffaa7e471d5d102b33, type: 3}
+  audioId: ak
+  muzzleFx: muzzle/rifle
+  tracerFx: tracer/default
+  shellFx: shell/rifle
+  loudness: 60
+  botRange: {x: 8, y: 55}
+  botBurst: {x: 2, y: 5}
+  wallCost: 1400
+  inCrate: 1
+  boxWeight: 1
+  zombiesDamageMul: 3.6
+  zombiesReserve: 180
+  forgeName: Kremlin Gremlin
+  forgeDamageMul: 2.2
+  forgeMagMul: 1.5
+  forgeReserveMul: 1.5

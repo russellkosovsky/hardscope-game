@@ -1,0 +1,36 @@
+{
+ "name": "TubeLight",
+ "surface": "Metal",
+ "collider": "none",
+ "size": [
+  0.9121806025505066,
+  0.0353531613945961,
+  0.040169596672058105
+ ],
+ "tris": [
+  699
+ ],
+ "source": "polyhaven:mounted_fluorescent_lights",
+ "materials": [
+  {
+   "alpha": "OPAQUE",
+   "cutoff": 0.5,
+   "doubleSided": true,
+   "source": "mounted_fluorescent_lights",
+   "bc": "T_TubeLight_0_BC.jpg",
+   "n": "T_TubeLight_0_N.png",
+   "mas": "T_TubeLight_0_MAS.png",
+   "name": "M_TubeLight_0"
+  },
+  {
+   "alpha": "OPAQUE",
+   "cutoff": 0.5,
+   "doubleSided": true,
+   "source": "mounted_fluorescent_lights_glass",
+   "bc": "T_TubeLight_1_BC.jpg",
+   "n": "T_TubeLight_1_N.png",
+   "mas": "T_TubeLight_1_MAS.png",
+   "name": "M_TubeLight_1"
+  }
+ ]
+}

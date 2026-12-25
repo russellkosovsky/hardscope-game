@@ -1,0 +1,305 @@
+{
+"sprites": [
+{
+"name": "medal_airborne",
+"x": 8,
+"y": 824,
+"w": 192,
+"h": 192
+},
+{
+"name": "medal_buzzkill",
+"x": 208,
+"y": 824,
+"w": 192,
+"h": 192
+},
+{
+"name": "medal_capture",
+"x": 408,
+"y": 824,
+"w": 192,
+"h": 192
+},
+{
+"name": "medal_collateral",
+"x": 608,
+"y": 824,
+"w": 192,
+"h": 192
+},
+{
+"name": "medal_defend",
+"x": 808,
+"y": 824,
+"w": 192,
+"h": 192
+},
+{
+"name": "medal_explosive",
+"x": 1008,
+"y": 824,
+"w": 192,
+"h": 192
+},
+{
+"name": "medal_firstblood",
+"x": 1208,
+"y": 824,
+"w": 192,
+"h": 192
+},
+{
+"name": "medal_headshot",
+"x": 1408,
+"y": 824,
+"w": 192,
+"h": 192
+},
+{
+"name": "medal_longshot",
+"x": 1608,
+"y": 824,
+"w": 192,
+"h": 192
+},
+{
+"name": "medal_melee",
+"x": 1808,
+"y": 824,
+"w": 192,
+"h": 192
+},
+{
+"name": "medal_multi2",
+"x": 8,
+"y": 624,
+"w": 192,
+"h": 192
+},
+{
+"name": "medal_multi3",
+"x": 208,
+"y": 624,
+"w": 192,
+"h": 192
+},
+{
+"name": "medal_multi4",
+"x": 408,
+"y": 624,
+"w": 192,
+"h": 192
+},
+{
+"name": "medal_multi5",
+"x": 608,
+"y": 624,
+"w": 192,
+"h": 192
+},
+{
+"name": "medal_multi6",
+"x": 808,
+"y": 624,
+"w": 192,
+"h": 192
+},
+{
+"name": "medal_multi7",
+"x": 1008,
+"y": 624,
+"w": 192,
+"h": 192
+},
+{
+"name": "medal_multi8",
+"x": 1208,
+"y": 624,
+"w": 192,
+"h": 192
+},
+{
+"name": "medal_noscope",
+"x": 1408,
+"y": 624,
+"w": 192,
+"h": 192
+},
+{
+"name": "medal_pointblank",
+"x": 1608,
+"y": 624,
+"w": 192,
+"h": 192
+},
+{
+"name": "medal_quickscope",
+"x": 1808,
+"y": 624,
+"w": 192,
+"h": 192
+},
+{
+"name": "medal_revenge",
+"x": 8,
+"y": 424,
+"w": 192,
+"h": 192
+},
+{
+"name": "medal_slidekill",
+"x": 208,
+"y": 424,
+"w": 192,
+"h": 192
+},
+{
+"name": "medal_special",
+"x": 408,
+"y": 424,
+"w": 192,
+"h": 192
+},
+{
+"name": "medal_spin360",
+"x": 608,
+"y": 424,
+"w": 192,
+"h": 192
+},
+{
+"name": "medal_streak10",
+"x": 808,
+"y": 424,
+"w": 192,
+"h": 192
+},
+{
+"name": "medal_streak15",
+"x": 1008,
+"y": 424,
+"w": 192,
+"h": 192
+},
+{
+"name": "medal_streak20",
+"x": 1208,
+"y": 424,
+"w": 192,
+"h": 192
+},
+{
+"name": "medal_streak25",
+"x": 1408,
+"y": 424,
+"w": 192,
+"h": 192
+},
+{
+"name": "medal_streak5",
+"x": 1608,
+"y": 424,
+"w": 192,
+"h": 192
+},
+{
+"name": "medal_wallbang",
+"x": 1808,
+"y": 424,
+"w": 192,
+"h": 192
+},
+{
+"name": "perk_deadeye",
+"x": 8,
+"y": 224,
+"w": 192,
+"h": 192
+},
+{
+"name": "perk_fleetfoot",
+"x": 208,
+"y": 224,
+"w": 192,
+"h": 192
+},
+{
+"name": "perk_hairtrigger",
+"x": 408,
+"y": 224,
+"w": 192,
+"h": 192
+},
+{
+"name": "perk_ironhide",
+"x": 608,
+"y": 224,
+"w": 192,
+"h": 192
+},
+{
+"name": "perk_quickhands",
+"x": 808,
+"y": 224,
+"w": 192,
+"h": 192
+},
+{
+"name": "perk_secondwind",
+"x": 1008,
+"y": 224,
+"w": 192,
+"h": 192
+},
+{
+"name": "perk_unknown",
+"x": 1208,
+"y": 224,
+"w": 192,
+"h": 192
+},
+{
+"name": "power_barricade",
+"x": 1408,
+"y": 224,
+"w": 192,
+"h": 192
+},
+{
+"name": "power_doublepay",
+"x": 1608,
+"y": 224,
+"w": 192,
+"h": 192
+},
+{
+"name": "power_cratesale",
+"x": 1808,
+"y": 224,
+"w": 192,
+"h": 192
+},
+{
+"name": "power_deathblow",
+"x": 8,
+"y": 24,
+"w": 192,
+"h": 192
+},
+{
+"name": "power_resupply",
+"x": 208,
+"y": 24,
+"w": 192,
+"h": 192
+},
+{
+"name": "power_nuke",
+"x": 408,
+"y": 24,
+"w": 192,
+"h": 192
+}
+]
+}

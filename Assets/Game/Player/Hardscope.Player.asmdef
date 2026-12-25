@@ -1,0 +1,1 @@
+{ "name": "Hardscope.Player", "rootNamespace": "Hardscope", "references": ["Hardscope.Core", "Unity.InputSystem", "Unity.RenderPipelines.Universal.Runtime", "Unity.RenderPipelines.Core.Runtime", "UnityEngine.UI"], "autoReferenced": true }

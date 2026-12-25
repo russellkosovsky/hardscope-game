@@ -1,0 +1,105 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!21 &2100000
+Material:
+  serializedVersion: 8
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: M_RangeGround
+  m_Shader: {fileID: 4800000, guid: 7057b5e52390d4f15901040ea7cf04f1, type: 3}
+  m_Parent: {fileID: 0}
+  m_ModifiedSerializedProperties: 0
+  m_ValidKeywords:
+  - _LAYER2
+  - _MAPPING_UV
+  m_InvalidKeywords: []
+  m_LightmapFlags: 4
+  m_EnableInstancingVariants: 0
+  m_DoubleSidedGI: 0
+  m_CustomRenderQueue: -1
+  stringTagMap: {}
+  disabledShaderPasses: []
+  m_LockedProperties: 
+  m_SavedProperties:
+    serializedVersion: 3
+    m_TexEnvs:
+    - _BaseMap:
+        m_Texture: {fileID: 2800000, guid: b359345759fbf4fcc958e0925d94bc38, type: 3}
+        m_Scale: {x: 0.32258067, y: 0.32258067}
+        m_Offset: {x: 0, y: 0}
+    - _BaseMap2:
+        m_Texture: {fileID: 2800000, guid: 99cd71a0ebd2546cd87b1c57c7cd4aef, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _BumpMap:
+        m_Texture: {fileID: 2800000, guid: 3ec773cf0742841cfbda34992cfcb128, type: 3}
+        m_Scale: {x: 0.2, y: 0.2}
+        m_Offset: {x: 0, y: 0}
+    - _BumpMap2:
+        m_Texture: {fileID: 2800000, guid: 427f84467f9e74bb7a6de34fb9ddd605, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _DetailNormalMap:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _EmissionMap:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _GrainMap:
+        m_Texture: {fileID: 18700000, guid: b902dcabf56a14894831cb3f4c2a551c, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _MetallicGlossMap:
+        m_Texture: {fileID: 2800000, guid: 7e8e0778829a54548ad5fa9b162c144a, type: 3}
+        m_Scale: {x: 0.2, y: 0.2}
+        m_Offset: {x: 0, y: 0}
+    - _MetallicGlossMap2:
+        m_Texture: {fileID: 2800000, guid: 1d2c26d66009c4448a7e0045b1fb8145, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _WorldNoise:
+        m_Texture: {fileID: 2800000, guid: d731442e01a7a40ecb956321fac636e0, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    m_Ints: []
+    m_Floats:
+    - _BlendBias: 0
+    - _BlendNoise: 0.35
+    - _BlendNoiseMeters: 6
+    - _BlendSharp: 6
+    - _BlendUp: 0
+    - _BumpScale: 1
+    - _Cull: 2
+    - _DetailNormalMapScale: 1
+    - _DetailTile: 0
+    - _EdgeWear: 0
+    - _Emission: 0
+    - _Grain: 2
+    - _GrainStrength: 1
+    - _GrainTile: 3.1
+    - _Layer2: 1
+    - _Macro: 0.25
+    - _Mapping: 0
+    - _Metallic: 1
+    - _MetersPerTile: 2
+    - _MetersPerTile2: 0.21
+    - _OcclusionStrength: 1
+    - _PuddleAmount: 0.35
+    - _PuddleMeters: 7
+    - _Smoothness: 1
+    - _WearMetallic: 1
+    - _WearSmoothness: 0.55
+    - _Wetness: 0.6
+    - _WetnessOn: 0
+    m_Colors:
+    - _BaseColor: {r: 1, g: 1, b: 1, a: 1}
+    - _BaseColor2: {r: 1, g: 1, b: 1, a: 1}
+    - _EmissionColor: {r: 0, g: 0, b: 0, a: 1}
+    - _PuddleColor: {r: 0.29999998, g: 0.28999996, b: 0.26999995, a: 1}
+    - _WearColor: {r: 0.54999995, g: 0.53999996, b: 0.52, a: 1}
+  m_BuildTextureStacks: []
+  m_AllowLocking: 1

@@ -1,0 +1,28 @@
+{
+ "name": "OfficeDesk",
+ "surface": "Metal",
+ "collider": "box",
+ "size": [
+  2.000000476837158,
+  0.7875000238418579,
+  0.9472135305404663
+ ],
+ "tris": [
+  2600,
+  1170,
+  390
+ ],
+ "source": "polyhaven:metal_office_desk",
+ "materials": [
+  {
+   "alpha": "OPAQUE",
+   "cutoff": 0.5,
+   "doubleSided": true,
+   "source": "metal_office_desk",
+   "bc": "T_OfficeDesk_BC.jpg",
+   "n": "T_OfficeDesk_N.png",
+   "mas": "T_OfficeDesk_MAS.png",
+   "name": "M_OfficeDesk"
+  }
+ ]
+}

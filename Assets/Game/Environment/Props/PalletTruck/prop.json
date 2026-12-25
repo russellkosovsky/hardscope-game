@@ -1,0 +1,28 @@
+{
+ "name": "PalletTruck",
+ "surface": "Metal",
+ "collider": "none",
+ "size": [
+  1.6542458534240723,
+  1.2200000286102295,
+  0.5980609655380249
+ ],
+ "tris": [
+  3500,
+  1575,
+  525
+ ],
+ "source": "sketchfab:0419ee072fa4427aaadc2afbcae2894d",
+ "materials": [
+  {
+   "alpha": "OPAQUE",
+   "cutoff": 0.5,
+   "doubleSided": true,
+   "source": "DefaultMaterial",
+   "bc": "T_PalletTruck_BC.jpg",
+   "n": "T_PalletTruck_N.png",
+   "mas": "T_PalletTruck_MAS.png",
+   "name": "M_PalletTruck"
+  }
+ ]
+}

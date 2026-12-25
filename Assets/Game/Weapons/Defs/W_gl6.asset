@@ -1,0 +1,104 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4ec9efd7443774d018f6f3c0f38e01d8, type: 3}
+  m_Name: W_gl6
+  m_EditorClassIdentifier: Hardscope.Core::Hardscope.WeaponDef
+  id: gl6
+  displayName: GL-6
+  weaponClass: 6
+  icon: {fileID: 21300000, guid: bda4413835b5e428384ed8a307b48345, type: 3}
+  isSecondary: 0
+  inMultiplayer: 0
+  fireMode: 1
+  rpm: 130
+  burstCount: 3
+  pellets: 1
+  magSize: 6
+  reserveAmmo: 12
+  damageByRange:
+  - range: 0
+    damage: 60
+  headMul: 1
+  neckMul: 1.2
+  chestMul: 1
+  stomachMul: 1
+  armMul: 0.95
+  legMul: 0.9
+  penetrationCm: 0
+  maxPierce: 0
+  maxRange: 400
+  adsInTime: 0.28
+  adsOutTime: 0.2
+  sprintOutTime: 0.24
+  drawTime: 0.55
+  holsterTime: 0.3
+  reloadTime: 4
+  reloadEmptyTime: 4
+  reloadCommit: 0.7
+  rechamberTime: 0
+  shellReload: 1
+  shellStartTime: 0.55
+  shellLoopTime: 0.5
+  shellEndTime: 0.45
+  moveScale: 0.9
+  adsMoveScale: 0.6
+  hipSpread: 1.4
+  hipSpreadMax: 3
+  spreadPerShot: 0.6
+  spreadRecovery: 12
+  moveSpreadAdd: 1.2
+  airSpreadAdd: 1.5
+  crouchSpreadMul: 0.75
+  adsSpread: 0
+  pelletSpread: 3
+  recoilPattern:
+  - {x: 0.2, y: 2}
+  - {x: -0.3, y: 2}
+  - {x: 0.3, y: 2}
+  recoilNoise: {x: 0.2, y: 0.2}
+  hipRecoilMul: 0.8
+  recoilRecovery: 11
+  gunKick: {x: 0.06, y: 3.5, z: 2}
+  cameraShake: 0.5
+  triggerWeight: 1.35
+  triggerReset: 0.48
+  hapticKick: 0.66
+  hapticTail: 0.18
+  adsZoom: 1.2
+  adsZoom2: 0
+  scopeOverlay: 0
+  scopeInAt: 0.7
+  accurateAt: 0.8
+  swayDegrees: 0
+  swayDelay: 0.6
+  projectilePrefab: {fileID: 0}
+  projectileSpeed: 46
+  blastRadius: 4.6
+  blastDamage: 135
+  viewmodelPrefab: {fileID: 2957534918346592529, guid: 94cfdcf07092f4396855d6202991b77a, type: 3}
+  worldPrefab: {fileID: 986448115724549853, guid: 5884e81a95baa410495b98f26033fe61, type: 3}
+  audioId: gl6
+  muzzleFx: muzzle/launcher
+  tracerFx: 
+  shellFx: 
+  loudness: 55
+  botRange: {x: 10, y: 35}
+  botBurst: {x: 1, y: 2}
+  wallCost: 0
+  inCrate: 1
+  boxWeight: 0.5
+  zombiesDamageMul: 9
+  zombiesReserve: 30
+  forgeName: Half Dozen of the Other
+  forgeDamageMul: 2.2
+  forgeMagMul: 2
+  forgeReserveMul: 1.5

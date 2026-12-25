@@ -1,0 +1,8 @@
+{
+ "name": "MetalRusty",
+ "surface": "Metal",
+ "metres": 2.0,
+ "normal": 1.0,
+ "height": true,
+ "source": "polyhaven:rusty_metal_02"
+}

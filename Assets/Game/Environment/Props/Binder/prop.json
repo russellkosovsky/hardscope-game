@@ -1,0 +1,26 @@
+{
+ "name": "Binder",
+ "surface": "Wood",
+ "collider": "none",
+ "size": [
+  0.1706455647945404,
+  0.025289427489042282,
+  0.19995832443237305
+ ],
+ "tris": [
+  500
+ ],
+ "source": "polyhaven:binder_notebook",
+ "materials": [
+  {
+   "alpha": "OPAQUE",
+   "cutoff": 0.5,
+   "doubleSided": true,
+   "source": "binder_notebook",
+   "bc": "T_Binder_BC.jpg",
+   "n": "T_Binder_N.png",
+   "mas": "T_Binder_MAS.png",
+   "name": "M_Binder"
+  }
+ ]
+}

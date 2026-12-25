@@ -1,0 +1,58 @@
+{
+ "name": "AirconUnit",
+ "surface": "Metal",
+ "collider": "box",
+ "size": [
+  1.799971342086792,
+  0.9278970956802368,
+  0.37415921688079834
+ ],
+ "tris": [
+  3800,
+  1710,
+  570
+ ],
+ "source": "polyhaven:exterior_aircon_unit",
+ "materials": [
+  {
+   "alpha": "OPAQUE",
+   "cutoff": 0.5,
+   "doubleSided": true,
+   "source": "exterior_aircon_unit_01",
+   "bc": "T_AirconUnit_0_BC.jpg",
+   "n": "T_AirconUnit_0_N.png",
+   "mas": "T_AirconUnit_0_MAS.png",
+   "name": "M_AirconUnit_0"
+  },
+  {
+   "alpha": "BLEND",
+   "cutoff": 0.5,
+   "doubleSided": true,
+   "source": "exterior_aircon_unit_02",
+   "bc": "T_AirconUnit_1_BC.png",
+   "n": "T_AirconUnit_1_N.png",
+   "mas": "T_AirconUnit_1_MAS.png",
+   "name": "M_AirconUnit_1"
+  },
+  {
+   "alpha": "OPAQUE",
+   "cutoff": 0.5,
+   "doubleSided": true,
+   "source": "exterior_aircon_unit_rusted_01",
+   "bc": "T_AirconUnit_2_BC.jpg",
+   "n": "T_AirconUnit_2_N.png",
+   "mas": "T_AirconUnit_2_MAS.png",
+   "name": "M_AirconUnit_2"
+  },
+  {
+   "alpha": "BLEND",
+   "cutoff": 0.5,
+   "doubleSided": true,
+   "source": "exterior_aircon_unit_rusted_02",
+   "bc": "T_AirconUnit_3_BC.png",
+   "n": "T_AirconUnit_3_N.png",
+   "mas": "T_AirconUnit_3_MAS.png",
+   "name": "M_AirconUnit_3"
+  }
+ ]
+}

@@ -1,0 +1,28 @@
+{
+ "name": "SteelShelves",
+ "surface": "Metal",
+ "collider": "box",
+ "size": [
+  1.0971579551696777,
+  2.140000104904175,
+  0.502000093460083
+ ],
+ "tris": [
+  2400,
+  1080,
+  360
+ ],
+ "source": "polyhaven:steel_frame_shelves_01",
+ "materials": [
+  {
+   "alpha": "OPAQUE",
+   "cutoff": 0.5,
+   "doubleSided": true,
+   "source": "steel_frame_shelves_01",
+   "bc": "T_SteelShelves_BC.jpg",
+   "n": "T_SteelShelves_N.png",
+   "mas": "T_SteelShelves_MAS.png",
+   "name": "M_SteelShelves"
+  }
+ ]
+}

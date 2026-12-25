@@ -1,0 +1,112 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4ec9efd7443774d018f6f3c0f38e01d8, type: 3}
+  m_Name: W_p9
+  m_EditorClassIdentifier: Hardscope.Core::Hardscope.WeaponDef
+  id: p9
+  displayName: P9
+  weaponClass: 5
+  icon: {fileID: 21300000, guid: d83946ddc6e834a45830ae8d853a37e7, type: 3}
+  isSecondary: 1
+  inMultiplayer: 1
+  fireMode: 1
+  rpm: 450
+  burstCount: 3
+  pellets: 1
+  magSize: 15
+  reserveAmmo: 45
+  damageByRange:
+  - range: 0
+    damage: 27
+  - range: 12
+    damage: 27
+  - range: 25
+    damage: 20
+  - range: 45
+    damage: 16
+  headMul: 1.5
+  neckMul: 1.2
+  chestMul: 1
+  stomachMul: 1
+  armMul: 0.95
+  legMul: 0.9
+  penetrationCm: 14
+  maxPierce: 1
+  maxRange: 400
+  adsInTime: 0.13
+  adsOutTime: 0.11
+  sprintOutTime: 0.1
+  drawTime: 0.28
+  holsterTime: 0.18
+  reloadTime: 1.35
+  reloadEmptyTime: 1.65
+  reloadCommit: 0.76441836
+  rechamberTime: 0
+  shellReload: 0
+  shellStartTime: 0.4
+  shellLoopTime: 0.5
+  shellEndTime: 0.45
+  moveScale: 1.02
+  adsMoveScale: 0.86
+  hipSpread: 1.9
+  hipSpreadMax: 5
+  spreadPerShot: 0.55
+  spreadRecovery: 14
+  moveSpreadAdd: 0.8
+  airSpreadAdd: 1.2
+  crouchSpreadMul: 0.75
+  adsSpread: 0
+  pelletSpread: 3
+  recoilPattern:
+  - {x: 0.05, y: 0.75}
+  - {x: -0.1, y: 0.72}
+  - {x: 0.14, y: 0.7}
+  - {x: -0.16, y: 0.7}
+  - {x: 0.12, y: 0.7}
+  recoilNoise: {x: 0.1, y: 0.06}
+  hipRecoilMul: 0.8
+  recoilRecovery: 18
+  gunKick: {x: 0.03, y: 3.2, z: 1.2}
+  cameraShake: 0.2
+  triggerWeight: 1
+  triggerReset: 0.62
+  hapticKick: 0.42
+  hapticTail: 0.05
+  adsZoom: 1.15
+  adsZoom2: 0
+  scopeOverlay: 0
+  scopeInAt: 0.7
+  accurateAt: 0.8
+  swayDegrees: 0
+  swayDelay: 0.6
+  projectilePrefab: {fileID: 0}
+  projectileSpeed: 60
+  blastRadius: 0
+  blastDamage: 0
+  viewmodelPrefab: {fileID: 3576101033606356308, guid: b815bf24613714039b4454b7c5be85a9, type: 3}
+  worldPrefab: {fileID: 2316055398981592239, guid: 1dadbf1e477244574aefe02ecd0c6171, type: 3}
+  audioId: p9
+  muzzleFx: muzzle/pistol
+  tracerFx: tracer/default
+  shellFx: shell/pistol
+  loudness: 45
+  botRange: {x: 3, y: 22}
+  botBurst: {x: 2, y: 5}
+  wallCost: 250
+  inCrate: 0
+  boxWeight: 1
+  zombiesDamageMul: 1.6
+  zombiesReserve: 90
+  forgeName: Plan B
+  forgeDamageMul: 5.5
+  forgeMagMul: 1.4
+  forgeReserveMul: 1.5

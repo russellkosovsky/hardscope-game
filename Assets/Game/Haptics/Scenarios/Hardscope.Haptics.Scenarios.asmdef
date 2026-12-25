@@ -1,0 +1,1 @@
+{ "name": "Hardscope.Haptics.Scenarios", "rootNamespace": "Hardscope", "references": ["Hardscope.Core", "Hardscope.Harness", "Hardscope.Haptics"], "autoReferenced": true }

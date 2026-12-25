@@ -1,0 +1,64 @@
+{
+  "jogFrom": 5, "jogAll": 14, "runFrom": 11, "runAll": 48, "maxAlive": 24, "aliveEarly": 8, "firstBrute": 0, "firstSecondWind": 0, "windTakes": 1, "houndBite": 25, "strikeGap": 0.4, "ironhide": 350,
+  "count": [6, 9, 13, 16, 19, 22, 25, 28, 31, 34], "countStep": 2.5, "pace": 1.1,
+  "healthStep": 100, "healthTurn": 7, "healthGrows": 1.14, "houndShare": 0.45, "houndMost": 4000,
+  "hurt": [{ "from": 16, "by": 1.1 }, { "from": 26, "by": 1.25 }, { "from": 32, "by": 1.45 }],
+  "bossFrom": 7, "rhythm": 5, "firstBossLater": 45, "bossOthers": 0.6, "afterBoss": 0.75, "meanerGap": 0.8, "meanerPace": 2,
+  "specials": 2, "specialsLater": 3, "laterFrom": 10, "specialGap": 9, "companyAtFirst": 4,
+  "bad": { "from": 10, "to": 16, "share": 1.5, "gap": 0.75 }, "roams": { "kind": "Wailer", "from": 10, "to": 16, "share": 0.04 },
+  "paces": [{ "round": 9, "jog": 0.44, "run": 0 }, { "round": 10, "jog": 0.7, "run": 0.05 }, { "round": 12, "jog": 1, "run": 0.12 }, { "round": 14, "jog": 1, "run": 0.17 }, { "round": 16, "jog": 1, "run": 0.21 }, { "round": 20, "jog": 1, "run": 0.245 }],
+  "hounds": 6, "houndsMore": 4, "pack": 3, "packMost": 6,
+  "power": {
+    "where": "The generator is in the bunker, under the East Wing", "news": "The gates to the stairs and the Oval Office are open",
+    "engine": true, "dark": 0.7, "left": 0.012, "reach": 17, "lifts": 0.9, "first": 5.2, "tells": 5.8
+  },
+  "shop": {
+    "forgeWaits": 90, "signs": true, "crateLight": "zm/box_light_house",
+    "prices": [{ "what": "dining,rose", "cost": 500 }, { "what": "rose,west_wing", "cost": 500 }, { "what": "ironhide", "cost": 1500 }],
+    "walls": [
+      { "gun": "r357", "zone": "hall", "cost": 600, "at": "6.85 1.4 7.6 270" },
+      { "gun": "sawnoff", "zone": "hall", "cost": 750, "at": "12 1.4 -1.35 0" },
+      { "gun": "smg45", "zone": "dining", "cost": 1000, "at": "-14.15 1.4 6 270" },
+      { "gun": "spx", "zone": "east_room", "cost": 1250, "at": "23.8 1.4 -3.6 270" },
+      { "gun": "smg9", "zone": "rose", "cost": 1400, "at": "-29.5 0.2 6.35 180" },
+      { "gun": "warden", "zone": "lawn", "cost": 1500, "at": "12.5 0.2 -24.5 340", "look": "stand" },
+      { "gun": "carbine", "zone": "east_wing", "cost": 1600, "at": "48.15 0.2 8 90" },
+      { "gun": "ak", "zone": "west_wing", "cost": 2000, "at": "-53.85 0.2 -5.6 90" },
+      { "gun": "lmg", "zone": "bunker", "cost": 2750, "at": "49.55 -4.2 0 90", "look": "cage" },
+      { "gun": "longbow", "zone": "upstairs", "cost": 1800, "at": "-11.85 6.8 -3.6 90" },
+      { "gun": "reaper", "zone": "situation", "cost": 3500, "at": "-49.4 -4.2 -1.15 180" },
+      { "gun": "frag", "zone": "rose", "cost": 250, "at": "-36.4 0.2 6.35 180" }
+    ],
+    "force": [
+      { "gun": "smg9", "mul": 1.25 }, { "gun": "warden", "mul": 1.3 }, { "gun": "carbine", "mul": 1.2 }, { "gun": "ak", "mul": 1.3 },
+      { "gun": "lmg", "mul": 1.25 }, { "gun": "longbow", "mul": 1.75 }, { "gun": "reaper", "mul": 1.2 }, { "gun": "gl6", "mul": 1.3 },
+      { "gun": "arc", "mul": 0.6, "once": 1.25, "twice": 1.5 }
+    ],
+    "arcHands": 0.8,
+    "forgedAmmo": 3000, "temperedAmmo": 4500, "forgeAgainFrom": 15, "forgeAgain": 15000, "drawAgain": 2500,
+    "crateLearns": true, "locker": "49.55 -5.6 -1.9 90", "crateAmmo": 1000
+  },
+  "kinds": [
+    { "kind": "Detail", "from": 6, "health": 2.0 },
+    { "kind": "Burster", "from": 7, "health": 0.8 },
+    { "kind": "Wailer", "from": 8, "health": 0.7 },
+    { "kind": "Hound", "from": 8, "group": 2 }
+  ],
+  "areas": [
+    { "zone": "oath", "clothes": "night", "boxes": ["-6 6 -20.6 -9.2 -6.5 -2", "6 16 -20.6 -16.5 -6.5 -1.5"] },
+    { "zone": "balcony", "name": "the balcony", "clothes": "night", "who": "Wailer", "share": 0.2, "boxes": ["-7 7 -16.5 -12.2 4.8 9.5"] },
+    { "zone": "upstairs", "name": "the upper floor", "clothes": "night", "who": "Wailer", "share": 0.3, "boxes": ["7 14 2.5 11 -0.5 10", "-24 24 -12.2 11 5 10"] },
+    { "zone": "hall", "name": "the Entrance Hall", "clothes": "gala", "boxes": ["-7 7 2.5 11 -0.5 5", "-14 14 -1.5 2.5 -0.5 5", "-5.5 5.5 -12.3 -1.5 -0.5 5"] },
+    { "zone": "dining", "name": "the State Dining Room", "clothes": "gala", "boxes": ["-24 -14 -11 11 -0.5 5", "-14 -5.5 -11 -1.5 -0.5 5"] },
+    { "zone": "east_room", "name": "the East Room", "clothes": "gala", "boxes": ["14 24 -11 11 -0.5 5", "5.5 14 -11 -1.5 -0.5 5"] },
+    { "zone": "lawn", "name": "the South Lawn", "clothes": "garden", "who": "Hound", "share": 0.15, "boxes": ["-26 26 -50 -11.2 -3 4.8"] },
+    { "zone": "rose", "name": "the Rose Garden", "clothes": "garden", "who": "Hound", "share": 0.12, "boxes": ["-40 -24 -11 6.5 -2 4"] },
+    { "zone": "oval_office", "name": "the Oval Office", "clothes": "staff", "who": "Detail", "share": 0.3, "boxes": ["-49 -41 -12 -6 -2 4", "-50.4 -39.6 -10.5 -7.5 -2 4", "-47.5 -42.5 -13.6 -4.4 -2 4"] },
+    { "zone": "west_wing", "name": "the West Wing", "clothes": "staff", "who": "Detail", "share": 0.3, "boxes": ["-62 -40 -13 9 -2 4"] },
+    { "zone": "east_wing", "name": "the East Wing", "clothes": "hazmat", "who": "Burster", "share": 0.25, "boxes": ["24 40 3 13 -2 4", "40 58 -8 10 -2 4"] },
+    { "zone": "bunker", "name": "the bunker", "clothes": "hazmat", "who": "Burster", "share": 0.3, "boxes": ["40 58 -8 10 -6.5 -2"] },
+    { "zone": "situation", "name": "the situation room", "clothes": "staff", "who": "Detail", "share": 0.3, "boxes": ["-62 -48 -13 -1 -6.5 -2", "-54 -50 -1 9 -6.5 -2"] },
+    { "zone": "vault", "clothes": "hazmat", "who": "Burster", "share": 0.25, "boxes": ["-8 8 -9 3 -6.5 -2"] },
+    { "zone": "tunnel", "name": "the tunnel", "clothes": "hazmat", "who": "Burster", "share": 0.3, "boxes": ["-48 40 -20 12 -6.5 -2"] }
+  ]
+}

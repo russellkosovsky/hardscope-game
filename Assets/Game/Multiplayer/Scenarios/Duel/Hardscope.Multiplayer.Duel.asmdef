@@ -1,0 +1,1 @@
+{ "name": "Hardscope.Multiplayer.Duel", "rootNamespace": "Hardscope", "references": ["Hardscope.Core", "Hardscope.Harness", "Hardscope.Bots", "Hardscope.Multiplayer", "Hardscope.Multiplayer.Scenarios", "Hardscope.Player", "Hardscope.Player.Scenarios", "Hardscope.Trackpad", "Unity.InputSystem"], "autoReferenced": true }

@@ -1,0 +1,153 @@
+group,name,title,at,shape,strength,lane,rank,base,length
+gun,ak,ak  kick 0.50 tail 0.07 640 rpm,0.0000,Crack,0.840,0,5,1.02,0.0095
+gun,ak,ak  kick 0.50 tail 0.07 640 rpm,0.0195,Ring,0.630,0,2,0.00,0.0090
+gun,ak,ak  kick 0.50 tail 0.07 640 rpm,0.0395,Ring,0.264,0,2,0.00,0.0090
+gun,ak,ak  kick 0.50 tail 0.07 640 rpm,0.0613,Ring,0.102,0,2,0.00,0.0090
+gun,ak,ak  kick 0.50 tail 0.07 640 rpm,0.0917,Crack,0.727,0,5,1.02,0.0095
+gun,ak,ak  kick 0.50 tail 0.07 640 rpm,0.1112,Ring,0.546,0,2,0.00,0.0090
+gun,ak,ak  kick 0.50 tail 0.07 640 rpm,0.1312,Ring,0.228,0,2,0.00,0.0090
+gun,ak,ak  kick 0.50 tail 0.07 640 rpm,0.1530,Ring,0.088,0,2,0.00,0.0090
+gun,ak,ak  kick 0.50 tail 0.07 640 rpm,0.1833,Crack,0.748,0,5,1.02,0.0095
+gun,ak,ak  kick 0.50 tail 0.07 640 rpm,0.2028,Ring,0.561,0,2,0.00,0.0090
+gun,ak,ak  kick 0.50 tail 0.07 640 rpm,0.2228,Ring,0.235,0,2,0.00,0.0090
+gun,ak,ak  kick 0.50 tail 0.07 640 rpm,0.2446,Ring,0.091,0,2,0.00,0.0090
+gun,ak,ak  kick 0.50 tail 0.07 640 rpm,0.2750,Crack,0.765,0,5,1.02,0.0095
+gun,ak,ak  kick 0.50 tail 0.07 640 rpm,0.2945,Ring,0.574,0,2,0.00,0.0090
+gun,ak,ak  kick 0.50 tail 0.07 640 rpm,0.3145,Ring,0.240,0,2,0.00,0.0090
+gun,ak,ak  kick 0.50 tail 0.07 640 rpm,0.3363,Ring,0.093,0,2,0.00,0.0090
+gun,ak,ak  kick 0.50 tail 0.07 640 rpm,0.3667,Crack,0.781,0,5,1.02,0.0095
+gun,ak,ak  kick 0.50 tail 0.07 640 rpm,0.3862,Ring,0.585,0,2,0.00,0.0090
+gun,ak,ak  kick 0.50 tail 0.07 640 rpm,0.4062,Ring,0.245,0,2,0.00,0.0090
+gun,ak,ak  kick 0.50 tail 0.07 640 rpm,0.4280,Ring,0.095,0,2,0.00,0.0090
+gun,ak,ak  kick 0.50 tail 0.07 640 rpm,0.4667,Crack,0.794,0,5,1.02,0.0095
+gun,ak,ak  kick 0.50 tail 0.07 640 rpm,0.4862,Ring,0.595,0,2,0.00,0.0090
+gun,ak,ak  kick 0.50 tail 0.07 640 rpm,0.5062,Ring,0.249,0,2,0.00,0.0090
+gun,ak,ak  kick 0.50 tail 0.07 640 rpm,0.5280,Ring,0.096,0,2,0.00,0.0090
+gun,ak,ak  kick 0.50 tail 0.07 640 rpm,0.5583,Crack,0.805,0,5,1.02,0.0095
+gun,ak,ak  kick 0.50 tail 0.07 640 rpm,0.5778,Ring,0.604,0,2,0.00,0.0090
+gun,ak,ak  kick 0.50 tail 0.07 640 rpm,0.5978,Ring,0.253,0,2,0.00,0.0090
+gun,ak,ak  kick 0.50 tail 0.07 640 rpm,0.6196,Ring,0.098,0,2,0.00,0.0090
+gun,ak,ak  kick 0.50 tail 0.07 640 rpm,0.6500,Crack,0.815,0,5,1.02,0.0095
+gun,ak,ak  kick 0.50 tail 0.07 640 rpm,0.6695,Ring,0.611,0,2,0.00,0.0090
+gun,ak,ak  kick 0.50 tail 0.07 640 rpm,0.6895,Ring,0.256,0,2,0.00,0.0090
+gun,ak,ak  kick 0.50 tail 0.07 640 rpm,0.7113,Ring,0.099,0,2,0.00,0.0090
+gun,smg9,smg9  kick 0.26 tail 0.03 950 rpm,0.0000,Snap,0.714,0,5,0.84,0.0070
+gun,smg9,smg9  kick 0.26 tail 0.03 950 rpm,0.0170,Ring,0.536,0,2,0.00,0.0090
+gun,smg9,smg9  kick 0.26 tail 0.03 950 rpm,0.0583,Snap,0.408,0,5,0.84,0.0070
+gun,smg9,smg9  kick 0.26 tail 0.03 950 rpm,0.1250,Snap,0.636,0,5,0.84,0.0070
+gun,smg9,smg9  kick 0.26 tail 0.03 950 rpm,0.1420,Ring,0.477,0,2,0.00,0.0090
+gun,smg9,smg9  kick 0.26 tail 0.03 950 rpm,0.1833,Snap,0.429,0,5,0.84,0.0070
+gun,smg9,smg9  kick 0.26 tail 0.03 950 rpm,0.2500,Snap,0.664,0,5,0.84,0.0070
+gun,smg9,smg9  kick 0.26 tail 0.03 950 rpm,0.2670,Ring,0.498,0,2,0.00,0.0090
+gun,smg9,smg9  kick 0.26 tail 0.03 950 rpm,0.3083,Snap,0.445,0,5,0.84,0.0070
+gun,smg9,smg9  kick 0.26 tail 0.03 950 rpm,0.3750,Snap,0.685,0,5,0.84,0.0070
+gun,smg9,smg9  kick 0.26 tail 0.03 950 rpm,0.3920,Ring,0.513,0,2,0.00,0.0090
+gun,smg9,smg9  kick 0.26 tail 0.03 950 rpm,0.4417,Snap,0.457,0,5,0.84,0.0070
+gun,longbow,longbow  kick 0.84 tail 0.30,0.0000,Punch,1.019,0,5,1.22,0.0120
+gun,longbow,longbow  kick 0.84 tail 0.30,0.0220,Low,0.764,0,2,0.00,0.0104
+gun,longbow,longbow  kick 0.84 tail 0.30,0.0420,Low,0.652,0,2,0.00,0.0104
+gun,longbow,longbow  kick 0.84 tail 0.30,0.0638,Low,0.549,0,2,0.00,0.0104
+gun,longbow,longbow  kick 0.84 tail 0.30,0.0876,Low,0.455,0,2,0.00,0.0104
+gun,longbow,longbow  kick 0.84 tail 0.30,0.1135,Low,0.370,0,2,0.00,0.0104
+gun,longbow,longbow  kick 0.84 tail 0.30,0.1417,Low,0.296,0,2,0.00,0.0104
+gun,longbow,longbow  kick 0.84 tail 0.30,0.1725,Low,0.232,0,2,0.00,0.0104
+gun,longbow,longbow  kick 0.84 tail 0.30,0.2060,Low,0.178,0,2,0.00,0.0104
+gun,longbow,longbow  kick 0.84 tail 0.30,0.2426,Ring,0.133,0,2,0.00,0.0090
+gun,longbow,longbow  kick 0.84 tail 0.30,0.2824,Ring,0.097,0,2,0.00,0.0090
+gun,sawnoff,sawnoff  kick 1.00 tail 0.26,0.0000,Thump,1.103,0,5,1.30,0.0185
+gun,sawnoff,sawnoff  kick 1.00 tail 0.26,0.0285,Punch,0.772,0,4,1.22,0.0120
+gun,sawnoff,sawnoff  kick 1.00 tail 0.26,0.0545,Low,0.827,0,2,0.00,0.0104
+gun,sawnoff,sawnoff  kick 1.00 tail 0.26,0.0745,Low,0.668,0,2,0.00,0.0104
+gun,sawnoff,sawnoff  kick 1.00 tail 0.26,0.0963,Low,0.529,0,2,0.00,0.0104
+gun,sawnoff,sawnoff  kick 1.00 tail 0.26,0.1201,Low,0.410,0,2,0.00,0.0104
+gun,sawnoff,sawnoff  kick 1.00 tail 0.26,0.1460,Low,0.311,0,2,0.00,0.0104
+gun,sawnoff,sawnoff  kick 1.00 tail 0.26,0.1742,Low,0.230,0,2,0.00,0.0104
+gun,sawnoff,sawnoff  kick 1.00 tail 0.26,0.1917,Thump,1.103,0,5,1.30,0.0185
+gun,sawnoff,sawnoff  kick 1.00 tail 0.26,0.2202,Punch,0.772,0,4,1.22,0.0120
+gun,sawnoff,sawnoff  kick 1.00 tail 0.26,0.2462,Low,0.827,0,2,0.00,0.0104
+gun,sawnoff,sawnoff  kick 1.00 tail 0.26,0.2662,Low,0.668,0,2,0.00,0.0104
+gun,sawnoff,sawnoff  kick 1.00 tail 0.26,0.2880,Low,0.529,0,2,0.00,0.0104
+gun,sawnoff,sawnoff  kick 1.00 tail 0.26,0.3117,Low,0.410,0,2,0.00,0.0104
+gun,sawnoff,sawnoff  kick 1.00 tail 0.26,0.3376,Low,0.311,0,2,0.00,0.0104
+gun,sawnoff,sawnoff  kick 1.00 tail 0.26,0.3659,Low,0.230,0,2,0.00,0.0104
+gun,sawnoff,sawnoff  kick 1.00 tail 0.26,0.3966,Ring,0.165,0,2,0.00,0.0090
+gun,sawnoff,sawnoff  kick 1.00 tail 0.26,0.4302,Ring,0.115,0,2,0.00,0.0090
+gun,lmg,lmg  kick 0.60 tail 0.09 600 rpm,0.0000,Punch,0.893,0,5,1.22,0.0120
+gun,lmg,lmg  kick 0.60 tail 0.09 600 rpm,0.0220,Low,0.669,0,2,0.00,0.0104
+gun,lmg,lmg  kick 0.60 tail 0.09 600 rpm,0.0420,Low,0.313,0,2,0.00,0.0104
+gun,lmg,lmg  kick 0.60 tail 0.09 600 rpm,0.0638,Ring,0.137,0,2,0.00,0.0090
+gun,lmg,lmg  kick 0.60 tail 0.09 600 rpm,0.0917,Punch,0.773,0,5,1.22,0.0120
+gun,lmg,lmg  kick 0.60 tail 0.09 600 rpm,0.1137,Low,0.580,0,2,0.00,0.0104
+gun,lmg,lmg  kick 0.60 tail 0.09 600 rpm,0.1337,Low,0.271,0,2,0.00,0.0104
+gun,lmg,lmg  kick 0.60 tail 0.09 600 rpm,0.1555,Ring,0.119,0,2,0.00,0.0090
+gun,lmg,lmg  kick 0.60 tail 0.09 600 rpm,0.1917,Punch,0.794,0,5,1.22,0.0120
+gun,lmg,lmg  kick 0.60 tail 0.09 600 rpm,0.2137,Low,0.596,0,2,0.00,0.0104
+gun,lmg,lmg  kick 0.60 tail 0.09 600 rpm,0.2337,Low,0.279,0,2,0.00,0.0104
+gun,lmg,lmg  kick 0.60 tail 0.09 600 rpm,0.2555,Ring,0.122,0,2,0.00,0.0090
+gun,lmg,lmg  kick 0.60 tail 0.09 600 rpm,0.2917,Punch,0.813,0,5,1.22,0.0120
+gun,lmg,lmg  kick 0.60 tail 0.09 600 rpm,0.3137,Low,0.610,0,2,0.00,0.0104
+gun,lmg,lmg  kick 0.60 tail 0.09 600 rpm,0.3337,Low,0.286,0,2,0.00,0.0104
+gun,lmg,lmg  kick 0.60 tail 0.09 600 rpm,0.3555,Ring,0.125,0,2,0.00,0.0090
+gun,lmg,lmg  kick 0.60 tail 0.09 600 rpm,0.3917,Punch,0.829,0,5,1.22,0.0120
+gun,lmg,lmg  kick 0.60 tail 0.09 600 rpm,0.4137,Low,0.622,0,2,0.00,0.0104
+gun,lmg,lmg  kick 0.60 tail 0.09 600 rpm,0.4337,Low,0.291,0,2,0.00,0.0104
+gun,lmg,lmg  kick 0.60 tail 0.09 600 rpm,0.4555,Ring,0.127,0,2,0.00,0.0090
+gun,lmg,lmg  kick 0.60 tail 0.09 600 rpm,0.4917,Punch,0.843,0,5,1.22,0.0120
+gun,lmg,lmg  kick 0.60 tail 0.09 600 rpm,0.5137,Low,0.633,0,2,0.00,0.0104
+gun,lmg,lmg  kick 0.60 tail 0.09 600 rpm,0.5337,Low,0.296,0,2,0.00,0.0104
+gun,lmg,lmg  kick 0.60 tail 0.09 600 rpm,0.5555,Ring,0.130,0,2,0.00,0.0090
+gun,lmg,lmg  kick 0.60 tail 0.09 600 rpm,0.5917,Punch,0.856,0,5,1.22,0.0120
+gun,lmg,lmg  kick 0.60 tail 0.09 600 rpm,0.6137,Low,0.642,0,2,0.00,0.0104
+gun,lmg,lmg  kick 0.60 tail 0.09 600 rpm,0.6337,Low,0.301,0,2,0.00,0.0104
+gun,lmg,lmg  kick 0.60 tail 0.09 600 rpm,0.6555,Ring,0.131,0,2,0.00,0.0090
+gun,lmg,lmg  kick 0.60 tail 0.09 600 rpm,0.6917,Punch,0.866,0,5,1.22,0.0120
+gun,lmg,lmg  kick 0.60 tail 0.09 600 rpm,0.7137,Low,0.650,0,2,0.00,0.0104
+gun,lmg,lmg  kick 0.60 tail 0.09 600 rpm,0.7337,Low,0.304,0,2,0.00,0.0104
+gun,lmg,lmg  kick 0.60 tail 0.09 600 rpm,0.7555,Ring,0.133,0,2,0.00,0.0090
+gun,p9,p9  kick 0.42 tail 0.05,0.0000,Snap,0.798,0,5,0.84,0.0070
+gun,p9,p9  kick 0.42 tail 0.05,0.0170,Ring,0.599,0,2,0.00,0.0090
+gun,p9,p9  kick 0.42 tail 0.05,0.0370,Ring,0.158,0,2,0.00,0.0090
+gun,p9,p9  kick 0.42 tail 0.05,0.1250,Snap,0.798,0,5,0.84,0.0070
+gun,p9,p9  kick 0.42 tail 0.05,0.1420,Ring,0.599,0,2,0.00,0.0090
+gun,p9,p9  kick 0.42 tail 0.05,0.1620,Ring,0.158,0,2,0.00,0.0090
+gun,r357,r357  kick 0.76 tail 0.16,0.0000,Crack,0.976,0,5,1.02,0.0095
+gun,r357,r357  kick 0.76 tail 0.16,0.0195,Low,0.732,0,2,0.00,0.0104
+gun,r357,r357  kick 0.76 tail 0.16,0.0395,Low,0.535,0,2,0.00,0.0104
+gun,r357,r357  kick 0.76 tail 0.16,0.0613,Low,0.381,0,2,0.00,0.0104
+gun,r357,r357  kick 0.76 tail 0.16,0.0851,Low,0.262,0,2,0.00,0.0104
+gun,r357,r357  kick 0.76 tail 0.16,0.1110,Low,0.175,0,2,0.00,0.0104
+gun,r357,r357  kick 0.76 tail 0.16,0.1392,Ring,0.112,0,2,0.00,0.0090
+moment,Hurt,Hurt,0.0000,Crack,0.720,1,4,1.02,0.0095
+moment,Hurt,Hurt,0.0260,Low,0.550,1,3,0.00,0.0104
+moment,Heartbeat,Heartbeat,0.0000,Soft,1.000,4,2,0.40,0.0100
+moment,Heartbeat,Heartbeat,0.1350,Soft,0.720,4,2,0.40,0.0100
+moment,Explosion,Explosion,0.0000,Thump,1.080,2,6,1.30,0.0185
+moment,Explosion,Explosion,0.0300,Low,0.950,2,3,0.00,0.0104
+moment,Explosion,Explosion,0.0600,Low,0.704,2,3,0.00,0.0104
+moment,Explosion,Explosion,0.0980,Low,0.521,2,2,0.00,0.0104
+moment,Explosion,Explosion,0.1440,Low,0.386,2,2,0.00,0.0104
+moment,Explosion,Explosion,0.1980,Low,0.286,2,2,0.00,0.0104
+moment,Explosion,Explosion,0.2600,Low,0.212,2,2,0.00,0.0104
+moment,Explosion,Explosion,0.3300,Low,0.157,2,2,0.00,0.0104
+shake,Blast,Blast shake,0.0000,Thump,1.000,2,1,1.30,0.0185
+shake,Blast,Blast shake,0.0269,Thump,0.959,2,1,1.30,0.0185
+shake,Blast,Blast shake,0.0529,Thump,0.920,2,1,1.30,0.0185
+shake,Blast,Blast shake,0.0806,Thump,0.878,2,1,1.30,0.0185
+shake,Blast,Blast shake,0.1068,Thump,0.840,2,1,1.30,0.0185
+shake,Blast,Blast shake,0.1342,Thump,0.801,2,1,1.30,0.0185
+shake,Blast,Blast shake,0.1616,Low,0.762,2,1,0.00,0.0104
+shake,Blast,Blast shake,0.1885,Low,0.724,2,1,0.00,0.0104
+shake,Blast,Blast shake,0.2199,Low,0.681,2,1,0.00,0.0104
+shake,Blast,Blast shake,0.2515,Low,0.639,2,1,0.00,0.0104
+shake,Blast,Blast shake,0.2808,Low,0.600,2,1,0.00,0.0104
+shake,Blast,Blast shake,0.3115,Low,0.561,2,1,0.00,0.0104
+shake,Blast,Blast shake,0.3474,Low,0.516,2,1,0.00,0.0104
+shake,Blast,Blast shake,0.3791,Low,0.478,2,1,0.00,0.0104
+shake,Blast,Blast shake,0.4139,Low,0.437,2,1,0.00,0.0104
+shake,Blast,Blast shake,0.4480,Low,0.399,2,1,0.00,0.0104
+shake,Blast,Blast shake,0.4869,Low,0.357,2,1,0.00,0.0104
+shake,Blast,Blast shake,0.5225,Low,0.320,2,1,0.00,0.0104
+shake,Blast,Blast shake,0.5627,Low,0.281,2,1,0.00,0.0104
+shake,Blast,Blast shake,0.6031,Low,0.244,2,1,0.00,0.0104
+shake,Blast,Blast shake,0.6498,Low,0.205,2,1,0.00,0.0104
+shake,Blast,Blast shake,0.6915,Low,0.174,2,1,0.00,0.0104

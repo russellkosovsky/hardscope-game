@@ -1,0 +1,107 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4ec9efd7443774d018f6f3c0f38e01d8, type: 3}
+  m_Name: W_reaper
+  m_EditorClassIdentifier: Hardscope.Core::Hardscope.WeaponDef
+  id: reaper
+  displayName: Reaper .50
+  weaponClass: 2
+  icon: {fileID: 21300000, guid: b2b3e4d5c27bf46178e8c7bc582f058b, type: 3}
+  isSecondary: 0
+  inMultiplayer: 1
+  fireMode: 1
+  rpm: 165
+  burstCount: 3
+  pellets: 1
+  magSize: 8
+  reserveAmmo: 24
+  damageByRange:
+  - range: 0
+    damage: 145
+  - range: 250
+    damage: 130
+  headMul: 1.6
+  neckMul: 1.4
+  chestMul: 1
+  stomachMul: 1
+  armMul: 0.68
+  legMul: 0.6
+  penetrationCm: 120
+  maxPierce: 5
+  maxRange: 800
+  adsInTime: 0.32
+  adsOutTime: 0.22
+  sprintOutTime: 0.28
+  drawTime: 0.62
+  holsterTime: 0.32
+  reloadTime: 2.5
+  reloadEmptyTime: 3.1
+  reloadCommit: 0.7136734
+  rechamberTime: 0
+  shellReload: 0
+  shellStartTime: 0.4
+  shellLoopTime: 0.5
+  shellEndTime: 0.45
+  moveScale: 0.87
+  adsMoveScale: 0.42
+  hipSpread: 6
+  hipSpreadMax: 11
+  spreadPerShot: 3
+  spreadRecovery: 9
+  moveSpreadAdd: 1.6
+  airSpreadAdd: 2.2
+  crouchSpreadMul: 0.75
+  adsSpread: 0
+  pelletSpread: 3
+  recoilPattern:
+  - {x: 0.5, y: 4.6}
+  - {x: -0.7, y: 4.4}
+  - {x: 0.9, y: 4.4}
+  - {x: -0.6, y: 4.4}
+  recoilNoise: {x: 0.4, y: 0.4}
+  hipRecoilMul: 1
+  recoilRecovery: 8
+  gunKick: {x: 0.1, y: 5, z: 3}
+  cameraShake: 1
+  triggerWeight: 1.15
+  triggerReset: 0.5
+  hapticKick: 1
+  hapticTail: 0.45
+  adsZoom: 5
+  adsZoom2: 9
+  scopeOverlay: 1
+  scopeInAt: 0.7
+  accurateAt: 0.8
+  swayDegrees: 0.45
+  swayDelay: 0.6
+  projectilePrefab: {fileID: 0}
+  projectileSpeed: 60
+  blastRadius: 0
+  blastDamage: 0
+  viewmodelPrefab: {fileID: 2239494024480959567, guid: eec202902a6d9414fb8e5919c12af4ae, type: 3}
+  worldPrefab: {fileID: 953265680928654794, guid: 0d5b1f3f0c7794c2a9e971b7ed82b9a8, type: 3}
+  audioId: reaper
+  muzzleFx: muzzle/sniper
+  tracerFx: tracer/sniper
+  shellFx: shell/sniper
+  loudness: 120
+  botRange: {x: 25, y: 100}
+  botBurst: {x: 1, y: 2}
+  wallCost: 0
+  inCrate: 1
+  boxWeight: 0.7
+  zombiesDamageMul: 8
+  zombiesReserve: 56
+  forgeName: Early Retirement
+  forgeDamageMul: 2.2
+  forgeMagMul: 1.5
+  forgeReserveMul: 1.5

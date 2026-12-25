@@ -1,0 +1,1 @@
+{ "name": "Hardscope.Zombies", "rootNamespace": "Hardscope", "references": ["Hardscope.Core", "Unity.TextMeshPro", "UnityEngine.UI", "Unity.RenderPipelines.Universal.Runtime", "Unity.RenderPipelines.Core.Runtime"], "autoReferenced": true }

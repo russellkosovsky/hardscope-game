@@ -1,0 +1,110 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4ec9efd7443774d018f6f3c0f38e01d8, type: 3}
+  m_Name: W_spx
+  m_EditorClassIdentifier: Hardscope.Core::Hardscope.WeaponDef
+  id: spx
+  displayName: SPX-12
+  weaponClass: 3
+  icon: {fileID: 21300000, guid: b8e522ea073d842d18bcbc0bd045276b, type: 3}
+  isSecondary: 0
+  inMultiplayer: 1
+  fireMode: 4
+  rpm: 85
+  burstCount: 3
+  pellets: 8
+  magSize: 7
+  reserveAmmo: 28
+  damageByRange:
+  - range: 0
+    damage: 19
+  - range: 7
+    damage: 19
+  - range: 13
+    damage: 11
+  - range: 22
+    damage: 5
+  headMul: 1.25
+  neckMul: 1.1
+  chestMul: 1
+  stomachMul: 1
+  armMul: 0.95
+  legMul: 0.9
+  penetrationCm: 8
+  maxPierce: 1
+  maxRange: 60
+  adsInTime: 0.21
+  adsOutTime: 0.16
+  sprintOutTime: 0.16
+  drawTime: 0.42
+  holsterTime: 0.24
+  reloadTime: 3.9
+  reloadEmptyTime: 3.9
+  reloadCommit: 0.7
+  rechamberTime: 0.52
+  shellReload: 1
+  shellStartTime: 0.32
+  shellLoopTime: 0.46
+  shellEndTime: 0.34
+  moveScale: 0.97
+  adsMoveScale: 0.72
+  hipSpread: 0.4
+  hipSpreadMax: 1.6
+  spreadPerShot: 0.4
+  spreadRecovery: 12
+  moveSpreadAdd: 0.3
+  airSpreadAdd: 0.5
+  crouchSpreadMul: 0.75
+  adsSpread: 0
+  pelletSpread: 2.7
+  recoilPattern:
+  - {x: 0.2, y: 2.3}
+  - {x: -0.3, y: 2.3}
+  - {x: 0.35, y: 2.3}
+  recoilNoise: {x: 0.2, y: 0.2}
+  hipRecoilMul: 0.8
+  recoilRecovery: 13
+  gunKick: {x: 0.085, y: 5.2, z: 2.6}
+  cameraShake: 0.8
+  triggerWeight: 1.3
+  triggerReset: 0.48
+  hapticKick: 0.9
+  hapticTail: 0.2
+  adsZoom: 1.15
+  adsZoom2: 0
+  scopeOverlay: 0
+  scopeInAt: 0.7
+  accurateAt: 0.8
+  swayDegrees: 0
+  swayDelay: 0.6
+  projectilePrefab: {fileID: 0}
+  projectileSpeed: 60
+  blastRadius: 0
+  blastDamage: 0
+  viewmodelPrefab: {fileID: 248665317842676152, guid: 5c10d2b3f52e0416096341c90a42eef6, type: 3}
+  worldPrefab: {fileID: 70561971771212717, guid: a8f70b2920a624c37b1f30bacf24c426, type: 3}
+  audioId: spx
+  muzzleFx: muzzle/shotgun
+  tracerFx: tracer/default
+  shellFx: shell/shotgun
+  loudness: 75
+  botRange: {x: 1, y: 12}
+  botBurst: {x: 1, y: 3}
+  wallCost: 1500
+  inCrate: 1
+  boxWeight: 1
+  zombiesDamageMul: 5
+  zombiesReserve: 54
+  forgeName: Spring Cleaning
+  forgeDamageMul: 2.2
+  forgeMagMul: 1.6
+  forgeReserveMul: 1.5

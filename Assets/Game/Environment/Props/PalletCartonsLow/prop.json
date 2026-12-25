@@ -1,0 +1,41 @@
+{
+ "name": "PalletCartonsLow",
+ "surface": "Fabric packed",
+ "collider": "box",
+ "size": [
+  1.1999999284744263,
+  1.1752272844314575,
+  1.0531316995620728
+ ],
+ "tris": [
+  2630,
+  1183,
+  394
+ ],
+ "source": "made here from sketchfab:d30bd5cc3eeb4052904fd85988402868, polyhaven:cardboard_box_01",
+ "materials": [
+  {
+   "alpha": "OPAQUE",
+   "cutoff": 0.5,
+   "doubleSided": true,
+   "source": "material_0",
+   "bc": "T_PalletCartonsLow_0_BC.jpg",
+   "n": "T_PalletCartonsLow_0_N.png",
+   "mas": "T_PalletCartonsLow_0_MAS.png",
+   "name": "M_PalletCartonsLow_0"
+  },
+  {
+   "alpha": "OPAQUE",
+   "cutoff": 0.5,
+   "doubleSided": true,
+   "source": "cardboard_box_01",
+   "bc": "T_PalletCartonsLow_1_BC.jpg",
+   "n": "T_PalletCartonsLow_1_N.png",
+   "mas": "T_PalletCartonsLow_1_MAS.png",
+   "name": "M_PalletCartonsLow_1"
+  }
+ ],
+ "toned": [
+  "T_PalletCartonsLow_1_BC.jpg"
+ ]
+}

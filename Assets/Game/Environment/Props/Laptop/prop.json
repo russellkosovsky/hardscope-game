@@ -1,0 +1,43 @@
+{
+ "name": "Laptop",
+ "surface": "Metal",
+ "collider": "none",
+ "size": [
+  0.6519346237182617,
+  0.5428107976913452,
+  0.4859423041343689
+ ],
+ "tris": [
+  2200,
+  990,
+  566
+ ],
+ "source": "polyhaven:classic_laptop",
+ "materials": [
+  {
+   "alpha": "OPAQUE",
+   "cutoff": 0.5,
+   "doubleSided": true,
+   "source": "classic_laptop",
+   "bc": "T_Laptop_0_BC.jpg",
+   "n": "T_Laptop_0_N.png",
+   "mas": "T_Laptop_0_MAS.png",
+   "name": "M_Laptop_0"
+  },
+  {
+   "alpha": "OPAQUE",
+   "cutoff": 0.5,
+   "doubleSided": true,
+   "source": "classic_laptop_screen",
+   "color": [
+    0.14623907685041906,
+    0.14623907685041906,
+    0.14623907685041906,
+    1.0
+   ],
+   "metallic": 0.0,
+   "smoothness": 0.3999999761581421,
+   "name": "M_Laptop_1"
+  }
+ ]
+}

@@ -1,0 +1,63 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!21 &2100000
+Material:
+  serializedVersion: 8
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: M_GasMortar
+  m_Shader: {fileID: 4800000, guid: 5949e3911b21d479d86d88050a4f53fc, type: 3}
+  m_Parent: {fileID: 0}
+  m_ModifiedSerializedProperties: 0
+  m_ValidKeywords: []
+  m_InvalidKeywords: []
+  m_LightmapFlags: 4
+  m_EnableInstancingVariants: 0
+  m_DoubleSidedGI: 0
+  m_CustomRenderQueue: -1
+  stringTagMap: {}
+  disabledShaderPasses: []
+  m_LockedProperties: 
+  m_SavedProperties:
+    serializedVersion: 3
+    m_TexEnvs:
+    - _Body:
+        m_Texture: {fileID: 2800000, guid: a8702e7c302da45b8b293066225bb47e, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _Grain:
+        m_Texture: {fileID: 2800000, guid: 18a93f9cebd35483592b4744c1b3ca0a, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _Light:
+        m_Texture: {fileID: 2800000, guid: cfb3f7d07f1f64af29ae3c767d1d6b0e, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _Move:
+        m_Texture: {fileID: 2800000, guid: f95e4bbd587714be3bee38606e074d36, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    m_Ints: []
+    m_Floats:
+    - _Dense: 1.35
+    - _Eat: 0.6
+    - _Fine: 0.35
+    - _Heat: 20
+    - _Near: 0.8
+    - _Rough: 0.6
+    - _Round: 0.3
+    - _Sky: 1
+    - _Soft: 1
+    - _Sun: 1.2
+    - _Through: 1
+    m_Colors:
+    - _Cool: {r: 0.7, g: 0.09, b: 0.01, a: 1}
+    - _Grid: {r: 8, g: 5, b: 0.06, a: 0.75}
+    - _Hot: {r: 1, g: 0.82, b: 0.5, a: 1}
+    - _Soot: {r: 0.036, g: 0.031, b: 0.027, a: 1}
+    - _Tint: {r: 0.74, g: 0.74, b: 0.74, a: 1}
+    - _Warm: {r: 1, g: 0.42, b: 0.09, a: 1}
+  m_BuildTextureStacks: []
+  m_AllowLocking: 1

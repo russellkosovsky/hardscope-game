@@ -1,0 +1,41 @@
+{
+ "name": "PalletTubs",
+ "surface": "Wood",
+ "collider": "box",
+ "size": [
+  1.1999999284744263,
+  1.0895256996154785,
+  1.0736970901489258
+ ],
+ "tris": [
+  6000,
+  2700,
+  900
+ ],
+ "source": "made here from sketchfab:d30bd5cc3eeb4052904fd85988402868, polyhaven:industrial_pastic_container",
+ "materials": [
+  {
+   "alpha": "OPAQUE",
+   "cutoff": 0.5,
+   "doubleSided": true,
+   "source": "material_0",
+   "bc": "T_PalletTubs_0_BC.jpg",
+   "n": "T_PalletTubs_0_N.png",
+   "mas": "T_PalletTubs_0_MAS.png",
+   "name": "M_PalletTubs_0"
+  },
+  {
+   "alpha": "OPAQUE",
+   "cutoff": 0.5,
+   "doubleSided": true,
+   "source": "industrial_pastic_container",
+   "bc": "T_PalletTubs_1_BC.jpg",
+   "n": "T_PalletTubs_1_N.png",
+   "mas": "T_PalletTubs_1_MAS.png",
+   "name": "M_PalletTubs_1"
+  }
+ ],
+ "toned": [
+  "T_PalletTubs_1_BC.jpg"
+ ]
+}

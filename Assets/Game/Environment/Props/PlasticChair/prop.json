@@ -1,0 +1,28 @@
+{
+ "name": "PlasticChair",
+ "surface": "Wood",
+ "collider": "none",
+ "size": [
+  0.6418611407279968,
+  0.8798412084579468,
+  0.6275919079780579
+ ],
+ "tris": [
+  1600,
+  720,
+  240
+ ],
+ "source": "polyhaven:plastic_monobloc_chair_01",
+ "materials": [
+  {
+   "alpha": "OPAQUE",
+   "cutoff": 0.5,
+   "doubleSided": true,
+   "source": "plastic_monobloc_chair_01",
+   "bc": "T_PlasticChair_BC.jpg",
+   "n": "T_PlasticChair_N.png",
+   "mas": "T_PlasticChair_MAS.png",
+   "name": "M_PlasticChair"
+  }
+ ]
+}

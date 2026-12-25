@@ -1,0 +1,8 @@
+{
+ "name": "ConcreteBunker",
+ "surface": "Concrete",
+ "metres": 3.0,
+ "normal": 1.0,
+ "height": true,
+ "source": "polyhaven:concrete_wall_007"
+}

@@ -1,0 +1,8 @@
+{
+ "name": "MetalGreen",
+ "surface": "Metal",
+ "metres": 2.0,
+ "normal": 1.0,
+ "height": true,
+ "source": "polyhaven:green_metal_rust"
+}
