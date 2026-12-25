@@ -1,4 +1,4 @@
-"""Dark ice of the fountain, T_FountainIce_BC / _N: 3.4 m to a tile, can be repeated. Clear and nearly black, a red-brown cloud frozen into it, cracks with a white breath on one side, chains of bubbles, frost.
+"""Dark ice of the fountain, T_FountainIce_BC / _N: 3.4 m to a tile, can be repeated. Clear and nearly black with a cold tone, a trace of a red-brown cloud frozen into it (more of it, and a mirror as smooth as 0.52, and from 8 m it was mud: the horizon is brown), cracks with a white breath on one side, chains of bubbles, frost.
   S/venv/bin/python Tools/maps/whitehouse/ice_paint.py"""
 import os, numpy as np
 from PIL import Image
@@ -14,8 +14,8 @@ def cracks(n, bend, wide, seed):
     """Edges between cells whose borders are bent and fade in and out, so that no net of closed cells is seen; second value: the side on which the crack leans under the ice."""
     q = np.random.default_rng(seed); p = q.random((n, 2)) * N; P = np.concatenate([p + [i * N, j * N] for i in (-1, 0, 1) for j in (-1, 0, 1)]); a, b = (cloud(1.5) - .5) * bend, (cloud(1.5) - .5) * bend; a2, b2 = (cloud(1.0, 12) - .5) * 14, (cloud(1.0, 12) - .5) * 14
     d, i = cKDTree(P).query(np.stack([(y + a + a2).ravel(), (x + b + b2).ravel()], 1), k=2); e = (d[:, 1] - d[:, 0]).reshape(N, N); side = ((i[:, 0] % n) * 7 % 5 > (i[:, 1] % n) * 7 % 5).reshape(N, N); gone = sm(.42, .58, cloud(1.4, 2)); return np.exp(-(e / wide) ** 1.4) * gone, np.exp(-e / (wide * 13)) * side * gone, e
-c = np.ones((N, N, 3)) * (.050, .066, .076); c = c * (.65 + .8 * cloud(1.6))[..., None]; red = sm(.52, .95, cloud(1.9)); c = mix(c, (.125, .040, .032), red * .80)
-milk = sm(.60, .98, cloud(1.5, 2)); c = mix(c, (.21, .25, .27), milk * .42)
+c = np.ones((N, N, 3)) * (.044, .072, .098); c = c * (.65 + .8 * cloud(1.6))[..., None]; red = sm(.52, .95, cloud(1.9)); c = mix(c, (.125, .040, .032), red * .22)
+milk = sm(.60, .98, cloud(1.5, 2)); c = mix(c, (.21, .27, .31), milk * .42)
 l1, h1, e1 = cracks(9, 150, 2.1, 3); l2, h2, e2 = cracks(34, 80, 1.1, 4); c = mix(c, (.40, .47, .51), np.clip(h1 * .52 + h2 * .20, 0, 1)); c = mix(c, (.72, .79, .83), np.clip(l1 * .95 + l2 * .50, 0, 1))
 b = np.zeros((N, N))
 for _ in range(26):      # gas that froze on its way up: small white discs in strings

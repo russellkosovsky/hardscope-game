@@ -44,7 +44,7 @@ hdiutil create -quiet -volname $VOL -srcfolder $ST -format UDRW -fs HFS+ -ov $RW
 python3 -I Tools/dmg/layout.py /Volumes/$VOL /Volumes/$VOL/.background/background.tiff 720x480 "HARDSCOPE.app:200,226" "Applications:520,226" "Read me first.txt:140,392"
 xattr -wx com.apple.FinderInfo "0000000000000000 0400 $(printf %044d 0)" /Volumes/$VOL  # "this disk has an icon of its own"
 /bin/rm -rf /Volumes/$VOL/.fseventsd /Volumes/$VOL/.Trashes; python3 -I Tools/scrub.py /Volumes/$VOL --check --skip HARDSCOPE.app; for i in {1..5}; do hdiutil detach -quiet /Volumes/$VOL && break; sleep 2; done
-hdiutil convert -quiet $RW -format ULFO -ov -o $DMG || stop "could not compress the image: this step needs about 2 GB of free disk"  # ULMO is 5 % smaller, but takes 20 minutes to make and minutes instead of seconds to install from
+hdiutil convert -quiet $RW -format ${HS_FORMAT:-ULFO} -ov -o $DMG || stop "could not compress the image: this step needs about 2 GB of free disk"  # ULMO is 5 % smaller, but takes 20 minutes to make and minutes instead of seconds to install from. HS_FORMAT=ULMO is for GitHub, which takes files up to 2 GiB
 if [[ -n $HS_NOTARY ]]; then codesign --force --sign "$SIGN" --timestamp $DMG; xcrun notarytool submit $DMG --keychain-profile "$HS_NOTARY" --wait; xcrun stapler staple $DMG; fi
 # The icon on the file itself. It lives beside the data, so most ways of sending drop it; the one of the disk is inside and always arrives
 osascript -l JavaScript -e "ObjC.import('AppKit'); \$.NSWorkspace.sharedWorkspace.setIconForFileOptions(\$.NSImage.alloc.initWithContentsOfFile('$PWD/Tools/dmg/disk.icns'), '$PWD/$DMG', 0)" >/dev/null || echo "note: the file has no icon of its own (the disk inside has)"

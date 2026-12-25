@@ -6,7 +6,7 @@ Thank you for trying it!
 OPENING IT THE FIRST TIME
 
 macOS will refuse to open the game the first time. That is expected: this is a
-private test build without a paid Apple developer signature. You allow it once,
+free test build without a paid Apple developer signature. You allow it once,
 by hand. It takes a minute, and you need the password of an administrator of
 this Mac (usually your own) or Touch ID.
 

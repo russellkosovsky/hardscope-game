@@ -15,7 +15,7 @@ A fast, realistic-looking first-person shooter for the Mac, made to be played on
 **Status.** A beta made in a few days, not a finished product. It has been tried on an M3 Pro MacBook Pro. Intel Macs and Macs with 8 GB of memory are supported by the code but nobody has played on one yet. Reports are welcome.
 
 ## Play
-Download `HARDSCOPE.dmg` from Releases, drag the game onto Applications and open it. macOS 12 or later. "Read me first.txt" in the disk image explains the one extra step for apps without a paid Apple signature.
+Download `HARDSCOPE.dmg` from [Releases](../../releases/latest), drag the game onto Applications and open it. It needs macOS 12 or later and about 2.5 GB of disk. macOS stops it the first time, because the game has no paid Apple signature: "Read me first.txt" in the disk image shows the one extra step.
 
 | | |
 |---|---|

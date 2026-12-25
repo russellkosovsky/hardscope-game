@@ -91,6 +91,17 @@ namespace Hardscope.EditorTools
         }
 
         // ================================================================ porticos
+        /// <summary>To the touch the way down from the balcony is a ramp (its foot at x 9.28, 1.55 m high at 6.63), and that is what the navigation knows. To look at, its steps were a blue plastic staircase beside the portico: what one sees now is a bank of snow, a hand above that ramp and softly fallen off to the front.</summary>
+        static void SnowHeap(GameObject steps)
+        {
+            Object.DestroyImmediate(steps.GetComponent<MeshFilter>()); Object.DestroyImmediate(steps.GetComponent<MeshRenderer>()); const int nu = 72, nv = 30; float Round(float u) => u <= 0 ? 1 : u >= 1 ? 0 : Mathf.Pow(1 - u * u, 1.5f); // full, then falling away without an edge
+            var bank = Sheet("Snow_Bank", Tint("SnowBank", "Snow", new Color(0.62f, 0.64f, 0.68f), SurfaceType.Dirt) /* not mSnow: the world shader changes the plane of its noise where a surface is steeper than 53 degrees, and draws a dashed white line there */, nu, nv, (i, j) =>
+            {
+                var x = Mathf.Lerp(10.1f, 5.45f, i / (float)nu); var d = j < 6 ? j * 0.2f : Mathf.Lerp(1.0f, 2.5f, (j - 5) / (float)(nv - 5)); var ridge = Mathf.Clamp(0.585f * (9.28f - x), 0, 1.55f); ridge -= 0.09f * Mathf.Clamp01(1 - Mathf.Abs(x - 6.63f) / 0.5f) * Mathf.Clamp01(1 - Mathf.Abs(x - 6.63f) / 0.5f); var tall = ridge / 1.55f;
+                var wide = Mathf.Lerp(0.5f, 1.05f, tall) * (1 + 0.25f * Noise(x * 0.9f, 2, 5)); var y = (ridge + 0.05f * Mathf.Clamp01((9.8f - x) / 0.5f)) * Round((d - 1.28f) / wide) * Round((6.6f - x) / 1.1f);
+                y += Mathf.Clamp01(y) * (0.05f + 0.10f * Mathf.Max(-0.25f, Noise(x * 1.3f, d * 1.5f, 3)) + 0.03f * Noise(x * 4.1f, d * 4.1f, 8)); return (new Vector3(x, y < 0.004f ? -0.03f : y, -11.18f - d), new Vector2(x, -11.18f - d), Color.white);
+            }, false, null, 0.35f); bank.GetComponent<MeshRenderer>().shadowCastingMode = UnityEngine.Rendering.ShadowCastingMode.Off;
+        }
         static void Porticos()
         {
             k.Group("South_Portico"); OvalSlab("Portico_Floor", Portico, PortRx, PortRz, 0, 1.5f, mStone, mStone, 180, 360); Block("Portico_Back", -PortRx, PortRx, Low - 0.3f, -0.004f, -11.6f, -11.0f, mStone);
@@ -99,7 +110,7 @@ namespace Hardscope.EditorTools
             {
                 float a = s < 0 ? -XTerrace : 5.4f, b = s < 0 ? -5.4f : XTerrace; Block("Portico_Shoulder", a, b, Low - 0.3f, 0.004f, -14.6f, -11.2f, mStone); k.Stairs("Portico_Steps", new Vector3(s * 8, Low, -17), 0, 3.4f, -Low, 2.4f, mStone);
                 // Snow blown and trodden into a heap against the wall: the way down from the balcony
-                if (s > 0) k.Stairs("Snow_Heap", new Vector3(9.2f, 0, -11.95f), 270, 1.3f, 1.55f, 2.6f, mSnow, 0.1f);
+                if (s > 0) SnowHeap(k.Stairs("Snow_Heap", new Vector3(9.2f, 0, -11.95f), 270, 1.3f, 1.55f, 2.6f, mSnow, 0.1f));
             }
             var cols = new[] { 206f, 230f, 253.5f, 286.5f, 310f, 334f }; foreach (var d in cols) Column("South_Column", OnOval(Portico, PortRx - 0.45f, PortRz - 0.45f, d), Roof - 0.75f, 0.4f, mOut, true, 270 - d);
             OvalSlab("Portico_Roof", Portico, PortRx + 0.15f, PortRz + 0.15f, Roof + 0.008f, 0.6f, mRoofing, mOut, 180, 360); OvalSlab("Balcony", Portico, PortRx - 0.9f, PortRz - 0.9f, Up - 0.004f, 0.3f, mStone, mOut, 180, 360);

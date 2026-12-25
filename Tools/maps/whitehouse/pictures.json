@@ -50,7 +50,7 @@
  {"name":"Art_Eye5","tex":"T_Art_Eye5_BC.jpg","normal":"T_Art_N.png","smooth":0.5},
  {"name":"Art_Eye6","tex":"T_Art_Eye6_BC.jpg","normal":"T_Art_N.png","smooth":0.5},
  {"name":"SheetSoiled","tex":"T_SheetSoiled_BC.jpg","smooth":0.08},
- {"name":"FountainIce","tex":"T_FountainIce_BC.jpg","normal":"T_FountainIce_N.png","smooth":0.52,"twoSided":true},
+ {"name":"FountainIce","tex":"T_FountainIce_BC.jpg","normal":"T_FountainIce_N.png","smooth":0.1,"twoSided":true},
  {"name":"LinenStain","tex":"T_LinenStain_BC.png","alpha":"DECAL"},
  {"name":"CanvasDark","color":[0.20,0.14,0.09,1],"smooth":0.45}
 ]}
