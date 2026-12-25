@@ -1,0 +1,48 @@
+{
+ "name": "DebrisHeap",
+ "surface": "Brick",
+ "collider": "convex",
+ "size": [
+  4.399999618530273,
+  0.6738561987876892,
+  3.6600818634033203
+ ],
+ "tris": [
+  12000,
+  5400,
+  1800
+ ],
+ "source": "sketchfab:71c9803031f04a4c8082bba516b2e672",
+ "materials": [
+  {
+   "alpha": "OPAQUE",
+   "cutoff": 0.5,
+   "doubleSided": true,
+   "source": "material0",
+   "bc": "T_DebrisHeap_0_BC.jpg",
+   "metallic": 0.0,
+   "smoothness": 0.0,
+   "name": "M_DebrisHeap_0"
+  },
+  {
+   "alpha": "OPAQUE",
+   "cutoff": 0.5,
+   "doubleSided": true,
+   "source": "material1",
+   "bc": "T_DebrisHeap_1_BC.jpg",
+   "metallic": 0.0,
+   "smoothness": 0.0,
+   "name": "M_DebrisHeap_1"
+  },
+  {
+   "alpha": "OPAQUE",
+   "cutoff": 0.5,
+   "doubleSided": true,
+   "source": "material2",
+   "bc": "T_DebrisHeap_2_BC.jpg",
+   "metallic": 0.0,
+   "smoothness": 0.0,
+   "name": "M_DebrisHeap_2"
+  }
+ ]
+}

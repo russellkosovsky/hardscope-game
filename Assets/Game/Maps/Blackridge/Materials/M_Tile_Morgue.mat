@@ -1,0 +1,81 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!21 &2100000
+Material:
+  serializedVersion: 8
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: M_Tile_Morgue
+  m_Shader: {fileID: 4800000, guid: 086d6bca6b632419cbf08514647b46d6, type: 3}
+  m_Parent: {fileID: 0}
+  m_ModifiedSerializedProperties: 0
+  m_ValidKeywords:
+  - _TILES
+  m_InvalidKeywords: []
+  m_LightmapFlags: 4
+  m_EnableInstancingVariants: 0
+  m_DoubleSidedGI: 0
+  m_CustomRenderQueue: -1
+  stringTagMap: {}
+  disabledShaderPasses: []
+  m_LockedProperties: 
+  m_SavedProperties:
+    serializedVersion: 3
+    m_TexEnvs:
+    - _GrainMap:
+        m_Texture: {fileID: 18700000, guid: b902dcabf56a14894831cb3f4c2a551c, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _Masks:
+        m_Texture: {fileID: 2800000, guid: bcdeb8ed2c560407ea94d6752166e2ec, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _PaintBump:
+        m_Texture: {fileID: 2800000, guid: e5428ff99cf0f4c829934f8b316d91a1, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _PaintMap:
+        m_Texture: {fileID: 2800000, guid: 30b0e52615ddd4e0ca3e4a657c8ddea6, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _SubBump:
+        m_Texture: {fileID: 2800000, guid: e7945bf5a64cf4d6c8f5e520bf025af6, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _SubMap:
+        m_Texture: {fileID: 2800000, guid: 57fbd18cd76ca4ae2b7308ae4db065ee, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _SubMas:
+        m_Texture: {fileID: 2800000, guid: bc10fedfd26b144138abfbcebd0e487e, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    m_Ints: []
+    m_Floats:
+    - _DadoTop: 0
+    - _FloorY: 0
+    - _Grain: 1
+    - _GrainStrength: 0.4
+    - _GrainTile: -3.3333333
+    - _Grime: 0.75
+    - _Height: 3.7
+    - _Leaks: 0.7
+    - _PaintMeters: 1.4
+    - _Peel: 0.45
+    - _Rise: 0.2
+    - _Seed: 0
+    - _SubMeters: 1.6
+    - _TileLost: 0.1
+    - _TileSize: 0.152
+    - _TileTop: 2.15
+    - _Tiles: 1
+    m_Colors:
+    - _Line: {r: 0.09999997, g: 0.09999997, b: 0.089999996, a: 1}
+    - _Lower: {r: 0.155, g: 0.18, b: 0.13, a: 1}
+    - _SubTint: {r: 0.62, g: 0.58, b: 0.52, a: 1}
+    - _TileColor: {r: 0.74, g: 0.76, b: 0.7, a: 1}
+    - _Upper: {r: 0.46, g: 0.49, b: 0.45, a: 1}
+  m_BuildTextureStacks: []
+  m_AllowLocking: 1

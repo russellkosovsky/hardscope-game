@@ -1,0 +1,26 @@
+{
+ "name": "CartonOld",
+ "surface": "Fabric",
+ "collider": "box",
+ "size": [
+  0.38702359795570374,
+  0.3417995572090149,
+  0.5158704519271851
+ ],
+ "tris": [
+  599
+ ],
+ "source": "polyhaven:cardboard_box_01",
+ "materials": [
+  {
+   "alpha": "OPAQUE",
+   "cutoff": 0.5,
+   "doubleSided": true,
+   "source": "cardboard_box_01",
+   "bc": "T_CartonOld_BC.jpg",
+   "n": "T_CartonOld_N.png",
+   "mas": "T_CartonOld_MAS.png",
+   "name": "M_CartonOld"
+  }
+ ]
+}

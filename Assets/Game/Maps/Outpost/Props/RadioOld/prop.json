@@ -1,0 +1,38 @@
+{
+ "name": "RadioOld",
+ "surface": "Metal",
+ "collider": "box",
+ "size": [
+  0.5739506483078003,
+  0.4343927800655365,
+  0.4130839705467224
+ ],
+ "tris": [
+  3000,
+  1350,
+  460
+ ],
+ "source": "polyhaven:vintage_radio_transceiver",
+ "materials": [
+  {
+   "alpha": "OPAQUE",
+   "cutoff": 0.5,
+   "doubleSided": true,
+   "source": "vintage_radio_transceiver",
+   "bc": "T_RadioOld_0_BC.jpg",
+   "n": "T_RadioOld_0_N.png",
+   "mas": "T_RadioOld_0_MAS.png",
+   "name": "M_RadioOld_0"
+  },
+  {
+   "alpha": "OPAQUE",
+   "cutoff": 0.5,
+   "doubleSided": true,
+   "source": "vintage_radio_transceiver_accessories",
+   "bc": "T_RadioOld_1_BC.jpg",
+   "n": "T_RadioOld_1_N.png",
+   "mas": "T_RadioOld_1_MAS.png",
+   "name": "M_RadioOld_1"
+  }
+ ]
+}

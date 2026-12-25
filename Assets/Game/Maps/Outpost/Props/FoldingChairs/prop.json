@@ -1,0 +1,38 @@
+{
+ "name": "FoldingChairs",
+ "surface": "Metal",
+ "collider": "none",
+ "size": [
+  2.1999998092651367,
+  1.0346112251281738,
+  1.607050895690918
+ ],
+ "tris": [
+  5000,
+  2250,
+  749
+ ],
+ "source": "sketchfab:636b1ae89d9449b8bcd670adbb7eb173",
+ "materials": [
+  {
+   "alpha": "OPAQUE",
+   "cutoff": 0.5,
+   "doubleSided": true,
+   "source": "Mat_Folding_Chair",
+   "bc": "T_FoldingChairs_0_BC.jpg",
+   "n": "T_FoldingChairs_0_N.png",
+   "mas": "T_FoldingChairs_0_MAS.png",
+   "name": "M_FoldingChairs_0"
+  },
+  {
+   "alpha": "OPAQUE",
+   "cutoff": 0.5,
+   "doubleSided": true,
+   "source": "Mat_Folding_Chair_Folded",
+   "bc": "T_FoldingChairs_1_BC.jpg",
+   "n": "T_FoldingChairs_1_N.png",
+   "mas": "T_FoldingChairs_1_MAS.png",
+   "name": "M_FoldingChairs_1"
+  }
+ ]
+}

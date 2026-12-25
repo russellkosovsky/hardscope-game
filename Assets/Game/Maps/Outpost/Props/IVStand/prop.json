@@ -1,0 +1,28 @@
+{
+ "name": "IVStand",
+ "surface": "Metal",
+ "collider": "none",
+ "size": [
+  0.5556081533432007,
+  1.9000000953674316,
+  0.5017765164375305
+ ],
+ "tris": [
+  1499,
+  673,
+  224
+ ],
+ "source": "sketchfab:3facd48dff0945f7b96f95ad31c4beb5",
+ "materials": [
+  {
+   "alpha": "BLEND",
+   "cutoff": 0.5,
+   "doubleSided": true,
+   "source": "CurtainDripper_2048",
+   "bc": "T_IVStand_BC.png",
+   "n": "T_IVStand_N.png",
+   "mas": "T_IVStand_MAS.png",
+   "name": "M_IVStand"
+  }
+ ]
+}

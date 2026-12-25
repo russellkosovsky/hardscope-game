@@ -1,0 +1,38 @@
+{
+ "name": "Searchlight",
+ "surface": "Metal",
+ "collider": "box",
+ "size": [
+  0.16527599096298218,
+  0.1853470355272293,
+  0.2533835768699646
+ ],
+ "tris": [
+  5000,
+  2249,
+  749
+ ],
+ "source": "polyhaven:portable_searchlight",
+ "materials": [
+  {
+   "alpha": "OPAQUE",
+   "cutoff": 0.5,
+   "doubleSided": true,
+   "source": "portable_searchlight",
+   "bc": "T_Searchlight_0_BC.jpg",
+   "n": "T_Searchlight_0_N.png",
+   "mas": "T_Searchlight_0_MAS.png",
+   "name": "M_Searchlight_0"
+  },
+  {
+   "alpha": "BLEND",
+   "cutoff": 0.5,
+   "doubleSided": true,
+   "source": "portable_searchlight_glass",
+   "bc": "T_Searchlight_1_BC.png",
+   "n": "T_Searchlight_1_N.png",
+   "mas": "T_Searchlight_1_MAS.png",
+   "name": "M_Searchlight_1"
+  }
+ ]
+}

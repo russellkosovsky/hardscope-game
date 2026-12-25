@@ -1,0 +1,28 @@
+{
+ "name": "CagedLight",
+ "surface": "Metal",
+ "collider": "none",
+ "size": [
+  1.1618340015411377,
+  0.7500966191291809,
+  0.3148960471153259
+ ],
+ "tris": [
+  2500,
+  1125,
+  375
+ ],
+ "source": "polyhaven:caged_hanging_light",
+ "materials": [
+  {
+   "alpha": "OPAQUE",
+   "cutoff": 0.5,
+   "doubleSided": true,
+   "source": "caged_hanging_light",
+   "bc": "T_CagedLight_BC.jpg",
+   "n": "T_CagedLight_N.png",
+   "mas": "T_CagedLight_MAS.png",
+   "name": "M_CagedLight"
+  }
+ ]
+}

@@ -1,0 +1,57 @@
+{
+ "name": "Extinguisher",
+ "surface": "Metal",
+ "collider": "box",
+ "size": [
+  0.2799575924873352,
+  0.6592507362365723,
+  0.3674432635307312
+ ],
+ "tris": [
+  1499,
+  674,
+  223
+ ],
+ "source": "polyhaven:korean_fire_extinguisher_01",
+ "materials": [
+  {
+   "alpha": "OPAQUE",
+   "cutoff": 0.5,
+   "doubleSided": true,
+   "source": "korean_fire_extinguisher_01_body",
+   "bc": "T_Extinguisher_0_BC.jpg",
+   "n": "T_Extinguisher_0_N.png",
+   "mas": "T_Extinguisher_0_MAS.png",
+   "name": "M_Extinguisher_0"
+  },
+  {
+   "alpha": "BLEND",
+   "cutoff": 0.5,
+   "doubleSided": true,
+   "source": "korean_fire_extinguisher_01_glass",
+   "bc": "T_Extinguisher_1_BC.png",
+   "n": "T_Extinguisher_1_N.png",
+   "mas": "T_Extinguisher_1_MAS.png",
+   "name": "M_Extinguisher_1"
+  },
+  {
+   "alpha": "BLEND",
+   "cutoff": 0.5,
+   "doubleSided": false,
+   "source": "korean_fire_extinguisher_01_paper",
+   "bc": "T_Extinguisher_2_BC.png",
+   "n": "T_Extinguisher_2_N.png",
+   "mas": "T_Extinguisher_2_MAS.png",
+   "name": "M_Extinguisher_2"
+  }
+ ],
+ "weathered": [
+  [
+   0.8,
+   0.7,
+   0.65
+  ],
+  0.1,
+  0.8
+ ]
+}

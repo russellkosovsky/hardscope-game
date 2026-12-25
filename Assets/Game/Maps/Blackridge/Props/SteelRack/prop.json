@@ -1,0 +1,28 @@
+{
+ "name": "SteelRack",
+ "surface": "Metal",
+ "collider": "box",
+ "size": [
+  0.9154166579246521,
+  1.899999976158142,
+  0.6000000238418579
+ ],
+ "tris": [
+  3000,
+  1350,
+  450
+ ],
+ "source": "polyhaven:worn_metal_rack",
+ "materials": [
+  {
+   "alpha": "OPAQUE",
+   "cutoff": 0.5,
+   "doubleSided": true,
+   "source": "worn_metal_rack",
+   "bc": "T_SteelRack_BC.jpg",
+   "n": "T_SteelRack_N.png",
+   "mas": "T_SteelRack_MAS.png",
+   "name": "M_SteelRack"
+  }
+ ]
+}

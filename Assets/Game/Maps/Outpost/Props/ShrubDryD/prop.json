@@ -1,0 +1,28 @@
+{
+ "name": "ShrubDryD",
+ "surface": "Grass",
+ "collider": "none",
+ "size": [
+  0.3274249732494354,
+  0.41994303464889526,
+  0.38355016708374023
+ ],
+ "tris": [
+  2684,
+  1207,
+  402
+ ],
+ "source": "polyhaven:wild_rooibos_bush",
+ "share": "ShrubDryA",
+ "materials": [
+  {
+   "name": "M_ShrubDryD_0"
+  },
+  {
+   "name": "M_ShrubDryD_1"
+  },
+  {
+   "name": "M_ShrubDryD_2"
+  }
+ ]
+}

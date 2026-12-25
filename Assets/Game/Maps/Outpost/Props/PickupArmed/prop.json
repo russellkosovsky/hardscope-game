@@ -1,0 +1,48 @@
+{
+ "name": "PickupArmed",
+ "surface": "Metal",
+ "collider": "none",
+ "size": [
+  2.125703811645508,
+  1.9751900434494019,
+  4.899999618530273
+ ],
+ "tris": [
+  11430,
+  5143,
+  1713
+ ],
+ "source": "sketchfab:bc5604e0a7b341909de1077d0b3bc176",
+ "materials": [
+  {
+   "alpha": "OPAQUE",
+   "cutoff": 0.5,
+   "doubleSided": false,
+   "source": "Details",
+   "bc": "T_PickupArmed_0_BC.jpg",
+   "n": "T_PickupArmed_0_N.png",
+   "mas": "T_PickupArmed_0_MAS.png",
+   "name": "M_PickupArmed_0"
+  },
+  {
+   "alpha": "OPAQUE",
+   "cutoff": 0.5,
+   "doubleSided": false,
+   "source": "material",
+   "bc": "T_PickupArmed_1_BC.jpg",
+   "n": "T_PickupArmed_1_N.png",
+   "mas": "T_PickupArmed_1_MAS.png",
+   "name": "M_PickupArmed_1"
+  }
+ ],
+ "weathered": [
+  [
+   0.92,
+   0.93,
+   0.8
+  ],
+  0.3,
+  0.05
+ ],
+ "painted": 1
+}

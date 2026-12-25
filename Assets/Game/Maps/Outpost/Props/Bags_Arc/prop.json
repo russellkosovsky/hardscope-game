@@ -1,0 +1,22 @@
+{
+ "name": "Bags_Arc",
+ "surface": "Sand",
+ "collider": "none",
+ "size": [
+  2.9396119117736816,
+  1.1281325817108154,
+  1.039522647857666
+ ],
+ "tris": [
+  12999,
+  5849,
+  1949
+ ],
+ "source": "own",
+ "share": "Bags_Wall2",
+ "materials": [
+  {
+   "name": "M_Bags_Arc"
+  }
+ ]
+}

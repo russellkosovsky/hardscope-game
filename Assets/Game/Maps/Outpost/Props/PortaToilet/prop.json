@@ -1,0 +1,77 @@
+{
+ "name": "PortaToilet",
+ "surface": "Metal",
+ "collider": "box",
+ "size": [
+  1.3837528228759766,
+  2.3499999046325684,
+  1.3665107488632202
+ ],
+ "tris": [
+  3898,
+  1754,
+  584
+ ],
+ "source": "sketchfab:8083b3d2134f4e98a34d891fa7915dcc",
+ "materials": [
+  {
+   "alpha": "OPAQUE",
+   "cutoff": 0.5,
+   "doubleSided": true,
+   "source": "Door_Hang",
+   "bc": "T_PortaToilet_0_BC.jpg",
+   "n": "T_PortaToilet_0_N.png",
+   "mas": "T_PortaToilet_0_MAS.png",
+   "name": "M_PortaToilet_0"
+  },
+  {
+   "alpha": "OPAQUE",
+   "cutoff": 0.5,
+   "doubleSided": true,
+   "source": "Toilet_Top",
+   "bc": "T_PortaToilet_1_BC.jpg",
+   "n": "T_PortaToilet_1_N.png",
+   "mas": "T_PortaToilet_1_MAS.png",
+   "name": "M_PortaToilet_1"
+  },
+  {
+   "alpha": "OPAQUE",
+   "cutoff": 0.5,
+   "doubleSided": true,
+   "source": "Door",
+   "bc": "T_PortaToilet_2_BC.jpg",
+   "n": "T_PortaToilet_2_N.png",
+   "mas": "T_PortaToilet_2_MAS.png",
+   "name": "M_PortaToilet_2"
+  },
+  {
+   "alpha": "OPAQUE",
+   "cutoff": 0.5,
+   "doubleSided": true,
+   "source": "Toilet_Blue",
+   "bc": "T_PortaToilet_3_BC.jpg",
+   "n": "T_PortaToilet_3_N.png",
+   "mas": "T_PortaToilet_3_MAS.png",
+   "name": "M_PortaToilet_3"
+  },
+  {
+   "alpha": "OPAQUE",
+   "cutoff": 0.5,
+   "doubleSided": true,
+   "source": "Toilet_Hang",
+   "bc": "T_PortaToilet_4_BC.jpg",
+   "n": "T_PortaToilet_4_N.png",
+   "mas": "T_PortaToilet_4_MAS.png",
+   "name": "M_PortaToilet_4"
+  }
+ ],
+ "weathered": [
+  [
+   0.85,
+   0.88,
+   0.85
+  ],
+  0.3,
+  0.6
+ ]
+}

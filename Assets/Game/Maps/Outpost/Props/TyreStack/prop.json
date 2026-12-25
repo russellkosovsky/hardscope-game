@@ -1,0 +1,37 @@
+{
+ "name": "TyreStack",
+ "surface": "Fabric",
+ "collider": "box",
+ "size": [
+  1.0993025302886963,
+  1.0,
+  2.1953558921813965
+ ],
+ "tris": [
+  4799,
+  2158,
+  718
+ ],
+ "source": "sketchfab:1929673829054c2b8085d743e652acab",
+ "materials": [
+  {
+   "alpha": "OPAQUE",
+   "cutoff": 0.5,
+   "doubleSided": true,
+   "source": "DefaultMaterial",
+   "bc": "T_TyreStack_BC.jpg",
+   "n": "T_TyreStack_N.png",
+   "mas": "T_TyreStack_MAS.png",
+   "name": "M_TyreStack"
+  }
+ ],
+ "weathered": [
+  [
+   1.5,
+   1.4,
+   1.25
+  ],
+  0.22,
+  0.8
+ ]
+}

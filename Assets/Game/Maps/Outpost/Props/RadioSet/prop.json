@@ -1,0 +1,35 @@
+{
+ "name": "RadioSet",
+ "surface": "Metal",
+ "collider": "box",
+ "size": [
+  0.43800559639930725,
+  0.1339840292930603,
+  0.44999998807907104
+ ],
+ "tris": [
+  3499,
+  1573,
+  524
+ ],
+ "source": "sketchfab:847e08faf97d498da3697b95f7b2c37e",
+ "materials": [
+  {
+   "alpha": "OPAQUE",
+   "cutoff": 0.5,
+   "doubleSided": true,
+   "source": "DefaultMaterial",
+   "bc": "T_RadioSet_BC.jpg",
+   "n": "T_RadioSet_N.png",
+   "mas": "T_RadioSet_MAS.png",
+   "e": "T_RadioSet_E.jpg",
+   "emission": [
+    0.3819108768217719,
+    0.3819108768217719,
+    0.3819108768217719
+   ],
+   "name": "M_RadioSet"
+  }
+ ],
+ "painted": 1
+}

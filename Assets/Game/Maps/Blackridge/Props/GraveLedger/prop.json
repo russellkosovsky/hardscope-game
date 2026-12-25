@@ -1,0 +1,26 @@
+{
+ "name": "GraveLedger",
+ "surface": "Concrete",
+ "collider": "box",
+ "size": [
+  0.85566246509552,
+  0.4630385935306549,
+  1.7068803310394287
+ ],
+ "tris": [
+  180
+ ],
+ "source": "sketchfab:216711532d5a4078b9c0d5020af01eb1",
+ "materials": [
+  {
+   "alpha": "OPAQUE",
+   "cutoff": 0.5,
+   "doubleSided": true,
+   "source": "Graves",
+   "bc": "T_GraveLedger_BC.jpg",
+   "n": "T_GraveLedger_N.png",
+   "mas": "T_GraveLedger_MAS.png",
+   "name": "M_GraveLedger"
+  }
+ ]
+}

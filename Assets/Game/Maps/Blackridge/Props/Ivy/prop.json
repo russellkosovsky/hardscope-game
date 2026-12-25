@@ -1,0 +1,36 @@
+{
+ "name": "Ivy",
+ "surface": "Grass",
+ "collider": "none",
+ "size": [
+  2.0386736392974854,
+  2.4000000953674316,
+  0.6918706893920898
+ ],
+ "tris": [
+  1044
+ ],
+ "source": "sketchfab:d8991bd2a8c84e96b15a721a833bd4c3",
+ "materials": [
+  {
+   "alpha": "MASK",
+   "cutoff": 0.4,
+   "doubleSided": true,
+   "source": "Material.001",
+   "bc": "T_Ivy_0_BC.png",
+   "n": "T_Ivy_0_N.png",
+   "mas": "T_Ivy_0_MAS.png",
+   "name": "M_Ivy_0"
+  },
+  {
+   "alpha": "MASK",
+   "cutoff": 0.3493182484696551,
+   "doubleSided": true,
+   "source": "Material.007",
+   "bc": "T_Ivy_1_BC.png",
+   "n": "T_Ivy_1_N.png",
+   "mas": "T_Ivy_1_MAS.png",
+   "name": "M_Ivy_1"
+  }
+ ]
+}

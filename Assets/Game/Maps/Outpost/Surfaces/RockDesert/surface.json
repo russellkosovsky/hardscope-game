@@ -1,0 +1,8 @@
+{
+ "name": "RockDesert",
+ "surface": "Concrete",
+ "metres": 4.0,
+ "normal": 1.0,
+ "height": true,
+ "source": "polyhaven:rock_face_03"
+}

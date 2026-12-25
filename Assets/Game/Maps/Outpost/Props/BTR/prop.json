@@ -1,0 +1,110 @@
+{
+ "name": "BTR",
+ "surface": "Metal",
+ "collider": "none",
+ "size": [
+  2.936127185821533,
+  2.819190263748169,
+  7.649999618530273
+ ],
+ "tris": [
+  16000,
+  7200,
+  2400
+ ],
+ "source": "sketchfab:5e4b7a1b18c04ac68fcd76036feebfc8",
+ "materials": [
+  {
+   "alpha": "OPAQUE",
+   "cutoff": 0.5,
+   "doubleSided": true,
+   "source": "zerc",
+   "color": [
+    0.2280000001192093,
+    0.18050000071525574,
+    0.12729999423027039,
+    1.0
+   ],
+   "metallic": 0.0,
+   "smoothness": 1.0,
+   "name": "M_BTR_0"
+  },
+  {
+   "alpha": "BLEND",
+   "cutoff": 0.5,
+   "doubleSided": true,
+   "source": "material_4",
+   "color": [
+    0.2280000001192093,
+    0.18050000071525574,
+    0.12729999423027039,
+    0.69
+   ],
+   "n": "T_BTR_1_N.png",
+   "metallic": 0.0,
+   "smoothness": 0.8200000000000001,
+   "name": "M_BTR_1"
+  },
+  {
+   "alpha": "OPAQUE",
+   "cutoff": 0.5,
+   "doubleSided": false,
+   "source": "base_btr",
+   "bc": "T_BTR_2_BC.jpg",
+   "n": "T_BTR_2_N.png",
+   "mas": "T_BTR_2_MAS.png",
+   "name": "M_BTR_2"
+  },
+  {
+   "alpha": "OPAQUE",
+   "cutoff": 0.5,
+   "doubleSided": true,
+   "source": "wheel_btr80",
+   "bc": "T_BTR_3_BC.jpg",
+   "n": "T_BTR_3_N.png",
+   "metallic": 0.0,
+   "smoothness": 0.30000000000000004,
+   "name": "M_BTR_3"
+  },
+  {
+   "alpha": "OPAQUE",
+   "cutoff": 0.5,
+   "doubleSided": false,
+   "source": "chrome",
+   "color": [
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "metallic": 0.0,
+   "smoothness": 0.8200000000000001,
+   "name": "M_BTR_4"
+  },
+  {
+   "alpha": "BLEND",
+   "cutoff": 0.5,
+   "doubleSided": false,
+   "source": "material",
+   "color": [
+    1.0,
+    0.9369721395211954,
+    0.7245148406560122,
+    0.72
+   ],
+   "n": "T_BTR_5_N.png",
+   "metallic": 0.0,
+   "smoothness": 0.79,
+   "name": "M_BTR_5"
+  }
+ ],
+ "weathered": [
+  [
+   2.1,
+   1.9,
+   1.5
+  ],
+  0.38,
+  0.8
+ ]
+}

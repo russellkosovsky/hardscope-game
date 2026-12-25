@@ -1,0 +1,28 @@
+{
+ "name": "CrateMunition",
+ "surface": "Wood",
+ "collider": "box",
+ "size": [
+  0.5678712129592896,
+  0.397773414850235,
+  1.149999976158142
+ ],
+ "tris": [
+  3000,
+  1350,
+  449
+ ],
+ "source": "sketchfab:d3049e1b629b4af2a0cc62025cd7eee0",
+ "materials": [
+  {
+   "alpha": "OPAQUE",
+   "cutoff": 0.5,
+   "doubleSided": true,
+   "source": "material",
+   "bc": "T_CrateMunition_BC.jpg",
+   "n": "T_CrateMunition_N.png",
+   "mas": "T_CrateMunition_MAS.png",
+   "name": "M_CrateMunition"
+  }
+ ]
+}

@@ -1,0 +1,8 @@
+{
+ "name": "ChequerPlate",
+ "surface": "Metal",
+ "metres": 0.5,
+ "normal": 1.0,
+ "height": true,
+ "source": "polyhaven:metal_plate"
+}

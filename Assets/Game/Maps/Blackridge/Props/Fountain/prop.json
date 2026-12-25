@@ -1,0 +1,78 @@
+{
+ "name": "Fountain",
+ "surface": "Concrete",
+ "collider": "mesh",
+ "size": [
+  4.1999993324279785,
+  4.22694730758667,
+  4.199999809265137
+ ],
+ "tris": [
+  4540,
+  2043,
+  681
+ ],
+ "source": "sketchfab:952a9c257db641229902c36abb97e8bc",
+ "materials": [
+  {
+   "alpha": "OPAQUE",
+   "cutoff": 0.5,
+   "doubleSided": true,
+   "source": "GardenFountainBase",
+   "bc": "T_Fountain_0_BC.jpg",
+   "n": "T_Fountain_0_N.png",
+   "mas": "T_Fountain_0_MAS.png",
+   "name": "M_Fountain_0"
+  },
+  {
+   "alpha": "OPAQUE",
+   "cutoff": 0.5,
+   "doubleSided": true,
+   "source": "GardenFountainBase2",
+   "bc": "T_Fountain_1_BC.jpg",
+   "n": "T_Fountain_1_N.png",
+   "mas": "T_Fountain_1_MAS.png",
+   "name": "M_Fountain_1"
+  },
+  {
+   "alpha": "OPAQUE",
+   "cutoff": 0.5,
+   "doubleSided": true,
+   "source": "GardenFountainInner1",
+   "bc": "T_Fountain_2_BC.jpg",
+   "n": "T_Fountain_2_N.png",
+   "mas": "T_Fountain_2_MAS.png",
+   "name": "M_Fountain_2"
+  },
+  {
+   "alpha": "OPAQUE",
+   "cutoff": 0.5,
+   "doubleSided": true,
+   "source": "GardenFountainInner2",
+   "bc": "T_Fountain_3_BC.jpg",
+   "n": "T_Fountain_3_N.png",
+   "mas": "T_Fountain_3_MAS.png",
+   "name": "M_Fountain_3"
+  },
+  {
+   "alpha": "OPAQUE",
+   "cutoff": 0.5,
+   "doubleSided": true,
+   "source": "GardenFountainInner3",
+   "bc": "T_Fountain_4_BC.jpg",
+   "n": "T_Fountain_4_N.png",
+   "mas": "T_Fountain_4_MAS.png",
+   "name": "M_Fountain_4"
+  },
+  {
+   "alpha": "OPAQUE",
+   "cutoff": 0.5,
+   "doubleSided": true,
+   "source": "GardenFountainTop",
+   "bc": "T_Fountain_5_BC.jpg",
+   "n": "T_Fountain_5_N.png",
+   "mas": "T_Fountain_5_MAS.png",
+   "name": "M_Fountain_5"
+  }
+ ]
+}

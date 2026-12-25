@@ -1,0 +1,8 @@
+{
+ "name": "PeeledWood",
+ "surface": "Wood",
+ "metres": 0.76,
+ "normal": 1.0,
+ "height": true,
+ "source": "polyhaven:wood_peeling_paint_weathered"
+}

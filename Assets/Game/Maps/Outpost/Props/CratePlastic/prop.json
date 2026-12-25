@@ -1,0 +1,28 @@
+{
+ "name": "CratePlastic",
+ "surface": "Wood",
+ "collider": "box",
+ "size": [
+  0.29800063371658325,
+  0.2641694247722626,
+  0.40800413489341736
+ ],
+ "tris": [
+  1500,
+  872,
+  872
+ ],
+ "source": "polyhaven:plastic_crate_01",
+ "materials": [
+  {
+   "alpha": "OPAQUE",
+   "cutoff": 0.5,
+   "doubleSided": true,
+   "source": "plastic_crate_01",
+   "bc": "T_CratePlastic_BC.jpg",
+   "n": "T_CratePlastic_N.png",
+   "mas": "T_CratePlastic_MAS.png",
+   "name": "M_CratePlastic"
+  }
+ ]
+}

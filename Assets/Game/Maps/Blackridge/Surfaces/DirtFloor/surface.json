@@ -1,0 +1,8 @@
+{
+ "name": "DirtFloor",
+ "surface": "Dirt",
+ "metres": 2.07,
+ "normal": 1.0,
+ "height": true,
+ "source": "polyhaven:dirt_floor"
+}

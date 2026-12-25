@@ -1,0 +1,28 @@
+{
+ "name": "BunkBed",
+ "surface": "Metal",
+ "collider": "box",
+ "size": [
+  2.0568737983703613,
+  1.75,
+  0.9130984544754028
+ ],
+ "tris": [
+  2328,
+  1046,
+  349
+ ],
+ "source": "sketchfab:ea60847abaaf4662b5f7c75b44f3ce9d",
+ "materials": [
+  {
+   "alpha": "OPAQUE",
+   "cutoff": 0.5,
+   "doubleSided": false,
+   "source": "03_-_Default",
+   "bc": "T_BunkBed_BC.jpg",
+   "n": "T_BunkBed_N.png",
+   "mas": "T_BunkBed_MAS.png",
+   "name": "M_BunkBed"
+  }
+ ]
+}

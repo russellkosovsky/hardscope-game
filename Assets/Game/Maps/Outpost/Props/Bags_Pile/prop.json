@@ -1,0 +1,22 @@
+{
+ "name": "Bags_Pile",
+ "surface": "Sand",
+ "collider": "none",
+ "size": [
+  1.4680531024932861,
+  0.4579382836818695,
+  1.3308560848236084
+ ],
+ "tris": [
+  3600,
+  1620,
+  539
+ ],
+ "source": "own",
+ "share": "Bags_Wall2",
+ "materials": [
+  {
+   "name": "M_Bags_Pile"
+  }
+ ]
+}

@@ -1,0 +1,8 @@
+{
+ "name": "WardBoards",
+ "surface": "Wood",
+ "metres": 2.0,
+ "normal": 1.0,
+ "height": true,
+ "source": "polyhaven:wood_floor_worn"
+}

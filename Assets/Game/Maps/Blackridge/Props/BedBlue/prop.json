@@ -1,0 +1,26 @@
+{
+ "name": "BedBlue",
+ "surface": "Fabric",
+ "collider": "box",
+ "size": [
+  1.0129873752593994,
+  1.1139335632324219,
+  2.0
+ ],
+ "tris": [
+  692
+ ],
+ "source": "sketchfab:6251708b41514ee6b4fec0e3955c4b69",
+ "materials": [
+  {
+   "alpha": "OPAQUE",
+   "cutoff": 0.5,
+   "doubleSided": true,
+   "source": "Material",
+   "bc": "T_BedBlue_BC.jpg",
+   "n": "T_BedBlue_N.png",
+   "mas": "T_BedBlue_MAS.png",
+   "name": "M_BedBlue"
+  }
+ ]
+}

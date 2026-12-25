@@ -1,0 +1,38 @@
+{
+ "name": "WaterTote",
+ "surface": "Metal",
+ "collider": "box",
+ "size": [
+  1.0335838794708252,
+  1.75,
+  1.2362480163574219
+ ],
+ "tris": [
+  5000,
+  2250,
+  750
+ ],
+ "source": "sketchfab:a221c6525dc24dd89cf86a2967d65148",
+ "materials": [
+  {
+   "alpha": "OPAQUE",
+   "cutoff": 0.5,
+   "doubleSided": true,
+   "source": "07_-_End",
+   "bc": "T_WaterTote_BC.jpg",
+   "n": "T_WaterTote_N.png",
+   "metallic": 0.79,
+   "smoothness": 0.42999999999999994,
+   "name": "M_WaterTote"
+  }
+ ],
+ "weathered": [
+  [
+   0.95,
+   0.9,
+   0.82
+  ],
+  0.22,
+  0.8
+ ]
+}

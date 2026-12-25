@@ -1,0 +1,8 @@
+{
+ "name": "BrickShed",
+ "surface": "Brick",
+ "metres": 1.5,
+ "normal": 1.0,
+ "height": true,
+ "source": "polyhaven:factory_brick"
+}

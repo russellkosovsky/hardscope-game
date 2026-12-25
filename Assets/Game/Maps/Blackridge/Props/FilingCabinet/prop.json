@@ -1,0 +1,36 @@
+{
+ "name": "FilingCabinet",
+ "surface": "Metal",
+ "collider": "box",
+ "size": [
+  0.38863620162010193,
+  1.3499999046325684,
+  0.7525205612182617
+ ],
+ "tris": [
+  676
+ ],
+ "source": "sketchfab:619484b78fbe449ea5c0cdb68e8f2bd6",
+ "materials": [
+  {
+   "alpha": "OPAQUE",
+   "cutoff": 0.5,
+   "doubleSided": true,
+   "source": "mat_cabinet",
+   "bc": "T_FilingCabinet_0_BC.jpg",
+   "n": "T_FilingCabinet_0_N.png",
+   "mas": "T_FilingCabinet_0_MAS.png",
+   "name": "M_FilingCabinet_0"
+  },
+  {
+   "alpha": "OPAQUE",
+   "cutoff": 0.5,
+   "doubleSided": true,
+   "source": "mat_drawers",
+   "bc": "T_FilingCabinet_1_BC.jpg",
+   "n": "T_FilingCabinet_1_N.png",
+   "mas": "T_FilingCabinet_1_MAS.png",
+   "name": "M_FilingCabinet_1"
+  }
+ ]
+}

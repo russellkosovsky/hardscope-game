@@ -1,0 +1,11 @@
+{
+ "name": "PlywoodWorn",
+ "surface": "Wood",
+ "metres": 1.0,
+ "normal": 1.0,
+ "height": true,
+ "source": "polyhaven:plywood",
+ "toned": [
+  "T_PlywoodWorn_BC.jpg"
+ ]
+}

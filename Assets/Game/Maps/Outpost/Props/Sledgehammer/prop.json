@@ -1,0 +1,26 @@
+{
+ "name": "Sledgehammer",
+ "surface": "Metal",
+ "collider": "none",
+ "size": [
+  0.20848700404167175,
+  1.0056211948394775,
+  0.09047714620828629
+ ],
+ "tris": [
+  799
+ ],
+ "source": "polyhaven:sledgehammer_01",
+ "materials": [
+  {
+   "alpha": "OPAQUE",
+   "cutoff": 0.5,
+   "doubleSided": true,
+   "source": "sledgehammer_01",
+   "bc": "T_Sledgehammer_BC.jpg",
+   "n": "T_Sledgehammer_N.png",
+   "mas": "T_Sledgehammer_MAS.png",
+   "name": "M_Sledgehammer"
+  }
+ ]
+}

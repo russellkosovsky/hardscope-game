@@ -1,0 +1,8 @@
+{
+ "name": "DirtPacked",
+ "surface": "Dirt",
+ "metres": 5.0,
+ "normal": 1.0,
+ "height": true,
+ "source": "polyhaven:dirt_aerial_03"
+}

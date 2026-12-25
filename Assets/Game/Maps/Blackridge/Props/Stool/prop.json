@@ -1,0 +1,28 @@
+{
+ "name": "Stool",
+ "surface": "Metal",
+ "collider": "none",
+ "size": [
+  0.3519909083843231,
+  0.882774293422699,
+  0.354570209980011
+ ],
+ "tris": [
+  1500,
+  674,
+  225
+ ],
+ "source": "polyhaven:metal_stool_01",
+ "materials": [
+  {
+   "alpha": "OPAQUE",
+   "cutoff": 0.5,
+   "doubleSided": true,
+   "source": "metal_stool_01",
+   "bc": "T_Stool_BC.jpg",
+   "n": "T_Stool_N.png",
+   "mas": "T_Stool_MAS.png",
+   "name": "M_Stool"
+  }
+ ]
+}

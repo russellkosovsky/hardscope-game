@@ -1,0 +1,26 @@
+{
+ "name": "Mattress",
+ "surface": "Fabric",
+ "collider": "box",
+ "size": [
+  1.8499999046325684,
+  0.07315859198570251,
+  0.8763160705566406
+ ],
+ "tris": [
+  656
+ ],
+ "source": "sketchfab:e914df64a021484a91613b38c28ee538",
+ "materials": [
+  {
+   "alpha": "OPAQUE",
+   "cutoff": 0.5,
+   "doubleSided": true,
+   "source": "Old_matrac",
+   "bc": "T_Mattress_BC.jpg",
+   "n": "T_Mattress_N.png",
+   "mas": "T_Mattress_MAS.png",
+   "name": "M_Mattress"
+  }
+ ]
+}

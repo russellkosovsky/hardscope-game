@@ -1,0 +1,8 @@
+{
+ "name": "RoughPlanks",
+ "surface": "Wood",
+ "metres": 1.4,
+ "normal": 1.0,
+ "height": true,
+ "source": "polyhaven:worn_planks"
+}

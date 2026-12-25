@@ -1,0 +1,22 @@
+{
+ "name": "RocksB",
+ "surface": "Concrete",
+ "collider": "none",
+ "size": [
+  0.7322168946266174,
+  0.13412292301654816,
+  1.0073351860046387
+ ],
+ "tris": [
+  3000,
+  1349,
+  449
+ ],
+ "source": "polyhaven:namaqualand_rocks_01",
+ "share": "RocksA",
+ "materials": [
+  {
+   "name": "M_RocksB"
+  }
+ ]
+}

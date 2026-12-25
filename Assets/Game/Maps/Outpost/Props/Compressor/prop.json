@@ -1,0 +1,47 @@
+{
+ "name": "Compressor",
+ "surface": "Metal",
+ "collider": "box",
+ "size": [
+  0.5982826352119446,
+  1.1790863275527954,
+  1.675544261932373
+ ],
+ "tris": [
+  6000,
+  2700,
+  900
+ ],
+ "source": "polyhaven:old_military_compressor",
+ "materials": [
+  {
+   "alpha": "OPAQUE",
+   "cutoff": 0.5,
+   "doubleSided": true,
+   "source": "old_military_compressor",
+   "bc": "T_Compressor_0_BC.jpg",
+   "n": "T_Compressor_0_N.png",
+   "mas": "T_Compressor_0_MAS.png",
+   "name": "M_Compressor_0"
+  },
+  {
+   "alpha": "BLEND",
+   "cutoff": 0.5,
+   "doubleSided": true,
+   "source": "old_military_compressor_glass",
+   "bc": "T_Compressor_1_BC.png",
+   "n": "T_Compressor_1_N.png",
+   "mas": "T_Compressor_1_MAS.png",
+   "name": "M_Compressor_1"
+  }
+ ],
+ "weathered": [
+  [
+   1.1,
+   1,
+   0.9
+  ],
+  0.2,
+  0.85
+ ]
+}

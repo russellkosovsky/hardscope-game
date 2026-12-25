@@ -1,0 +1,47 @@
+{
+ "name": "GeneratorTrailer",
+ "surface": "Metal",
+ "collider": "box",
+ "size": [
+  1.445690393447876,
+  1.7278416156768799,
+  3.9000000953674316
+ ],
+ "tris": [
+  1980,
+  891,
+  297
+ ],
+ "source": "sketchfab:c07a679eadb64c15b26cb063b8a736ae",
+ "materials": [
+  {
+   "alpha": "OPAQUE",
+   "cutoff": 0.5,
+   "doubleSided": true,
+   "source": "Iron",
+   "bc": "T_GeneratorTrailer_0_BC.jpg",
+   "n": "T_GeneratorTrailer_0_N.png",
+   "mas": "T_GeneratorTrailer_0_MAS.png",
+   "name": "M_GeneratorTrailer_0"
+  },
+  {
+   "alpha": "OPAQUE",
+   "cutoff": 0.5,
+   "doubleSided": true,
+   "source": "Tire",
+   "bc": "T_GeneratorTrailer_1_BC.jpg",
+   "n": "T_GeneratorTrailer_1_N.png",
+   "mas": "T_GeneratorTrailer_1_MAS.png",
+   "name": "M_GeneratorTrailer_1"
+  }
+ ],
+ "weathered": [
+  [
+   0.85,
+   0.8,
+   0.75
+  ],
+  0.28,
+  0.65
+ ]
+}

@@ -1,0 +1,28 @@
+{
+ "name": "CrateShells",
+ "surface": "Wood",
+ "collider": "box",
+ "size": [
+  0.949999988079071,
+  0.39581748843193054,
+  0.40661898255348206
+ ],
+ "tris": [
+  1699,
+  763,
+  254
+ ],
+ "source": "sketchfab:320d935472354cc79590bc35ade9d855",
+ "materials": [
+  {
+   "alpha": "OPAQUE",
+   "cutoff": 0.5,
+   "doubleSided": false,
+   "source": "checker_material_2048x2048",
+   "bc": "T_CrateShells_BC.jpg",
+   "n": "T_CrateShells_N.png",
+   "mas": "T_CrateShells_MAS.png",
+   "name": "M_CrateShells"
+  }
+ ]
+}

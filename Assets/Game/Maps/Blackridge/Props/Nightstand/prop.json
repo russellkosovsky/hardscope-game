@@ -1,0 +1,26 @@
+{
+ "name": "Nightstand",
+ "surface": "Wood",
+ "collider": "box",
+ "size": [
+  0.5045645833015442,
+  0.6155209541320801,
+  0.5087159872055054
+ ],
+ "tris": [
+  470
+ ],
+ "source": "polyhaven:painted_wooden_nightstand",
+ "materials": [
+  {
+   "alpha": "OPAQUE",
+   "cutoff": 0.5,
+   "doubleSided": true,
+   "source": "painted_wooden_nightstand",
+   "bc": "T_Nightstand_BC.jpg",
+   "n": "T_Nightstand_N.png",
+   "mas": "T_Nightstand_MAS.png",
+   "name": "M_Nightstand"
+  }
+ ]
+}

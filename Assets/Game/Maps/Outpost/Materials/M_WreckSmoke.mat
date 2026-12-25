@@ -1,0 +1,50 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!21 &2100000
+Material:
+  serializedVersion: 8
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: M_WreckSmoke
+  m_Shader: {fileID: 4800000, guid: 277834a824aba431ab309a7c654cecec, type: 3}
+  m_Parent: {fileID: 0}
+  m_ModifiedSerializedProperties: 0
+  m_ValidKeywords: []
+  m_InvalidKeywords: []
+  m_LightmapFlags: 4
+  m_EnableInstancingVariants: 0
+  m_DoubleSidedGI: 0
+  m_CustomRenderQueue: -1
+  stringTagMap: {}
+  disabledShaderPasses: []
+  m_LockedProperties: 
+  m_SavedProperties:
+    serializedVersion: 3
+    m_TexEnvs:
+    - _BaseMap:
+        m_Texture: {fileID: 2800000, guid: 122993edcd0824fa19a5a85663df9d59, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _WorldNoise:
+        m_Texture: {fileID: 2800000, guid: d731442e01a7a40ecb956321fac636e0, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    m_Ints: []
+    m_Floats:
+    - _Erode: 0.5
+    - _Life: 15
+    - _Soft: 1.2
+    - _Tall: 46.5
+    m_Colors:
+    - _Foot: {r: -0.4, g: 0.41151136, b: 3.1, a: 0}
+    - _Glow: {r: 0.35, g: 0.11, b: 0.025, a: 1}
+    - _High: {r: 0.44, g: 0.425, b: 0.41, a: 1}
+    - _Lean: {r: -0.062322583, g: 0.04006452, b: -0.0060312175, a: 0.0038772116}
+    - _Low: {r: 0.044, g: 0.043, b: 0.044, a: 0.96}
+    - _Rise: {r: -0.25, g: 1.1, b: 0, a: 0}
+    - _Size: {r: 14, g: 0.145, b: 0, a: 0}
+    - _Wide: {r: 1.015, g: 0.10811613, b: 0, a: 0}
+  m_BuildTextureStacks: []
+  m_AllowLocking: 1

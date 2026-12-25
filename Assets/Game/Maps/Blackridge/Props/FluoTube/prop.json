@@ -1,0 +1,38 @@
+{
+ "name": "FluoTube",
+ "surface": "Metal",
+ "collider": "none",
+ "size": [
+  0.9121809005737305,
+  0.03535318747162819,
+  0.6454365849494934
+ ],
+ "tris": [
+  1500,
+  675,
+  225
+ ],
+ "source": "polyhaven:mounted_fluorescent_lights",
+ "materials": [
+  {
+   "alpha": "OPAQUE",
+   "cutoff": 0.5,
+   "doubleSided": true,
+   "source": "mounted_fluorescent_lights",
+   "bc": "T_FluoTube_0_BC.jpg",
+   "n": "T_FluoTube_0_N.png",
+   "mas": "T_FluoTube_0_MAS.png",
+   "name": "M_FluoTube_0"
+  },
+  {
+   "alpha": "OPAQUE",
+   "cutoff": 0.5,
+   "doubleSided": true,
+   "source": "mounted_fluorescent_lights_glass",
+   "bc": "T_FluoTube_1_BC.jpg",
+   "n": "T_FluoTube_1_N.png",
+   "mas": "T_FluoTube_1_MAS.png",
+   "name": "M_FluoTube_1"
+  }
+ ]
+}

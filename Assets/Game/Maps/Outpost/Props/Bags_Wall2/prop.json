@@ -1,0 +1,29 @@
+{
+ "name": "Bags_Wall2",
+ "surface": "Sand",
+ "collider": "none",
+ "size": [
+  2.346742868423462,
+  1.1376612186431885,
+  0.7592085599899292
+ ],
+ "tris": [
+  11000,
+  4950,
+  1649
+ ],
+ "source": "own",
+ "materials": [
+  {
+   "alpha": "OPAQUE",
+   "cutoff": 0.5,
+   "doubleSided": true,
+   "source": "M_Bags",
+   "bc": "T_Bags_Wall2_BC.jpg",
+   "n": "T_Bags_Wall2_N.png",
+   "metallic": 0.0,
+   "smoothness": 0.04000002145767212,
+   "name": "M_Bags_Wall2"
+  }
+ ]
+}

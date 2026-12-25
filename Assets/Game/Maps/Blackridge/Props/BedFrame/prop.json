@@ -1,0 +1,28 @@
+{
+ "name": "BedFrame",
+ "surface": "Metal",
+ "collider": "box",
+ "size": [
+  0.8044896125793457,
+  0.6501879096031189,
+  1.9500000476837158
+ ],
+ "tris": [
+  3400,
+  1530,
+  510
+ ],
+ "source": "sketchfab:5e22458c087f499fad020ffdb47454f3",
+ "materials": [
+  {
+   "alpha": "OPAQUE",
+   "cutoff": 0.5,
+   "doubleSided": false,
+   "source": "Material.001",
+   "bc": "T_BedFrame_BC.jpg",
+   "n": "T_BedFrame_N.png",
+   "mas": "T_BedFrame_MAS.png",
+   "name": "M_BedFrame"
+  }
+ ]
+}

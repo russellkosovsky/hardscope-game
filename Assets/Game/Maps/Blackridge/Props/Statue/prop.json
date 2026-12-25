@@ -1,0 +1,28 @@
+{
+ "name": "Statue",
+ "surface": "Concrete",
+ "collider": "convex",
+ "size": [
+  1.6983342170715332,
+  2.0,
+  1.7975285053253174
+ ],
+ "tris": [
+  14000,
+  6300,
+  2100
+ ],
+ "source": "polyhaven:gothic_statue",
+ "materials": [
+  {
+   "alpha": "OPAQUE",
+   "cutoff": 0.5,
+   "doubleSided": true,
+   "source": "gothic_statue",
+   "bc": "T_Statue_BC.jpg",
+   "n": "T_Statue_N.png",
+   "mas": "T_Statue_MAS.png",
+   "name": "M_Statue"
+  }
+ ]
+}

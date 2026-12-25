@@ -1,0 +1,28 @@
+{
+ "name": "CrateMilitary2",
+ "surface": "Wood",
+ "collider": "box",
+ "size": [
+  1.2420655488967896,
+  0.4648151993751526,
+  0.5197786092758179
+ ],
+ "tris": [
+  4000,
+  1800,
+  600
+ ],
+ "source": "polyhaven:wooden_military_crate",
+ "materials": [
+  {
+   "alpha": "OPAQUE",
+   "cutoff": 0.5,
+   "doubleSided": true,
+   "source": "wooden_military_crate",
+   "bc": "T_CrateMilitary2_BC.jpg",
+   "n": "T_CrateMilitary2_N.png",
+   "mas": "T_CrateMilitary2_MAS.png",
+   "name": "M_CrateMilitary2"
+  }
+ ]
+}

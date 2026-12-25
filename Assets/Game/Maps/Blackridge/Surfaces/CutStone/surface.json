@@ -1,0 +1,8 @@
+{
+ "name": "CutStone",
+ "surface": "Concrete",
+ "metres": 2.0,
+ "normal": 1.0,
+ "height": true,
+ "source": "polyhaven:medieval_blocks_03"
+}

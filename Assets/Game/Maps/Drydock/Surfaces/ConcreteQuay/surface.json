@@ -1,0 +1,8 @@
+{
+ "name": "ConcreteQuay",
+ "surface": "Concrete",
+ "metres": 2.1,
+ "normal": 1.0,
+ "height": true,
+ "source": "polyhaven:gravel_concrete_03"
+}

@@ -1,0 +1,37 @@
+{
+ "name": "TruckUral",
+ "surface": "Metal",
+ "collider": "none",
+ "size": [
+  2.989006519317627,
+  3.201401948928833,
+  7.40000057220459
+ ],
+ "tris": [
+  8492,
+  3821,
+  1273
+ ],
+ "source": "sketchfab:f953c51a5dbc4a15949f4dcc0905c4e8",
+ "materials": [
+  {
+   "alpha": "OPAQUE",
+   "cutoff": 0.5,
+   "doubleSided": true,
+   "source": "Ural",
+   "bc": "T_TruckUral_BC.jpg",
+   "metallic": 0.0,
+   "smoothness": 0.10540899999999997,
+   "name": "M_TruckUral"
+  }
+ ],
+ "weathered": [
+  [
+   1.15,
+   1.05,
+   0.9
+  ],
+  0.2,
+  0.9
+ ]
+}

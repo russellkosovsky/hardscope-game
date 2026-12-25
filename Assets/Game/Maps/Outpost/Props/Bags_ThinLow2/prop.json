@@ -1,0 +1,22 @@
+{
+ "name": "Bags_ThinLow2",
+ "surface": "Sand",
+ "collider": "none",
+ "size": [
+  2.3138937950134277,
+  0.45624101161956787,
+  0.46701347827911377
+ ],
+ "tris": [
+  1999,
+  899,
+  298
+ ],
+ "source": "own",
+ "share": "Bags_Wall2",
+ "materials": [
+  {
+   "name": "M_Bags_ThinLow2"
+  }
+ ]
+}

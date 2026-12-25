@@ -1,0 +1,28 @@
+{
+ "name": "Boulder",
+ "surface": "Concrete",
+ "collider": "convex",
+ "size": [
+  1.272135615348816,
+  1.0038301944732666,
+  1.830334186553955
+ ],
+ "tris": [
+  26613,
+  26161,
+  26161
+ ],
+ "source": "polyhaven:boulder_01",
+ "materials": [
+  {
+   "alpha": "OPAQUE",
+   "cutoff": 0.5,
+   "doubleSided": true,
+   "source": "boulder_01",
+   "bc": "T_Boulder_BC.jpg",
+   "n": "T_Boulder_N.png",
+   "mas": "T_Boulder_MAS.png",
+   "name": "M_Boulder"
+  }
+ ]
+}

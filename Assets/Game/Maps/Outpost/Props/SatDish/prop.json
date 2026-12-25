@@ -1,0 +1,67 @@
+{
+ "name": "SatDish",
+ "surface": "Metal",
+ "collider": "box",
+ "size": [
+  1.9865047931671143,
+  2.200000047683716,
+  1.6883492469787598
+ ],
+ "tris": [
+  2209,
+  994,
+  331
+ ],
+ "source": "sketchfab:4025af156efb4e999e44ae0ed6546a6a",
+ "materials": [
+  {
+   "alpha": "OPAQUE",
+   "cutoff": 0.5,
+   "doubleSided": true,
+   "source": "Antena_01",
+   "bc": "T_SatDish_0_BC.jpg",
+   "n": "T_SatDish_0_N.png",
+   "mas": "T_SatDish_0_MAS.png",
+   "name": "M_SatDish_0"
+  },
+  {
+   "alpha": "OPAQUE",
+   "cutoff": 0.5,
+   "doubleSided": true,
+   "source": "Antena_02",
+   "bc": "T_SatDish_1_BC.jpg",
+   "n": "T_SatDish_1_N.png",
+   "mas": "T_SatDish_1_MAS.png",
+   "name": "M_SatDish_1"
+  },
+  {
+   "alpha": "OPAQUE",
+   "cutoff": 0.5,
+   "doubleSided": true,
+   "source": "Antena_03_02",
+   "bc": "T_SatDish_2_BC.jpg",
+   "n": "T_SatDish_2_N.png",
+   "mas": "T_SatDish_2_MAS.png",
+   "name": "M_SatDish_2"
+  },
+  {
+   "alpha": "OPAQUE",
+   "cutoff": 0.5,
+   "doubleSided": true,
+   "source": "Antena_03",
+   "bc": "T_SatDish_3_BC.jpg",
+   "n": "T_SatDish_3_N.png",
+   "mas": "T_SatDish_3_MAS.png",
+   "name": "M_SatDish_3"
+  }
+ ],
+ "weathered": [
+  [
+   0.85,
+   0.8,
+   0.72
+  ],
+  0.22,
+  0.7
+ ]
+}

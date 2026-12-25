@@ -1,0 +1,28 @@
+{
+ "name": "DrillPress",
+ "surface": "Metal",
+ "collider": "box",
+ "size": [
+  0.35434669256210327,
+  0.901129961013794,
+  0.5987852811813354
+ ],
+ "tris": [
+  3999,
+  1799,
+  633
+ ],
+ "source": "polyhaven:drill_press_01",
+ "materials": [
+  {
+   "alpha": "OPAQUE",
+   "cutoff": 0.5,
+   "doubleSided": true,
+   "source": "drill_press_01",
+   "bc": "T_DrillPress_BC.jpg",
+   "n": "T_DrillPress_N.png",
+   "mas": "T_DrillPress_MAS.png",
+   "name": "M_DrillPress"
+  }
+ ]
+}

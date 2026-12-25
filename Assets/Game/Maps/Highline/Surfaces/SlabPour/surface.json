@@ -1,0 +1,8 @@
+{
+ "name": "SlabPour",
+ "surface": "Concrete",
+ "metres": 3.0,
+ "normal": 1.0,
+ "height": true,
+ "source": "made here from polyhaven:concrete_floor_worn_001, gravel_concrete_03"
+}

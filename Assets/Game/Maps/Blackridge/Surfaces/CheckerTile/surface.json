@@ -1,0 +1,8 @@
+{
+ "name": "CheckerTile",
+ "surface": "Tile",
+ "metres": 2.0,
+ "normal": 1.0,
+ "height": true,
+ "source": "polyhaven:checkered_pavement_tiles"
+}

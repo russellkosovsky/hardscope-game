@@ -1,0 +1,28 @@
+{
+ "name": "ToolChest",
+ "surface": "Metal",
+ "collider": "box",
+ "size": [
+  0.685388445854187,
+  0.651835560798645,
+  0.40715324878692627
+ ],
+ "tris": [
+  4000,
+  1800,
+  600
+ ],
+ "source": "polyhaven:metal_tool_chest",
+ "materials": [
+  {
+   "alpha": "OPAQUE",
+   "cutoff": 0.5,
+   "doubleSided": true,
+   "source": "metal_tool_chest",
+   "bc": "T_ToolChest_BC.jpg",
+   "n": "T_ToolChest_N.png",
+   "mas": "T_ToolChest_MAS.png",
+   "name": "M_ToolChest"
+  }
+ ]
+}

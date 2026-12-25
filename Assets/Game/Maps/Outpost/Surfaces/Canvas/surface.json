@@ -1,0 +1,8 @@
+{
+ "name": "Canvas",
+ "surface": "Fabric",
+ "metres": 0.6,
+ "normal": 1.0,
+ "height": true,
+ "source": "polyhaven:rough_linen"
+}

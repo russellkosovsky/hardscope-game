@@ -1,0 +1,48 @@
+{
+ "name": "LampPost",
+ "surface": "Metal",
+ "collider": "box",
+ "size": [
+  0.7043362259864807,
+  3.8705554008483887,
+  0.38649314641952515
+ ],
+ "tris": [
+  5000,
+  2249,
+  750
+ ],
+ "source": "polyhaven:street_lamp_01",
+ "materials": [
+  {
+   "alpha": "OPAQUE",
+   "cutoff": 0.5,
+   "doubleSided": true,
+   "source": "street_lamp_01",
+   "bc": "T_LampPost_0_BC.jpg",
+   "n": "T_LampPost_0_N.png",
+   "mas": "T_LampPost_0_MAS.png",
+   "name": "M_LampPost_0"
+  },
+  {
+   "alpha": "BLEND",
+   "cutoff": 0.5,
+   "doubleSided": true,
+   "source": "street_lamp_01_glass",
+   "bc": "T_LampPost_1_BC.png",
+   "n": "T_LampPost_1_N.png",
+   "mas": "T_LampPost_1_MAS.png",
+   "name": "M_LampPost_1"
+  },
+  {
+   "alpha": "OPAQUE",
+   "cutoff": 0.5,
+   "doubleSided": true,
+   "source": "street_lamp_01_bulb",
+   "bc": "T_LampPost_2_BC.jpg",
+   "n": "T_LampPost_2_N.png",
+   "mas": "T_LampPost_2_MAS.png",
+   "name": "M_LampPost_2"
+  }
+ ]
+}

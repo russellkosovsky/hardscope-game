@@ -1,0 +1,26 @@
+{
+ "name": "Jerrycan",
+ "surface": "Metal",
+ "collider": "box",
+ "size": [
+  0.16900263726711273,
+  0.4700000286102295,
+  0.34751731157302856
+ ],
+ "tris": [
+  1200
+ ],
+ "source": "sketchfab:573c8ad93e2d4e7cad73cb6cf0ca1476",
+ "materials": [
+  {
+   "alpha": "OPAQUE",
+   "cutoff": 0.5,
+   "doubleSided": true,
+   "source": "Jerrycan",
+   "bc": "T_Jerrycan_BC.jpg",
+   "n": "T_Jerrycan_N.png",
+   "mas": "T_Jerrycan_MAS.png",
+   "name": "M_Jerrycan"
+  }
+ ]
+}

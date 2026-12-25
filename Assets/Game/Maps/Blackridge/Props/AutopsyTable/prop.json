@@ -1,0 +1,28 @@
+{
+ "name": "AutopsyTable",
+ "surface": "Metal",
+ "collider": "box",
+ "size": [
+  1.1693298816680908,
+  0.7928071022033691,
+  2.454220771789551
+ ],
+ "tris": [
+  6000,
+  2700,
+  900
+ ],
+ "source": "sketchfab:5ceaaa4482a84774b9922366cfb228e7",
+ "materials": [
+  {
+   "alpha": "OPAQUE",
+   "cutoff": 0.5,
+   "doubleSided": true,
+   "source": "DissectionTable_2048",
+   "bc": "T_AutopsyTable_BC.jpg",
+   "n": "T_AutopsyTable_N.png",
+   "mas": "T_AutopsyTable_MAS.png",
+   "name": "M_AutopsyTable"
+  }
+ ]
+}

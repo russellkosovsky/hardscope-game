@@ -1,0 +1,28 @@
+{
+ "name": "ToolCart",
+ "surface": "Metal",
+ "collider": "box",
+ "size": [
+  1.603348731994629,
+  1.3773844242095947,
+  1.102745532989502
+ ],
+ "tris": [
+  3000,
+  1350,
+  450
+ ],
+ "source": "polyhaven:industrial_storage_cart",
+ "materials": [
+  {
+   "alpha": "OPAQUE",
+   "cutoff": 0.5,
+   "doubleSided": true,
+   "source": "industrial_storage_cart",
+   "bc": "T_ToolCart_BC.jpg",
+   "n": "T_ToolCart_N.png",
+   "mas": "T_ToolCart_MAS.png",
+   "name": "M_ToolCart"
+  }
+ ]
+}

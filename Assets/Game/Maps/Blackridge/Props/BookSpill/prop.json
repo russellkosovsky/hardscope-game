@@ -1,0 +1,28 @@
+{
+ "name": "BookSpill",
+ "surface": "Fabric",
+ "collider": "none",
+ "size": [
+  2.4000003337860107,
+  0.1449458748102188,
+  1.1484179496765137
+ ],
+ "tris": [
+  3000,
+  1350,
+  450
+ ],
+ "source": "sketchfab:468f4357f36c444c807125c7d3f64ed7",
+ "materials": [
+  {
+   "alpha": "OPAQUE",
+   "cutoff": 0.5,
+   "doubleSided": true,
+   "source": "Books",
+   "bc": "T_BookSpill_BC.jpg",
+   "n": "T_BookSpill_N.png",
+   "mas": "T_BookSpill_MAS.png",
+   "name": "M_BookSpill"
+  }
+ ]
+}

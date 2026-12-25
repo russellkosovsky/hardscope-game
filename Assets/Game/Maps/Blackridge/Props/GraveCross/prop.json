@@ -1,0 +1,26 @@
+{
+ "name": "GraveCross",
+ "surface": "Concrete",
+ "collider": "box",
+ "size": [
+  0.21259260177612305,
+  1.3499999046325684,
+  0.922698438167572
+ ],
+ "tris": [
+  268
+ ],
+ "source": "sketchfab:216711532d5a4078b9c0d5020af01eb1",
+ "materials": [
+  {
+   "alpha": "OPAQUE",
+   "cutoff": 0.5,
+   "doubleSided": true,
+   "source": "Graves",
+   "bc": "T_GraveCross_BC.jpg",
+   "n": "T_GraveCross_N.png",
+   "mas": "T_GraveCross_MAS.png",
+   "name": "M_GraveCross"
+  }
+ ]
+}

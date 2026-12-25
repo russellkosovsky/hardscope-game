@@ -1,0 +1,52 @@
+{
+ "name": "BedIron",
+ "surface": "Fabric",
+ "collider": "box",
+ "size": [
+  2.0,
+  1.492801547050476,
+  1.314743995666504
+ ],
+ "tris": [
+  3988,
+  1793,
+  598
+ ],
+ "source": "sketchfab:f8c13a19e84343e7b644c19f7b9488d3",
+ "materials": [
+  {
+   "alpha": "OPAQUE",
+   "cutoff": 0.5,
+   "doubleSided": true,
+   "source": "material",
+   "bc": "T_BedIron_0_BC.jpg",
+   "mas": "T_BedIron_0_MAS.png",
+   "name": "M_BedIron_0"
+  },
+  {
+   "alpha": "OPAQUE",
+   "cutoff": 0.5,
+   "doubleSided": true,
+   "source": "lagen",
+   "bc": "T_BedIron_1_BC.jpg",
+   "n": "T_BedIron_1_N.png",
+   "mas": "T_BedIron_1_MAS.png",
+   "name": "M_BedIron_1"
+  },
+  {
+   "alpha": "OPAQUE",
+   "cutoff": 0.5,
+   "doubleSided": true,
+   "source": "pillow",
+   "color": [
+    0.5619469026548671,
+    0.5619469026548671,
+    0.5619469026548671,
+    1.0
+   ],
+   "metallic": 0.0,
+   "smoothness": 0.5800000000000001,
+   "name": "M_BedIron_2"
+  }
+ ]
+}

@@ -1,0 +1,50 @@
+{
+ "name": "PendantLamp",
+ "surface": "Metal",
+ "collider": "none",
+ "size": [
+  0.5496065020561218,
+  1.355350136756897,
+  0.549606442451477
+ ],
+ "tris": [
+  2500,
+  1125,
+  374
+ ],
+ "source": "polyhaven:hanging_industrial_lamp",
+ "materials": [
+  {
+   "alpha": "OPAQUE",
+   "cutoff": 0.5,
+   "doubleSided": true,
+   "source": "hanging_industrial_lamp",
+   "bc": "T_PendantLamp_0_BC.jpg",
+   "n": "T_PendantLamp_0_N.png",
+   "mas": "T_PendantLamp_0_MAS.png",
+   "e": "T_PendantLamp_0_E.jpg",
+   "emission": [
+    24.999998092651367,
+    24.999998092651367,
+    24.999998092651367
+   ],
+   "name": "M_PendantLamp_0"
+  },
+  {
+   "alpha": "BLEND",
+   "cutoff": 0.5,
+   "doubleSided": true,
+   "source": "hanging_industrial_lamp_glass",
+   "color": [
+    0.9063317593127924,
+    0.9063317593127924,
+    0.9063317593127924,
+    1.0
+   ],
+   "n": "T_PendantLamp_1_N.png",
+   "metallic": 0.0,
+   "smoothness": 0.8999999985098839,
+   "name": "M_PendantLamp_1"
+  }
+ ]
+}

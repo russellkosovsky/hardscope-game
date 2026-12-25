@@ -1,0 +1,43 @@
+{
+ "name": "Chandelier",
+ "surface": "Metal",
+ "collider": "none",
+ "size": [
+  0.6789563298225403,
+  0.8480727672576904,
+  0.6190831661224365
+ ],
+ "tris": [
+  6000,
+  2699,
+  900
+ ],
+ "source": "polyhaven:Chandelier_02",
+ "materials": [
+  {
+   "alpha": "OPAQUE",
+   "cutoff": 0.5,
+   "doubleSided": true,
+   "source": "Chandelier_02",
+   "bc": "T_Chandelier_0_BC.jpg",
+   "n": "T_Chandelier_0_N.png",
+   "mas": "T_Chandelier_0_MAS.png",
+   "name": "M_Chandelier_0"
+  },
+  {
+   "alpha": "OPAQUE",
+   "cutoff": 0.5,
+   "doubleSided": true,
+   "source": "Chandelier_02_bulb",
+   "color": [
+    0.9063317593127924,
+    0.9063317593127924,
+    0.9063317593127924,
+    1.0
+   ],
+   "metallic": 0.0,
+   "smoothness": 0.7272727489471436,
+   "name": "M_Chandelier_1"
+  }
+ ]
+}

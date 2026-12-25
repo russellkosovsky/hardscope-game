@@ -1,0 +1,28 @@
+{
+ "name": "Radiator",
+ "surface": "Metal",
+ "collider": "box",
+ "size": [
+  1.0911270380020142,
+  0.7332205176353455,
+  0.09078722447156906
+ ],
+ "tris": [
+  3000,
+  1350,
+  449
+ ],
+ "source": "sketchfab:8a1a2e0263aa401591c1e87d824a79ef",
+ "materials": [
+  {
+   "alpha": "OPAQUE",
+   "cutoff": 0.5,
+   "doubleSided": true,
+   "source": "Radiator_Old",
+   "bc": "T_Radiator_BC.jpg",
+   "n": "T_Radiator_N.png",
+   "mas": "T_Radiator_MAS.png",
+   "name": "M_Radiator"
+  }
+ ]
+}

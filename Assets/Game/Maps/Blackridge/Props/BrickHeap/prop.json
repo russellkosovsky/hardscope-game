@@ -1,0 +1,28 @@
+{
+ "name": "BrickHeap",
+ "surface": "Brick",
+ "collider": "convex",
+ "size": [
+  1.9890803098678589,
+  0.6263275742530823,
+  2.5999999046325684
+ ],
+ "tris": [
+  7000,
+  3150,
+  2845
+ ],
+ "source": "sketchfab:f76f6ec4e06f4e5d9e1f7273a5bff619",
+ "materials": [
+  {
+   "alpha": "OPAQUE",
+   "cutoff": 0.5,
+   "doubleSided": true,
+   "source": "brick-heap-x_u1_v1",
+   "bc": "T_BrickHeap_BC.jpg",
+   "metallic": 0.0,
+   "smoothness": 0.0,
+   "name": "M_BrickHeap"
+  }
+ ]
+}

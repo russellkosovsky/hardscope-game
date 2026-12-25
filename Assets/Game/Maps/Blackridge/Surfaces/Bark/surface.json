@@ -1,0 +1,8 @@
+{
+ "name": "Bark",
+ "surface": "Wood",
+ "metres": 1.0,
+ "normal": 1.0,
+ "height": true,
+ "source": "polyhaven:bark_brown_02"
+}

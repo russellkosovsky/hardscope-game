@@ -1,0 +1,28 @@
+{
+ "name": "CaseMissile",
+ "surface": "Metal",
+ "collider": "box",
+ "size": [
+  2.0999999046325684,
+  0.591140627861023,
+  0.5810484290122986
+ ],
+ "tris": [
+  2200,
+  990,
+  330
+ ],
+ "source": "sketchfab:aed8b83d10dc4e0bb99b7ac5a2ee6d0b",
+ "materials": [
+  {
+   "alpha": "OPAQUE",
+   "cutoff": 0.5,
+   "doubleSided": true,
+   "source": "01_-_Default",
+   "bc": "T_CaseMissile_BC.jpg",
+   "n": "T_CaseMissile_N.png",
+   "mas": "T_CaseMissile_MAS.png",
+   "name": "M_CaseMissile"
+  }
+ ]
+}

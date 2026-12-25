@@ -1,0 +1,8 @@
+{
+ "name": "PaintedPlaster",
+ "surface": "Plaster",
+ "metres": 1.4,
+ "normal": 1.0,
+ "height": true,
+ "source": "polyhaven:white_plaster_02"
+}

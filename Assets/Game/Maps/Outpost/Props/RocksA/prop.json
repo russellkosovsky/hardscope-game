@@ -1,0 +1,28 @@
+{
+ "name": "RocksA",
+ "surface": "Concrete",
+ "collider": "none",
+ "size": [
+  1.0659563541412354,
+  0.18848846852779388,
+  1.0324428081512451
+ ],
+ "tris": [
+  3999,
+  1799,
+  599
+ ],
+ "source": "polyhaven:namaqualand_rocks_01",
+ "materials": [
+  {
+   "alpha": "OPAQUE",
+   "cutoff": 0.5,
+   "doubleSided": true,
+   "source": "namaqualand_rocks_02",
+   "bc": "T_RocksA_BC.jpg",
+   "n": "T_RocksA_N.png",
+   "mas": "T_RocksA_MAS.png",
+   "name": "M_RocksA"
+  }
+ ]
+}

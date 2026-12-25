@@ -1,0 +1,43 @@
+{
+ "name": "Lantern",
+ "surface": "Metal",
+ "collider": "none",
+ "size": [
+  0.14936739206314087,
+  0.36000001430511475,
+  0.11889998614788055
+ ],
+ "tris": [
+  2599,
+  1168
+ ],
+ "source": "polyhaven:Lantern_01",
+ "materials": [
+  {
+   "alpha": "OPAQUE",
+   "cutoff": 0.5,
+   "doubleSided": false,
+   "source": "Lantern_01_brass",
+   "bc": "T_Lantern_0_BC.jpg",
+   "n": "T_Lantern_0_N.png",
+   "mas": "T_Lantern_0_MAS.png",
+   "color": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "name": "M_Lantern_0"
+  },
+  {
+   "alpha": "BLEND",
+   "cutoff": 0.5,
+   "doubleSided": true,
+   "source": "Lantern_01_glass",
+   "bc": "T_Lantern_1_BC.png",
+   "n": "T_Lantern_1_N.png",
+   "mas": "T_Lantern_1_MAS.png",
+   "name": "M_Lantern_1"
+  }
+ ]
+}

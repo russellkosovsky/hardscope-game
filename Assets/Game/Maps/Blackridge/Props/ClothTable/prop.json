@@ -1,0 +1,26 @@
+{
+ "name": "ClothTable",
+ "surface": "Wood",
+ "collider": "box",
+ "size": [
+  2.2558960914611816,
+  0.8769892454147339,
+  1.3902360200881958
+ ],
+ "tris": [
+  1048
+ ],
+ "source": "polyhaven:dining_table",
+ "materials": [
+  {
+   "alpha": "OPAQUE",
+   "cutoff": 0.5,
+   "doubleSided": true,
+   "source": "dining_table",
+   "bc": "T_ClothTable_BC.jpg",
+   "n": "T_ClothTable_N.png",
+   "mas": "T_ClothTable_MAS.png",
+   "name": "M_ClothTable"
+  }
+ ]
+}

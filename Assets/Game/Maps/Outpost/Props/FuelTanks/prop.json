@@ -1,0 +1,37 @@
+{
+ "name": "FuelTanks",
+ "surface": "Metal",
+ "collider": "box",
+ "size": [
+  2.7577664852142334,
+  1.7432705163955688,
+  3.200000047683716
+ ],
+ "tris": [
+  2532,
+  1139,
+  379
+ ],
+ "source": "sketchfab:5ac257aee23e47e0a0f91a4e07a40692",
+ "materials": [
+  {
+   "alpha": "OPAQUE",
+   "cutoff": 0.5,
+   "doubleSided": true,
+   "source": "Standardmaterial",
+   "bc": "T_FuelTanks_BC.jpg",
+   "n": "T_FuelTanks_N.png",
+   "mas": "T_FuelTanks_MAS.png",
+   "name": "M_FuelTanks"
+  }
+ ],
+ "weathered": [
+  [
+   1.05,
+   0.95,
+   0.85
+  ],
+  0.15,
+  0.85
+ ]
+}

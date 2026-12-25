@@ -1,0 +1,37 @@
+{
+ "name": "BarrelBlue",
+ "surface": "Metal",
+ "collider": "convex",
+ "size": [
+  0.48817557096481323,
+  0.8799999952316284,
+  0.4846164584159851
+ ],
+ "tris": [
+  1499,
+  673,
+  223
+ ],
+ "source": "polyhaven:Barrel_02",
+ "materials": [
+  {
+   "alpha": "OPAQUE",
+   "cutoff": 0.5,
+   "doubleSided": true,
+   "source": "Barrel_02",
+   "bc": "T_BarrelBlue_BC.jpg",
+   "n": "T_BarrelBlue_N.png",
+   "mas": "T_BarrelBlue_MAS.png",
+   "name": "M_BarrelBlue"
+  }
+ ],
+ "weathered": [
+  [
+   0.8,
+   0.85,
+   0.8
+  ],
+  0.32,
+  0.55
+ ]
+}

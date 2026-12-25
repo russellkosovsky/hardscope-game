@@ -1,0 +1,28 @@
+{
+ "name": "Bathtub",
+ "surface": "Tile",
+ "collider": "box",
+ "size": [
+  1.7000000476837158,
+  0.6516250371932983,
+  0.8155305981636047
+ ],
+ "tris": [
+  5000,
+  2250,
+  750
+ ],
+ "source": "sketchfab:3350f81025974c53808a2efd2b31d4fd",
+ "materials": [
+  {
+   "alpha": "OPAQUE",
+   "cutoff": 0.5,
+   "doubleSided": true,
+   "source": "Material_3",
+   "bc": "T_Bathtub_BC.jpg",
+   "n": "T_Bathtub_N.png",
+   "mas": "T_Bathtub_MAS.png",
+   "name": "M_Bathtub"
+  }
+ ]
+}

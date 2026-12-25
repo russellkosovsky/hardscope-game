@@ -1,0 +1,28 @@
+{
+ "name": "Trolley",
+ "surface": "Metal",
+ "collider": "box",
+ "size": [
+  1.418886423110962,
+  0.9200000166893005,
+  1.5890529155731201
+ ],
+ "tris": [
+  3500,
+  1575,
+  524
+ ],
+ "source": "sketchfab:7a520914b8cd429fb5972b01ee219814",
+ "materials": [
+  {
+   "alpha": "OPAQUE",
+   "cutoff": 0.5,
+   "doubleSided": true,
+   "source": "MAIN_TROLY",
+   "bc": "T_Trolley_BC.jpg",
+   "n": "T_Trolley_N.png",
+   "mas": "T_Trolley_MAS.png",
+   "name": "M_Trolley"
+  }
+ ]
+}

@@ -1,0 +1,26 @@
+{
+ "name": "Clipboard",
+ "surface": "Wood",
+ "collider": "none",
+ "size": [
+  0.2286001443862915,
+  0.04199034348130226,
+  0.33655011653900146
+ ],
+ "tris": [
+  500
+ ],
+ "source": "polyhaven:clipboard",
+ "materials": [
+  {
+   "alpha": "OPAQUE",
+   "cutoff": 0.5,
+   "doubleSided": true,
+   "source": "clipboard",
+   "bc": "T_Clipboard_BC.jpg",
+   "n": "T_Clipboard_N.png",
+   "mas": "T_Clipboard_MAS.png",
+   "name": "M_Clipboard"
+  }
+ ]
+}

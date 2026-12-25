@@ -1,0 +1,8 @@
+{
+ "name": "CladdingWorn",
+ "surface": "Metal",
+ "metres": 1.8,
+ "normal": 1.0,
+ "height": true,
+ "source": "polyhaven:worn_corrugated_iron"
+}

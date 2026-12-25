@@ -1,0 +1,28 @@
+{
+ "name": "Nettles",
+ "surface": "Grass",
+ "collider": "none",
+ "size": [
+  1.0827891826629639,
+  0.21842166781425476,
+  0.09468342363834381
+ ],
+ "tris": [
+  4000,
+  1800,
+  1497
+ ],
+ "source": "polyhaven:nettle_plant",
+ "materials": [
+  {
+   "alpha": "MASK",
+   "cutoff": 0.5,
+   "doubleSided": true,
+   "source": "nettle_plant",
+   "bc": "T_Nettles_BC.png",
+   "n": "T_Nettles_N.png",
+   "mas": "T_Nettles_MAS.png",
+   "name": "M_Nettles"
+  }
+ ]
+}

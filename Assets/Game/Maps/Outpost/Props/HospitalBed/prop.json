@@ -1,0 +1,28 @@
+{
+ "name": "HospitalBed",
+ "surface": "Metal",
+ "collider": "box",
+ "size": [
+  2.25,
+  1.2746992111206055,
+  1.0760142803192139
+ ],
+ "tris": [
+  8000,
+  3600,
+  1200
+ ],
+ "source": "sketchfab:bd69f5a963714cb2b2c08ee098a03aab",
+ "materials": [
+  {
+   "alpha": "OPAQUE",
+   "cutoff": 0.5,
+   "doubleSided": true,
+   "source": "SHD_Low",
+   "bc": "T_HospitalBed_BC.jpg",
+   "n": "T_HospitalBed_N.png",
+   "mas": "T_HospitalBed_MAS.png",
+   "name": "M_HospitalBed"
+  }
+ ]
+}

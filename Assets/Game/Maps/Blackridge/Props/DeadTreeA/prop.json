@@ -1,0 +1,28 @@
+{
+ "name": "DeadTreeA",
+ "surface": "Wood",
+ "collider": "none",
+ "size": [
+  4.1322221755981445,
+  10.5,
+  3.762660026550293
+ ],
+ "tris": [
+  13999,
+  6299,
+  2098
+ ],
+ "source": "sketchfab:9bdd36641ef541adb51f0d01ddb07b2c",
+ "materials": [
+  {
+   "alpha": "OPAQUE",
+   "cutoff": 0.5,
+   "doubleSided": true,
+   "source": "DT_Material_1",
+   "bc": "T_DeadTreeA_BC.jpg",
+   "n": "T_DeadTreeA_N.png",
+   "mas": "T_DeadTreeA_MAS.png",
+   "name": "M_DeadTreeA"
+  }
+ ]
+}

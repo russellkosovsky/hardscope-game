@@ -1,0 +1,11 @@
+{
+ "name": "CladdingGreen",
+ "surface": "Metal",
+ "metres": 3.0,
+ "normal": 1.0,
+ "height": true,
+ "source": "polyhaven:factory_wall",
+ "toned": [
+  "T_CladdingGreen_BC.jpg"
+ ]
+}

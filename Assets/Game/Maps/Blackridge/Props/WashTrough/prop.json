@@ -1,0 +1,53 @@
+{
+ "name": "WashTrough",
+ "surface": "Tile",
+ "collider": "box",
+ "size": [
+  1.600000023841858,
+  0.8225892186164856,
+  0.766319751739502
+ ],
+ "tris": [
+  3999,
+  1799,
+  599
+ ],
+ "source": "sketchfab:06292c9fb8cc46058a7e0a9d3e69d012",
+ "materials": [
+  {
+   "alpha": "OPAQUE",
+   "cutoff": 0.5,
+   "doubleSided": true,
+   "source": "lambert2",
+   "color": [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "metallic": 0.0,
+   "smoothness": 0.0,
+   "name": "M_WashTrough_0"
+  },
+  {
+   "alpha": "OPAQUE",
+   "cutoff": 0.5,
+   "doubleSided": true,
+   "source": "SHD_Vert3",
+   "bc": "T_WashTrough_1_BC.jpg",
+   "n": "T_WashTrough_1_N.png",
+   "mas": "T_WashTrough_1_MAS.png",
+   "name": "M_WashTrough_1"
+  },
+  {
+   "alpha": "OPAQUE",
+   "cutoff": 0.5,
+   "doubleSided": true,
+   "source": "lambert1",
+   "bc": "T_WashTrough_2_BC.jpg",
+   "n": "T_WashTrough_2_N.png",
+   "mas": "T_WashTrough_2_MAS.png",
+   "name": "M_WashTrough_2"
+  }
+ ]
+}

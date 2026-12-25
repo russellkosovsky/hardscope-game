@@ -1,0 +1,28 @@
+{
+ "name": "ShrubLeafB",
+ "surface": "Grass",
+ "collider": "none",
+ "size": [
+  0.6576457023620605,
+  0.7386047840118408,
+  0.48320427536964417
+ ],
+ "tris": [
+  5000,
+  2250,
+  750
+ ],
+ "source": "polyhaven:searsia_lucida",
+ "share": "ShrubLeafA",
+ "materials": [
+  {
+   "name": "M_ShrubLeafB_0"
+  },
+  {
+   "name": "M_ShrubLeafB_1"
+  },
+  {
+   "name": "M_ShrubLeafB_2"
+  }
+ ]
+}

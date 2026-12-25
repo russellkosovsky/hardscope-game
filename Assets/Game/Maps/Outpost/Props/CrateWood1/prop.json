@@ -1,0 +1,28 @@
+{
+ "name": "CrateWood1",
+ "surface": "Wood",
+ "collider": "box",
+ "size": [
+  0.8252729177474976,
+  0.3496182858943939,
+  0.4089537262916565
+ ],
+ "tris": [
+  2500,
+  1125,
+  374
+ ],
+ "source": "polyhaven:wooden_crate_01",
+ "materials": [
+  {
+   "alpha": "OPAQUE",
+   "cutoff": 0.5,
+   "doubleSided": true,
+   "source": "wooden_crate_01",
+   "bc": "T_CrateWood1_BC.jpg",
+   "n": "T_CrateWood1_N.png",
+   "mas": "T_CrateWood1_MAS.png",
+   "name": "M_CrateWood1"
+  }
+ ]
+}

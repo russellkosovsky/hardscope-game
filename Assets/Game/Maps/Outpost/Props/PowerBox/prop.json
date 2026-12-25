@@ -1,0 +1,29 @@
+{
+ "name": "PowerBox",
+ "surface": "Metal",
+ "collider": "none",
+ "size": [
+  0.4613242745399475,
+  0.503142774105072,
+  0.3989850878715515
+ ],
+ "tris": [
+  1500,
+  675,
+  225
+ ],
+ "source": "polyhaven:power_box_01",
+ "materials": [
+  {
+   "alpha": "OPAQUE",
+   "cutoff": 0.5,
+   "doubleSided": true,
+   "source": "power_box_01",
+   "bc": "T_PowerBox_BC.jpg",
+   "n": "T_PowerBox_N.png",
+   "mas": "T_PowerBox_MAS.png",
+   "name": "M_PowerBox"
+  }
+ ],
+ "painted": 1
+}

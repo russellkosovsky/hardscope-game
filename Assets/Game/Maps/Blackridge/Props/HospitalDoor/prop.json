@@ -1,0 +1,26 @@
+{
+ "name": "HospitalDoor",
+ "surface": "Wood",
+ "collider": "box",
+ "size": [
+  0.14206530153751373,
+  2.0999999046325684,
+  0.9982076287269592
+ ],
+ "tris": [
+  748
+ ],
+ "source": "sketchfab:0220e494274a497c86f0fd0704801102",
+ "materials": [
+  {
+   "alpha": "OPAQUE",
+   "cutoff": 0.5,
+   "doubleSided": true,
+   "source": "Door",
+   "bc": "T_HospitalDoor_BC.jpg",
+   "n": "T_HospitalDoor_N.png",
+   "mas": "T_HospitalDoor_MAS.png",
+   "name": "M_HospitalDoor"
+  }
+ ]
+}

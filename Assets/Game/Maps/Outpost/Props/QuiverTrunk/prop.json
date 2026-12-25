@@ -1,0 +1,28 @@
+{
+ "name": "QuiverTrunk",
+ "surface": "Wood",
+ "collider": "convex",
+ "size": [
+  0.3064730167388916,
+  1.994105577468872,
+  0.26808640360832214
+ ],
+ "tris": [
+  3500,
+  1574,
+  525
+ ],
+ "source": "polyhaven:dead_quiver_trunk",
+ "materials": [
+  {
+   "alpha": "OPAQUE",
+   "cutoff": 0.5,
+   "doubleSided": true,
+   "source": "dead_quiver_trunk",
+   "bc": "T_QuiverTrunk_BC.jpg",
+   "n": "T_QuiverTrunk_N.png",
+   "mas": "T_QuiverTrunk_MAS.png",
+   "name": "M_QuiverTrunk"
+  }
+ ]
+}

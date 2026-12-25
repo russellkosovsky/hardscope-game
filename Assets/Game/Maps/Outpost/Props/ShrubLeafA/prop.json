@@ -1,0 +1,57 @@
+{
+ "name": "ShrubLeafA",
+ "surface": "Grass",
+ "collider": "none",
+ "size": [
+  1.0339481830596924,
+  1.0249980688095093,
+  0.7158706784248352
+ ],
+ "tris": [
+  7000,
+  3150,
+  1050
+ ],
+ "source": "polyhaven:searsia_lucida",
+ "materials": [
+  {
+   "alpha": "OPAQUE",
+   "cutoff": 0.5,
+   "doubleSided": true,
+   "source": "searsia_lucida",
+   "bc": "T_ShrubLeafA_0_BC.jpg",
+   "n": "T_ShrubLeafA_0_N.png",
+   "mas": "T_ShrubLeafA_0_MAS.png",
+   "name": "M_ShrubLeafA_0"
+  },
+  {
+   "alpha": "BLEND",
+   "cutoff": 0.5,
+   "doubleSided": true,
+   "source": "searsia_lucida_leaves",
+   "bc": "T_ShrubLeafA_1_BC.png",
+   "n": "T_ShrubLeafA_1_N.png",
+   "mas": "T_ShrubLeafA_1_MAS.png",
+   "name": "M_ShrubLeafA_1"
+  },
+  {
+   "alpha": "BLEND",
+   "cutoff": 0.5,
+   "doubleSided": true,
+   "source": "searsia_lucida_twigs",
+   "bc": "T_ShrubLeafA_2_BC.png",
+   "n": "T_ShrubLeafA_2_N.png",
+   "mas": "T_ShrubLeafA_2_MAS.png",
+   "name": "M_ShrubLeafA_2"
+  }
+ ],
+ "weathered": [
+  [
+   2.3,
+   1.75,
+   1.2
+  ],
+  0.15,
+  0.6
+ ]
+}

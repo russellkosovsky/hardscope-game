@@ -1,0 +1,26 @@
+{
+ "name": "Spade",
+ "surface": "Metal",
+ "collider": "none",
+ "size": [
+  0.1681148111820221,
+  1.1009047031402588,
+  0.04556426405906677
+ ],
+ "tris": [
+  800
+ ],
+ "source": "polyhaven:rusted_spade_01",
+ "materials": [
+  {
+   "alpha": "OPAQUE",
+   "cutoff": 0.5,
+   "doubleSided": true,
+   "source": "rusted_spade_01",
+   "bc": "T_Spade_BC.jpg",
+   "n": "T_Spade_N.png",
+   "mas": "T_Spade_MAS.png",
+   "name": "M_Spade"
+  }
+ ]
+}

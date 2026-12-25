@@ -1,0 +1,26 @@
+{
+ "name": "CrateAmmoOld",
+ "surface": "Wood",
+ "collider": "box",
+ "size": [
+  1.0499999523162842,
+  0.406938374042511,
+  0.36766546964645386
+ ],
+ "tris": [
+  1102
+ ],
+ "source": "sketchfab:6a834e917e4f4194a29e9f66e6915d8a",
+ "materials": [
+  {
+   "alpha": "OPAQUE",
+   "cutoff": 0.5,
+   "doubleSided": true,
+   "source": "AmmoCrate_old",
+   "bc": "T_CrateAmmoOld_BC.jpg",
+   "n": "T_CrateAmmoOld_N.png",
+   "mas": "T_CrateAmmoOld_MAS.png",
+   "name": "M_CrateAmmoOld"
+  }
+ ]
+}

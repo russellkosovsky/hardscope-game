@@ -1,0 +1,28 @@
+{
+ "name": "Branches",
+ "surface": "Wood",
+ "collider": "none",
+ "size": [
+  1.0594861507415771,
+  0.3409852981567383,
+  1.2991528511047363
+ ],
+ "tris": [
+  1500,
+  674,
+  640
+ ],
+ "source": "polyhaven:dry_branches_medium_01",
+ "materials": [
+  {
+   "alpha": "OPAQUE",
+   "cutoff": 0.5,
+   "doubleSided": true,
+   "source": "dry_branches_medium_01",
+   "bc": "T_Branches_BC.jpg",
+   "n": "T_Branches_N.png",
+   "mas": "T_Branches_MAS.png",
+   "name": "M_Branches"
+  }
+ ]
+}

@@ -1,0 +1,28 @@
+{
+ "name": "LogB",
+ "surface": "Wood",
+ "collider": "convex",
+ "size": [
+  4.051363468170166,
+  1.0550733804702759,
+  1.056128740310669
+ ],
+ "tris": [
+  3000,
+  1349,
+  450
+ ],
+ "source": "polyhaven:dead_tree_trunk_02",
+ "materials": [
+  {
+   "alpha": "OPAQUE",
+   "cutoff": 0.5,
+   "doubleSided": true,
+   "source": "dead_tree_trunk_02",
+   "bc": "T_LogB_BC.jpg",
+   "n": "T_LogB_N.png",
+   "mas": "T_LogB_MAS.png",
+   "name": "M_LogB"
+  }
+ ]
+}

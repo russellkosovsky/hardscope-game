@@ -1,0 +1,28 @@
+{
+ "name": "StonesA",
+ "surface": "Concrete",
+ "collider": "none",
+ "size": [
+  1.5814082622528076,
+  0.08710266649723053,
+  1.7463356256484985
+ ],
+ "tris": [
+  3500,
+  1575,
+  525
+ ],
+ "source": "polyhaven:namaqualand_stones_01",
+ "materials": [
+  {
+   "alpha": "OPAQUE",
+   "cutoff": 0.5,
+   "doubleSided": true,
+   "source": "namaqualand_stones_01",
+   "bc": "T_StonesA_BC.jpg",
+   "n": "T_StonesA_N.png",
+   "mas": "T_StonesA_MAS.png",
+   "name": "M_StonesA"
+  }
+ ]
+}

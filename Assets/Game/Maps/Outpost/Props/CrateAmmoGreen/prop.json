@@ -1,0 +1,28 @@
+{
+ "name": "CrateAmmoGreen",
+ "surface": "Wood",
+ "collider": "box",
+ "size": [
+  0.949999988079071,
+  0.1830945760011673,
+  0.5409084558486938
+ ],
+ "tris": [
+  2200,
+  990,
+  330
+ ],
+ "source": "sketchfab:4c1ae64a96934083b0250752cac78595",
+ "materials": [
+  {
+   "alpha": "OPAQUE",
+   "cutoff": 0.5,
+   "doubleSided": true,
+   "source": "Material_2",
+   "bc": "T_CrateAmmoGreen_BC.jpg",
+   "n": "T_CrateAmmoGreen_N.png",
+   "mas": "T_CrateAmmoGreen_MAS.png",
+   "name": "M_CrateAmmoGreen"
+  }
+ ]
+}

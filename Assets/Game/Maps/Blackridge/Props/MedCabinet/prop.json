@@ -1,0 +1,29 @@
+{
+ "name": "MedCabinet",
+ "surface": "Metal",
+ "collider": "box",
+ "size": [
+  0.9162007570266724,
+  1.7159149646759033,
+  1.0446051359176636
+ ],
+ "tris": [
+  5000,
+  2250,
+  750
+ ],
+ "source": "sketchfab:3facd48dff0945f7b96f95ad31c4beb5",
+ "materials": [
+  {
+   "alpha": "BLEND",
+   "body": 0.9,
+   "cutoff": 0.5,
+   "doubleSided": true,
+   "source": "MedicalCabinet_4096",
+   "bc": "T_MedCabinet_BC.png",
+   "n": "T_MedCabinet_N.png",
+   "mas": "T_MedCabinet_MAS.png",
+   "name": "M_MedCabinet"
+  }
+ ]
+}

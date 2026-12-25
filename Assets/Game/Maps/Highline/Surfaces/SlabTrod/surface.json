@@ -1,0 +1,8 @@
+{
+ "name": "SlabTrod",
+ "surface": "Concrete",
+ "metres": 3.0,
+ "normal": 1.0,
+ "height": true,
+ "source": "made here from polyhaven:concrete_floor_02, concrete_floor_worn_001"
+}

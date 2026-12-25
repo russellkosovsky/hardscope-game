@@ -1,0 +1,26 @@
+{
+ "name": "ElecBox",
+ "surface": "Metal",
+ "collider": "box",
+ "size": [
+  0.08779367804527283,
+  0.6972386837005615,
+  0.5929253101348877
+ ],
+ "tris": [
+  74
+ ],
+ "source": "sketchfab:e5a058d5210448e5b2640cdb3fbcb163",
+ "materials": [
+  {
+   "alpha": "OPAQUE",
+   "cutoff": 0.5,
+   "doubleSided": true,
+   "source": "electrical_boxes",
+   "bc": "T_ElecBox_BC.jpg",
+   "n": "T_ElecBox_N.png",
+   "mas": "T_ElecBox_MAS.png",
+   "name": "M_ElecBox"
+  }
+ ]
+}

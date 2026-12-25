@@ -1,0 +1,28 @@
+{
+ "name": "Wheelchair",
+ "surface": "Metal",
+ "collider": "none",
+ "size": [
+  0.6624555587768555,
+  0.9800000190734863,
+  0.9878225922584534
+ ],
+ "tris": [
+  5000,
+  2250,
+  750
+ ],
+ "source": "sketchfab:54911b7d81a44991804c87c6fc58c4df",
+ "materials": [
+  {
+   "alpha": "OPAQUE",
+   "cutoff": 0.5,
+   "doubleSided": true,
+   "source": "DefaultMaterial",
+   "bc": "T_Wheelchair_BC.jpg",
+   "n": "T_Wheelchair_N.png",
+   "mas": "T_Wheelchair_MAS.png",
+   "name": "M_Wheelchair"
+  }
+ ]
+}

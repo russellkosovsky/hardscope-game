@@ -1,0 +1,26 @@
+{
+ "name": "PipeWrench",
+ "surface": "Metal",
+ "collider": "none",
+ "size": [
+  0.08397936820983887,
+  0.40466517210006714,
+  0.03434488922357559
+ ],
+ "tris": [
+  799
+ ],
+ "source": "polyhaven:pipe_wrench",
+ "materials": [
+  {
+   "alpha": "OPAQUE",
+   "cutoff": 0.5,
+   "doubleSided": true,
+   "source": "pipe_wrench",
+   "bc": "T_PipeWrench_BC.jpg",
+   "n": "T_PipeWrench_N.png",
+   "mas": "T_PipeWrench_MAS.png",
+   "name": "M_PipeWrench"
+  }
+ ]
+}

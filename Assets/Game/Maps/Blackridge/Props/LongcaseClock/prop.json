@@ -1,0 +1,37 @@
+{
+ "name": "LongcaseClock",
+ "surface": "Wood",
+ "collider": "box",
+ "size": [
+  0.6256247162818909,
+  2.190591812133789,
+  0.4266165494918823
+ ],
+ "tris": [
+  5000,
+  2250,
+  750
+ ],
+ "source": "polyhaven:vintage_grandfather_clock_01",
+ "materials": [
+  {
+   "alpha": "OPAQUE",
+   "cutoff": 0.5,
+   "doubleSided": true,
+   "source": "vintage_grandfather_clock_01",
+   "bc": "T_LongcaseClock_0_BC.jpg",
+   "n": "T_LongcaseClock_0_N.png",
+   "mas": "T_LongcaseClock_0_MAS.png",
+   "name": "M_LongcaseClock_0"
+  },
+  {
+   "alpha": "BLEND",
+   "cutoff": 0.5,
+   "doubleSided": true,
+   "source": "vintage_grandfather_clock_01_glass",
+   "bc": "T_LongcaseClock_1_BC.png",
+   "mas": "T_LongcaseClock_1_MAS.png",
+   "name": "M_LongcaseClock_1"
+  }
+ ]
+}

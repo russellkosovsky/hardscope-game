@@ -1,0 +1,28 @@
+{
+ "name": "MossRocks",
+ "surface": "Concrete",
+ "collider": "convex",
+ "size": [
+  8.00460433959961,
+  1.768319845199585,
+  6.948764801025391
+ ],
+ "tris": [
+  6999,
+  3149,
+  1048
+ ],
+ "source": "polyhaven:rock_moss_set_01",
+ "materials": [
+  {
+   "alpha": "OPAQUE",
+   "cutoff": 0.5,
+   "doubleSided": true,
+   "source": "rock_moss_set_01",
+   "bc": "T_MossRocks_BC.jpg",
+   "n": "T_MossRocks_N.png",
+   "mas": "T_MossRocks_MAS.png",
+   "name": "M_MossRocks"
+  }
+ ]
+}

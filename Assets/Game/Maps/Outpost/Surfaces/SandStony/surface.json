@@ -1,0 +1,8 @@
+{
+ "name": "SandStony",
+ "surface": "Gravel",
+ "metres": 2.5,
+ "normal": 1.0,
+ "height": true,
+ "source": "polyhaven:dry_ground_rocks"
+}

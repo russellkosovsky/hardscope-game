@@ -1,0 +1,28 @@
+{
+ "name": "AmmoCan",
+ "surface": "Metal",
+ "collider": "box",
+ "size": [
+  0.08656343817710876,
+  0.17747706174850464,
+  0.2578783631324768
+ ],
+ "tris": [
+  1500,
+  675,
+  225
+ ],
+ "source": "polyhaven:ammo_box",
+ "materials": [
+  {
+   "alpha": "OPAQUE",
+   "cutoff": 0.5,
+   "doubleSided": true,
+   "source": "ammo_box",
+   "bc": "T_AmmoCan_BC.jpg",
+   "n": "T_AmmoCan_N.png",
+   "mas": "T_AmmoCan_MAS.png",
+   "name": "M_AmmoCan"
+  }
+ ]
+}

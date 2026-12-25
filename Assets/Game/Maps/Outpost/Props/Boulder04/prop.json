@@ -1,0 +1,37 @@
+{
+ "name": "Boulder04",
+ "surface": "Concrete",
+ "collider": "convex",
+ "size": [
+  2.52215313911438,
+  1.9004621505737305,
+  2.496422290802002
+ ],
+ "tris": [
+  4999,
+  2249,
+  749
+ ],
+ "source": "polyhaven:namaqualand_boulder_04",
+ "materials": [
+  {
+   "alpha": "OPAQUE",
+   "cutoff": 0.5,
+   "doubleSided": true,
+   "source": "boulder_04",
+   "bc": "T_Boulder04_BC.jpg",
+   "n": "T_Boulder04_N.png",
+   "mas": "T_Boulder04_MAS.png",
+   "name": "M_Boulder04"
+  }
+ ],
+ "weathered": [
+  [
+   1.08,
+   1.0,
+   0.9
+  ],
+  0.22,
+  0.45
+ ]
+}

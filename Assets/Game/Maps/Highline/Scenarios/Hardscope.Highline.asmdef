@@ -1,0 +1,1 @@
+{ "name": "Hardscope.Highline", "rootNamespace": "Hardscope", "references": ["Hardscope.Core", "Hardscope.Harness", "Hardscope.Multiplayer", "Hardscope.Multiplayer.Scenarios", "Hardscope.Bots", "Unity.AI.Navigation", "Unity.RenderPipelines.Universal.Runtime", "Unity.RenderPipelines.Core.Runtime"], "autoReferenced": true }

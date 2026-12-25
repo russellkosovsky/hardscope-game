@@ -1,0 +1,28 @@
+{
+ "name": "BedFrameRust",
+ "surface": "Metal",
+ "collider": "box",
+ "size": [
+  0.9046578407287598,
+  1.2014838457107544,
+  2.0017261505126953
+ ],
+ "tris": [
+  3999,
+  1799,
+  599
+ ],
+ "source": "polyhaven:old_bed_frame",
+ "materials": [
+  {
+   "alpha": "OPAQUE",
+   "cutoff": 0.5,
+   "doubleSided": true,
+   "source": "old_bed_frame",
+   "bc": "T_BedFrameRust_BC.jpg",
+   "n": "T_BedFrameRust_N.png",
+   "mas": "T_BedFrameRust_MAS.png",
+   "name": "M_BedFrameRust"
+  }
+ ]
+}

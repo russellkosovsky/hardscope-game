@@ -1,0 +1,26 @@
+{
+ "name": "GraveStone",
+ "surface": "Concrete",
+ "collider": "box",
+ "size": [
+  0.25333327054977417,
+  0.949999988079071,
+  0.5066666603088379
+ ],
+ "tris": [
+  640
+ ],
+ "source": "sketchfab:216711532d5a4078b9c0d5020af01eb1",
+ "materials": [
+  {
+   "alpha": "OPAQUE",
+   "cutoff": 0.5,
+   "doubleSided": true,
+   "source": "Graves",
+   "bc": "T_GraveStone_BC.jpg",
+   "n": "T_GraveStone_N.png",
+   "mas": "T_GraveStone_MAS.png",
+   "name": "M_GraveStone"
+  }
+ ]
+}

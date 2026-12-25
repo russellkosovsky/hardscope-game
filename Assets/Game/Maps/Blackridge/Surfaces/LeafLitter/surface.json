@@ -1,0 +1,8 @@
+{
+ "name": "LeafLitter",
+ "surface": "Dirt",
+ "metres": 2.3,
+ "normal": 1.0,
+ "height": true,
+ "source": "polyhaven:forest_leaves_03"
+}

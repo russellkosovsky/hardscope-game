@@ -1,0 +1,8 @@
+{
+ "name": "HullBlack",
+ "surface": "Metal",
+ "metres": 2.0,
+ "normal": 1.0,
+ "height": false,
+ "source": "made here from polyhaven:rusty_metal_02, rusty_metal_04, rust_coarse_01"
+}

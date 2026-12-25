@@ -1,0 +1,1 @@
+{ "name": "Hardscope.Outpost", "rootNamespace": "Hardscope", "references": ["Hardscope.Core", "Hardscope.Harness", "Hardscope.Player", "Hardscope.Player.Scenarios", "Unity.RenderPipelines.Universal.Runtime", "Unity.RenderPipelines.Core.Runtime"], "autoReferenced": true }

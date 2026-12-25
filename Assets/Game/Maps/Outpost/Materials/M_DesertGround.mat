@@ -1,0 +1,94 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!21 &2100000
+Material:
+  serializedVersion: 8
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: M_DesertGround
+  m_Shader: {fileID: 4800000, guid: 8960824c4d4f34208bb9064304cc5500, type: 3}
+  m_Parent: {fileID: 0}
+  m_ModifiedSerializedProperties: 0
+  m_ValidKeywords: []
+  m_InvalidKeywords: []
+  m_LightmapFlags: 4
+  m_EnableInstancingVariants: 0
+  m_DoubleSidedGI: 0
+  m_CustomRenderQueue: -1
+  stringTagMap: {}
+  disabledShaderPasses: []
+  m_LockedProperties: 
+  m_SavedProperties:
+    serializedVersion: 3
+    m_TexEnvs:
+    - _Burn:
+        m_Texture: {fileID: 2800000, guid: 0c86459f24aea4b679a282442c48b95f, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _BurnM:
+        m_Texture: {fileID: 2800000, guid: b2d9d2971f7a24c96a89e5be681d867a, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _BurnN:
+        m_Texture: {fileID: 2800000, guid: 5359df028b3a14adc99b0f08ce72c83f, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _GrainMap:
+        m_Texture: {fileID: 18700000, guid: b902dcabf56a14894831cb3f4c2a551c, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _Road:
+        m_Texture: {fileID: 2800000, guid: b359345759fbf4fcc958e0925d94bc38, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _RoadM:
+        m_Texture: {fileID: 2800000, guid: 7e8e0778829a54548ad5fa9b162c144a, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _RoadN:
+        m_Texture: {fileID: 2800000, guid: 3ec773cf0742841cfbda34992cfcb128, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _Sand:
+        m_Texture: {fileID: 2800000, guid: 6baf7150de0fc46489d6949cd8d48179, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _SandM:
+        m_Texture: {fileID: 2800000, guid: a6b97dbe207fb4e5fbf6cafcdc919da8, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _SandN:
+        m_Texture: {fileID: 2800000, guid: 8a369b54ea285450a906b57759ed36e7, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _Stone:
+        m_Texture: {fileID: 2800000, guid: 99cd71a0ebd2546cd87b1c57c7cd4aef, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _StoneM:
+        m_Texture: {fileID: 2800000, guid: 1d2c26d66009c4448a7e0045b1fb8145, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _StoneN:
+        m_Texture: {fileID: 2800000, guid: 427f84467f9e74bb7a6de34fb9ddd605, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _WorldNoise:
+        m_Texture: {fileID: 2800000, guid: d731442e01a7a40ecb956321fac636e0, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    m_Ints: []
+    m_Floats:
+    - _Grain: 2
+    - _GrainStrength: 1
+    - _GrainTile: -3.125
+    - _Macro: 0.35
+    m_Colors:
+    - _Bump: {r: 1, g: 1.1, b: 1.2, a: 1}
+    - _Metres: {r: 2, g: 5, b: 2.5, a: 2.2}
+    - _Tint: {r: 0.86, g: 0.84, b: 0.83, a: 1}
+    - _TintFourth: {r: 0.4, g: 0.37, b: 0.35, a: 1}
+  m_BuildTextureStacks: []
+  m_AllowLocking: 1

@@ -1,0 +1,28 @@
+{
+ "name": "BenchVice",
+ "surface": "Metal",
+ "collider": "box",
+ "size": [
+  0.20048236846923828,
+  0.2851486802101135,
+  0.3957216739654541
+ ],
+ "tris": [
+  1500,
+  675,
+  225
+ ],
+ "source": "polyhaven:bench_vice_01",
+ "materials": [
+  {
+   "alpha": "OPAQUE",
+   "cutoff": 0.5,
+   "doubleSided": true,
+   "source": "bench_vice_01",
+   "bc": "T_BenchVice_BC.jpg",
+   "n": "T_BenchVice_N.png",
+   "mas": "T_BenchVice_MAS.png",
+   "name": "M_BenchVice"
+  }
+ ]
+}

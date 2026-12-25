@@ -1,0 +1,28 @@
+{
+ "name": "LogA",
+ "surface": "Wood",
+ "collider": "convex",
+ "size": [
+  3.0510149002075195,
+  0.29043155908584595,
+  0.27752751111984253
+ ],
+ "tris": [
+  2999,
+  1349,
+  448
+ ],
+ "source": "polyhaven:dead_tree_trunk",
+ "materials": [
+  {
+   "alpha": "OPAQUE",
+   "cutoff": 0.5,
+   "doubleSided": true,
+   "source": "dead_tree_trunk",
+   "bc": "T_LogA_BC.jpg",
+   "n": "T_LogA_N.png",
+   "mas": "T_LogA_MAS.png",
+   "name": "M_LogA"
+  }
+ ]
+}

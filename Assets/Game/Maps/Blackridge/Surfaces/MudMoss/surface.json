@@ -1,0 +1,8 @@
+{
+ "name": "MudMoss",
+ "surface": "Dirt",
+ "metres": 1.3,
+ "normal": 1.0,
+ "height": true,
+ "source": "polyhaven:brown_mud_leaves_01"
+}

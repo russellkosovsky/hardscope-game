@@ -1,0 +1,26 @@
+{
+ "name": "RefectoryTable",
+ "surface": "Wood",
+ "collider": "box",
+ "size": [
+  2.3999998569488525,
+  0.9564039707183838,
+  1.1343352794647217
+ ],
+ "tris": [
+  600
+ ],
+ "source": "polyhaven:painted_wooden_table",
+ "materials": [
+  {
+   "alpha": "OPAQUE",
+   "cutoff": 0.5,
+   "doubleSided": true,
+   "source": "painted_wooden_table",
+   "bc": "T_RefectoryTable_BC.jpg",
+   "n": "T_RefectoryTable_N.png",
+   "mas": "T_RefectoryTable_MAS.png",
+   "name": "M_RefectoryTable"
+  }
+ ]
+}

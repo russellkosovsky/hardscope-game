@@ -1,0 +1,8 @@
+{
+ "name": "Parquet",
+ "surface": "Wood",
+ "metres": 3.4,
+ "normal": 1.0,
+ "height": true,
+ "source": "polyhaven:herringbone_parquet"
+}

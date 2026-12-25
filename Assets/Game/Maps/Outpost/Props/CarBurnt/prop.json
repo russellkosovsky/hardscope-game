@@ -1,0 +1,37 @@
+{
+ "name": "CarBurnt",
+ "surface": "Metal",
+ "collider": "none",
+ "size": [
+  4.399999618530273,
+  1.4931271076202393,
+  2.251128673553467
+ ],
+ "tris": [
+  6500,
+  2925,
+  975
+ ],
+ "source": "sketchfab:c25ccc5a116342218d02dd57607e3f71",
+ "materials": [
+  {
+   "alpha": "OPAQUE",
+   "cutoff": 0.5,
+   "doubleSided": true,
+   "source": "Chasis",
+   "bc": "T_CarBurnt_BC.jpg",
+   "n": "T_CarBurnt_N.png",
+   "mas": "T_CarBurnt_MAS.png",
+   "name": "M_CarBurnt"
+  }
+ ],
+ "weathered": [
+  [
+   0.62,
+   0.55,
+   0.5
+  ],
+  0.22,
+  0.75
+ ]
+}

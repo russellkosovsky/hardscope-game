@@ -1,0 +1,8 @@
+{
+ "name": "BrokenPlaster",
+ "surface": "Brick",
+ "metres": 1.85,
+ "normal": 1.0,
+ "height": true,
+ "source": "polyhaven:damaged_plaster"
+}

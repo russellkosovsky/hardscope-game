@@ -1,0 +1,28 @@
+{
+ "name": "Crutches",
+ "surface": "Wood",
+ "collider": "none",
+ "size": [
+  0.38377463817596436,
+  1.6049516201019287,
+  0.2035788595676422
+ ],
+ "tris": [
+  1500,
+  675,
+  225
+ ],
+ "source": "polyhaven:vintage_crutches_01",
+ "materials": [
+  {
+   "alpha": "OPAQUE",
+   "cutoff": 0.5,
+   "doubleSided": true,
+   "source": "vintage_crutches_01",
+   "bc": "T_Crutches_BC.jpg",
+   "n": "T_Crutches_N.png",
+   "mas": "T_Crutches_MAS.png",
+   "name": "M_Crutches"
+  }
+ ]
+}

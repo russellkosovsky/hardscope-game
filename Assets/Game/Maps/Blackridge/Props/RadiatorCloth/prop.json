@@ -1,0 +1,38 @@
+{
+ "name": "RadiatorCloth",
+ "surface": "Metal",
+ "collider": "box",
+ "size": [
+  1.373745083808899,
+  0.7499999403953552,
+  0.27574631571769714
+ ],
+ "tris": [
+  4500,
+  2025,
+  675
+ ],
+ "source": "sketchfab:37aedf976c6c4264a122f30562ca2aac",
+ "materials": [
+  {
+   "alpha": "OPAQUE",
+   "cutoff": 0.5,
+   "doubleSided": true,
+   "source": "Mat.1",
+   "bc": "T_RadiatorCloth_0_BC.jpg",
+   "n": "T_RadiatorCloth_0_N.png",
+   "mas": "T_RadiatorCloth_0_MAS.png",
+   "name": "M_RadiatorCloth_0"
+  },
+  {
+   "alpha": "OPAQUE",
+   "cutoff": 0.5,
+   "doubleSided": true,
+   "source": "material",
+   "bc": "T_RadiatorCloth_1_BC.jpg",
+   "n": "T_RadiatorCloth_1_N.png",
+   "mas": "T_RadiatorCloth_1_MAS.png",
+   "name": "M_RadiatorCloth_1"
+  }
+ ]
+}

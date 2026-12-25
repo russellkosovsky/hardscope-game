@@ -1,0 +1,28 @@
+{
+ "name": "WoodChair",
+ "surface": "Wood",
+ "collider": "none",
+ "size": [
+  0.6393895149230957,
+  1.2637710571289062,
+  0.6620978116989136
+ ],
+ "tris": [
+  1246,
+  560,
+  186
+ ],
+ "source": "polyhaven:painted_wooden_chair_02",
+ "materials": [
+  {
+   "alpha": "OPAQUE",
+   "cutoff": 0.5,
+   "doubleSided": true,
+   "source": "painted_wooden_chair_02",
+   "bc": "T_WoodChair_BC.jpg",
+   "n": "T_WoodChair_N.png",
+   "mas": "T_WoodChair_MAS.png",
+   "name": "M_WoodChair"
+  }
+ ]
+}

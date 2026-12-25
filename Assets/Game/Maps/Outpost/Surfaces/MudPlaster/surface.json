@@ -1,0 +1,8 @@
+{
+ "name": "MudPlaster",
+ "surface": "Plaster",
+ "metres": 3.0,
+ "normal": 1.0,
+ "height": true,
+ "source": "polyhaven:white_rough_plaster"
+}

@@ -1,0 +1,47 @@
+{
+ "name": "AntennaMast",
+ "surface": "Metal",
+ "collider": "none",
+ "size": [
+  1.6606733798980713,
+  15.999999046325684,
+  1.6372089385986328
+ ],
+ "tris": [
+  9000,
+  4049,
+  1350
+ ],
+ "source": "sketchfab:5f0844c0fc704fbea51b34c05c61ee08",
+ "materials": [
+  {
+   "alpha": "OPAQUE",
+   "cutoff": 0.5,
+   "doubleSided": true,
+   "source": "ABS_White",
+   "bc": "T_AntennaMast_0_BC.jpg",
+   "n": "T_AntennaMast_0_N.png",
+   "mas": "T_AntennaMast_0_MAS.png",
+   "name": "M_AntennaMast_0"
+  },
+  {
+   "alpha": "OPAQUE",
+   "cutoff": 0.5,
+   "doubleSided": true,
+   "source": "Steel_-_Satin",
+   "bc": "T_AntennaMast_1_BC.jpg",
+   "n": "T_AntennaMast_1_N.png",
+   "mas": "T_AntennaMast_1_MAS.png",
+   "name": "M_AntennaMast_1"
+  }
+ ],
+ "weathered": [
+  [
+   1,
+   0.95,
+   0.9
+  ],
+  0.15,
+  0.8
+ ]
+}

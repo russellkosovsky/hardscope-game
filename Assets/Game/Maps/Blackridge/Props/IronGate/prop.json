@@ -1,0 +1,28 @@
+{
+ "name": "IronGate",
+ "surface": "Metal",
+ "collider": "box",
+ "size": [
+  2.95009183883667,
+  2.9286537170410156,
+  0.09733648598194122
+ ],
+ "tris": [
+  7000,
+  3150,
+  1050
+ ],
+ "source": "polyhaven:large_iron_gate",
+ "materials": [
+  {
+   "alpha": "OPAQUE",
+   "cutoff": 0.5,
+   "doubleSided": false,
+   "source": "large_iron_gate",
+   "bc": "T_IronGate_BC.jpg",
+   "n": "T_IronGate_N.png",
+   "mas": "T_IronGate_MAS.png",
+   "name": "M_IronGate"
+  }
+ ]
+}

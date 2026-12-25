@@ -1,0 +1,26 @@
+{
+ "name": "WoodBench",
+ "surface": "Wood",
+ "collider": "box",
+ "size": [
+  1.1649435758590698,
+  0.8892914652824402,
+  0.49654310941696167
+ ],
+ "tris": [
+  630
+ ],
+ "source": "polyhaven:painted_wooden_bench",
+ "materials": [
+  {
+   "alpha": "OPAQUE",
+   "cutoff": 0.5,
+   "doubleSided": true,
+   "source": "painted_wooden_bench",
+   "bc": "T_WoodBench_BC.jpg",
+   "n": "T_WoodBench_N.png",
+   "mas": "T_WoodBench_MAS.png",
+   "name": "M_WoodBench"
+  }
+ ]
+}

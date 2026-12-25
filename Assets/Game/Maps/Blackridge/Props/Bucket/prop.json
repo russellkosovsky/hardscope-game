@@ -1,0 +1,26 @@
+{
+ "name": "Bucket",
+ "surface": "Wood",
+ "collider": "none",
+ "size": [
+  0.36697083711624146,
+  0.5498623847961426,
+  0.342221200466156
+ ],
+ "tris": [
+  1200
+ ],
+ "source": "polyhaven:wooden_bucket_01",
+ "materials": [
+  {
+   "alpha": "OPAQUE",
+   "cutoff": 0.5,
+   "doubleSided": true,
+   "source": "wooden_bucket_01",
+   "bc": "T_Bucket_BC.jpg",
+   "n": "T_Bucket_N.png",
+   "mas": "T_Bucket_MAS.png",
+   "name": "M_Bucket"
+  }
+ ]
+}

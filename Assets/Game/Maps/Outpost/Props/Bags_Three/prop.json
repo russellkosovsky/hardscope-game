@@ -1,0 +1,20 @@
+{
+ "name": "Bags_Three",
+ "surface": "Sand",
+ "collider": "none",
+ "size": [
+  0.7595523595809937,
+  0.2846820652484894,
+  0.8745205402374268
+ ],
+ "tris": [
+  979
+ ],
+ "source": "own",
+ "share": "Bags_Wall2",
+ "materials": [
+  {
+   "name": "M_Bags_Three"
+  }
+ ]
+}

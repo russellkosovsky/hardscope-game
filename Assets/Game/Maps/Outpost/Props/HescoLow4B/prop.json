@@ -1,0 +1,22 @@
+{
+ "name": "HescoLow4B",
+ "surface": "Sand",
+ "collider": "none",
+ "size": [
+  4.288,
+  1.13,
+  1.226
+ ],
+ "tris": [
+  2116,
+  388,
+  84
+ ],
+ "source": "own",
+ "share": "Hesco",
+ "materials": [
+  {
+   "name": "M_HescoLow4B"
+  }
+ ]
+}

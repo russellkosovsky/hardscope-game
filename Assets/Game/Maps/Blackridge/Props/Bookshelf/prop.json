@@ -1,0 +1,28 @@
+{
+ "name": "Bookshelf",
+ "surface": "Wood",
+ "collider": "box",
+ "size": [
+  1.37395179271698,
+  2.0634419918060303,
+  0.5813020467758179
+ ],
+ "tris": [
+  3000,
+  1350,
+  449
+ ],
+ "source": "polyhaven:wooden_bookshelf_worn",
+ "materials": [
+  {
+   "alpha": "OPAQUE",
+   "cutoff": 0.5,
+   "doubleSided": true,
+   "source": "wooden_bookshelf_worn",
+   "bc": "T_Bookshelf_BC.jpg",
+   "n": "T_Bookshelf_N.png",
+   "mas": "T_Bookshelf_MAS.png",
+   "name": "M_Bookshelf"
+  }
+ ]
+}

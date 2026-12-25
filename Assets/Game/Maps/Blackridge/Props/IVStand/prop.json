@@ -1,0 +1,44 @@
+{
+ "name": "IVStand",
+ "surface": "Metal",
+ "collider": "none",
+ "size": [
+  0.529838502407074,
+  1.9499998092651367,
+  0.5531545877456665
+ ],
+ "tris": [
+  2500,
+  1125,
+  375
+ ],
+ "source": "sketchfab:5cc65c6aed374220b67f7d60e679153e",
+ "materials": [
+  {
+   "alpha": "BLEND",
+   "cutoff": 0.5,
+   "doubleSided": true,
+   "source": "Drip",
+   "bc": "T_IVStand_0_BC.png",
+   "n": "T_IVStand_0_N.png",
+   "mas": "T_IVStand_0_MAS.png",
+   "color": [
+    1,
+    1,
+    1,
+    0.25
+   ],
+   "name": "M_IVStand_0"
+  },
+  {
+   "alpha": "OPAQUE",
+   "cutoff": 0.5,
+   "doubleSided": true,
+   "source": "material",
+   "bc": "T_IVStand_1_BC.jpg",
+   "n": "T_IVStand_1_N.png",
+   "mas": "T_IVStand_1_MAS.png",
+   "name": "M_IVStand_1"
+  }
+ ]
+}

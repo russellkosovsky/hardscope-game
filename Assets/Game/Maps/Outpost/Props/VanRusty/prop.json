@@ -1,0 +1,29 @@
+{
+ "name": "VanRusty",
+ "surface": "Metal",
+ "collider": "none",
+ "size": [
+  4.999999523162842,
+  1.8933316469192505,
+  2.3456568717956543
+ ],
+ "tris": [
+  10000,
+  4500,
+  1500
+ ],
+ "source": "sketchfab:1f23c05032164ab9b0c520ece4cf9a5a",
+ "materials": [
+  {
+   "alpha": "OPAQUE",
+   "cutoff": 0.5,
+   "doubleSided": true,
+   "source": "ihvan",
+   "bc": "T_VanRusty_BC.jpg",
+   "metallic": 0.0,
+   "smoothness": 0.09999999999999998,
+   "name": "M_VanRusty"
+  }
+ ],
+ "painted": 1
+}

@@ -1,0 +1,29 @@
+{
+ "name": "CurtainScreen",
+ "surface": "Fabric",
+ "collider": "box",
+ "size": [
+  0.5640746355056763,
+  1.651221513748169,
+  1.4730918407440186
+ ],
+ "tris": [
+  6000,
+  2699,
+  900
+ ],
+ "source": "sketchfab:5ceaaa4482a84774b9922366cfb228e7",
+ "materials": [
+  {
+   "alpha": "BLEND",
+   "body": 0.75,
+   "cutoff": 0.5,
+   "doubleSided": true,
+   "source": "CurtainDripper_2048",
+   "bc": "T_CurtainScreen_BC.png",
+   "n": "T_CurtainScreen_N.png",
+   "mas": "T_CurtainScreen_MAS.png",
+   "name": "M_CurtainScreen"
+  }
+ ]
+}

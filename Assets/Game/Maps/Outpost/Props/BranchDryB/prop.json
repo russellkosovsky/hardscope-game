@@ -1,0 +1,22 @@
+{
+ "name": "BranchDryB",
+ "surface": "Wood",
+ "collider": "none",
+ "size": [
+  0.15116378664970398,
+  0.14188739657402039,
+  1.0385037660598755
+ ],
+ "tris": [
+  1400,
+  630,
+  209
+ ],
+ "source": "polyhaven:dry_branches_medium_01",
+ "share": "BranchDryA",
+ "materials": [
+  {
+   "name": "M_BranchDryB"
+  }
+ ]
+}

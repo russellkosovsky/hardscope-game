@@ -1,0 +1,43 @@
+{
+ "name": "DeskLamp",
+ "surface": "Metal",
+ "collider": "none",
+ "size": [
+  0.20172932744026184,
+  0.8926106691360474,
+  0.6138725876808167
+ ],
+ "tris": [
+  1799,
+  808,
+  720
+ ],
+ "source": "polyhaven:desk_lamp_arm_01",
+ "materials": [
+  {
+   "alpha": "OPAQUE",
+   "cutoff": 0.5,
+   "doubleSided": true,
+   "source": "desk_lamp_arm_01",
+   "bc": "T_DeskLamp_0_BC.jpg",
+   "n": "T_DeskLamp_0_N.png",
+   "mas": "T_DeskLamp_0_MAS.png",
+   "name": "M_DeskLamp_0"
+  },
+  {
+   "alpha": "OPAQUE",
+   "cutoff": 0.5,
+   "doubleSided": true,
+   "source": "desk_lamp_arm_01_light",
+   "bc": "T_DeskLamp_1_BC.jpg",
+   "n": "T_DeskLamp_1_N.png",
+   "mas": "T_DeskLamp_1_MAS.png",
+   "emission": [
+    1,
+    0.9837890267372131,
+    0.649111270904541
+   ],
+   "name": "M_DeskLamp_1"
+  }
+ ]
+}

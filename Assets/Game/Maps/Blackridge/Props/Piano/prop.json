@@ -1,0 +1,28 @@
+{
+ "name": "Piano",
+ "surface": "Wood",
+ "collider": "box",
+ "size": [
+  1.75,
+  1.4495521783828735,
+  1.0367774963378906
+ ],
+ "tris": [
+  3128,
+  1407,
+  469
+ ],
+ "source": "sketchfab:fe58e81e5fa940319e79796e23053182",
+ "materials": [
+  {
+   "alpha": "OPAQUE",
+   "cutoff": 0.5,
+   "doubleSided": false,
+   "source": "MAT_Piano",
+   "bc": "T_Piano_BC.jpg",
+   "n": "T_Piano_N.png",
+   "mas": "T_Piano_MAS.png",
+   "name": "M_Piano"
+  }
+ ]
+}

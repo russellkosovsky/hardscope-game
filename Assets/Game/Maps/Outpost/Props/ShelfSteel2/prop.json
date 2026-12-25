@@ -1,0 +1,28 @@
+{
+ "name": "ShelfSteel2",
+ "surface": "Metal",
+ "collider": "box",
+ "size": [
+  0.5933027267456055,
+  2.141611337661743,
+  0.5023781061172485
+ ],
+ "tris": [
+  3000,
+  1350,
+  450
+ ],
+ "source": "polyhaven:steel_frame_shelves_02",
+ "materials": [
+  {
+   "alpha": "OPAQUE",
+   "cutoff": 0.5,
+   "doubleSided": true,
+   "source": "steel_frame_shelves_02",
+   "bc": "T_ShelfSteel2_BC.jpg",
+   "n": "T_ShelfSteel2_N.png",
+   "mas": "T_ShelfSteel2_MAS.png",
+   "name": "M_ShelfSteel2"
+  }
+ ]
+}

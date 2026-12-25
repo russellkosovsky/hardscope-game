@@ -1,0 +1,37 @@
+{
+ "name": "WallSconce",
+ "surface": "Metal",
+ "collider": "none",
+ "size": [
+  0.1503480076789856,
+  0.3417818546295166,
+  0.25157588720321655
+ ],
+ "tris": [
+  2000,
+  900,
+  300
+ ],
+ "source": "polyhaven:industrial_wall_sconce",
+ "materials": [
+  {
+   "alpha": "OPAQUE",
+   "cutoff": 0.5,
+   "doubleSided": true,
+   "source": "industrial_wall_sconce",
+   "bc": "T_WallSconce_0_BC.jpg",
+   "n": "T_WallSconce_0_N.png",
+   "mas": "T_WallSconce_0_MAS.png",
+   "name": "M_WallSconce_0"
+  },
+  {
+   "alpha": "OPAQUE",
+   "cutoff": 0.5,
+   "doubleSided": true,
+   "source": "industrial_wall_sconce_bulb",
+   "bc": "T_WallSconce_1_BC.jpg",
+   "mas": "T_WallSconce_1_MAS.png",
+   "name": "M_WallSconce_1"
+  }
+ ]
+}

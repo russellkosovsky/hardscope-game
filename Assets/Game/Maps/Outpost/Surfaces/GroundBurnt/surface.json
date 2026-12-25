@@ -1,0 +1,8 @@
+{
+ "name": "GroundBurnt",
+ "surface": "Dirt",
+ "metres": 2.2,
+ "normal": 1.0,
+ "height": true,
+ "source": "polyhaven:burned_ground_01"
+}

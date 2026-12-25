@@ -1,0 +1,28 @@
+{
+ "name": "SurgeryLampStand",
+ "surface": "Metal",
+ "collider": "none",
+ "size": [
+  0.843753457069397,
+  1.6612005233764648,
+  1.028119683265686
+ ],
+ "tris": [
+  4999,
+  2248,
+  749
+ ],
+ "source": "sketchfab:5ceaaa4482a84774b9922366cfb228e7",
+ "materials": [
+  {
+   "alpha": "BLEND",
+   "cutoff": 0.5,
+   "doubleSided": true,
+   "source": "MedicalLight_1024",
+   "bc": "T_SurgeryLampStand_BC.png",
+   "n": "T_SurgeryLampStand_N.png",
+   "mas": "T_SurgeryLampStand_MAS.png",
+   "name": "M_SurgeryLampStand"
+  }
+ ]
+}

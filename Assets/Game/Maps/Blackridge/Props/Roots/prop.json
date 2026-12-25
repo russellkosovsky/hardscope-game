@@ -1,0 +1,38 @@
+{
+ "name": "Roots",
+ "surface": "Wood",
+ "collider": "none",
+ "size": [
+  1.772075891494751,
+  0.15480004251003265,
+  1.8930891752243042
+ ],
+ "tris": [
+  4000,
+  1800,
+  600
+ ],
+ "source": "polyhaven:pine_roots",
+ "materials": [
+  {
+   "alpha": "OPAQUE",
+   "cutoff": 0.5,
+   "doubleSided": true,
+   "source": "pine_roots_a",
+   "bc": "T_Roots_0_BC.jpg",
+   "n": "T_Roots_0_N.png",
+   "mas": "T_Roots_0_MAS.png",
+   "name": "M_Roots_0"
+  },
+  {
+   "alpha": "OPAQUE",
+   "cutoff": 0.5,
+   "doubleSided": true,
+   "source": "pine_roots_b",
+   "bc": "T_Roots_1_BC.jpg",
+   "n": "T_Roots_1_N.png",
+   "mas": "T_Roots_1_MAS.png",
+   "name": "M_Roots_1"
+  }
+ ]
+}

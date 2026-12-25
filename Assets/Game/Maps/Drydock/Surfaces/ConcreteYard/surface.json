@@ -1,0 +1,8 @@
+{
+ "name": "ConcreteYard",
+ "surface": "Concrete",
+ "metres": 2.0,
+ "normal": 1.0,
+ "height": true,
+ "source": "polyhaven:concrete_floor_02"
+}

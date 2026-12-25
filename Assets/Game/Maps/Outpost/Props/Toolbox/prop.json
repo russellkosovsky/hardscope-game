@@ -1,0 +1,28 @@
+{
+ "name": "Toolbox",
+ "surface": "Metal",
+ "collider": "box",
+ "size": [
+  0.4000099003314972,
+  0.3047237992286682,
+  0.27053308486938477
+ ],
+ "tris": [
+  1799,
+  809,
+  269
+ ],
+ "source": "polyhaven:metal_toolbox",
+ "materials": [
+  {
+   "alpha": "OPAQUE",
+   "cutoff": 0.5,
+   "doubleSided": true,
+   "source": "metal_toolbox",
+   "bc": "T_Toolbox_BC.jpg",
+   "n": "T_Toolbox_N.png",
+   "mas": "T_Toolbox_MAS.png",
+   "name": "M_Toolbox"
+  }
+ ]
+}

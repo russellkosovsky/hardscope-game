@@ -1,0 +1,47 @@
+{
+ "name": "GeneratorOld",
+ "surface": "Metal",
+ "collider": "box",
+ "size": [
+  0.983390748500824,
+  1.350000023841858,
+  1.4584134817123413
+ ],
+ "tris": [
+  6999,
+  3149,
+  1049
+ ],
+ "source": "sketchfab:05cb0187751541f195d8b7cf3c4736ef",
+ "materials": [
+  {
+   "alpha": "BLEND",
+   "cutoff": 0.5,
+   "doubleSided": true,
+   "source": "material",
+   "bc": "T_GeneratorOld_0_BC.png",
+   "n": "T_GeneratorOld_0_N.png",
+   "mas": "T_GeneratorOld_0_MAS.png",
+   "name": "M_GeneratorOld_0"
+  },
+  {
+   "alpha": "OPAQUE",
+   "cutoff": 0.5,
+   "doubleSided": true,
+   "source": "Main",
+   "bc": "T_GeneratorOld_1_BC.png",
+   "n": "T_GeneratorOld_1_N.png",
+   "mas": "T_GeneratorOld_1_MAS.png",
+   "name": "M_GeneratorOld_1"
+  }
+ ],
+ "weathered": [
+  [
+   1.2,
+   1.05,
+   0.9
+  ],
+  0.2,
+  0.85
+ ]
+}

@@ -1,0 +1,58 @@
+{
+ "name": "ScrapPile",
+ "surface": "Metal",
+ "collider": "convex",
+ "size": [
+  2.6000001430511475,
+  0.9799982309341431,
+  2.5871472358703613
+ ],
+ "tris": [
+  14000,
+  6300,
+  2100
+ ],
+ "source": "sketchfab:c04d941a7ff344dd8ddec9a76b772c7e",
+ "materials": [
+  {
+   "alpha": "OPAQUE",
+   "cutoff": 0.5,
+   "doubleSided": true,
+   "source": "material0",
+   "bc": "T_ScrapPile_0_BC.jpg",
+   "metallic": 0.0,
+   "smoothness": 0.09999999999999998,
+   "name": "M_ScrapPile_0"
+  },
+  {
+   "alpha": "OPAQUE",
+   "cutoff": 0.5,
+   "doubleSided": true,
+   "source": "material3",
+   "bc": "T_ScrapPile_1_BC.jpg",
+   "metallic": 0.0,
+   "smoothness": 0.09999999999999998,
+   "name": "M_ScrapPile_1"
+  },
+  {
+   "alpha": "OPAQUE",
+   "cutoff": 0.5,
+   "doubleSided": true,
+   "source": "material2",
+   "bc": "T_ScrapPile_2_BC.jpg",
+   "metallic": 0.0,
+   "smoothness": 0.09999999999999998,
+   "name": "M_ScrapPile_2"
+  },
+  {
+   "alpha": "OPAQUE",
+   "cutoff": 0.5,
+   "doubleSided": true,
+   "source": "material1",
+   "bc": "T_ScrapPile_3_BC.jpg",
+   "metallic": 0.0,
+   "smoothness": 0.09999999999999998,
+   "name": "M_ScrapPile_3"
+  }
+ ]
+}

@@ -1,0 +1,48 @@
+{
+ "name": "BedDirty",
+ "surface": "Fabric",
+ "collider": "box",
+ "size": [
+  1.2685705423355103,
+  1.2413153648376465,
+  2.0
+ ],
+ "tris": [
+  6999,
+  3149,
+  1049
+ ],
+ "source": "sketchfab:3b2ccb0cc5fc4dda8c929300ccd3d49c",
+ "materials": [
+  {
+   "alpha": "OPAQUE",
+   "cutoff": 0.5,
+   "doubleSided": true,
+   "source": "material",
+   "bc": "T_BedDirty_0_BC.jpg",
+   "n": "T_BedDirty_0_N.png",
+   "mas": "T_BedDirty_0_MAS.png",
+   "name": "M_BedDirty_0"
+  },
+  {
+   "alpha": "OPAQUE",
+   "cutoff": 0.5,
+   "doubleSided": true,
+   "source": "blanket",
+   "bc": "T_BedDirty_1_BC.jpg",
+   "n": "T_BedDirty_1_N.png",
+   "mas": "T_BedDirty_1_MAS.png",
+   "name": "M_BedDirty_1"
+  },
+  {
+   "alpha": "OPAQUE",
+   "cutoff": 0.5,
+   "doubleSided": true,
+   "source": "mattress",
+   "bc": "T_BedDirty_2_BC.jpg",
+   "n": "T_BedDirty_2_N.png",
+   "mas": "T_BedDirty_2_MAS.png",
+   "name": "M_BedDirty_2"
+  }
+ ]
+}

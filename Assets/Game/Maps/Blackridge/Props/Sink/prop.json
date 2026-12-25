@@ -1,0 +1,28 @@
+{
+ "name": "Sink",
+ "surface": "Tile",
+ "collider": "box",
+ "size": [
+  0.559999942779541,
+  0.2966710925102234,
+  0.5350708961486816
+ ],
+ "tris": [
+  2675,
+  1202,
+  401
+ ],
+ "source": "sketchfab:4e8ce1e067b6426494cf724dbe4e0f71",
+ "materials": [
+  {
+   "alpha": "OPAQUE",
+   "cutoff": 0.5,
+   "doubleSided": true,
+   "source": "Rakovina",
+   "bc": "T_Sink_BC.jpg",
+   "n": "T_Sink_N.png",
+   "mas": "T_Sink_MAS.png",
+   "name": "M_Sink"
+  }
+ ]
+}

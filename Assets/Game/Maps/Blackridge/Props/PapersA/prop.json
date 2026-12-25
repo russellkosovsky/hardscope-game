@@ -1,0 +1,26 @@
+{
+ "name": "PapersA",
+ "surface": "Fabric",
+ "collider": "none",
+ "size": [
+  1.5999997854232788,
+  4.849862307310104e-07,
+  1.600000023841858
+ ],
+ "tris": [
+  2
+ ],
+ "source": "sketchfab:7ef1ca295ff14af2abcbe0ae0168a241",
+ "materials": [
+  {
+   "alpha": "MASK",
+   "cutoff": 0.5,
+   "doubleSided": true,
+   "source": "Papers",
+   "bc": "T_PapersA_BC.png",
+   "metallic": 0.0,
+   "smoothness": 0.4,
+   "name": "M_PapersA"
+  }
+ ]
+}

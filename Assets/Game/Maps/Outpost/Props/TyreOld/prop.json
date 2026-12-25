@@ -1,0 +1,37 @@
+{
+ "name": "TyreOld",
+ "surface": "Fabric",
+ "collider": "box",
+ "size": [
+  0.6000000238418579,
+  0.6000000238418579,
+  0.16499999165534973
+ ],
+ "tris": [
+  1500,
+  675,
+  225
+ ],
+ "source": "polyhaven:old_tyre",
+ "materials": [
+  {
+   "alpha": "OPAQUE",
+   "cutoff": 0.5,
+   "doubleSided": true,
+   "source": "old_tyre",
+   "bc": "T_TyreOld_BC.jpg",
+   "n": "T_TyreOld_N.png",
+   "mas": "T_TyreOld_MAS.png",
+   "name": "M_TyreOld"
+  }
+ ],
+ "weathered": [
+  [
+   1.3,
+   1.2,
+   1.1
+  ],
+  0.25,
+  0.8
+ ]
+}

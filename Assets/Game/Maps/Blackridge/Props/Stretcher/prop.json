@@ -1,0 +1,28 @@
+{
+ "name": "Stretcher",
+ "surface": "Metal",
+ "collider": "box",
+ "size": [
+  2.0999999046325684,
+  1.1897192001342773,
+  1.0042799711227417
+ ],
+ "tris": [
+  6000,
+  2699,
+  900
+ ],
+ "source": "sketchfab:bd69f5a963714cb2b2c08ee098a03aab",
+ "materials": [
+  {
+   "alpha": "OPAQUE",
+   "cutoff": 0.5,
+   "doubleSided": true,
+   "source": "SHD_Low",
+   "bc": "T_Stretcher_BC.jpg",
+   "n": "T_Stretcher_N.png",
+   "mas": "T_Stretcher_MAS.png",
+   "name": "M_Stretcher"
+  }
+ ]
+}

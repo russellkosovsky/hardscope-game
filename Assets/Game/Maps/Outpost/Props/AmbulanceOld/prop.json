@@ -1,0 +1,28 @@
+{
+ "name": "AmbulanceOld",
+ "surface": "Metal",
+ "collider": "none",
+ "size": [
+  5.299999237060547,
+  2.3820064067840576,
+  2.15749454498291
+ ],
+ "tris": [
+  2478,
+  1115,
+  371
+ ],
+ "source": "sketchfab:fbeafdb305114e4eb331d1b69d5fe094",
+ "materials": [
+  {
+   "alpha": "MASK",
+   "cutoff": 0.5,
+   "doubleSided": true,
+   "source": "Material_24",
+   "bc": "T_AmbulanceOld_BC.png",
+   "n": "T_AmbulanceOld_N.png",
+   "mas": "T_AmbulanceOld_MAS.png",
+   "name": "M_AmbulanceOld"
+  }
+ ]
+}

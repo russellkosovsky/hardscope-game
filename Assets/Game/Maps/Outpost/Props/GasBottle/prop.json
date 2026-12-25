@@ -1,0 +1,37 @@
+{
+ "name": "GasBottle",
+ "surface": "Metal",
+ "collider": "box",
+ "size": [
+  0.4100192189216614,
+  0.6419749855995178,
+  0.4091912806034088
+ ],
+ "tris": [
+  1500,
+  675,
+  225
+ ],
+ "source": "polyhaven:small_lpg_tank",
+ "materials": [
+  {
+   "alpha": "OPAQUE",
+   "cutoff": 0.5,
+   "doubleSided": true,
+   "source": "small_lpg_tank",
+   "bc": "T_GasBottle_BC.jpg",
+   "n": "T_GasBottle_N.png",
+   "mas": "T_GasBottle_MAS.png",
+   "name": "M_GasBottle"
+  }
+ ],
+ "weathered": [
+  [
+   0.8,
+   0.78,
+   0.72
+  ],
+  0.2,
+  0.7
+ ]
+}

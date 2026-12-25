@@ -1,0 +1,26 @@
+{
+ "name": "FirstAidTin",
+ "surface": "Metal",
+ "collider": "none",
+ "size": [
+  0.5254814624786377,
+  0.0975121483206749,
+  0.35016927123069763
+ ],
+ "tris": [
+  800
+ ],
+ "source": "polyhaven:medical_box",
+ "materials": [
+  {
+   "alpha": "OPAQUE",
+   "cutoff": 0.5,
+   "doubleSided": true,
+   "source": "medical_box",
+   "bc": "T_FirstAidTin_BC.jpg",
+   "n": "T_FirstAidTin_N.png",
+   "mas": "T_FirstAidTin_MAS.png",
+   "name": "M_FirstAidTin"
+  }
+ ]
+}

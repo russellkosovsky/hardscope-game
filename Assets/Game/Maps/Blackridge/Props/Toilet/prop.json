@@ -1,0 +1,28 @@
+{
+ "name": "Toilet",
+ "surface": "Tile",
+ "collider": "box",
+ "size": [
+  0.7116293907165527,
+  0.800000011920929,
+  0.45622384548187256
+ ],
+ "tris": [
+  2999,
+  1349,
+  449
+ ],
+ "source": "sketchfab:389d5427a1f344c4aa4883ec5a6aaf05",
+ "materials": [
+  {
+   "alpha": "OPAQUE",
+   "cutoff": 0.5,
+   "doubleSided": true,
+   "source": "Default",
+   "bc": "T_Toilet_BC.jpg",
+   "n": "T_Toilet_N.png",
+   "mas": "T_Toilet_MAS.png",
+   "name": "M_Toilet"
+  }
+ ]
+}

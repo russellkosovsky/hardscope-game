@@ -1,0 +1,28 @@
+{
+ "name": "Stump",
+ "surface": "Wood",
+ "collider": "convex",
+ "size": [
+  1.4255504608154297,
+  0.5726675391197205,
+  1.5903143882751465
+ ],
+ "tris": [
+  4000,
+  1799,
+  600
+ ],
+ "source": "polyhaven:tree_stump_01",
+ "materials": [
+  {
+   "alpha": "OPAQUE",
+   "cutoff": 0.5,
+   "doubleSided": true,
+   "source": "tree_stump_01",
+   "bc": "T_Stump_BC.jpg",
+   "n": "T_Stump_N.png",
+   "mas": "T_Stump_MAS.png",
+   "name": "M_Stump"
+  }
+ ]
+}

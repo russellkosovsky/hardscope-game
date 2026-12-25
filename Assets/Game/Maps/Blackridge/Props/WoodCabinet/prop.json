@@ -1,0 +1,28 @@
+{
+ "name": "WoodCabinet",
+ "surface": "Wood",
+ "collider": "box",
+ "size": [
+  1.1946744918823242,
+  1.1818697452545166,
+  0.6166356205940247
+ ],
+ "tris": [
+  2227,
+  1002,
+  334
+ ],
+ "source": "polyhaven:painted_wooden_cabinet",
+ "materials": [
+  {
+   "alpha": "OPAQUE",
+   "cutoff": 0.5,
+   "doubleSided": true,
+   "source": "painted_wooden_cabinet",
+   "bc": "T_WoodCabinet_BC.jpg",
+   "n": "T_WoodCabinet_N.png",
+   "mas": "T_WoodCabinet_MAS.png",
+   "name": "M_WoodCabinet"
+  }
+ ]
+}

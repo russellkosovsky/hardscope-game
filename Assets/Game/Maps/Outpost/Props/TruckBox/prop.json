@@ -1,0 +1,36 @@
+{
+ "name": "TruckBox",
+ "surface": "Metal",
+ "collider": "none",
+ "size": [
+  2.3480441570281982,
+  2.6909749507904053,
+  5.800000190734863
+ ],
+ "tris": [
+  6918,
+  3113,
+  1037
+ ],
+ "source": "sketchfab:7ded7bb56ffc4f8c9a3ab68de876073e",
+ "materials": [
+  {
+   "alpha": "OPAQUE",
+   "cutoff": 0.5,
+   "doubleSided": true,
+   "source": "material",
+   "bc": "T_TruckBox_BC.jpg",
+   "mas": "T_TruckBox_MAS.png",
+   "name": "M_TruckBox"
+  }
+ ],
+ "weathered": [
+  [
+   1.05,
+   0.98,
+   0.86
+  ],
+  0.22,
+  0.6
+ ]
+}

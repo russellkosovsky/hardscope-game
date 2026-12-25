@@ -1,0 +1,8 @@
+{
+ "name": "CladdingBox",
+ "surface": "Metal",
+ "metres": 2.0,
+ "normal": 1.0,
+ "height": true,
+ "source": "polyhaven:box_profile_metal_sheet"
+}

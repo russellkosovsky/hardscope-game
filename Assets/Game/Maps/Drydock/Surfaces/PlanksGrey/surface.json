@@ -1,0 +1,8 @@
+{
+ "name": "PlanksGrey",
+ "surface": "Wood",
+ "metres": 1.5,
+ "normal": 1.0,
+ "height": true,
+ "source": "polyhaven:wood_planks_grey"
+}

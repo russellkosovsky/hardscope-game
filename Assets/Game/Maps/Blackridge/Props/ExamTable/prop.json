@@ -1,0 +1,50 @@
+{
+ "name": "ExamTable",
+ "surface": "Metal",
+ "collider": "box",
+ "size": [
+  1.875676155090332,
+  1.207352638244629,
+  0.7601836919784546
+ ],
+ "tris": [
+  1524,
+  685,
+  228
+ ],
+ "source": "sketchfab:43736bb6a0b64fe8a824542bdbace6bc",
+ "materials": [
+  {
+   "alpha": "OPAQUE",
+   "cutoff": 0.5,
+   "doubleSided": true,
+   "source": "Chair_base",
+   "bc": "T_ExamTable_0_BC.jpg",
+   "n": "T_ExamTable_0_N.png",
+   "metallic": 1.0,
+   "smoothness": 0.4,
+   "name": "M_ExamTable_0"
+  },
+  {
+   "alpha": "OPAQUE",
+   "cutoff": 0.5,
+   "doubleSided": true,
+   "source": "Chair_bedding",
+   "bc": "T_ExamTable_1_BC.jpg",
+   "n": "T_ExamTable_1_N.png",
+   "metallic": 0.0,
+   "smoothness": 0.4,
+   "name": "M_ExamTable_1"
+  },
+  {
+   "alpha": "OPAQUE",
+   "cutoff": 0.5,
+   "doubleSided": true,
+   "source": "Chair_mechanics",
+   "bc": "T_ExamTable_2_BC.jpg",
+   "n": "T_ExamTable_2_N.png",
+   "mas": "T_ExamTable_2_MAS.png",
+   "name": "M_ExamTable_2"
+  }
+ ]
+}

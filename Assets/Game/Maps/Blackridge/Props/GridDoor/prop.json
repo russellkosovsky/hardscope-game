@@ -1,0 +1,28 @@
+{
+ "name": "GridDoor",
+ "surface": "Metal",
+ "collider": "box",
+ "size": [
+  1.01033616065979,
+  2.1500000953674316,
+  0.06894727051258087
+ ],
+ "tris": [
+  4718,
+  2123,
+  707
+ ],
+ "source": "sketchfab:cfe0126c1cfb4e8e8fcded1b796b4d51",
+ "materials": [
+  {
+   "alpha": "OPAQUE",
+   "cutoff": 0.5,
+   "doubleSided": true,
+   "source": "Default",
+   "bc": "T_GridDoor_BC.jpg",
+   "n": "T_GridDoor_N.png",
+   "mas": "T_GridDoor_MAS.png",
+   "name": "M_GridDoor"
+  }
+ ]
+}

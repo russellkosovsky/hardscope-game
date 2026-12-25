@@ -1,0 +1,8 @@
+{
+ "name": "SandFine",
+ "surface": "Sand",
+ "metres": 2.0,
+ "normal": 1.0,
+ "height": true,
+ "source": "polyhaven:sandy_gravel_02"
+}

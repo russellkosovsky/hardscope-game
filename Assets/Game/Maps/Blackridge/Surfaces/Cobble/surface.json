@@ -1,0 +1,8 @@
+{
+ "name": "Cobble",
+ "surface": "Concrete",
+ "metres": 1.5,
+ "normal": 1.0,
+ "height": true,
+ "source": "polyhaven:cobblestone_floor_04"
+}

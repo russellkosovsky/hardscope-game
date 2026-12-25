@@ -1,0 +1,71 @@
+{
+ "name": "WhiteboardStand",
+ "surface": "Metal",
+ "collider": "box",
+ "size": [
+  0.5702873468399048,
+  1.850000023841858,
+  1.6514402627944946
+ ],
+ "tris": [
+  628
+ ],
+ "source": "sketchfab:999f7b6bb4a44a6e933aeb59e68c38ef",
+ "materials": [
+  {
+   "alpha": "OPAQUE",
+   "cutoff": 0.5,
+   "doubleSided": true,
+   "source": "lambert4",
+   "color": [
+    0.5584071336594302,
+    0.5584071336594302,
+    0.5584071336594302,
+    1.0
+   ],
+   "metallic": 0.0,
+   "smoothness": 0.4,
+   "name": "M_WhiteboardStand_0"
+  },
+  {
+   "alpha": "OPAQUE",
+   "cutoff": 0.5,
+   "doubleSided": true,
+   "source": "lambert6",
+   "color": [
+    0.38260240209151714,
+    0.38260240209151714,
+    0.38260240209151714,
+    1.0
+   ],
+   "metallic": 0.0,
+   "smoothness": 0.4,
+   "name": "M_WhiteboardStand_1"
+  },
+  {
+   "alpha": "OPAQUE",
+   "cutoff": 0.5,
+   "doubleSided": true,
+   "source": "lambert8",
+   "bc": "T_WhiteboardStand_2_BC.jpg",
+   "metallic": 0.0,
+   "smoothness": 0.4,
+   "name": "M_WhiteboardStand_2"
+  },
+  {
+   "alpha": "OPAQUE",
+   "cutoff": 0.5,
+   "doubleSided": true,
+   "source": "lambert5",
+   "color": [
+    0.15170371931624205,
+    0.15170371931624205,
+    0.15170371931624205,
+    1.0
+   ],
+   "metallic": 0.0,
+   "smoothness": 0.4,
+   "name": "M_WhiteboardStand_3"
+  }
+ ]
+}

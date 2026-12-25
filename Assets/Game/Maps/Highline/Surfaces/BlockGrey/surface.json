@@ -1,0 +1,8 @@
+{
+ "name": "BlockGrey",
+ "surface": "Brick",
+ "metres": 1.6,
+ "normal": 1.0,
+ "height": false,
+ "source": "made here from polyhaven:gravel_concrete_03"
+}

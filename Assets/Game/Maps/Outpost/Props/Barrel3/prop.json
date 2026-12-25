@@ -1,0 +1,37 @@
+{
+ "name": "Barrel3",
+ "surface": "Metal",
+ "collider": "convex",
+ "size": [
+  0.633943498134613,
+  0.9304736256599426,
+  0.6385995149612427
+ ],
+ "tris": [
+  1473,
+  662,
+  219
+ ],
+ "source": "polyhaven:barrel_03",
+ "materials": [
+  {
+   "alpha": "OPAQUE",
+   "cutoff": 0.5,
+   "doubleSided": true,
+   "source": "barrel_03",
+   "bc": "T_Barrel3_BC.jpg",
+   "n": "T_Barrel3_N.png",
+   "mas": "T_Barrel3_MAS.png",
+   "name": "M_Barrel3"
+  }
+ ],
+ "weathered": [
+  [
+   0.9,
+   0.85,
+   0.8
+  ],
+  0.25,
+  0.7
+ ]
+}

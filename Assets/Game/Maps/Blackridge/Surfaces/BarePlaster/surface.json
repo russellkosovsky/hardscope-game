@@ -1,0 +1,8 @@
+{
+ "name": "BarePlaster",
+ "surface": "Plaster",
+ "metres": 1.6,
+ "normal": 1.0,
+ "height": true,
+ "source": "polyhaven:cracked_concrete_wall"
+}

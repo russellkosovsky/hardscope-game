@@ -1,0 +1,8 @@
+{
+ "name": "DeckPlate",
+ "surface": "Metal",
+ "metres": 2.0,
+ "normal": 1.0,
+ "height": true,
+ "source": "made here, lozenges from polyhaven:metal_plate"
+}
