@@ -1,0 +1,327 @@
+{
+ "models": [
+  {
+   "name": "3x",
+   "sheet": "3x",
+   "glass": {
+    "x": 0,
+    "y": 0.036,
+    "z": -0.0324
+   },
+   "width": 0.019,
+   "height": 0.019,
+   "end": 0,
+   "tris": [
+    8344,
+    1830,
+    148
+   ]
+  },
+  {
+   "name": "3x_ak",
+   "sheet": "3x",
+   "glass": {
+    "x": 0,
+    "y": 0.036,
+    "z": -0.0324
+   },
+   "width": 0.019,
+   "height": 0.019,
+   "end": 0,
+   "tris": [
+    10648,
+    2332,
+    148
+   ]
+  },
+  {
+   "name": "3x_lmg",
+   "sheet": "3x",
+   "glass": {
+    "x": 0,
+    "y": 0.036,
+    "z": -0.0324
+   },
+   "width": 0.019,
+   "height": 0.019,
+   "end": 0,
+   "tris": [
+    9836,
+    2158,
+    148
+   ]
+  },
+  {
+   "name": "3x_smg45",
+   "sheet": "3x",
+   "glass": {
+    "x": 0,
+    "y": 0.036,
+    "z": -0.0324
+   },
+   "width": 0.019,
+   "height": 0.019,
+   "end": 0,
+   "tris": [
+    9852,
+    2162,
+    148
+   ]
+  },
+  {
+   "name": "brake",
+   "sheet": "muzzle",
+   "glass": {
+    "x": 0,
+    "y": 0,
+    "z": 0
+   },
+   "width": 0,
+   "height": 0,
+   "end": 0.072,
+   "tris": [
+    3642,
+    900,
+    150
+   ]
+  },
+  {
+   "name": "brake_longbow",
+   "sheet": "muzzle",
+   "glass": {
+    "x": 0,
+    "y": 0,
+    "z": 0
+   },
+   "width": 0,
+   "height": 0,
+   "end": 0.1296,
+   "tris": [
+    2882,
+    894,
+    148
+   ]
+  },
+  {
+   "name": "brake_p9",
+   "sheet": "muzzle",
+   "glass": {
+    "x": 0,
+    "y": 0,
+    "z": 0
+   },
+   "width": 0,
+   "height": 0,
+   "end": 0.0596,
+   "tris": [
+    2366,
+    900,
+    150
+   ]
+  },
+  {
+   "name": "brake_reaper",
+   "sheet": "muzzle",
+   "glass": {
+    "x": 0,
+    "y": 0,
+    "z": 0
+   },
+   "width": 0,
+   "height": 0,
+   "end": 0.1196,
+   "tris": [
+    2858,
+    894,
+    148
+   ]
+  },
+  {
+   "name": "brake_warden",
+   "sheet": "muzzle",
+   "glass": {
+    "x": 0,
+    "y": 0,
+    "z": 0
+   },
+   "width": 0,
+   "height": 0,
+   "end": 0.0896,
+   "tris": [
+    2858,
+    894,
+    148
+   ]
+  },
+  {
+   "name": "dot_ak",
+   "sheet": "dot",
+   "glass": {
+    "x": 0,
+    "y": 0.034,
+    "z": -0.019
+   },
+   "width": 0.0136,
+   "height": 0.0136,
+   "end": 0,
+   "tris": [
+    7024,
+    1534,
+    148
+   ]
+  },
+  {
+   "name": "dot_lmg",
+   "sheet": "dot",
+   "glass": {
+    "x": 0,
+    "y": 0.034,
+    "z": -0.019
+   },
+   "width": 0.0136,
+   "height": 0.0136,
+   "end": 0,
+   "tris": [
+    6212,
+    1360,
+    148
+   ]
+  },
+  {
+   "name": "dot_smg45",
+   "sheet": "dot",
+   "glass": {
+    "x": 0,
+    "y": 0.034,
+    "z": -0.019
+   },
+   "width": 0.0136,
+   "height": 0.0136,
+   "end": 0,
+   "tris": [
+    6228,
+    1364,
+    148
+   ]
+  },
+  {
+   "name": "holo",
+   "sheet": "holo",
+   "glass": {
+    "x": 0,
+    "y": 0.036,
+    "z": -0.0074
+   },
+   "width": 0.020399999999999998,
+   "height": 0.0154,
+   "end": 0,
+   "tris": [
+    4830,
+    1056,
+    148
+   ]
+  },
+  {
+   "name": "holo_ak",
+   "sheet": "holo",
+   "glass": {
+    "x": 0,
+    "y": 0.036,
+    "z": -0.0074
+   },
+   "width": 0.020399999999999998,
+   "height": 0.0154,
+   "end": 0,
+   "tris": [
+    7134,
+    1558,
+    148
+   ]
+  },
+  {
+   "name": "holo_lmg",
+   "sheet": "holo",
+   "glass": {
+    "x": 0,
+    "y": 0.036,
+    "z": -0.0074
+   },
+   "width": 0.020399999999999998,
+   "height": 0.0154,
+   "end": 0,
+   "tris": [
+    6322,
+    1384,
+    148
+   ]
+  },
+  {
+   "name": "holo_smg45",
+   "sheet": "holo",
+   "glass": {
+    "x": 0,
+    "y": 0.036,
+    "z": -0.0074
+   },
+   "width": 0.020399999999999998,
+   "height": 0.0154,
+   "end": 0,
+   "tris": [
+    6338,
+    1388,
+    148
+   ]
+  },
+  {
+   "name": "suppressor",
+   "sheet": "muzzle",
+   "glass": {
+    "x": 0,
+    "y": 0,
+    "z": 0
+   },
+   "width": 0,
+   "height": 0,
+   "end": 0.16,
+   "tris": [
+    4102,
+    902,
+    150
+   ]
+  },
+  {
+   "name": "suppressor_p9",
+   "sheet": "muzzle",
+   "glass": {
+    "x": 0,
+    "y": 0,
+    "z": 0
+   },
+   "width": 0,
+   "height": 0,
+   "end": 0.14,
+   "tris": [
+    4102,
+    902,
+    150
+   ]
+  },
+  {
+   "name": "suppressor_sniper",
+   "sheet": "muzzle",
+   "glass": {
+    "x": 0,
+    "y": 0,
+    "z": 0
+   },
+   "width": 0,
+   "height": 0,
+   "end": 0.23,
+   "tris": [
+    4262,
+    936,
+    150
+   ]
+  }
+ ]
+}

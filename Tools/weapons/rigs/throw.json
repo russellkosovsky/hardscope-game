@@ -1,0 +1,736 @@
+{
+ "id": "throw",
+ "clips": [
+  {
+   "name": "Idle",
+   "first": 0,
+   "last": 6,
+   "moments": []
+  },
+  {
+   "name": "ThrowStart",
+   "first": 7,
+   "last": 26,
+   "moments": [
+    {
+     "name": "pin",
+     "time": 0.2
+    }
+   ]
+  },
+  {
+   "name": "ThrowEnd",
+   "first": 27,
+   "last": 52,
+   "moments": [
+    {
+     "name": "release",
+     "time": 0.1
+    }
+   ]
+  }
+ ],
+ "fps": 60,
+ "cam": {
+  "position": {
+   "x": 0.0,
+   "y": 0.0,
+   "z": 0.0
+  },
+  "pitch": 0,
+  "yaw": 0
+ },
+ "root": "gun_hold",
+ "bolt": "gun_hold",
+ "lens": {
+  "kind": "",
+  "radius": 0,
+  "position": {
+   "x": -0.0,
+   "y": 0.0,
+   "z": -0.0
+  }
+ },
+ "sight": {
+  "position": {
+   "x": -0.0,
+   "y": 0.0,
+   "z": -0.0
+  },
+  "forward": {
+   "x": -0.0,
+   "y": 0.0,
+   "z": 1.0
+  },
+  "bone": "gun_hold"
+ },
+ "muzzle": {
+  "x": -0.0,
+  "y": 0.0,
+  "z": -0.0
+ },
+ "eject": {
+  "x": 0.0,
+  "y": 0.0,
+  "z": 0.0
+ },
+ "grip": {
+  "x": -0.0,
+  "y": -0.0916,
+  "z": -0.01542
+ },
+ "check": [
+  {
+   "clip": "Idle",
+   "time": 0.0,
+   "bone": "L_wrist",
+   "position": {
+    "x": -0.17628,
+    "y": -0.0254,
+    "z": -0.08664
+   }
+  },
+  {
+   "clip": "Idle",
+   "time": 0.0,
+   "bone": "R_wrist",
+   "position": {
+    "x": 0.17628,
+    "y": -0.0254,
+    "z": -0.08664
+   }
+  },
+  {
+   "clip": "Idle",
+   "time": 0.0,
+   "bone": "L_point3",
+   "position": {
+    "x": -0.13932,
+    "y": 0.00449,
+    "z": 0.04144
+   }
+  },
+  {
+   "clip": "Idle",
+   "time": 0.0,
+   "bone": "R_thumb3",
+   "position": {
+    "x": 0.10454,
+    "y": -0.02039,
+    "z": -0.01786
+   }
+  },
+  {
+   "clip": "Idle",
+   "time": 0.0,
+   "bone": "gun_hold",
+   "position": {
+    "x": 0.14499,
+    "y": -0.0344,
+    "z": 0.0058
+   }
+  },
+  {
+   "clip": "Idle",
+   "time": 0.03333333333333333,
+   "bone": "L_wrist",
+   "position": {
+    "x": -0.17628,
+    "y": -0.0254,
+    "z": -0.08664
+   }
+  },
+  {
+   "clip": "Idle",
+   "time": 0.03333333333333333,
+   "bone": "R_wrist",
+   "position": {
+    "x": 0.17628,
+    "y": -0.0254,
+    "z": -0.08664
+   }
+  },
+  {
+   "clip": "Idle",
+   "time": 0.03333333333333333,
+   "bone": "L_point3",
+   "position": {
+    "x": -0.13932,
+    "y": 0.00449,
+    "z": 0.04144
+   }
+  },
+  {
+   "clip": "Idle",
+   "time": 0.03333333333333333,
+   "bone": "R_thumb3",
+   "position": {
+    "x": 0.10454,
+    "y": -0.02039,
+    "z": -0.01786
+   }
+  },
+  {
+   "clip": "Idle",
+   "time": 0.03333333333333333,
+   "bone": "gun_hold",
+   "position": {
+    "x": 0.14499,
+    "y": -0.0344,
+    "z": 0.0058
+   }
+  },
+  {
+   "clip": "Idle",
+   "time": 0.08333333333333333,
+   "bone": "L_wrist",
+   "position": {
+    "x": -0.17628,
+    "y": -0.0254,
+    "z": -0.08664
+   }
+  },
+  {
+   "clip": "Idle",
+   "time": 0.08333333333333333,
+   "bone": "R_wrist",
+   "position": {
+    "x": 0.17628,
+    "y": -0.0254,
+    "z": -0.08664
+   }
+  },
+  {
+   "clip": "Idle",
+   "time": 0.08333333333333333,
+   "bone": "L_point3",
+   "position": {
+    "x": -0.13932,
+    "y": 0.00449,
+    "z": 0.04144
+   }
+  },
+  {
+   "clip": "Idle",
+   "time": 0.08333333333333333,
+   "bone": "R_thumb3",
+   "position": {
+    "x": 0.10454,
+    "y": -0.02039,
+    "z": -0.01786
+   }
+  },
+  {
+   "clip": "Idle",
+   "time": 0.08333333333333333,
+   "bone": "gun_hold",
+   "position": {
+    "x": 0.14499,
+    "y": -0.0344,
+    "z": 0.0058
+   }
+  },
+  {
+   "clip": "Idle",
+   "time": 0.1,
+   "bone": "L_wrist",
+   "position": {
+    "x": -0.17628,
+    "y": -0.0254,
+    "z": -0.08664
+   }
+  },
+  {
+   "clip": "Idle",
+   "time": 0.1,
+   "bone": "R_wrist",
+   "position": {
+    "x": 0.17628,
+    "y": -0.0254,
+    "z": -0.08664
+   }
+  },
+  {
+   "clip": "Idle",
+   "time": 0.1,
+   "bone": "L_point3",
+   "position": {
+    "x": -0.13932,
+    "y": 0.00449,
+    "z": 0.04144
+   }
+  },
+  {
+   "clip": "Idle",
+   "time": 0.1,
+   "bone": "R_thumb3",
+   "position": {
+    "x": 0.10454,
+    "y": -0.02039,
+    "z": -0.01786
+   }
+  },
+  {
+   "clip": "Idle",
+   "time": 0.1,
+   "bone": "gun_hold",
+   "position": {
+    "x": 0.14499,
+    "y": -0.0344,
+    "z": 0.0058
+   }
+  },
+  {
+   "clip": "ThrowStart",
+   "time": 0.0,
+   "bone": "L_wrist",
+   "position": {
+    "x": -0.08,
+    "y": -0.4,
+    "z": 0.28
+   }
+  },
+  {
+   "clip": "ThrowStart",
+   "time": 0.0,
+   "bone": "R_wrist",
+   "position": {
+    "x": 0.0635,
+    "y": -0.97252,
+    "z": -0.15038
+   }
+  },
+  {
+   "clip": "ThrowStart",
+   "time": 0.0,
+   "bone": "L_point3",
+   "position": {
+    "x": 0.0081,
+    "y": -0.37253,
+    "z": 0.38074
+   }
+  },
+  {
+   "clip": "ThrowStart",
+   "time": 0.0,
+   "bone": "R_thumb3",
+   "position": {
+    "x": -0.00824,
+    "y": -0.96751,
+    "z": -0.0816
+   }
+  },
+  {
+   "clip": "ThrowStart",
+   "time": 0.0,
+   "bone": "gun_hold",
+   "position": {
+    "x": 0.00179,
+    "y": -0.3966,
+    "z": 0.33388
+   }
+  },
+  {
+   "clip": "ThrowStart",
+   "time": 0.11666666666666667,
+   "bone": "L_wrist",
+   "position": {
+    "x": -0.05729,
+    "y": -0.2128,
+    "z": 0.33045
+   }
+  },
+  {
+   "clip": "ThrowStart",
+   "time": 0.11666666666666667,
+   "bone": "R_wrist",
+   "position": {
+    "x": 0.0635,
+    "y": -0.97252,
+    "z": -0.15038
+   }
+  },
+  {
+   "clip": "ThrowStart",
+   "time": 0.11666666666666667,
+   "bone": "L_point3",
+   "position": {
+    "x": 0.03434,
+    "y": -0.16414,
+    "z": 0.41934
+   }
+  },
+  {
+   "clip": "ThrowStart",
+   "time": 0.11666666666666667,
+   "bone": "R_thumb3",
+   "position": {
+    "x": -0.00824,
+    "y": -0.96751,
+    "z": -0.0816
+   }
+  },
+  {
+   "clip": "ThrowStart",
+   "time": 0.11666666666666667,
+   "bone": "gun_hold",
+   "position": {
+    "x": 0.02773,
+    "y": -0.19086,
+    "z": 0.37398
+   }
+  },
+  {
+   "clip": "ThrowStart",
+   "time": 0.25,
+   "bone": "L_wrist",
+   "position": {
+    "x": -0.09589,
+    "y": -0.08583,
+    "z": 0.33378
+   }
+  },
+  {
+   "clip": "ThrowStart",
+   "time": 0.25,
+   "bone": "R_wrist",
+   "position": {
+    "x": 0.0635,
+    "y": -0.97252,
+    "z": -0.15038
+   }
+  },
+  {
+   "clip": "ThrowStart",
+   "time": 0.25,
+   "bone": "L_point3",
+   "position": {
+    "x": -0.02664,
+    "y": -0.0054,
+    "z": 0.4198
+   }
+  },
+  {
+   "clip": "ThrowStart",
+   "time": 0.25,
+   "bone": "R_thumb3",
+   "position": {
+    "x": -0.00824,
+    "y": -0.96751,
+    "z": -0.0816
+   }
+  },
+  {
+   "clip": "ThrowStart",
+   "time": 0.25,
+   "bone": "gun_hold",
+   "position": {
+    "x": -0.0246,
+    "y": -0.04949,
+    "z": 0.39036
+   }
+  },
+  {
+   "clip": "ThrowStart",
+   "time": 0.31666666666666665,
+   "bone": "L_wrist",
+   "position": {
+    "x": -0.18467,
+    "y": -0.06507,
+    "z": 0.30012
+   }
+  },
+  {
+   "clip": "ThrowStart",
+   "time": 0.31666666666666665,
+   "bone": "R_wrist",
+   "position": {
+    "x": 0.0635,
+    "y": -0.97252,
+    "z": -0.15038
+   }
+  },
+  {
+   "clip": "ThrowStart",
+   "time": 0.31666666666666665,
+   "bone": "L_point3",
+   "position": {
+    "x": -0.14246,
+    "y": 0.04257,
+    "z": 0.3729
+   }
+  },
+  {
+   "clip": "ThrowStart",
+   "time": 0.31666666666666665,
+   "bone": "R_thumb3",
+   "position": {
+    "x": -0.00824,
+    "y": -0.96751,
+    "z": -0.0816
+   }
+  },
+  {
+   "clip": "ThrowStart",
+   "time": 0.31666666666666665,
+   "bone": "gun_hold",
+   "position": {
+    "x": -0.14546,
+    "y": -0.01038,
+    "z": 0.37137
+   }
+  },
+  {
+   "clip": "ThrowEnd",
+   "time": 0.0,
+   "bone": "L_wrist",
+   "position": {
+    "x": -0.185,
+    "y": -0.065,
+    "z": 0.3
+   }
+  },
+  {
+   "clip": "ThrowEnd",
+   "time": 0.0,
+   "bone": "R_wrist",
+   "position": {
+    "x": 0.0635,
+    "y": -0.97252,
+    "z": -0.15038
+   }
+  },
+  {
+   "clip": "ThrowEnd",
+   "time": 0.0,
+   "bone": "L_point3",
+   "position": {
+    "x": -0.14292,
+    "y": 0.04276,
+    "z": 0.37268
+   }
+  },
+  {
+   "clip": "ThrowEnd",
+   "time": 0.0,
+   "bone": "R_thumb3",
+   "position": {
+    "x": -0.00824,
+    "y": -0.96751,
+    "z": -0.0816
+   }
+  },
+  {
+   "clip": "ThrowEnd",
+   "time": 0.0,
+   "bone": "gun_hold",
+   "position": {
+    "x": -0.14596,
+    "y": -0.01019,
+    "z": 0.37125
+   }
+  },
+  {
+   "clip": "ThrowEnd",
+   "time": 0.15,
+   "bone": "L_wrist",
+   "position": {
+    "x": -0.02,
+    "y": -0.04,
+    "z": 0.45
+   }
+  },
+  {
+   "clip": "ThrowEnd",
+   "time": 0.15,
+   "bone": "R_wrist",
+   "position": {
+    "x": 0.0635,
+    "y": -0.97252,
+    "z": -0.15038
+   }
+  },
+  {
+   "clip": "ThrowEnd",
+   "time": 0.15,
+   "bone": "L_point3",
+   "position": {
+    "x": 0.07348,
+    "y": -0.04141,
+    "z": 0.56925
+   }
+  },
+  {
+   "clip": "ThrowEnd",
+   "time": 0.15,
+   "bone": "R_thumb3",
+   "position": {
+    "x": -0.00824,
+    "y": -0.96751,
+    "z": -0.0816
+   }
+  },
+  {
+   "clip": "ThrowEnd",
+   "time": 0.15,
+   "bone": "gun_hold",
+   "position": {
+    "x": 0.02344,
+    "y": -0.08168,
+    "z": 0.52733
+   }
+  },
+  {
+   "clip": "ThrowEnd",
+   "time": 0.3333333333333333,
+   "bone": "L_wrist",
+   "position": {
+    "x": -0.03173,
+    "y": -0.35636,
+    "z": 0.33754
+   }
+  },
+  {
+   "clip": "ThrowEnd",
+   "time": 0.3333333333333333,
+   "bone": "R_wrist",
+   "position": {
+    "x": 0.0635,
+    "y": -0.97252,
+    "z": -0.15038
+   }
+  },
+  {
+   "clip": "ThrowEnd",
+   "time": 0.3333333333333333,
+   "bone": "L_point3",
+   "position": {
+    "x": 0.06213,
+    "y": -0.42847,
+    "z": 0.43215
+   }
+  },
+  {
+   "clip": "ThrowEnd",
+   "time": 0.3333333333333333,
+   "bone": "R_thumb3",
+   "position": {
+    "x": -0.00824,
+    "y": -0.96751,
+    "z": -0.0816
+   }
+  },
+  {
+   "clip": "ThrowEnd",
+   "time": 0.3333333333333333,
+   "bone": "gun_hold",
+   "position": {
+    "x": -0.00274,
+    "y": -0.43288,
+    "z": 0.39148
+   }
+  },
+  {
+   "clip": "ThrowEnd",
+   "time": 0.4166666666666667,
+   "bone": "L_wrist",
+   "position": {
+    "x": -0.07986,
+    "y": -0.49962,
+    "z": 0.28016
+   }
+  },
+  {
+   "clip": "ThrowEnd",
+   "time": 0.4166666666666667,
+   "bone": "R_wrist",
+   "position": {
+    "x": 0.0635,
+    "y": -0.97252,
+    "z": -0.15038
+   }
+  },
+  {
+   "clip": "ThrowEnd",
+   "time": 0.4166666666666667,
+   "bone": "L_point3",
+   "position": {
+    "x": 0.00135,
+    "y": -0.58205,
+    "z": 0.37799
+   }
+  },
+  {
+   "clip": "ThrowEnd",
+   "time": 0.4166666666666667,
+   "bone": "R_thumb3",
+   "position": {
+    "x": -0.00824,
+    "y": -0.96751,
+    "z": -0.0816
+   }
+  },
+  {
+   "clip": "ThrowEnd",
+   "time": 0.4166666666666667,
+   "bone": "gun_hold",
+   "position": {
+    "x": -0.05857,
+    "y": -0.58119,
+    "z": 0.33012
+   }
+  }
+ ],
+ "world": {
+  "muzzle": {
+   "x": -0.0,
+   "y": 0.0916,
+   "z": 0.01542
+  },
+  "eject": {
+   "x": -0.0,
+   "y": 0.0916,
+   "z": 0.01542
+  },
+  "action": {
+   "x": -0.0,
+   "y": 0.0,
+   "z": -0.0
+  },
+  "rightHand": {
+   "position": {
+    "x": 0.17495,
+    "y": -0.02006,
+    "z": -0.08813
+   },
+   "forward": {
+    "x": -0.00929,
+    "y": 0.46391,
+    "z": 0.88583
+   },
+   "up": {
+    "x": 0.51525,
+    "y": 0.76144,
+    "z": -0.39336
+   }
+  },
+  "leftHand": {
+   "position": {
+    "x": -0.17495,
+    "y": -0.02006,
+    "z": -0.08813
+   },
+   "forward": {
+    "x": 0.00929,
+    "y": 0.46391,
+    "z": 0.88583
+   },
+   "up": {
+    "x": -0.51525,
+    "y": 0.76144,
+    "z": -0.39336
+   }
+  }
+ },
+ "tris": []
+}

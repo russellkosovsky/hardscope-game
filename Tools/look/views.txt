@@ -1,0 +1,46 @@
+# The fixed views of GradeSheet (Assets/Game/Harness/Matrix/GradeSheet.cs). map kind name place
+#   map    d Drydock, o Outpost, h Highline, z Blackridge (Z = with the power on)
+#   free   x,y,z,yaw,pitch,fov
+#   intro  number of the intro camera
+#   hand   x,y,z,yaw,pitch: the player with a gun in the hand, y is the floor, yaw may be "open" (the longest line of sight)
+#   spawn  Alpha or Bravo
+#   cards  sun, shade (looked for near the middle) or x,y,z,yaw: colour cards at 2 m, one of each team at 8 m, gun in the hand; then both faces close up
+d free quay -32,1.68,-23.4,88,1,50
+d free plaza -0.6,1.68,-11.9,8,-8,62
+d free road -24.8,1.68,7.6,95,0,58
+d free yard -35.8,1.68,20,145,0,60
+d free intosun -20,1.68,-22,235,-10,60
+d hand shed -18.6,0,11.6,68,3
+d spawn alpha Alpha
+d spawn bravo Bravo
+d cards sun sun
+d cards shade shade
+o intro intro0 0
+o intro intro1 1
+o intro intro2 2
+o intro intro3 3
+o hand bunker -16,0.6,10.2,open,0
+o hand flagb B,open,2
+o spawn alpha Alpha
+o spawn bravo Bravo
+o cards sun sun
+o cards shade shade
+h free deck -7.4,1.68,2.4,100,3,60
+h free mast -3.4,1.68,-4.8,60,-14,62
+h free bridge -14.6,5.68,11.8,92,3,55
+h free edge -13.9,5.68,3.2,118,12,62
+h free aisle 26.6,1.68,12.6,262,0,60
+h hand hall -32.8,0,12.8,170,0
+h spawn alpha Alpha
+h spawn bravo Bravo
+h cards sun sun
+h cards shade shade
+z free hall -14,1.68,-2.6,0,0,62
+z free dining 0.2,1.68,-12.2,50,2,62
+z free morgue -23.6,1.68,19.8,115,3,62
+z free balcony 3.8,5.68,0.9,-20,8,62
+z cards ward -14.8,0,-4.6,122
+z cards moon sun
+Z free theatre 10.6,1.68,10,90,-4,62
+Z free dining_lit 14.6,1.68,-1.2,238,0,62
+Z cards ward_lit -14.8,0,-4.6,122

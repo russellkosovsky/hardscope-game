@@ -1,0 +1,9 @@
+"""Grey concrete blockwork, 1.6 x 1.6 m, tiling.  $VENV/python Tools/maps/highline/blocks.py -> Assets/Game/Maps/Highline/Surfaces/BlockGrey"""
+import json, os, sys
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'drydock'))
+from weather import *
+n = 1024; ppm = n / 1.6; r = np.random.default_rng(3); y, x = np.mgrid[0:n, 0:n]; row = y // 128; xs = (x + (row % 2) * 128) % n; col = xs // 256; dx = np.minimum(xs % 256, 255 - xs % 256); dy = np.minimum(y % 128, 127 - y % 128); wob = (fbm(n, n, 60, r, 4, wrap=True) - .5) * 5; d = np.minimum(dx, dy) + wob
+block = ss(4, 9, d); tone = r.uniform(.80, 1.12, (8, 4))[row, col]; ph = photo('gravel_concrete_03', n).mean(-1); ph = ph / ph.mean(); pit = fbm(n, n, 7, r, 3, wrap=True); big = fbm(n, n, 500, r, 4, wrap=True); pores = ss(.70, .86, pit)
+face = rgb((134, 133, 128)) * (tone * (.70 + .30 * ph) * (.86 + .28 * big))[..., None]; face *= (1 - .38 * pores)[..., None]; mortar = rgb((158, 154, 146)) * (.84 + .3 * fbm(n, n, 14, r, 3, wrap=True))[..., None]; smear_ = ss(.6, .8, fbm(n, n, 90, r, 4, wrap=True)) * np.exp(-np.maximum(d - 6, 0) / 14); k = np.clip(block * (1 - .7 * smear_), 0, 1)[..., None]
+bc = mortar * (1 - k) + face * k; h = .006 * ss(2, 9, d) - .0012 * pores + .0006 * pit + .0012 * r.uniform(-1, 1, (8, 4))[row, col] * block; ao = .62 + .38 * ss(0, 14, d); mas = np.stack([np.zeros((n, n)), ao, np.full((n, n), .5), .16 + .10 * big - .06 * pores], -1).astype(np.float32)
+out = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', '..')) + '/Assets/Game/Maps/Highline/Surfaces/BlockGrey'; os.makedirs(out, exist_ok=True); save(out + '/T_BlockGrey', bc, np.clip(mas, 0, 1), h.astype(np.float32), ppm, True); json.dump(dict(name='BlockGrey', surface='Brick', metres=1.6, normal=1.0, height=False, source='made here from polyhaven:gravel_concrete_03'), open(out + '/surface.json', 'w'), indent=1); print('ok')

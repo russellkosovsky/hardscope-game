@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hardscope: the perks</title>
+<style>
+:root { --bar: 51px }
+* { box-sizing: border-box; margin: 0 }
+html { background: var(--page); color: var(--ink); font: 16px/1.45 Text, system-ui, sans-serif; overscroll-behavior: none }
+button, textarea, input { font: inherit; color: inherit; background: none; border: 0; padding: 0; text-align: inherit }
+button { cursor: pointer }
+:focus-visible { outline: 2px solid var(--amber); outline-offset: 2px }
+[hidden] { display: none !important }
+h1, h2, h3 { font: 400 26px/1.15 Display, Text }
+b { font-weight: 400 }
+::placeholder { color: var(--ink3); opacity: 1 }
+
+hs-bar { position: static }
+#bar { position: sticky; top: 0; z-index: 5; display: flex; align-items: stretch; gap: 26px; padding: 0 24px; height: var(--bar); background: var(--page); border-bottom: 1px solid var(--line); white-space: nowrap }
+#bar a { flex: none; color: var(--ink2); text-decoration: none; padding: 14px 0 11px; min-width: 74px; font: 400 19px/1.2 Display, Text; position: relative } #bar a:hover, #bar a.on { color: var(--ink) }
+#bar a small { font: 14px Numerals, Text; color: var(--ink3); margin-left: 7px }
+#bar a i { position: absolute; left: 0; right: 0; bottom: 0; height: 3px; background: var(--line) } #bar a i b { display: block; height: 100%; background: var(--ink); transform-origin: left; transition: transform .3s }
+#bar span { flex: 1 } #saved { align-self: center; color: var(--ink3); font-size: 14px } #saved.bad { color: var(--fix) }
+.intro { padding: 26px 24px 0; color: var(--ink2); max-width: 74em } .intro h1 { color: var(--ink); font-size: 34px; margin-bottom: 8px }
+kbd { font: 14px Numerals, Text; color: var(--ink2) } .keys { color: var(--ink3); font-size: 14px; padding-top: 4px }
+
+/* One machine */
+.perk { --w: max(560px, min(62vw, (100vh - 330px) * 1.5474)); display: grid; grid-template-columns: var(--w) minmax(0, 1fr); gap: 0 28px; padding: 22px 24px 34px; scroll-margin-top: var(--bar); border-bottom: 1px solid var(--line) }
+.photo { position: relative; display: block; width: 100%; aspect-ratio: 1600 / 1034; background: #000; overflow: hidden } .photo > * { position: absolute }
+.photo > div { inset: 0; transition: opacity .16s } .photo img { width: 100%; height: 100%; object-fit: cover; display: block } .photo i { position: absolute; background-size: 100% 400% }
+.dark .on { opacity: 0 } .wakes .on { animation: catch .62s steps(1) } @keyframes catch { 0% { opacity: 0 } 14% { opacity: 1 } 22% { opacity: 0 } 40% { opacity: .85 } 47% { opacity: 0 } 66% { opacity: 1 } }
+.photo span { left: 0; bottom: 0; padding: 5px 12px 6px; background: #000b; color: var(--ink2); font-size: 14px } button.photo:hover span { color: var(--ink) }
+.photo .sign { right: 18px; top: 16px; width: 58px; height: 58px; filter: drop-shadow(0 0 6px #000a) }
+.sign { fill: none; stroke-width: 7; stroke-linecap: round; stroke-linejoin: round; overflow: visible } .sign path { vector-effect: non-scaling-stroke; stroke-width: 4px }
+.keep, .want, .yes { stroke: var(--love); --mark: var(--love) } .change, .maybe, .later { stroke: var(--amber); --mark: var(--amber) } .remove, .no { stroke: var(--fix); --mark: var(--fix) }
+.draw path { stroke-dasharray: 700; animation: draw .4s ease-out } @keyframes draw { from { stroke-dashoffset: 700 } to { stroke-dashoffset: 0 } }
+
+.sums { display: grid; grid-template-columns: 1.12fr 1fr; gap: 0 34px; padding-top: 16px } h3 { font-size: 17px; color: var(--ink2); padding-bottom: 7px }
+.fact { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 0 12px; padding-bottom: 7px; line-height: 1.3 } .fact span { color: var(--ink2) }
+.n { font-family: Numerals, Text; font-variant-numeric: tabular-nums; white-space: nowrap } .n s { text-decoration: none; color: var(--ink3) } .n s:after { content: "\2192"; font-family: Text, system-ui; padding: 0 7px }
+.rail { grid-column: 1 / -1; height: 5px; position: relative; margin-top: 4px } .rail i { position: absolute; left: 0; height: 2px; top: 0; background: var(--edge) } .rail i + i { top: 3px; background: var(--amber) } .worse .rail i + i { background: var(--fix) } .them .rail i + i { background: var(--edge) }
+.rounds { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0 14px } .rounds div { border-top: 1px solid var(--edge); padding-top: 6px } .rounds b { display: block; color: var(--ink3); font-size: 14px } .rounds .n { font-size: 27px; line-height: 1.25 } .rounds .n s { font-size: 17px } .rounds small { display: block; color: var(--ink3); font-size: 13px; line-height: 1.3 }
+.sums p { color: var(--ink2); font-size: 14px; padding-top: 7px }
+
+.side { display: flex; flex-direction: column; gap: 13px; min-width: 0 }
+.side .place { color: var(--ink3); font-size: 14px } .side h2 { font-size: 40px; line-height: 1.05 } .side h2 + p { color: var(--amber) } .side .does { color: var(--ink2) } .side .does q, .said q { color: var(--ink); quotes: "\201c" "\201d" }
+.verdict { border-left: 3px solid var(--ink); padding-left: 12px } .verdict b { display: block; font: 400 21px/1.25 Display, Text }
+.marks { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px }
+.marks button { height: 62px; background: var(--key); display: flex; align-items: center; justify-content: center; gap: 12px; border-bottom: 3px solid transparent } .marks button:hover { background: var(--key-over) }
+.marks .sign { width: 27px; height: 27px; opacity: .8 } .marks .sel { background: var(--key-on); border-color: var(--mark) } .marks .sel .sign, .marks button:hover .sign { opacity: 1 } .marks kbd { color: var(--ink3); margin-left: 5px } .marks .sel kbd { color: var(--ink2) }
+.names { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px 14px }
+.name { position: relative; display: block; min-width: 0 } .name i { display: block; aspect-ratio: 2; background-size: 100% 500%; filter: brightness(.82) } .name:hover i, .name.sel i { filter: none } .name small { display: block; text-align: center; color: var(--ink2); font-size: 13px; line-height: 1.25; padding-top: 3px } .name.sel small { color: var(--ink) }
+.name .sign { position: absolute; left: -5px; top: -5px; width: calc(100% + 10px); height: calc(100% - 9px); stroke: var(--love); pointer-events: none }
+.own { display: flex; flex-direction: column; justify-content: center } .own input { width: 100%; background: var(--field); padding: 8px 10px; border-bottom: 1px solid var(--edge); text-align: center; font: 400 18px/1.2 Display, Text } .own.sel input { border-color: var(--love) }
+.why { min-height: 23px; color: var(--ink2); font-size: 14.5px }
+.note { width: 100%; min-height: 60px; resize: vertical; background: var(--field); padding: 9px 12px; border-bottom: 1px solid var(--edge); display: block }
+.said { border-left: 3px solid var(--fix); padding-left: 11px; color: var(--ink2) }
+
+/* Ideas, wishes and the question */
+main > section { scroll-margin-top: var(--bar) } .head { padding: 44px 24px 0 } .head h1 { font-size: 34px } .head p { color: var(--ink2); padding-top: 6px; max-width: 74em }
+#ideas .all { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 620px), 1fr)); gap: 40px 44px; padding: 26px 24px 20px }
+.item { position: relative; scroll-margin: 90px } .item:before { content: ""; position: absolute; left: -14px; top: 0; bottom: 0; width: 3px; background: var(--amber); opacity: 0; transition: opacity .15s } .item.cur:before { opacity: 1 }
+.idea { display: grid; grid-template-columns: 218px minmax(0, 1fr); gap: 0 20px; align-items: start } .idea .pic { position: relative; background: #000; aspect-ratio: 528 / 834 } .idea img { width: 100%; height: 100%; object-fit: cover; display: block } .pic .sign { position: absolute; right: 12px; top: 10px; width: 46px; height: 46px; filter: drop-shadow(0 0 5px #000a) }
+.item .text { display: flex; flex-direction: column; gap: 9px; color: var(--ink2) } .item h2 { color: var(--ink); font-size: 30px } .item h2 + p { color: var(--amber); margin-top: -7px } .item .main { color: var(--ink) } .item .text > p b { color: var(--ink3) }
+.item .marks button { height: 46px } .item .marks .sign { width: 21px; height: 21px } .item .note { min-height: 42px } .kind { color: var(--ink3); font-size: 14px; display: flex; gap: 18px } .kind em { font-style: normal; color: var(--love) }
+#wishes .all { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 380px), 1fr)); gap: 34px 40px; padding: 26px 24px 10px } .wish .pic { position: relative; background: #000; aspect-ratio: 1600 / 1034; margin-bottom: 11px } .wish video { width: 100%; height: 100%; object-fit: cover; display: block } .wish .pic span { position: absolute; left: 0; bottom: 0; padding: 4px 10px 5px; background: #000b; font-size: 14px; color: var(--ink2) }
+.after { padding: 10px 24px 0; color: var(--ink3) }
+#carry .item { margin: 24px 24px 0 } .carry { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr)); gap: 10px; margin-bottom: 12px } .carry button { display: flex; flex-direction: column; background: var(--key); padding: 16px 18px 14px; border-bottom: 3px solid transparent } .carry button:hover { background: var(--key-over) } .carry .sel { background: var(--key-on); border-color: var(--love) } .carry b { display: block; font: 400 27px/1.3 Display, Text } .carry b kbd { color: var(--ink3); margin-left: 6px } .carry span { color: var(--ink2) }
+.shelf { display: flex; align-items: flex-end; gap: 5px; height: 46px; border-bottom: 2px solid var(--edge) } .shelf svg { height: 42px; flex: 0 1 16px; min-width: 0 }
+#house { padding: 46px 24px 90px } #house p { padding-top: 7px; color: var(--ink2) } #house p b { display: inline-block; min-width: 104px; color: var(--ink3) } #house p span { color: var(--ink) }
+#none { max-width: 34em; margin: 18vh auto; text-align: center; color: var(--ink2) } #none h1 { color: var(--ink); margin-bottom: 10px }
+@media (max-width: 1180px) { .perk { grid-template-columns: minmax(0, 1fr) } .side { padding-top: 22px } #bar { gap: 18px } }
+@media (max-width: 760px) { #bar { overflow-x: auto } .sums, .idea { grid-template-columns: minmax(0, 1fr) } .idea .pic { max-width: 260px } .names { grid-template-columns: repeat(2, minmax(0, 1fr)) } .sums > div + div { padding-top: 18px } }
+@media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important } }
+</style>
+</head>
+<body>
+<hs-bar></hs-bar>
+<header id="bar"></header>
+<main></main>
+<script>
+'use strict';
+const PATHS = { ring: 'M50 8C78 5 95 25 92 52 90 80 70 95 46 92 20 90 6 70 9 45 12 22 32 6 62 11', wave: 'M8 60C16 34 32 32 42 52 52 72 66 72 76 50 80 41 86 37 93 39', cross: 'M12 14C38 38 62 64 90 88M88 10C64 36 36 62 10 92' };
+const MARKS = { perks: { keep: ['Keep', 'ring'], change: ['Change', 'wave'], remove: ['Remove', 'cross'] }, ideas: { want: ['Want', 'ring'], maybe: ['Maybe', 'wave'], no: ['No', 'cross'] }, wishes: { yes: ['Yes', 'ring'], later: ['Later', 'wave'], no: ['No', 'cross'] } };
+const COLOURS = { ironhide: '#c4351f', quickhands: '#3fa565', hairtrigger: '#e07a2c', secondwind: '#6fa9d8', fleetfoot: '#dba63a', deadeye: '#c9c1ae' }, MORE = ['#4a68a8', '#7a4a26', '#8fbcbc', '#3f9aa0', '#8fb43a', '#8a5bb0', '#e09090', '#9cc0d8', '#34488c', '#2f9a98'];
+const $ = s => document.querySelector(s), el = (tag, props = {}, ...kids) => { const e = Object.assign(document.createElement(tag), props); e.append(...kids.filter(k => k != null)); return e; };
+const sign = (path, name = '') => { const s = document.createElementNS('http://www.w3.org/2000/svg', 'svg'); s.setAttribute('viewBox', '0 0 100 100'); s.setAttribute('preserveAspectRatio', 'none'); s.setAttribute('class', 'sign ' + name); s.innerHTML = `<path d="${PATHS[path]}"/>`; return s; };
+const number = v => typeof v === 'number' ? v.toLocaleString('en-US') : v;
+let data, places, chosen, items = [], cur = 0;
+
+/* Choices leave at once and one after the other; what could not be saved is kept and tried again. */
+const of = i => chosen[i.group][i.id] || { mark: '', name: '', line: '', own: '', note: '' }; let waiting = false; const queue = new Map();
+function keep(i, change) { const c = chosen[i.group][i.id] = { ...of(i), ...change, title: i.title }; queue.set(i.group + i.id, { ...c, group: i.group, id: i.id }); store(); send(); bar(); house(); }
+const store = () => localStorage.setItem('unsaved perks', JSON.stringify([...queue]));
+async function send() {
+  if (waiting) return; waiting = true; let bad = false;
+  for (const [k, c] of queue) try { const r = await fetch('/perks', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(c) }); if (!r.ok) throw r; if (queue.get(k) === c) queue.delete(k); } catch { bad = true; break; }
+  store(); waiting = false; const s = $('#saved'); s.textContent = bad ? `Not saved yet. Is ${HS.site} still running? Trying again.` : 'Saved'; s.className = bad ? 'bad' : ''; if (bad) setTimeout(send, 2000); else if (queue.size) send();
+}
+
+function bar() {
+  const at = items[cur]?.group, link = (name, group) => { const all = items.filter(i => i.group === group), done = all.filter(i => of(i).mark).length, line = el('b'); line.style.transform = `scaleX(${done / all.length})`; return el('a', { href: '#' + group, className: at === group ? 'on' : '', onclick: e => { e.preventDefault(); go(items.indexOf(all[0]), true); } }, name, el('small', { textContent: `${done}/${all.length}` }), el('i', {}, line)); };
+  $('#bar').replaceChildren(link('Machines', 'perks'), link('New ideas', 'ideas'), link('Wishes', 'wishes'), link('How many', 'carry'), el('span'), $('#saved') || el('div', { id: 'saved' }));
+}
+/* The parts every item has: the three marks and the note. */
+function marks(i) {
+  const row = el('div', { className: 'marks' }); i.draw = fresh => { const m = of(i).mark; row.replaceChildren(...Object.entries(MARKS[i.group]).map(([k, [name, path]], n) => { const b = el('button', { className: k + (m === k ? ' sel' : ''), title: 'Key ' + (n + 1), onclick: () => mark(i, k) }, sign(path, fresh === k ? 'draw' : ''), el('span', {}, name, el('kbd', { textContent: n + 1 }))); b.setAttribute('aria-pressed', m === k); return b; })); i.pic?.querySelector(':scope > .sign')?.remove(); if (m) i.pic?.append(sign(MARKS[i.group][m][1], m + (fresh ? ' draw' : ''))); }; return row;
+}
+function mark(i, k, moveOn) { const same = of(i).mark === k; keep(i, { mark: same ? '' : k }); i.draw(same ? '' : k); if (k && !same && i.group === 'perks' && k === 'change') i.note.focus({ preventScroll: true }); else if (k && !same && moveOn && i.group !== 'perks') setTimeout(() => { if (items[cur] === i) go(cur + 1); }, 480); }
+function note(i, hint) {
+  let t; const n = i.note = el('textarea', { className: 'note', rows: 1, placeholder: hint, value: of(i).note }), put = () => { clearTimeout(t); if (n.value !== of(i).note) keep(i, { note: n.value }); };
+  n.setAttribute('aria-label', 'Remarks on ' + i.title); n.oninput = () => { clearTimeout(t); t = setTimeout(put, 400); }; n.onblur = put; n.onkeydown = e => { e.stopPropagation(); if (e.key === 'Escape') n.blur(); if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); n.blur(); go(cur + 1); } }; return n;
+}
+
+/* One machine: the photo with any name on its sign, the sums, the judgement, the names. */
+function perk(p, no) {
+  const i = { group: 'perks', id: p.id, title: p.name = p.names[0].name }, at = places[p.id], reel = z => `/reels/${data.reel}/${z}.jpg`, shape = `polygon(${at.shape})`; items.push(i);
+  const put = (what, state) => { const e = el('i'), [x, y, w, h] = at[what]; e.style.cssText = `left:${x}%;top:${y}%;width:${w}%;height:${h}%;background-image:url(/perks/${p.id}_${what}_${state}.jpg)`; return e; }, layer = state => el('div', { className: state }, el('img', { src: reel(p[state]), alt: `${p.name}, ${state === 'on' ? 'with' : 'without'} power`, loading: no > 1 ? 'lazy' : 'eager' }), put('sign', state), put('poster', state));
+  const photo = i.pic = el(p.off ? 'button' : 'div', { className: 'photo night' }, p.off ? layer('off') : null, layer('on'), el('span')), says = photo.querySelector(':scope > span'), light = on => { photo.classList.toggle('dark', !on); photo.classList.toggle('wakes', on); says.textContent = !p.off ? 'Runs on its own battery, it is never dark' : on ? 'With power. Click for the dark' : 'Without power. Click to switch it on'; };
+  light(true); photo.classList.remove('wakes'); i.power = () => p.off && light(photo.classList.contains('dark')); if (p.off) photo.onclick = i.power;
+  const title = el('h2'), line = el('p'), why = el('p', { className: 'why' }), picked = () => Math.max(0, p.names.findIndex(n => n.name === of(i).name)), names = el('div', { className: 'names' });
+  const show = n => { const o = p.names[n], own = of(i).own; photo.querySelectorAll('i').forEach(e => { e.hidden = !n; e.style.backgroundPositionY = (n - 1) * 100 / 3 + '%'; }); title.textContent = own || o.name; line.textContent = own ? 'Your own name' : o.line; why.textContent = own ? 'Your own name wins. Its sign gets painted when you are sure. Empty the field to go back to the others.' : o.why; };
+  const choose = i.choose = n => { n = (n + p.names.length) % p.names.length; const o = p.names[n], c = of(i); keep(i, { name: o.name, line: o.line, own: '', mark: c.mark || (n ? 'change' : '') }); own.value = ''; tags(true); i.draw(c.mark ? '' : of(i).mark); }; i.picked = picked;
+  const own = el('input', { type: 'text', placeholder: 'Your own name', maxLength: 40, value: of(i).own }), cell = el('div', { className: 'name own' }, own, el('small', { textContent: 'Type it, Return saves' })); let t; own.setAttribute('aria-label', 'Your own name for ' + p.name); const save = () => { clearTimeout(t); const v = own.value.trim(); if (v !== of(i).own) { keep(i, { own: v, mark: of(i).mark || (v ? 'change' : '') }); tags(); i.draw(); } }; own.oninput = () => { clearTimeout(t); t = setTimeout(save, 500); }; own.onblur = save; own.onkeydown = e => { e.stopPropagation(); if (e.key === 'Enter' || e.key === 'Escape') own.blur(); };
+  const buttons = p.names.map((o, n) => { const s = el('i'); s.style.cssText = `background-image:url(/perks/${p.id}_signs.jpg);background-position-y:${n * 25}%;clip-path:${shape}`; const b = el('button', { className: 'name', onclick: () => choose(n), onpointermove: e => { if (e.pointerType === 'mouse' && (e.movementX || e.movementY)) show(n); }, onpointerleave: () => show(picked()) }, s, el('small', { textContent: n ? o.line : 'Today: ' + o.line })); b.setAttribute('aria-label', `${o.name}. ${o.line}`); return b; });
+  const tags = fresh => { const n = picked(), mine = of(i).own; buttons.forEach((b, k) => { const on = !mine && k === n && !!of(i).name; b.classList.toggle('sel', on); b.setAttribute('aria-pressed', on); b.querySelector('svg')?.remove(); if (on) b.append(sign('ring', fresh ? 'draw' : '')); }); cell.classList.toggle('sel', !!mine); show(n); }; names.append(...buttons, cell);
+  const row = marks(i), text = note(i, p.said ? 'Remarks: what else should change?' : 'Remarks: price, strength, anything'); tags(); i.draw();
+  return i.el = el('article', { className: 'perk' }, el('div', {}, photo, el('div', { className: 'sums' }, el('div', {}, el('h3', { textContent: 'What it really does' }), ...p.facts.map(fact)), rounds(p.rounds))),
+    el('div', { className: 'side' }, el('div', {}, el('p', { className: 'place', textContent: `No. ${no + 1}, ${p.where}, ${number(p.price)} points` }), title, line), el('p', { className: 'does' }, 'It says: ', el('q', { textContent: p.says }), '. ' + p.does), el('div', { className: 'verdict' }, el('b', { textContent: p.verdict[0] }), p.verdict[1]), row, names, why, p.said ? el('div', { className: 'said' }, 'You said: ', el('q', { textContent: p.said })) : null, text));
+}
+function fact([name, was, is, unit, how]) { const most = Math.max(was || 0, is), rail = el('div', { className: 'rail' }), bit = v => { const b = el('i'); b.style.width = v / most * 100 + '%'; return b; }; if (was != null) rail.append(bit(was), bit(is)); return el('div', { className: 'fact ' + (how || '') }, el('span', { textContent: name }), el('div', { className: 'n' }, was != null ? el('s', { textContent: number(was) + unit }) : null, number(is) + unit), was != null ? rail : null); }
+function rounds(r) { return el('div', {}, el('h3', { textContent: r.what }), el('div', { className: 'rounds' }, ...[5, 15, 25].map((n, k) => el('div', {}, el('b', { textContent: 'Round ' + n }), el('div', { className: 'n' }, r.was[k] != null ? el('s', { textContent: number(r.was[k]) }) : null, number(r.is[k]) + (r.unit || '')), r.more ? el('small', { textContent: r.more[k] }) : null))), el('p', { textContent: r.note })); }
+
+function idea(d) {
+  const i = { group: 'ideas', id: d.id, title: d.name, pic: el('div', { className: 'pic night' }, el('img', { src: `/perks/${d.id}.jpg`, alt: `A machine in ${d.colour} with the sign ${d.name}`, loading: 'lazy' })) }; items.push(i); const row = marks(i), text = note(i, 'Remarks'); i.draw();
+  return i.el = el('article', { className: 'item idea' }, i.pic, el('div', { className: 'text' }, el('p', { className: 'kind' }, el('em', { textContent: d.ours }), `${d.cost} job`), el('h2', { textContent: d.name }), el('p', { textContent: d.line }), el('p', { className: 'main', textContent: d.does }), el('p', {}, el('b', { textContent: 'Good for: ' }), d.good), d.costs ? el('p', {}, el('b', { textContent: 'The work: ' }), d.costs) : null, d.near ? el('p', {}, el('b', { textContent: 'Seen before? ' }), d.near) : null, row, text));
+}
+const see = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) e.target.play().catch(() => {}); else e.target.pause(); }), { threshold: 0.2 });
+function wish(d) {
+  const film = el('video', { src: `/reels/${data.reel}/${d.film}_small.mp4`, poster: `/reels/${data.reel}/${d.film}.jpg`, muted: true, loop: true, playsInline: true, preload: 'none' }), i = { group: 'wishes', id: d.id, title: d.name, pic: el('div', { className: 'pic night' }, film, el('span', { textContent: d.shows })) }; see.observe(film); items.push(i); const row = marks(i), text = note(i, 'Remarks'); i.draw();
+  return i.el = el('article', { className: 'item wish' }, i.pic, el('div', { className: 'text' }, el('p', { className: 'kind' }, `${d.cost} job`), el('h2', { textContent: d.name }), el('div', { className: 'said' }, 'You said: ', el('q', { textContent: d.said })), el('p', { className: 'main', textContent: d.does }), row, text));
+}
+const bottle = c => { const s = document.createElementNS('http://www.w3.org/2000/svg', 'svg'); s.setAttribute('viewBox', '0 0 16 42'); s.innerHTML = `<path fill="#0b0b0b" d="M5 0h6v5H5z"/><path fill="${c}" d="M5.4 5h5.2v8c0 3 4.4 4 4.4 8v19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V21c0-4 4.4-5 4.4-8z"/><path fill="#e6dcc0" d="M1 25h14v9H1z"/>`; return s; };
+function carry(d) {
+  const i = { group: 'carry', id: d.id, title: d.name }, row = el('div', { className: 'carry' }), text = note(i, 'Remarks'), all = [...Object.values(COLOURS), ...MORE]; items.push(i);
+  i.draw = () => row.replaceChildren(...d.choices.map(([k, name, n, why], m) => { const b = el('button', { className: of(i).mark === k ? 'sel' : '', title: 'Key ' + (m + 1), onclick: () => mark(i, k) }, el('div', { className: 'shelf' }, ...all.slice(0, n).map(bottle)), el('b', {}, name, el('kbd', { textContent: m + 1 })), el('span', { textContent: why })); b.setAttribute('aria-pressed', of(i).mark === k); return b; })); i.draw(); return i.el = el('article', { className: 'item' }, row, text);
+}
+/* What it all comes to, in five lines. */
+function house() {
+  const h = $('#house'); if (!h) return; const called = i => { const c = of(i), n = c.own || c.name; return n && n !== i.title ? `${n} (was ${i.title})` : i.title; }, list = (g, m) => items.filter(i => i.group === g && m.includes(of(i).mark)).map(i => g === 'perks' ? called(i) : i.title).join(', '), left = items.filter(i => !of(i).mark).length, how = data.carry.choices.find(c => c[0] === of(items.at(-1)).mark);
+  h.replaceChildren(el('h1', { textContent: 'Your house so far' }), ...[['Stays', list('perks', ['keep'])], ['Changes', list('perks', ['change'])], ['Goes', list('perks', ['remove'])], ['Comes', list('ideas', ['want'])], ['Perhaps', list('ideas', ['maybe'])], ['Wishes', list('wishes', ['yes'])], ['Bottles', how ? how[1] : '']].filter(([, t]) => t).map(([a, t]) => el('p', {}, el('b', { textContent: a }), el('span', { textContent: t }))), el('p', { textContent: left ? `${left} still open. Nothing to send: every choice is saved the moment you make it.` : 'All done. Nothing to send, just say in the chat that you are through.' }));
+}
+
+/* Going from one to the next: keys, links and scrolling agree on where we are. */
+let quiet = 0;
+function here(n) { if (n === cur && items[n].el.classList.contains('cur')) return; items[cur].el.classList.remove('cur'); cur = n; items[n].el.classList.add('cur'); bar(); }
+function go(n, top) { if (!items[n]) return; here(n); quiet = performance.now() + 700; const i = items[n], first = top && i.group !== 'perks'; (first ? i.el.closest('section') : i.el).scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: first || i.group === 'perks' ? 'start' : 'center' }); }
+addEventListener('scroll', () => { if (performance.now() < quiet || !items.length) return; const y = innerHeight * 0.42, far = i => { const r = i.el.getBoundingClientRect(); return r.top > y ? r.top - y : r.bottom < y ? y - r.bottom : 0; }; if (far(items[cur]) > 0) here(items.reduce((a, b, n) => far(b) < far(items[a]) ? n : a, 0)); }, { passive: true });
+for (const kind of ['pointerdown', 'focusin']) addEventListener(kind, e => { const n = items.findIndex(i => i.el.contains(e.target)); if (n >= 0) here(n); });
+addEventListener('keydown', e => {
+  if (!items.length || e.metaKey || e.ctrlKey || e.altKey || e.target.matches('textarea, input')) return; const i = items[cur], k = e.key, list = i.group === 'carry' ? data.carry.choices.map(c => c[0]) : Object.keys(MARKS[i.group]);
+  const act = list[k - 1] ? () => { if (of(i).mark !== list[k - 1]) mark(i, list[k - 1], true); } : { 0: () => { keep(i, { mark: '' }); i.draw(); }, ArrowUp: () => go(cur - 1), ArrowDown: () => go(cur + 1), Enter: () => go(cur + 1), ArrowLeft: i.choose && (() => i.choose(i.picked() - 1)), ArrowRight: i.choose && (() => i.choose(i.picked() + 1)), ' ': i.power, n: () => i.note.focus(), Escape: () => document.activeElement?.blur?.() }[k];
+  if (act && !(e.repeat && !k.startsWith('Arrow')) && !((k === 'Enter' || k === ' ') && e.target.matches('button, a'))) { e.preventDefault(); act(); }
+});
+addEventListener('pagehide', () => { document.activeElement?.blur?.(); });
+
+fetch('/perks/state').then(r => r.json()).then(s => {
+  ({ data, places, chosen } = s); for (const [k, c] of JSON.parse(localStorage.getItem('unsaved perks') || '[]')) { queue.set(k, c); chosen[c.group][c.id] = c; }
+  const head = (name, text) => el('div', { className: 'head' }, el('h1', { textContent: name }), el('p', { textContent: text })), intro = el('div', { className: 'intro' }, el('h1', { textContent: 'The tonics of Blackstone' }), 'Six machines today, ten ideas for more, three wishes and one question. All sums come from the game as it is now. Where a gun is needed it is the VK-4 Carbine as it comes off the wall, no Forge, shots in the chest.', el('p', { className: 'keys', innerHTML: '<kbd>1 2 3</kbd> choose, <kbd>\u2191 \u2193</kbd> back and next, <kbd>\u2190 \u2192</kbd> try a name on the sign, <kbd>Space</kbd> switches the power, <kbd>N</kbd> remarks. Every new name was looked up, and no well-known game turned up that has a perk called that. A quick look, not a lawyer\u2019s.' }));
+  $('main').append(intro, el('section', { id: 'perks' }, ...data.perks.map(perk)), el('section', { id: 'ideas' }, head('Ten ideas for new machines', 'Nothing here is built yet. The pictures are our own machines, painted over. The blue word says which part of this game an idea belongs to, the grey one how much work it is.'), el('div', { className: 'all' }, ...data.ideas.map(idea))),
+    el('section', { id: 'wishes' }, head('Your wishes', 'Things you have said already. What do we build, and when?'), el('div', { className: 'all' }, ...data.wishes.map(wish)), el('p', { className: 'after', textContent: 'Grabbing the bottle and chugging it, your note on Z23, is on the list already.' })), el('section', { id: 'carry' }, head(data.carry.name, data.carry.does), carry(data.carry)), el('section', { id: 'house' }));
+  items[0].el.classList.add('cur'); if (queue.size) { bar(); send(); } bar(); house(); const at = items.find(i => i.group === location.hash.slice(1)); if (at) go(items.indexOf(at), true);
+}).catch(e => { console.error(e); $('main').replaceChildren(el('div', { id: 'none' }, el('h1', { textContent: 'The page cannot reach its server' }), 'Click on “Server” at the top right: it says how to start it.')); });
+</script>
+</body>
+</html>

@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Review</title>
+<style>
+/* Colours and typefaces: look.css. The stage around a single picture stays dark in the light as well (class night), because the pictures are dark and are judged there. */
+:root { --side: 330px }
+* { box-sizing: border-box; margin: 0 }
+html { background: var(--page); color: var(--ink); font: 16px/1.45 Text, system-ui, sans-serif; overscroll-behavior: none }
+button, textarea, input { font: inherit; color: inherit; background: none; border: 0; padding: 0; border-radius: 0 }
+button { cursor: pointer; text-align: left }
+:focus-visible { outline: 2px solid var(--amber); outline-offset: 2px }
+[hidden] { display: none !important }
+.num { font-family: Numerals, Text; font-variant-numeric: tabular-nums }
+h1, h2 { font: 400 26px/1.15 Display, Text }
+::placeholder { color: var(--ink3); opacity: 1 }
+
+/* All pictures: a contact sheet, with an index at its left */
+body { display: grid; grid-template-columns: 236px minmax(0, 1fr) } hs-bar { grid-column: 1 / -1 }
+#index { position: sticky; top: var(--hs-bar); height: calc(100vh - var(--hs-bar)); overflow-y: auto; display: flex; flex-direction: column; gap: 22px; padding: 22px 6px 16px 24px } #index > div { display: grid }
+#find { width: 100%; background: var(--field); border-bottom: 1px solid var(--edge); padding: 7px 10px 8px } #find::-webkit-search-cancel-button { cursor: pointer }
+#index button { display: flex; gap: 8px; justify-content: space-between; align-items: baseline; color: var(--ink2); position: relative } #index button:hover, #index .on { color: var(--ink) } #index small { font: 14px Numerals, Text; color: var(--ink3); white-space: nowrap }
+#views button { padding: 4px 0 } #views .on:before { content: ""; position: absolute; left: -24px; top: 5px; bottom: 5px; width: 4px; background: var(--ink) }
+#chapters button { font: 400 19px/1.2 Display, Text; padding: 6px 0 9px } #chapters i { position: absolute; left: 0; right: 0; bottom: 2px; height: 3px; background: var(--line) } #chapters i b { display: block; height: 100%; background: var(--ink); transform-origin: left; transition: transform .3s } #chapters .none { opacity: .45 }
+#more { margin-top: auto; gap: 7px; font-size: 14.5px } #more .fresh { color: var(--amber); min-height: 21px }
+#sheet { padding: 0 24px 80px 26px; min-width: 0 }
+#sheet h2 { padding: 22px 0 12px } #sheet section + section h2 { padding-top: 34px }
+#sheet section { scroll-margin-top: var(--hs-bar) }
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr)); gap: 22px 14px; align-items: start }
+.frame { display: block; position: relative; width: 100%; scroll-margin: 70px }
+.frame .pic, .stage .pic { position: relative; background: #000; aspect-ratio: 1600 / 1034; overflow: hidden }
+.frame video, .frame img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block }
+.frame p { display: flex; gap: 10px; padding-top: 7px; color: var(--ink2); line-height: 1.3 } .frame p b { font: 400 16px/1.3 Numerals, Text; color: var(--ink) }
+.frame:hover p { color: var(--ink) } .frame em { font-style: normal; color: var(--amber) }
+.frame .said { padding: 2px 0 0; color: var(--ink3); display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden }
+.long { position: absolute; left: 0; bottom: 0; background: #000b; color: var(--ink); padding: 3px 10px 4px; font-size: 14px }
+/* The marks: drawn on the picture the way one marks a contact sheet, with a grease pencil */
+.sign { fill: none; stroke-width: 7; stroke-linecap: round; stroke-linejoin: round; overflow: visible }
+.love { stroke: var(--love); color: var(--love) } .fine { stroke: var(--fine); color: var(--fine) } .fix { stroke: var(--fix); color: var(--fix) }
+.frame .pic .sign { position: absolute; right: 14px; top: 12px; width: 46px; height: 46px; filter: drop-shadow(0 0 5px #000a) }
+.draw path { stroke-dasharray: 330; animation: draw .34s ease-out } @keyframes draw { from { stroke-dashoffset: 330 } to { stroke-dashoffset: 0 } }
+/* What friends said about it (serve.py --import-marks), always with their name */
+.friend, .frame .friend { display: block; color: var(--ink2) } .friend .sign { width: 13px; height: 13px; stroke-width: 13; margin-right: 6px } .friend b { font-weight: 400; color: var(--ink) }
+
+/* One picture */
+#one { position: fixed; inset: 0; z-index: 10; background: var(--page); display: grid; grid-template: minmax(0, 1fr) auto / minmax(0, 1fr) var(--side); grid-template-areas: "stage side" "deck side" }
+.stage { grid-area: stage; background: var(--page); display: flex; gap: 6px; align-items: center; justify-content: center; padding: 14px; min-height: 0; container-type: size }
+.stage .pic { width: min(100cqw - 20px, (100cqh - 14px) * 1.5474); cursor: crosshair; touch-action: none }
+.stage .pic video, .stage .pic img, .stage .pic .half { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain }
+.stage .tag { position: absolute; top: 10px; left: 10px; background: #000a; padding: 2px 9px; font-size: 14px; pointer-events: none } .stage .tag.r { left: auto; right: 10px }
+.stage .sound { cursor: pointer } .moment { position: absolute; top: 0; bottom: 0; border-left: 1px solid var(--edge); font-size: 15px; line-height: 1.25; pointer-events: none; color: var(--ink2) } .moment.past { color: var(--ink) } .moment span { position: absolute; z-index: 1; left: 0; background: #000b; padding: 1px 7px 2px; white-space: nowrap } .moment.left span { left: auto; right: 1px } @container (max-width: 560px) { .moment:not(.past) span, .moment:has(~ .past) span { display: none } } .head { position: absolute; top: 0; bottom: 0; width: 2px; margin-left: -1px; background: var(--amber); pointer-events: none }
+.beside .stage .pic { width: min((100cqw - 26px) / 2, (100cqh - 14px) * 1.5474) }
+.edge { position: absolute; top: 0; bottom: 0; width: 2px; margin-left: -1px; background: var(--amber); pointer-events: none }
+.pin { position: absolute; width: 38px; height: 38px; margin: -19px; border: 3px solid var(--fix); border-radius: 50%; box-shadow: 0 0 0 1px #0007, inset 0 0 0 1px #0007; pointer-events: none } .pin.theirs { border: 3px dashed var(--love) }
+#say { position: absolute; z-index: 3; width: 270px; background: var(--page); border: 1px solid var(--fix); padding: 9px 11px } #say textarea { width: 100%; height: 66px; resize: none; outline: 0; display: block } #say small { color: var(--ink3); font-size: 13px }
+#deck { grid-area: deck; display: flex; align-items: center; gap: 18px; padding: 8px 6px 12px 14px; height: 58px; color: var(--ink2) } #deck:empty { display: none }
+#deck button:hover, #deck button.on { color: var(--ink) } #deck .set { display: flex; gap: 14px; white-space: nowrap } #deck .on { box-shadow: 0 2px var(--amber) } #deck small { font-size: 13px; color: var(--ink3); align-self: center }
+#play { width: 34px; height: 34px } #play svg { width: 100%; height: 100%; fill: var(--ink); display: block }
+#track { flex: 1; height: 34px; position: relative; cursor: pointer; touch-action: none; min-width: 90px } #track:before { content: ""; position: absolute; left: 0; right: 0; top: 16px; height: 2px; background: var(--edge) }
+#track i { position: absolute; top: 6px; width: 3px; height: 22px; margin-left: -1px; background: var(--amber) } #track b { position: absolute; top: 12px; width: 10px; height: 10px; margin-left: -5px; border-radius: 50%; background: var(--fix) }
+#when { min-width: 152px; white-space: nowrap }
+aside { grid-area: side; padding: 14px 20px 14px 14px; display: flex; flex-direction: column; gap: 14px; overflow-y: auto; overscroll-behavior: contain }
+aside nav { display: flex; justify-content: space-between; color: var(--ink2); height: 24px } aside nav button:hover { color: var(--ink) }
+aside h1 b { display: block; font: 400 44px/1 Numerals, Display; margin-bottom: 8px }
+aside .look { color: var(--ink2) } aside .meta { color: var(--ink3); font-size: 13px; margin-top: auto; padding-top: 8px }
+.marks { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px }
+.marks button { height: 92px; background: var(--key); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 5px; border-bottom: 3px solid transparent } .marks button:hover { background: var(--key-over) }
+.marks .sign { width: 34px; height: 34px; opacity: .8 } .marks .on { background: var(--key-on); border-color: currentColor } .marks .on .sign, .marks button:hover .sign { opacity: 1 } .marks button span { color: var(--ink) } .marks .on kbd { color: var(--ink2) }
+#note { width: 100%; min-height: 112px; resize: vertical; background: var(--field); padding: 10px 12px; border-bottom: 1px solid var(--edge) }
+#pins button.go { display: flex; gap: 10px; padding: 6px 0; width: 100%; color: var(--ink2) } #pins .go b { font: 400 16px/1.45 Numerals, Text; color: var(--fix); white-space: nowrap } #pins li { display: flex; list-style: none; border-top: 1px solid var(--line) } #pins ul { padding: 0 } #pins li:hover .go { color: var(--ink) } #pins .x { color: var(--ink3); padding: 0 4px } #pins .x:hover { color: var(--fix) }
+.before { border-left: 3px solid; padding-left: 11px } .before p { color: var(--ink2) } .before.fix, .before.love, .before.fine { stroke: none }
+#older { color: var(--ink3); font-size: 14.5px } #older div { display: flex; flex-wrap: wrap; gap: 3px 14px } #older button { color: var(--ink2) } #older button:hover, #older .on { color: var(--ink) } #older .on { box-shadow: 0 2px var(--amber) }
+#saved { color: var(--ink3); font-size: 13px; min-height: 19px } #saved.bad { color: var(--fix) }
+kbd { font: 14px Numerals, Text; color: var(--ink3) } .keys { color: var(--ink3); font-size: 13px; line-height: 1.6 } .keys kbd { color: var(--ink2) } .keys button { text-decoration: underline; text-underline-offset: 2px }
+#none { max-width: 34em; margin: 18vh auto; text-align: center; color: var(--ink2) } #none h1 { color: var(--ink); margin-bottom: 10px }
+/* The keys (?), and in a copy the marks to send back */
+dialog:focus-visible { outline: 0 } dialog { margin: auto; border: 1px solid var(--edge); background: var(--card); color: var(--ink); padding: 24px 28px 26px; width: min(560px, calc(100vw - 32px)); box-shadow: 0 10px 40px #0005 } dialog::backdrop { background: #0006 } dialog h2 { padding-bottom: 14px } dialog dl { display: grid; grid-template-columns: auto 1fr; gap: 7px 20px } dialog dt { white-space: nowrap; font: 400 17px/1.4 Numerals, Text } dialog dd { margin: 0; color: var(--ink2) } dialog h3 { grid-column: 1 / -1; font: 400 17px/1.4 Text; color: var(--ink3); padding-top: 10px } dialog h3:first-child { padding-top: 0 }
+dialog p { color: var(--ink2); padding-bottom: 12px } dialog input, dialog textarea { width: 100%; background: var(--field); border: 1px solid var(--edge); padding: 8px 11px; margin-bottom: 12px } dialog textarea { height: 190px; resize: vertical; font-size: 14.5px } .do { display: inline-block; padding: 9px 16px 10px; border: 1px solid var(--edge); font: 400 19px/1.2 Display, Text } .do:hover { background: var(--ink); color: var(--page); border-color: var(--ink) }
+/* In a copy: the pictures as they are inside the page, seen only where no script may run */
+#plain { display: none; grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr)); gap: 22px 14px; padding: 24px } #plain h1, #plain > p { grid-column: 1 / -1 } #plain img { width: 100%; display: block } #plain figure { color: var(--ink2) }
+/* Two beside each other need the whole width: the notes go below */
+@media (min-width: 761px) { #one.beside { grid-template: minmax(0, 1fr) auto 232px / 1fr; grid-template-areas: "stage" "deck" "side" } .beside aside { display: block; columns: 3; column-gap: 34px; padding: 4px 14px 10px } .beside aside > * { break-inside: avoid; margin-bottom: 12px } .beside aside h1 b { display: inline; font-size: 26px; margin-right: 12px } .beside .marks, .beside #pins, .beside #note + #saved { break-before: column } .beside .marks button { height: 76px } .beside #note { min-height: 96px } }
+@media (max-width: 1300px) { :root { --side: 264px } #deck { gap: 12px } #deck .set { gap: 10px } #when { min-width: 74px } #when span, #deck small { display: none } aside h1 { font-size: 22px } aside h1 b { font-size: 36px } .marks button { height: 80px } }
+@media (max-width: 1100px) { body { grid-template-columns: 196px minmax(0, 1fr) } #index { padding-left: 18px } #views .on:before { left: -18px } #sheet { padding: 0 18px 80px 20px } .grid { grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)) } }
+/* A narrow window: the index becomes lines above the pictures, and only the chapters stay in sight */
+@media (max-width: 760px) {
+  body { display: block } hs-bar { position: static } #index { display: contents } #index > div { display: flex; overflow-x: auto; scrollbar-width: none; gap: 20px; padding: 0 16px; background: var(--page) } #find { width: auto; flex: 1; margin: 14px 0 6px } #more { padding-top: 8px !important } #more .fresh { order: 1 }
+  #views button, #chapters button { white-space: nowrap; padding: 9px 0 11px } #views .on:before { left: 0; right: 0; top: auto; bottom: 4px; width: auto; height: 3px } #chapters { position: sticky; top: 0; z-index: 5; border-bottom: 1px solid var(--line) } #sheet { padding: 0 16px 60px } #sheet section { scroll-margin-top: 50px }
+  #one { grid-template: auto auto 1fr / minmax(0, 1fr); grid-template-areas: "stage" "deck" "side"; overflow-y: auto } .stage { height: 66vw } #deck { height: auto; flex-wrap: wrap } #when { display: none } aside { overflow: visible; padding-right: 14px }
+}
+@media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important } }
+</style>
+</head>
+<body>
+<hs-bar></hs-bar>
+<nav id="index" aria-label="Chapters and search"></nav>
+<main id="sheet"></main>
+<div id="one" hidden>
+  <div class="stage night"></div>
+  <div id="deck"></div>
+  <aside></aside>
+</div>
+<dialog id="box"></dialog>
+<script>
+'use strict';
+const CHAPTERS = { W: 'White House', G: 'Guns', A: 'Soldiers', Z: 'Undead', F: 'Effects', M: 'Maps', H: 'HUD', S: 'Sound', N: 'Playing together' };
+const MARKS = { love: ['Love it', 'M50 8C78 5 95 25 92 52 90 80 70 95 46 92 20 90 6 70 9 45 12 22 32 6 62 11'], fine: ['Fine', 'M10 56C20 66 28 76 36 88 48 58 66 30 94 10'], fix: ['Fix it', 'M12 14C38 38 62 64 90 88M88 10C64 36 36 62 10 92'] };
+const $ = s => document.querySelector(s), el = (tag, props = {}, ...kids) => { const e = Object.assign(document.createElement(tag), props); e.append(...kids.filter(k => k != null)); return e; };
+const sign = (m, extra = '') => { const s = document.createElementNS('http://www.w3.org/2000/svg', 'svg'); s.setAttribute('viewBox', '0 0 100 100'); s.setAttribute('class', `sign ${m} ${extra}`); s.innerHTML = `<path d="${MARKS[m][1]}"/>`; return s; };
+const store = (key, value) => { try { if (value === undefined) return JSON.parse(localStorage.getItem(key)); localStorage.setItem(key, JSON.stringify(value)); return true; } catch { return null; } };
+const time = s => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, '0')}`, day = t => new Date(t).toLocaleDateString('en-GB', { day: 'numeric', month: 'short' }) + ', ' + t.slice(11, 16);
+
+/* A copy that somebody was sent (share.py) is this same page with everything inside. It has no server: pictures come out of the page or lie beside it, and marks stay in the browser until they are sent back. */
+const COPY = HS.copy, KEPT = COPY ? 'marks ' + COPY.id : 'unsaved', src = path => { const inside = COPY && document.getElementById(path); return inside ? inside.src : (COPY ? '' : '/') + path; };
+
+/* Data */
+let reels = {}, notes = {}, friends = {}, filter = 'all', words = '', now = null, stamp = 0;
+const newest = n => reels[n][0], numbers = () => Object.keys(reels).filter(n => CHAPTERS[n[0]]).sort((a, b) => Object.keys(CHAPTERS).indexOf(a[0]) - Object.keys(CHAPTERS).indexOf(b[0]) || a.localeCompare(b, 'en', { numeric: true }));
+const said = (n, reel) => (notes[n] || []).find(x => x.reel === reel), mine = n => said(n, newest(n).reel) || { mark: '', note: '', pins: [] };
+const earlier = n => (notes[n] || []).find(x => x.reel !== newest(n).reel && x.mark), theirs = n => Object.entries(friends).filter(([, f]) => f.marks[n]).map(([name, f]) => [name, f.marks[n]]);
+const load = async () => { const s = COPY || await (await fetch('/state')).json(); stamp = s.stamp; friends = s.friends || {}; return s; };
+let waiting = null, safe = true; const queue = new Map();
+/* Notes leave at once and one after the other; what could not be saved is kept and tried again. */
+function keep(n, change) {
+  const v = newest(n), entry = { ...mine(n), ...change, reel: v.reel, title: v.title }; notes[n] = [entry, ...(notes[n] || []).filter(x => x.reel !== v.reel)]; queue.set(n, { ...entry, number: n, file: decodeURIComponent(v.file.split('?')[0].split('/').pop()) });
+  safe = store(KEPT, [...queue]); send(); index();
+}
+async function send() {
+  if (COPY) return setTimeout(() => { const s = $('#saved'); if (s) s.textContent = safe ? 'Kept in this browser' : 'Kept until you close this page. Copy your marks before that'; });
+  if (waiting) return; waiting = true; let bad = false;
+  for (const [n, body] of queue) try { const r = await fetch('/note', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) }); if (!r.ok) throw r; if (queue.get(n) === body) queue.delete(n); } catch { bad = true; break; }
+  store(KEPT, [...queue]); waiting = null; const s = $('#saved'); if (s) { s.textContent = bad ? `Not saved yet. Is ${HS.site} still running? Trying again.` : 'Saved'; s.className = bad ? 'bad' : ''; }
+  if (bad) setTimeout(send, 2000); else if (queue.size) send();
+}
+/* What was there on the last visit. A visit ends when the page has not been used for half an hour. */
+let visit = null; const versions = () => Object.fromEntries(Object.entries(reels).map(([n, v]) => [n, v[0].reel])), isNew = n => visit && visit.before[n] !== newest(n).reel;
+function visited() { if (COPY) return; const all = versions(), v = store('visit') || { before: all, now: all, at: 0 }; if (visit) v.before = visit.before; else if (Date.now() - v.at > 18e5) v.before = v.now; visit = { ...v, now: all, at: Date.now() }; store('visit', visit); }
+
+/* All pictures */
+const VIEWS = { all: ['Everything', () => true], left: ['Not marked yet', n => !mine(n).mark], fix: ['Fix it', n => mine(n).mark === 'fix'], new: ['New since your last visit', isNew], friends: [COPY ? 'Marked by the maker' : 'Marked by friends', n => theirs(n).length > 0] };
+const text = n => [n, newest(n).title, newest(n).look, CHAPTERS[n[0]], ...(notes[n] || []).flatMap(x => [x.note, ...x.pins.map(p => p.text)]), ...theirs(n).flatMap(([name, m]) => [name, m.note])].join(' ').toLowerCase();
+const found = n => { const w = words.toLowerCase().split(/\s+/).filter(Boolean); return !w.length || (t => w.every(x => /^[a-z]\d+$/.test(x) ? n.toLowerCase().startsWith(x) : t.includes(x)))(text(n)); }, shown = n => VIEWS[filter][1](n) && found(n);
+const find = el('input', { id: 'find', type: 'search', placeholder: 'Word or number', title: 'Key /', oninput: () => { words = find.value; sheet(); scrollTo(0, 0); } }); find.setAttribute('aria-label', 'Search'); let chapter = '', waitingReels = null;
+find.onkeydown = e => { e.stopPropagation(); const first = numbers().find(shown); if (e.key === 'Enter' && words && first) { find.blur(); open(first); } if (e.key === 'Escape') { find.value = words = ''; find.blur(); sheet(); } };
+function index() {
+  const all = numbers(), views = Object.entries(VIEWS).map(([k, [name, is]]) => [k, name, all.filter(is).length]).filter(([k, , n]) => k === 'friends' ? n || k === filter : !(COPY && k === 'new'));
+  const parts = { find: [find], views: views.map(([k, name, n]) => { const b = el('button', { className: k === filter ? 'on' : '', onclick: () => { filter = k; sheet(); scrollTo(0, 0); } }, name, el('small', { textContent: n })); b.ariaPressed = k === filter; return b; }),
+    chapters: Object.entries(CHAPTERS).filter(([c]) => all.some(n => n[0] === c)).map(([c, name]) => { const of = all.filter(n => n[0] === c), done = of.filter(n => mine(n).mark).length, line = el('b'); line.style.transform = `scaleX(${done / of.length})`; return el('button', { className: (c === chapter ? 'on' : '') + (of.some(shown) ? '' : ' none'), title: `${done} of ${of.length} marked`, onclick: () => $('#c' + c)?.scrollIntoView({ behavior: 'smooth' }) }, name, el('small', { textContent: `${done}/${of.length}` }), el('i', {}, line)); }),
+    more: [el('button', { className: 'fresh', textContent: waitingReels ? waitingReels.text : '', disabled: !waitingReels, onclick: () => { reels = waitingReels.reels; waitingReels = null; visited(); if (numbers().some(isNew)) filter = 'new'; sheet(); scrollTo(0, 0); } }), COPY ? el('button', { onclick: back }, 'Send my marks back', el('small', { textContent: all.filter(n => mine(n).mark || mine(n).note || mine(n).pins.length).length })) : el('button', { textContent: 'Add a friend\u2019s marks', onclick: welcome }), el('button', { onclick: keys }, 'All keys', el('small', { textContent: '?' }))].filter(Boolean) };
+  if (!$('#index').children.length) $('#index').append(...Object.keys(parts).map(k => el('div', { id: k === 'find' ? 'search' : k }))); for (const [k, kids] of Object.entries(parts)) { const d = $('#index').children[Object.keys(parts).indexOf(k)]; if (k !== 'find' || !d.children.length) d.replaceChildren(...kids); }
+}
+const see = new IntersectionObserver(es => es.forEach(e => { const v = e.target; if (e.isIntersecting) { if (!v.src) v.src = v.dataset.src; v.play().catch(() => {}); } else { v.pause(); if (e.intersectionRatio === 0) { v.removeAttribute('src'); v.load(); } } }), { rootMargin: '120px', threshold: [0, 0.01] });
+const long = v => v.kind === 'sound' ? el('span', { className: 'long', textContent: 'Sound, ' + time(v.seconds) }) : v.was ? el('span', { className: 'long', textContent: `Film, ${v.seconds.toFixed(1)} s` }) : null;
+const friend = ([name, m]) => el('p', { className: 'said friend' }, m.mark ? sign(m.mark) : null, el('b', { textContent: name + ': ' }), [m.mark ? MARKS[m.mark][0] : '', m.note, ...m.pins.map(p => p.text)].filter(Boolean).join('. '));
+function picture(n) {
+  const v = newest(n), m = mine(n), old = !m.mark && earlier(n), text = m.note || m.pins.map(p => p.text).join(' '), pic = el('div', { className: 'pic night' }, el('img', { src: src(v.poster), loading: 'lazy', alt: '' }), long(v));
+  if (v.kind === 'clip') { const f = el('video', { muted: true, loop: true, playsInline: true, preload: 'none', poster: src(v.poster) }); f.dataset.src = src(v.small); pic.append(f); see.observe(f); } if (m.mark) pic.append(sign(m.mark));
+  return el('button', { className: 'frame', id: 'f' + n, onclick: () => open(n) }, pic, el('p', {}, el('b', { textContent: n }), el('span', { textContent: v.title })), old ? el('p', { className: 'said' }, el('em', { textContent: 'Shot again. ' }), `You said: ${MARKS[old.mark][0]}. ${old.note}`) : text ? el('p', { className: 'said', textContent: text }) : null, ...theirs(n).map(friend));
+}
+function sheet() {
+  document.querySelectorAll('#sheet video').forEach(v => see.unobserve(v)); const all = numbers().filter(shown);
+  $('#sheet').replaceChildren(...Object.entries(CHAPTERS).map(([c, name]) => { const of = all.filter(n => n[0] === c); return of.length ? el('section', { id: 'c' + c }, el('h2', { textContent: name }), el('div', { className: 'grid' }, ...of.map(picture))) : ''; }));
+  if (!all.length) $('#sheet').append(el('div', { id: 'none' }, el('h1', { textContent: !numbers().length ? 'No pictures yet' : words ? `Nothing with “${words}”` : { left: 'All marked', fix: 'Nothing to fix' }[filter] || 'Nothing here' }), numbers().length ? words ? 'Search for a word of the title, of your notes, or for a number like G03.' : 'Choose “Everything” to see all of them again.' : 'As soon as a reel is shot, its films and stills show up here.')); where(); index();
+}
+const where = () => { const s = [...document.querySelectorAll('#sheet section')], at = s.filter(s => s.getBoundingClientRect().top < innerHeight / 3).pop() || s[0], c = at ? at.id[1] : ''; if (c === chapter) return; chapter = c; return true; };
+addEventListener('scroll', () => { if (where()) index(); }, { passive: true });
+
+/* One picture */
+const modes = { one: 'New', beside: 'Beside', slide: 'Slider', before: 'Before' }; let mode = 'one', wish = 'one', old = 1, speed = 1, playing = true, films = [], edge = 0.5, say = null;
+const address = (how, state, url) => { try { history[how](state, '', url); } catch { } };   // a file opened with a double click may not be allowed to
+const kind = () => newest(now).kind, moves = (n = now) => newest(n).kind !== 'still', rate = () => kind() === 'sound' ? 10 : 60, count = () => kind() === 'sound' ? Math.round(newest(now).seconds * 10) : newest(now).pictures, frame = () => films[0] ? Math.min(count() - 1, Math.floor(films[0].currentTime * rate() + 0.01)) : 0, other = () => reels[now][old];
+const pair = () => other()?.kind === kind() && kind() !== 'sound';
+function open(n) { say?.done(true); address(now || location.hash ? 'replaceState' : 'pushState', { deep: history.state?.deep || !now && !location.hash }, '#' + n); now = n; document.body.style.overflow = 'hidden'; document.querySelectorAll('#sheet video').forEach(v => v.pause()); $('#one').hidden = false; playing = true; old = 1; mode = pair() ? wish : 'one'; stage(); side(); }
+function drop() { films.forEach(v => { v.pause(); v.removeAttribute('src'); v.load(); }); films = []; }
+function close() { say?.done(true); if (history.state?.deep) history.back(); else { address('replaceState', null, location.pathname); shut(); } }
+addEventListener('popstate', () => { const n = decodeURIComponent(location.hash.slice(1)); if (!n && now) shut(); else if (reels[n] && n !== now) open(n); });
+function shut() { const n = now; now = null; drop(); $('.stage').replaceChildren(); $('#one').hidden = true; document.body.style.overflow = ''; sheet(); $('#f' + n)?.scrollIntoView({ block: 'center' }); $('#f' + n)?.focus({ preventScroll: true }); }
+function go(d) { const all = numbers().filter(n => n === now || shown(n)), i = all.indexOf(now) + d; if (all[i]) open(all[i]); else if (d > 0) close(); }
+function media(v, main) {
+  if (v.kind === 'still') return el('img', { src: src(v.file), alt: '' }); const f = v.kind === 'sound' ? el('audio', { src: src(v.file), preload: 'auto' }) : el('video', { src: src(v.file), muted: true, playsInline: true, preload: 'auto' }); films.push(f); f.playbackRate = speed;
+  if (main) { f.onended = () => { if (v.kind === 'sound') return play(false); films.forEach(x => x.currentTime = 0); if (playing) films.forEach(x => x.play()); }; f.oncanplay = () => { if (playing && f.paused && !f.seeking && v.kind === 'clip') films.forEach(x => x.play().catch(() => {})); }; } return f;
+}
+function stage() {
+  const v = newest(now), o = other(), at = films[0]?.dataset.n === now ? films[0].currentTime : 0; drop(); say = null; $('#one').classList.toggle('beside', mode === 'beside'); const main = media(mode === 'before' ? o : v, true), pic = el('div', { className: 'pic' }, main, v.was ? long(v) : null), all = [pic], earlier = () => `Before, ${day(o.shot)}`; if (films[0]) { films[0].dataset.n = now; if (at) films[0].currentTime = at; }
+  if (kind() === 'sound') { pic.classList.add('sound'); pic.prepend(el('img', { src: src(v.poster), alt: 'The sound as a wave' })); pic.append(...(v.moments || []).map(([t, words], i) => { const m = el('div', { className: t / v.seconds > 0.78 ? 'moment left' : 'moment' }, el('span', { textContent: words })), row = i % 4; m.dataset.t = t; m.style.left = t / v.seconds * 100 + '%'; m.firstChild.style[row < 2 ? 'top' : 'bottom'] = 12 + row % 2 * 27 + 'px'; return m; }), el('i', { className: 'head' })); }
+  if (mode === 'before') pic.append(el('span', { className: 'tag', textContent: earlier() }));
+  if (mode === 'beside') { pic.append(el('span', { className: 'tag', textContent: 'New' })); all.unshift(el('div', { className: 'pic' }, media(o), el('span', { className: 'tag', textContent: earlier() }))); }
+  if (mode === 'slide') { const m = media(o); m.classList.add('half'); const line = el('div', { className: 'edge' }); pic.append(m, line, el('span', { className: 'tag', textContent: earlier() }), el('span', { className: 'tag r', textContent: 'New' })); const move = () => { m.style.clipPath = `inset(0 ${100 - edge * 100}% 0 0)`; line.style.left = edge * 100 + '%'; }; move(); pic.onpointermove = e => { if (!say) { edge = spot(e, pic).x; move(); } }; }
+  if (at) films.slice(1).forEach(f => f.currentTime = at); if (mode !== 'before') { pic.id = 'main'; pic.onclick = e => { if (e.target.closest('#say')) return; if (kind() === 'sound') films[0].currentTime = spot(e, pic).x * v.seconds; else ask(spot(e, pic)); }; } $('.stage').replaceChildren(...all); if (kind() === 'sound' && playing) main.play().catch(e => { if (e.name === 'NotAllowedError' && films[0] === main) play(false); }); deck(); pinned();   // at once, not when it has loaded: Safari lets a sound start only out of a click
+}
+const spot = (e, pic) => { const r = pic.getBoundingClientRect(); return { x: Math.min(1, Math.max(0, (e.clientX - r.left) / r.width)), y: Math.min(1, Math.max(0, (e.clientY - r.top) / r.height)) }; };
+function play(on) { playing = on; if (!films.length) return; if (on) { if (frame() >= count() - 1) seek(0); films.forEach(f => f.play().catch(() => {})); } else { films.forEach(f => f.pause()); if (kind() !== 'sound') seek(frame()); } deck(); }
+/* The middle of a picture, so that rounding never lands on its neighbour. */
+function seek(k) { k = Math.max(0, Math.min(count() - 1, k)); films.forEach(f => f.currentTime = Math.min((k + 0.5) / rate(), f.duration ? f.duration - 0.4 / rate() : 1e9)); step = k; }
+let step = 0; function nudge(d) { if (!moves()) return; if (playing || kind() === 'sound') { if (playing) play(false); step = frame(); } seek(Math.max(0, Math.min(count() - 1, step + d))); }
+function setSpeed(s) { speed = s; films.forEach(f => f.playbackRate = s); deck(); }
+/* Before: with every press one version further back, then the new one again. */
+function before(k = mode === 'before' ? old + 1 : 1) { const v = reels[now][k]; if (kind() === 'sound') return; old = k && v?.kind === kind() ? k : 1; mode = k && v?.kind === kind() ? 'before' : 'one'; stage(); side(); }
+function deck() {
+  const d = $('#deck'); if (!moves() && !pair()) { d.replaceChildren(); return; } const set = (name, list, is, act) => el('div', { className: 'set' }, el('small', { textContent: name }), ...list.map(([k, name]) => el('button', { textContent: name, className: k === is ? 'on' : '', onclick: e => { act(k); e.currentTarget?.blur?.(); } })));
+  const parts = []; if (moves()) { const p = el('button', { id: 'play', title: playing ? 'Stop (space)' : 'Play (space)', onclick: e => { play(!playing); } }); p.innerHTML = playing ? '<svg viewBox="0 0 34 34"><path d="M9 7h5v20H9zM20 7h5v20h-5z"/></svg>' : '<svg viewBox="0 0 34 34"><path d="M10 6l18 11-18 11z"/></svg>';
+    const t = el('div', { id: 'track' }); const to = e => { const r = t.getBoundingClientRect(), k = Math.round((e.clientX - r.left) / r.width * (count() - 1)); if (kind() === 'sound') { films[0].currentTime = k / 10; return; } if (playing) play(false); seek(k); }; t.onpointerdown = e => { t.setPointerCapture(e.pointerId); to(e); t.onpointermove = to; }; t.onpointerup = () => t.onpointermove = null; t.append(el('i')); parts.push(p, t, el('span', { id: 'when', className: 'num' }));
+    parts.push(kind() === 'sound' ? el('button', { textContent: 'Remark on this moment', onclick: () => ask({ x: films[0].currentTime / newest(now).seconds, y: 0.5 }) }) : set('Speed', [[1, '1'], [0.5, '1/2'], [0.25, '1/4']], speed, setSpeed)); } else parts.push(el('span', { style: 'flex:1' }));
+  if (pair()) parts.push(set('Compare', Object.entries(modes), mode, m => { mode = wish = m; stage(); side(); })); d.replaceChildren(...parts); dots();
+}
+const dots = () => { const t = $('#track'); if (!t) return; t.querySelectorAll('b').forEach(b => b.remove()); for (const p of mine(now).pins) { const b = el('b'); b.style.left = p.frame / Math.max(1, count() - 1) * 100 + '%'; t.append(b); } };
+function tick() {
+  if (now && films[0]) {
+    const k = frame(), i = $('#track i'), w = $('#when'), h = $('.head'); if (i) i.style.left = k / Math.max(1, count() - 1) * 100 + '%'; if (h) { h.style.left = films[0].currentTime / newest(now).seconds * 100 + '%'; document.querySelectorAll('.moment').forEach(m => m.classList.toggle('past', m.dataset.t <= films[0].currentTime)); } if (w) w.innerHTML = kind() === 'sound' ? `${time(k / 10)}<span> of ${time(newest(now).seconds)}</span>` : `${(k / 60).toFixed(2)} s<span>, picture ${k}</span>`;
+    if (playing) for (const f of films.slice(1)) { const d = f.currentTime - films[0].currentTime; if (f.ended) continue; if (Math.abs(d) > 0.15) f.currentTime = films[0].currentTime; else f.playbackRate = Math.abs(d) > 0.008 ? speed * (1 - Math.max(-0.4, Math.min(0.4, d * 6))) : speed; }
+    document.querySelectorAll('.pin').forEach(p => p.hidden = kind() !== 'sound' && Math.abs(p.dataset.k - k) > (playing ? 20 : 0));
+  } requestAnimationFrame(tick);
+}
+/* A click on the picture: a note for this spot and this moment, with a picture of it for the agents. */
+function pinned() { const pic = $('#main'); if (!pic) return; pic.querySelectorAll('.pin').forEach(p => p.remove()); for (const [p, whose] of [...mine(now).pins.map(p => [p, '']), ...theirs(now).flatMap(([name, m]) => m.pins.map(p => [p, name]))]) { const c = el('div', { className: whose ? 'pin theirs' : 'pin' }); c.dataset.k = p.frame; c.style.left = p.x * 100 + '%'; c.style.top = p.y * 100 + '%'; pic.append(c); } dots(); }
+function ask(at) {
+  say?.done(true); if (moves() && playing) play(false); const pic = $('#main'), k = frame(), ring = el('div', { className: 'pin' }); ring.dataset.k = k; ring.style.left = at.x * 100 + '%'; ring.style.top = at.y * 100 + '%';
+  const text = el('textarea', { placeholder: 'What is off here?' }); say = el('div', { id: 'say' }, text, el('small', { textContent: 'Return saves, Esc forgets it' })); const r = pic.getBoundingClientRect(); say.style.left = Math.max(0, Math.min(at.x * r.width + 28, r.width - 278)) + 'px'; say.style.top = Math.min(at.y * r.height + 10, r.height - 118) + 'px'; pic.append(ring, say); text.focus();
+  const n = now, done = ok => { const t = text.value.trim(); say?.remove(); say = null; if (ok && t) { const v = newest(n), name = `notes/${v.reel}_${n}_${k}_${Math.round(at.x * 999)}_${Math.round(at.y * 999)}.jpg`; if (!COPY) snap(pic.querySelector('video, img'), at, name); const m = mine(n); keep(n, { mark: m.mark || 'fix', pins: [...m.pins, { seconds: +(k / (v.kind === 'sound' ? 10 : 60)).toFixed(3), frame: k, x: +at.x.toFixed(3), y: +at.y.toFixed(3), text: t, picture: name }].sort((a, b) => a.frame - b.frame) }); side(); } pinned(); };
+  text.onkeydown = e => { e.stopPropagation(); if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); done(true); } if (e.key === 'Escape') done(false); }; say.done = done;
+}
+function snap(m, at, name) { const w = 1600, h = 1034, c = el('canvas', { width: w, height: h }), g = c.getContext('2d'); g.drawImage(m, 0, 0, w, h); for (const [s, l] of [['#000', 9], ['#ee5a42', 5]]) { g.strokeStyle = s; g.lineWidth = l; g.beginPath(); g.arc(at.x * w, at.y * h, 46, 0, 7); g.stroke(); } c.toBlob(b => fetch('/' + name, { method: 'POST', body: b }), 'image/jpeg', 0.9); }
+function mark(m) {
+  const n = now; keep(n, { mark: m }); side(m); if (!m) return; if (m === 'fix') { $('#note').focus(); return; } setTimeout(() => { if (now === n) go(1); }, 480);
+}
+function side(fresh) {
+  const v = newest(now), m = mine(now), last = earlier(now), a = $('aside'), note = el('textarea', { id: 'note', placeholder: kind() === 'sound' ? 'Your note' : 'Your note. Click on the picture to point at something.', value: m.note });
+  let t; const put = () => { clearTimeout(t); if (note.value !== mine(note.n).note) keep(note.n, { note: note.value }); }; note.n = now; note.oninput = () => { clearTimeout(t); t = setTimeout(put, 400); }; note.onblur = put; note.onkeydown = e => { e.stopPropagation(); if (e.key === 'Escape') note.blur(); if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); note.blur(); go(1); } };
+  const jump = p => { if (moves()) { if (playing) play(false); seek(p.frame); } }, point = (p, x) => el('li', {}, el('button', { className: 'go', onclick: () => jump(p) }, el('b', { textContent: moves() ? kind() === 'sound' ? time(p.seconds) : p.seconds.toFixed(2) + ' s' : 'Here' }), el('span', { textContent: p.text })), x || '');
+  a.replaceChildren(...[el('nav', {}, el('button', { textContent: 'All pictures', title: 'Esc', onclick: close }), el('span', {}, el('button', { textContent: 'Back', title: 'Arrow up', onclick: () => go(-1) }), '\u2003', el('button', { textContent: 'Next', title: 'Arrow down', onclick: () => go(1) }))),
+    el('h1', {}, el('b', { textContent: now }), v.title), v.look ? el('p', { className: 'look', textContent: v.look }) : null,
+    last ? el('div', { className: 'before ' + last.mark }, el('p', {}, `Last time: ${MARKS[last.mark][0]}. ${last.note} ${last.pins.map(p => p.text).join(' ')}`)) : null,
+    el('div', { className: 'marks' }, ...Object.entries(MARKS).map(([k, [name]], i) => el('button', { className: k + (m.mark === k ? ' on' : ''), title: 'Key ' + (i + 1), onclick: () => mark(k) }, sign(k, fresh === k ? 'draw' : ''), el('span', {}, name, ' ', el('kbd', { textContent: i + 1 }))))), note,
+    m.pins.length ? el('div', { id: 'pins' }, el('ul', {}, ...m.pins.map(p => point(p, el('button', { className: 'x', textContent: 'Remove', onclick: () => { keep(now, { pins: mine(now).pins.filter(q => q !== p) }); side(); pinned(); } }))))) : null, el('div', { id: 'saved' }), ...theirs(now).map(friend),
+    reels[now].length > 1 && kind() !== 'sound' ? el('div', { id: 'older' }, 'Its versions', el('div', {}, ...reels[now].map((o, i) => el('button', { textContent: day(o.shot), className: (mode === 'before' ? old : 0) === i ? 'on' : '', disabled: o.kind !== v.kind, onclick: () => before(i) })))) : null,
+    el('div', { className: 'meta' }, el('p', { className: 'keys' }), [`${kind() === 'sound' ? 'Recorded' : 'Shot'} ${day(v.shot)}`, (v.scene || '').replace(/^.._/, '').replace('Blackridge', 'Blackstone').replace('WhiteHouse', 'White House').replace('_', ' '), COPY || !v.commit ? '' : 'version ' + v.commit].filter(Boolean).join(', '))].filter(Boolean)); a.querySelector('.keys').innerHTML = (kind() === 'clip' ? '<kbd>\u2190 \u2192</kbd> picture by picture, or two fingers sideways<br><kbd>Space</kbd> plays, <kbd>S</kbd> slower<br>' : kind() === 'sound' ? '<kbd>Space</kbd> plays, <kbd>\u2190 \u2192</kbd> a little back or on<br>' : '') + '<kbd>\u2191 \u2193</kbd> back and next' + (m.mark ? ', <kbd>0</kbd> no mark' : '') + (pair() ? '<br><kbd>C</kbd> compare, <kbd>B</kbd> before' : ''); a.querySelector('.keys').append(el('br'), el('button', { textContent: 'All keys', onclick: keys }));
+}
+
+/* The keys. Every one that has ever been in the guide goes on working. */
+function keys() {
+  const box = $('#box'), row = (k, what) => [el('dt', { textContent: k }), el('dd', { textContent: what })]; if (box.open) return box.close();
+  box.replaceChildren(el('h2', { textContent: 'Keys' }), el('dl', {}, el('h3', { textContent: 'All pictures' }), ...row('/', 'search for a word or a number, Return opens the first one'), ...row('?', 'this list'), el('h3', { textContent: 'One picture' }), ...row('1  2  3', 'Love it, Fine, Fix it (0 takes the mark away)'), ...row('\u2191  \u2193  Return', 'the number before, the next one'), ...row('Space', 'play, stop'), ...row('\u2190  \u2192', 'picture by picture, with Shift ten at a time'), ...row('S', 'full speed, half, a quarter'), ...(COPY ? [] : [...row('C', 'compare: New, Beside, Slider, Before'), ...row('B', 'the version before, and with every press one further back')]), ...row('N', 'write a note'), ...row('Click', 'a remark on this spot at this moment'), ...row('Esc', 'back to all pictures')));
+  box.showModal();
+}
+$('#box').onclick = e => { if (e.target === $('#box')) $('#box').close(); };
+addEventListener('keydown', e => {
+  if (e.metaKey || e.ctrlKey || e.altKey || e.target.matches('textarea, input')) return; const k = e.key, box = $('#box');
+  if (k === '?') { e.preventDefault(); return keys(); } if (box.open) return; if (!now) { if (k === '/') { e.preventDefault(); find.focus(); find.select(); } return; }
+  const act = { 1: () => mark('love'), 2: () => mark('fine'), 3: () => mark('fix'), 0: () => mark(''), ArrowLeft: () => nudge(e.shiftKey ? -10 : -1), ArrowRight: () => nudge(e.shiftKey ? 10 : 1), ArrowUp: () => go(-1), ArrowDown: () => go(1), Enter: () => go(1), Escape: close, ' ': () => play(!playing), s: () => { if (kind() === 'clip') setSpeed({ 1: 0.5, 0.5: 0.25, 0.25: 1 }[speed]); }, n: () => $('#note').focus(), c: () => { if (pair()) { const l = Object.keys(modes); mode = wish = l[(l.indexOf(mode) + 1) % l.length]; stage(); side(); } }, b: () => before() }[k.length === 1 ? k.toLowerCase() : k];
+  if (act && !(e.repeat && !k.startsWith('Arrow')) && !(k === 'Enter' && e.target.matches('button'))) { e.preventDefault(); act(); }
+});
+let swipe = 0; $('.stage').addEventListener('wheel', e => { e.preventDefault(); if (Math.abs(e.deltaX) < Math.abs(e.deltaY) || !moves()) return; swipe += e.deltaX / 9; const d = Math.trunc(swipe); if (d) { swipe -= d; nudge(d); } }, { passive: false });
+addEventListener('pagehide', () => { document.activeElement?.blur?.(); if (visit) visited(); });
+
+/* A copy: the marks as a short text that survives any messenger. share.py reads the same lines (read_marks). */
+function marksAsText(name) {
+  const flat = s => s.trim().replace(/\s*\n\s*/g, ' / '), lines = [`My marks for ${HS.title} ${COPY.date}` + (name ? `, from ${flat(name)}` : '')];
+  for (const n of numbers()) { const m = mine(n); if (m.mark || m.note) lines.push(`${n} ${m.mark || 'note'}` + (m.note ? `: ${flat(m.note)}` : '')); for (const p of m.pins) lines.push(`${n} at ${Math.round(p.x * 100)},${Math.round(p.y * 100)}` + (moves(n) ? ` ${p.seconds}s` : '') + `: ${flat(p.text)}`); } return lines.join('\n');
+}
+function back() {
+  const box = $('#box'), name = el('input', { placeholder: 'Your name', value: store('name') || '', oninput: () => { store('name', name.value); show.value = marksAsText(name.value); } }), show = el('textarea', { readOnly: true, value: marksAsText(store('name') || '') }), b = el('button', { className: 'do', textContent: 'Copy my marks', onclick: async () => { try { await navigator.clipboard.writeText(show.value); } catch { show.select(); document.execCommand('copy'); } b.textContent = 'Copied'; } });
+  box.replaceChildren(el('h2', { textContent: 'Send my marks back' }), el('p', { textContent: 'Your marks are only in this browser. Copy this text and paste it into a message to the person who gave you the page.' }), name, show, b); box.showModal();
+}
+
+/* The other end of it: the text that a friend has sent. */
+function welcome() {
+  const box = $('#box'), text = el('textarea', { placeholder: 'My marks for ...' }), says = el('p'), b = el('button', { className: 'do', textContent: 'Add them', onclick: async () => { try { const r = await fetch('/friends', { method: 'POST', body: JSON.stringify({ text: text.value }) }), s = await r.json(); if (!r.ok) { says.textContent = s + '.'; return; } ({ friends } = await load()); filter = 'friends'; box.close(); sheet(); scrollTo(0, 0); } catch { says.textContent = 'The server does not answer.'; } } });
+  box.replaceChildren(el('h2', { textContent: 'Add a friend\u2019s marks' }), el('p', { textContent: 'In a copy of this page, “Send my marks back” gives a text. Paste it here. The marks stand beside yours with the name of your friend; yours stay as they are.' }), text, says, b); box.showModal(); text.focus();
+}
+
+/* New reels come in while the page is open: say so, and leave the page alone until asked. */
+const same = r => JSON.stringify(Object.entries(r).map(([n, v]) => [n, v.map(x => x.file)]));
+addEventListener('hs-health', async e => { if (e.detail.stamp === stamp) return; try { const s = await load(), n = Object.values(s.reels).filter(v => !Object.values(reels).some(w => w[0].file === v[0].file)).length; waitingReels = same(s.reels) === same(reels) ? null : { reels: s.reels, text: n === 1 ? '1 new picture' : n ? `${n} new pictures` : 'Some pictures have gone' }; index(); } catch { } });
+setInterval(() => { if (visit && !document.hidden) visited(); }, 60000);
+load().then(s => {
+  reels = s.reels; notes = s.notes || {}; for (const [n, b] of store(KEPT) || []) if (reels[n] && newest(n).reel === b.reel) { queue.set(n, b); notes[n] = [b, ...(notes[n] || []).filter(x => x.reel !== b.reel)]; } if (queue.size) send(); visited(); sheet();
+  const n = decodeURIComponent(location.hash.slice(1)); if (reels[n]) { address('replaceState', null, '#' + n); open(n); } else if (CHAPTERS[n]) $('#c' + n)?.scrollIntoView(); tick();
+}).catch(e => { console.error(e); $('#sheet').append(el('div', { id: 'none' }, el('h1', { textContent: 'The page cannot reach its server' }), 'Click on “Server” at the top right: it says how to start it.')); });
+</script>
+</body>
+</html>

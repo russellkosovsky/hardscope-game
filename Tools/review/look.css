@@ -1,0 +1,9 @@
+/* What all pages share: the game's own typefaces and the colours, light (the default) and dark. The greys have no tint, so that they do not colour the pictures that are judged beside them.
+   ink, ink2, ink3 and the colours that words have reach at least 4.5 to 1 on every ground, edge at least 3; line is decoration only. night: a place that is dark in both, for what lies on or around a picture. */
+@font-face { font-family: Display; src: url(/font/HS-Display.ttf) }
+@font-face { font-family: Text; src: url(/font/HS-Text.ttf) }
+@font-face { font-family: Numerals; src: url(/font/HS-Numerals.ttf) }
+:root { color-scheme: light; --hs-bar: 52px; --page: #f1f1f1; --card: #fff; --well: #e6e6e6; --field: #fff; --key: #e4e4e4; --key-over: #dadada; --key-on: #fff; --ink: #161616; --ink2: #525252; --ink3: #606060; --line: #d6d6d6; --edge: #858585; --amber: #8a5200; --lamp: #f2a52e; --love: #1c6799; --fine: #454545; --fix: #bf2f18; --good: #1c7a43 }
+:root[data-theme=dark], .night { color-scheme: dark; --page: #171717; --card: #222; --well: #0e0e0e; --field: #0e0e0e; --key: #222; --key-over: #2a2a2a; --key-on: #303030; --ink: #ece9e1; --ink2: #a9a9a6; --ink3: #8f8f8b; --line: #2e2e2e; --edge: #6f6f6c; --amber: #f2a52e; --love: #93c4e4; --fine: #d8d5cc; --fix: #f0705a; --good: #6cc48a }
+.night { color: var(--ink) }
+@media (max-width: 760px) { :root { --hs-bar: 89px } }

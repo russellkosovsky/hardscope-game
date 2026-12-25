@@ -1,0 +1,2353 @@
+{
+ "id": "longbow",
+ "clips": [
+  {
+   "name": "Idle",
+   "first": 0,
+   "last": 216,
+   "moments": []
+  },
+  {
+   "name": "Fire",
+   "first": 217,
+   "last": 238,
+   "moments": []
+  },
+  {
+   "name": "Rechamber",
+   "first": 239,
+   "last": 335,
+   "moments": [
+    {
+     "name": "bolt",
+     "time": 0.333
+    }
+   ]
+  },
+  {
+   "name": "Reload",
+   "first": 336,
+   "last": 444,
+   "moments": [
+    {
+     "name": "magout",
+     "time": 0.433
+    },
+    {
+     "name": "magin",
+     "time": 1.2
+    }
+   ]
+  },
+  {
+   "name": "ReloadEmpty",
+   "first": 445,
+   "last": 649,
+   "moments": [
+    {
+     "name": "magout",
+     "time": 0.433
+    },
+    {
+     "name": "magin",
+     "time": 1.2
+    },
+    {
+     "name": "bolt",
+     "time": 2.133
+    }
+   ]
+  },
+  {
+   "name": "Draw",
+   "first": 650,
+   "last": 690,
+   "moments": []
+  },
+  {
+   "name": "Holster",
+   "first": 691,
+   "last": 731,
+   "moments": []
+  },
+  {
+   "name": "Melee",
+   "first": 732,
+   "last": 790,
+   "moments": []
+  },
+  {
+   "name": "Inspect",
+   "first": 791,
+   "last": 821,
+   "moments": []
+  }
+ ],
+ "fps": 60,
+ "cam": {
+  "position": {
+   "x": -0.105,
+   "y": 0.215,
+   "z": -0.235
+  },
+  "pitch": 1,
+  "yaw": 4
+ },
+ "root": "gun_sniper",
+ "bolt": "gun_boltback",
+ "lens": {
+  "kind": "scope",
+  "radius": 0.01553,
+  "position": {
+   "x": -0.0,
+   "y": 0.14465,
+   "z": -0.11871
+  }
+ },
+ "sight": {
+  "position": {
+   "x": -0.0,
+   "y": 0.1448,
+   "z": -0.118
+  },
+  "forward": {
+   "x": -0.0,
+   "y": 0.0,
+   "z": 1.0
+  },
+  "bone": "gun_base"
+ },
+ "muzzle": {
+  "x": -0.0,
+  "y": 0.08546,
+  "z": 0.86238
+ },
+ "eject": {
+  "x": 0.02,
+  "y": 0.085,
+  "z": 0.04
+ },
+ "grip": {
+  "x": -0.0,
+  "y": -0.01072,
+  "z": -0.10458
+ },
+ "check": [
+  {
+   "clip": "Idle",
+   "time": 0.0,
+   "bone": "L_wrist",
+   "position": {
+    "x": -0.04394,
+    "y": 0.0097,
+    "z": 0.14841
+   }
+  },
+  {
+   "clip": "Idle",
+   "time": 0.0,
+   "bone": "R_wrist",
+   "position": {
+    "x": 0.02444,
+    "y": -0.0068,
+    "z": -0.18652
+   }
+  },
+  {
+   "clip": "Idle",
+   "time": 0.0,
+   "bone": "L_point3",
+   "position": {
+    "x": 0.01544,
+    "y": 0.02462,
+    "z": 0.2882
+   }
+  },
+  {
+   "clip": "Idle",
+   "time": 0.0,
+   "bone": "R_thumb3",
+   "position": {
+    "x": -0.0208,
+    "y": 0.03903,
+    "z": -0.11257
+   }
+  },
+  {
+   "clip": "Idle",
+   "time": 0.0,
+   "bone": "gun_base",
+   "position": {
+    "x": -0.0,
+    "y": 0.0,
+    "z": -0.11663
+   }
+  },
+  {
+   "clip": "Idle",
+   "time": 0.0,
+   "bone": "gun_boltback",
+   "position": {
+    "x": -0.0,
+    "y": 0.08546,
+    "z": -0.07385
+   }
+  },
+  {
+   "clip": "Idle",
+   "time": 1.3333333333333333,
+   "bone": "L_wrist",
+   "position": {
+    "x": -0.04419,
+    "y": 0.01006,
+    "z": 0.14501
+   }
+  },
+  {
+   "clip": "Idle",
+   "time": 1.3333333333333333,
+   "bone": "R_wrist",
+   "position": {
+    "x": 0.02467,
+    "y": -0.00378,
+    "z": -0.1898
+   }
+  },
+  {
+   "clip": "Idle",
+   "time": 1.3333333333333333,
+   "bone": "L_point3",
+   "position": {
+    "x": 0.01461,
+    "y": 0.02716,
+    "z": 0.28479
+   }
+  },
+  {
+   "clip": "Idle",
+   "time": 1.3333333333333333,
+   "bone": "R_thumb3",
+   "position": {
+    "x": -0.02411,
+    "y": 0.04064,
+    "z": -0.11647
+   }
+  },
+  {
+   "clip": "Idle",
+   "time": 1.3333333333333333,
+   "bone": "gun_base",
+   "position": {
+    "x": 0.0,
+    "y": 0.00203,
+    "z": -0.12005
+   }
+  },
+  {
+   "clip": "Idle",
+   "time": 1.3333333333333333,
+   "bone": "gun_boltback",
+   "position": {
+    "x": -0.00312,
+    "y": 0.08743,
+    "z": -0.07727
+   }
+  },
+  {
+   "clip": "Idle",
+   "time": 2.8833333333333333,
+   "bone": "L_wrist",
+   "position": {
+    "x": -0.04411,
+    "y": 0.0082,
+    "z": 0.14657
+   }
+  },
+  {
+   "clip": "Idle",
+   "time": 2.8833333333333333,
+   "bone": "R_wrist",
+   "position": {
+    "x": 0.02456,
+    "y": -0.0069,
+    "z": -0.18831
+   }
+  },
+  {
+   "clip": "Idle",
+   "time": 2.8833333333333333,
+   "bone": "L_point3",
+   "position": {
+    "x": 0.01498,
+    "y": 0.02428,
+    "z": 0.28635
+   }
+  },
+  {
+   "clip": "Idle",
+   "time": 2.8833333333333333,
+   "bone": "R_thumb3",
+   "position": {
+    "x": -0.02257,
+    "y": 0.03822,
+    "z": -0.11468
+   }
+  },
+  {
+   "clip": "Idle",
+   "time": 2.8833333333333333,
+   "bone": "gun_base",
+   "position": {
+    "x": 0.0,
+    "y": -0.0006,
+    "z": -0.11847
+   }
+  },
+  {
+   "clip": "Idle",
+   "time": 2.8833333333333333,
+   "bone": "gun_boltback",
+   "position": {
+    "x": -0.00168,
+    "y": 0.08484,
+    "z": -0.07568
+   }
+  },
+  {
+   "clip": "Idle",
+   "time": 3.6,
+   "bone": "L_wrist",
+   "position": {
+    "x": -0.04394,
+    "y": 0.0097,
+    "z": 0.14841
+   }
+  },
+  {
+   "clip": "Idle",
+   "time": 3.6,
+   "bone": "R_wrist",
+   "position": {
+    "x": 0.02444,
+    "y": -0.0068,
+    "z": -0.18652
+   }
+  },
+  {
+   "clip": "Idle",
+   "time": 3.6,
+   "bone": "L_point3",
+   "position": {
+    "x": 0.01544,
+    "y": 0.02462,
+    "z": 0.2882
+   }
+  },
+  {
+   "clip": "Idle",
+   "time": 3.6,
+   "bone": "R_thumb3",
+   "position": {
+    "x": -0.0208,
+    "y": 0.03903,
+    "z": -0.11257
+   }
+  },
+  {
+   "clip": "Idle",
+   "time": 3.6,
+   "bone": "gun_base",
+   "position": {
+    "x": -0.0,
+    "y": 0.0,
+    "z": -0.11663
+   }
+  },
+  {
+   "clip": "Idle",
+   "time": 3.6,
+   "bone": "gun_boltback",
+   "position": {
+    "x": -0.0,
+    "y": 0.08546,
+    "z": -0.07385
+   }
+  },
+  {
+   "clip": "Fire",
+   "time": 0.0,
+   "bone": "L_wrist",
+   "position": {
+    "x": -0.04334,
+    "y": 0.01016,
+    "z": 0.12656
+   }
+  },
+  {
+   "clip": "Fire",
+   "time": 0.0,
+   "bone": "R_wrist",
+   "position": {
+    "x": 0.02387,
+    "y": -0.00688,
+    "z": -0.20786
+   }
+  },
+  {
+   "clip": "Fire",
+   "time": 0.0,
+   "bone": "L_point3",
+   "position": {
+    "x": 0.01606,
+    "y": 0.02506,
+    "z": 0.26634
+   }
+  },
+  {
+   "clip": "Fire",
+   "time": 0.0,
+   "bone": "R_thumb3",
+   "position": {
+    "x": -0.02137,
+    "y": 0.03899,
+    "z": -0.13394
+   }
+  },
+  {
+   "clip": "Fire",
+   "time": 0.0,
+   "bone": "gun_base",
+   "position": {
+    "x": -0.0,
+    "y": 0.0,
+    "z": -0.13977
+   }
+  },
+  {
+   "clip": "Fire",
+   "time": 0.0,
+   "bone": "gun_boltback",
+   "position": {
+    "x": -0.0,
+    "y": 0.08546,
+    "z": -0.09699
+   }
+  },
+  {
+   "clip": "Fire",
+   "time": 0.13333333333333333,
+   "bone": "L_wrist",
+   "position": {
+    "x": -0.04395,
+    "y": 0.01263,
+    "z": 0.1233
+   }
+  },
+  {
+   "clip": "Fire",
+   "time": 0.13333333333333333,
+   "bone": "R_wrist",
+   "position": {
+    "x": 0.0244,
+    "y": -0.00757,
+    "z": -0.21134
+   }
+  },
+  {
+   "clip": "Fire",
+   "time": 0.13333333333333333,
+   "bone": "L_point3",
+   "position": {
+    "x": 0.01544,
+    "y": 0.02909,
+    "z": 0.26291
+   }
+  },
+  {
+   "clip": "Fire",
+   "time": 0.13333333333333333,
+   "bone": "R_thumb3",
+   "position": {
+    "x": -0.02083,
+    "y": 0.03908,
+    "z": -0.1379
+   }
+  },
+  {
+   "clip": "Fire",
+   "time": 0.13333333333333333,
+   "bone": "gun_base",
+   "position": {
+    "x": -0.0,
+    "y": 0.0,
+    "z": -0.14161
+   }
+  },
+  {
+   "clip": "Fire",
+   "time": 0.13333333333333333,
+   "bone": "gun_boltback",
+   "position": {
+    "x": -0.0,
+    "y": 0.08593,
+    "z": -0.09977
+   }
+  },
+  {
+   "clip": "Fire",
+   "time": 0.2833333333333333,
+   "bone": "L_wrist",
+   "position": {
+    "x": -0.04397,
+    "y": 0.00968,
+    "z": 0.15079
+   }
+  },
+  {
+   "clip": "Fire",
+   "time": 0.2833333333333333,
+   "bone": "R_wrist",
+   "position": {
+    "x": 0.02444,
+    "y": -0.0068,
+    "z": -0.18411
+   }
+  },
+  {
+   "clip": "Fire",
+   "time": 0.2833333333333333,
+   "bone": "L_point3",
+   "position": {
+    "x": 0.01542,
+    "y": 0.02459,
+    "z": 0.29058
+   }
+  },
+  {
+   "clip": "Fire",
+   "time": 0.2833333333333333,
+   "bone": "R_thumb3",
+   "position": {
+    "x": -0.02079,
+    "y": 0.03903,
+    "z": -0.11017
+   }
+  },
+  {
+   "clip": "Fire",
+   "time": 0.2833333333333333,
+   "bone": "gun_base",
+   "position": {
+    "x": -0.0,
+    "y": 0.0,
+    "z": -0.11421
+   }
+  },
+  {
+   "clip": "Fire",
+   "time": 0.2833333333333333,
+   "bone": "gun_boltback",
+   "position": {
+    "x": -0.0,
+    "y": 0.08546,
+    "z": -0.07143
+   }
+  },
+  {
+   "clip": "Fire",
+   "time": 0.35,
+   "bone": "L_wrist",
+   "position": {
+    "x": -0.04394,
+    "y": 0.0097,
+    "z": 0.14841
+   }
+  },
+  {
+   "clip": "Fire",
+   "time": 0.35,
+   "bone": "R_wrist",
+   "position": {
+    "x": 0.02444,
+    "y": -0.0068,
+    "z": -0.18652
+   }
+  },
+  {
+   "clip": "Fire",
+   "time": 0.35,
+   "bone": "L_point3",
+   "position": {
+    "x": 0.01544,
+    "y": 0.02462,
+    "z": 0.2882
+   }
+  },
+  {
+   "clip": "Fire",
+   "time": 0.35,
+   "bone": "R_thumb3",
+   "position": {
+    "x": -0.0208,
+    "y": 0.03903,
+    "z": -0.11257
+   }
+  },
+  {
+   "clip": "Fire",
+   "time": 0.35,
+   "bone": "gun_base",
+   "position": {
+    "x": -0.0,
+    "y": 0.0,
+    "z": -0.11663
+   }
+  },
+  {
+   "clip": "Fire",
+   "time": 0.35,
+   "bone": "gun_boltback",
+   "position": {
+    "x": -0.0,
+    "y": 0.08546,
+    "z": -0.07385
+   }
+  },
+  {
+   "clip": "Rechamber",
+   "time": 0.0,
+   "bone": "L_wrist",
+   "position": {
+    "x": -0.04394,
+    "y": 0.0097,
+    "z": 0.14841
+   }
+  },
+  {
+   "clip": "Rechamber",
+   "time": 0.0,
+   "bone": "R_wrist",
+   "position": {
+    "x": 0.02444,
+    "y": -0.0068,
+    "z": -0.18652
+   }
+  },
+  {
+   "clip": "Rechamber",
+   "time": 0.0,
+   "bone": "L_point3",
+   "position": {
+    "x": 0.01544,
+    "y": 0.02462,
+    "z": 0.2882
+   }
+  },
+  {
+   "clip": "Rechamber",
+   "time": 0.0,
+   "bone": "R_thumb3",
+   "position": {
+    "x": -0.0208,
+    "y": 0.03903,
+    "z": -0.11257
+   }
+  },
+  {
+   "clip": "Rechamber",
+   "time": 0.0,
+   "bone": "gun_base",
+   "position": {
+    "x": -0.0,
+    "y": 0.0,
+    "z": -0.11663
+   }
+  },
+  {
+   "clip": "Rechamber",
+   "time": 0.0,
+   "bone": "gun_boltback",
+   "position": {
+    "x": -0.0,
+    "y": 0.08546,
+    "z": -0.07385
+   }
+  },
+  {
+   "clip": "Rechamber",
+   "time": 0.6,
+   "bone": "L_wrist",
+   "position": {
+    "x": -0.04534,
+    "y": 0.00905,
+    "z": 0.1543
+   }
+  },
+  {
+   "clip": "Rechamber",
+   "time": 0.6,
+   "bone": "R_wrist",
+   "position": {
+    "x": 0.06654,
+    "y": 0.07551,
+    "z": -0.22197
+   }
+  },
+  {
+   "clip": "Rechamber",
+   "time": 0.6,
+   "bone": "L_point3",
+   "position": {
+    "x": 0.01051,
+    "y": 0.03495,
+    "z": 0.29394
+   }
+  },
+  {
+   "clip": "Rechamber",
+   "time": 0.6,
+   "bone": "R_thumb3",
+   "position": {
+    "x": 0.0567,
+    "y": 0.15977,
+    "z": -0.17584
+   }
+  },
+  {
+   "clip": "Rechamber",
+   "time": 0.6,
+   "bone": "gun_base",
+   "position": {
+    "x": 4e-05,
+    "y": 0.00431,
+    "z": -0.11061
+   }
+  },
+  {
+   "clip": "Rechamber",
+   "time": 0.6,
+   "bone": "gun_boltback",
+   "position": {
+    "x": -0.01411,
+    "y": 0.08816,
+    "z": -0.15552
+   }
+  },
+  {
+   "clip": "Rechamber",
+   "time": 1.2833333333333334,
+   "bone": "L_wrist",
+   "position": {
+    "x": -0.04263,
+    "y": 0.02124,
+    "z": 0.18426
+   }
+  },
+  {
+   "clip": "Rechamber",
+   "time": 1.2833333333333334,
+   "bone": "R_wrist",
+   "position": {
+    "x": 0.09097,
+    "y": 0.03783,
+    "z": -0.11948
+   }
+  },
+  {
+   "clip": "Rechamber",
+   "time": 1.2833333333333334,
+   "bone": "L_point3",
+   "position": {
+    "x": 0.01792,
+    "y": 0.03469,
+    "z": 0.3237
+   }
+  },
+  {
+   "clip": "Rechamber",
+   "time": 1.2833333333333334,
+   "bone": "R_thumb3",
+   "position": {
+    "x": 0.0457,
+    "y": 0.06973,
+    "z": -0.03964
+   }
+  },
+  {
+   "clip": "Rechamber",
+   "time": 1.2833333333333334,
+   "bone": "gun_base",
+   "position": {
+    "x": -1e-05,
+    "y": 0.00475,
+    "z": -0.08062
+   }
+  },
+  {
+   "clip": "Rechamber",
+   "time": 1.2833333333333334,
+   "bone": "gun_boltback",
+   "position": {
+    "x": 0.00532,
+    "y": 0.09071,
+    "z": -0.03919
+   }
+  },
+  {
+   "clip": "Rechamber",
+   "time": 1.6,
+   "bone": "L_wrist",
+   "position": {
+    "x": -0.04394,
+    "y": 0.0097,
+    "z": 0.14841
+   }
+  },
+  {
+   "clip": "Rechamber",
+   "time": 1.6,
+   "bone": "R_wrist",
+   "position": {
+    "x": 0.02444,
+    "y": -0.0068,
+    "z": -0.18652
+   }
+  },
+  {
+   "clip": "Rechamber",
+   "time": 1.6,
+   "bone": "L_point3",
+   "position": {
+    "x": 0.01544,
+    "y": 0.02462,
+    "z": 0.2882
+   }
+  },
+  {
+   "clip": "Rechamber",
+   "time": 1.6,
+   "bone": "R_thumb3",
+   "position": {
+    "x": -0.0208,
+    "y": 0.03903,
+    "z": -0.11257
+   }
+  },
+  {
+   "clip": "Rechamber",
+   "time": 1.6,
+   "bone": "gun_base",
+   "position": {
+    "x": -0.0,
+    "y": 0.0,
+    "z": -0.11663
+   }
+  },
+  {
+   "clip": "Rechamber",
+   "time": 1.6,
+   "bone": "gun_boltback",
+   "position": {
+    "x": -0.0,
+    "y": 0.08546,
+    "z": -0.07385
+   }
+  },
+  {
+   "clip": "Reload",
+   "time": 0.0,
+   "bone": "L_wrist",
+   "position": {
+    "x": -0.04394,
+    "y": 0.0097,
+    "z": 0.14841
+   }
+  },
+  {
+   "clip": "Reload",
+   "time": 0.0,
+   "bone": "R_wrist",
+   "position": {
+    "x": 0.02444,
+    "y": -0.0068,
+    "z": -0.18652
+   }
+  },
+  {
+   "clip": "Reload",
+   "time": 0.0,
+   "bone": "L_point3",
+   "position": {
+    "x": 0.01544,
+    "y": 0.02462,
+    "z": 0.2882
+   }
+  },
+  {
+   "clip": "Reload",
+   "time": 0.0,
+   "bone": "R_thumb3",
+   "position": {
+    "x": -0.0208,
+    "y": 0.03903,
+    "z": -0.11257
+   }
+  },
+  {
+   "clip": "Reload",
+   "time": 0.0,
+   "bone": "gun_base",
+   "position": {
+    "x": 0.0,
+    "y": 0.0,
+    "z": -0.11663
+   }
+  },
+  {
+   "clip": "Reload",
+   "time": 0.0,
+   "bone": "gun_boltback",
+   "position": {
+    "x": -0.0,
+    "y": 0.08546,
+    "z": -0.07385
+   }
+  },
+  {
+   "clip": "Reload",
+   "time": 0.6666666666666666,
+   "bone": "L_wrist",
+   "position": {
+    "x": -0.13628,
+    "y": -0.16323,
+    "z": -0.03188
+   }
+  },
+  {
+   "clip": "Reload",
+   "time": 0.6666666666666666,
+   "bone": "R_wrist",
+   "position": {
+    "x": 0.02248,
+    "y": -0.00069,
+    "z": -0.13312
+   }
+  },
+  {
+   "clip": "Reload",
+   "time": 0.6666666666666666,
+   "bone": "L_point3",
+   "position": {
+    "x": -0.10943,
+    "y": -0.14612,
+    "z": 0.11485
+   }
+  },
+  {
+   "clip": "Reload",
+   "time": 0.6666666666666666,
+   "bone": "R_thumb3",
+   "position": {
+    "x": -0.01703,
+    "y": 0.0489,
+    "z": -0.06086
+   }
+  },
+  {
+   "clip": "Reload",
+   "time": 0.6666666666666666,
+   "bone": "gun_base",
+   "position": {
+    "x": -0.00039,
+    "y": 0.01366,
+    "z": -0.06387
+   }
+  },
+  {
+   "clip": "Reload",
+   "time": 0.6666666666666666,
+   "bone": "gun_boltback",
+   "position": {
+    "x": 0.00985,
+    "y": 0.10128,
+    "z": -0.02709
+   }
+  },
+  {
+   "clip": "Reload",
+   "time": 1.4333333333333333,
+   "bone": "L_wrist",
+   "position": {
+    "x": -0.05418,
+    "y": -0.01247,
+    "z": 0.00122
+   }
+  },
+  {
+   "clip": "Reload",
+   "time": 1.4333333333333333,
+   "bone": "R_wrist",
+   "position": {
+    "x": 0.02262,
+    "y": -0.00237,
+    "z": -0.16424
+   }
+  },
+  {
+   "clip": "Reload",
+   "time": 1.4333333333333333,
+   "bone": "L_point3",
+   "position": {
+    "x": -0.00871,
+    "y": 0.04525,
+    "z": 0.13326
+   }
+  },
+  {
+   "clip": "Reload",
+   "time": 1.4333333333333333,
+   "bone": "R_thumb3",
+   "position": {
+    "x": -0.01159,
+    "y": 0.05643,
+    "z": -0.09623
+   }
+  },
+  {
+   "clip": "Reload",
+   "time": 1.4333333333333333,
+   "bone": "gun_base",
+   "position": {
+    "x": 0.00155,
+    "y": 0.01944,
+    "z": -0.09643
+   }
+  },
+  {
+   "clip": "Reload",
+   "time": 1.4333333333333333,
+   "bone": "gun_boltback",
+   "position": {
+    "x": 0.02039,
+    "y": 0.10822,
+    "z": -0.06649
+   }
+  },
+  {
+   "clip": "Reload",
+   "time": 1.8,
+   "bone": "L_wrist",
+   "position": {
+    "x": -0.04394,
+    "y": 0.0097,
+    "z": 0.14841
+   }
+  },
+  {
+   "clip": "Reload",
+   "time": 1.8,
+   "bone": "R_wrist",
+   "position": {
+    "x": 0.02444,
+    "y": -0.0068,
+    "z": -0.18652
+   }
+  },
+  {
+   "clip": "Reload",
+   "time": 1.8,
+   "bone": "L_point3",
+   "position": {
+    "x": 0.01544,
+    "y": 0.02462,
+    "z": 0.2882
+   }
+  },
+  {
+   "clip": "Reload",
+   "time": 1.8,
+   "bone": "R_thumb3",
+   "position": {
+    "x": -0.0208,
+    "y": 0.03903,
+    "z": -0.11257
+   }
+  },
+  {
+   "clip": "Reload",
+   "time": 1.8,
+   "bone": "gun_base",
+   "position": {
+    "x": -0.0,
+    "y": -0.0,
+    "z": -0.11663
+   }
+  },
+  {
+   "clip": "Reload",
+   "time": 1.8,
+   "bone": "gun_boltback",
+   "position": {
+    "x": 0.0,
+    "y": 0.08546,
+    "z": -0.07385
+   }
+  },
+  {
+   "clip": "ReloadEmpty",
+   "time": 0.0,
+   "bone": "L_wrist",
+   "position": {
+    "x": -0.04394,
+    "y": 0.0097,
+    "z": 0.14841
+   }
+  },
+  {
+   "clip": "ReloadEmpty",
+   "time": 0.0,
+   "bone": "R_wrist",
+   "position": {
+    "x": 0.02444,
+    "y": -0.0068,
+    "z": -0.18652
+   }
+  },
+  {
+   "clip": "ReloadEmpty",
+   "time": 0.0,
+   "bone": "L_point3",
+   "position": {
+    "x": 0.01544,
+    "y": 0.02462,
+    "z": 0.2882
+   }
+  },
+  {
+   "clip": "ReloadEmpty",
+   "time": 0.0,
+   "bone": "R_thumb3",
+   "position": {
+    "x": -0.0208,
+    "y": 0.03903,
+    "z": -0.11257
+   }
+  },
+  {
+   "clip": "ReloadEmpty",
+   "time": 0.0,
+   "bone": "gun_base",
+   "position": {
+    "x": 0.0,
+    "y": 0.0,
+    "z": -0.11663
+   }
+  },
+  {
+   "clip": "ReloadEmpty",
+   "time": 0.0,
+   "bone": "gun_boltback",
+   "position": {
+    "x": -0.0,
+    "y": 0.08546,
+    "z": -0.07385
+   }
+  },
+  {
+   "clip": "ReloadEmpty",
+   "time": 1.25,
+   "bone": "L_wrist",
+   "position": {
+    "x": -0.04733,
+    "y": -0.00028,
+    "z": 0.01669
+   }
+  },
+  {
+   "clip": "ReloadEmpty",
+   "time": 1.25,
+   "bone": "R_wrist",
+   "position": {
+    "x": 0.02211,
+    "y": 0.00726,
+    "z": -0.14552
+   }
+  },
+  {
+   "clip": "ReloadEmpty",
+   "time": 1.25,
+   "bone": "L_point3",
+   "position": {
+    "x": 0.00242,
+    "y": 0.05855,
+    "z": 0.14619
+   }
+  },
+  {
+   "clip": "ReloadEmpty",
+   "time": 1.25,
+   "bone": "R_thumb3",
+   "position": {
+    "x": -0.01142,
+    "y": 0.06819,
+    "z": -0.07916
+   }
+  },
+  {
+   "clip": "ReloadEmpty",
+   "time": 1.25,
+   "bone": "gun_base",
+   "position": {
+    "x": 0.00156,
+    "y": 0.03132,
+    "z": -0.07833
+   }
+  },
+  {
+   "clip": "ReloadEmpty",
+   "time": 1.25,
+   "bone": "gun_boltback",
+   "position": {
+    "x": 0.02101,
+    "y": 0.12092,
+    "z": -0.05135
+   }
+  },
+  {
+   "clip": "ReloadEmpty",
+   "time": 2.716666666666667,
+   "bone": "L_wrist",
+   "position": {
+    "x": -0.04473,
+    "y": 0.00642,
+    "z": 0.17704
+   }
+  },
+  {
+   "clip": "ReloadEmpty",
+   "time": 2.716666666666667,
+   "bone": "R_wrist",
+   "position": {
+    "x": 0.07113,
+    "y": 0.08284,
+    "z": -0.11123
+   }
+  },
+  {
+   "clip": "ReloadEmpty",
+   "time": 2.716666666666667,
+   "bone": "L_point3",
+   "position": {
+    "x": 0.01202,
+    "y": 0.02886,
+    "z": 0.31692
+   }
+  },
+  {
+   "clip": "ReloadEmpty",
+   "time": 2.716666666666667,
+   "bone": "R_thumb3",
+   "position": {
+    "x": 0.01868,
+    "y": 0.12273,
+    "z": -0.04181
+   }
+  },
+  {
+   "clip": "ReloadEmpty",
+   "time": 2.716666666666667,
+   "bone": "gun_base",
+   "position": {
+    "x": 2e-05,
+    "y": 0.00443,
+    "z": -0.08802
+   }
+  },
+  {
+   "clip": "ReloadEmpty",
+   "time": 2.716666666666667,
+   "bone": "gun_boltback",
+   "position": {
+    "x": -0.01207,
+    "y": 0.0889,
+    "z": -0.06276
+   }
+  },
+  {
+   "clip": "ReloadEmpty",
+   "time": 3.4,
+   "bone": "L_wrist",
+   "position": {
+    "x": -0.04394,
+    "y": 0.0097,
+    "z": 0.14841
+   }
+  },
+  {
+   "clip": "ReloadEmpty",
+   "time": 3.4,
+   "bone": "R_wrist",
+   "position": {
+    "x": 0.02444,
+    "y": -0.0068,
+    "z": -0.18652
+   }
+  },
+  {
+   "clip": "ReloadEmpty",
+   "time": 3.4,
+   "bone": "L_point3",
+   "position": {
+    "x": 0.01544,
+    "y": 0.02462,
+    "z": 0.2882
+   }
+  },
+  {
+   "clip": "ReloadEmpty",
+   "time": 3.4,
+   "bone": "R_thumb3",
+   "position": {
+    "x": -0.0208,
+    "y": 0.03903,
+    "z": -0.11257
+   }
+  },
+  {
+   "clip": "ReloadEmpty",
+   "time": 3.4,
+   "bone": "gun_base",
+   "position": {
+    "x": -0.0,
+    "y": 0.0,
+    "z": -0.11663
+   }
+  },
+  {
+   "clip": "ReloadEmpty",
+   "time": 3.4,
+   "bone": "gun_boltback",
+   "position": {
+    "x": -0.0,
+    "y": 0.08546,
+    "z": -0.07385
+   }
+  },
+  {
+   "clip": "Draw",
+   "time": 0.0,
+   "bone": "L_wrist",
+   "position": {
+    "x": -0.07089,
+    "y": -0.41312,
+    "z": -0.01006
+   }
+  },
+  {
+   "clip": "Draw",
+   "time": 0.0,
+   "bone": "R_wrist",
+   "position": {
+    "x": 0.12206,
+    "y": -0.40421,
+    "z": -0.25456
+   }
+  },
+  {
+   "clip": "Draw",
+   "time": 0.0,
+   "bone": "L_point3",
+   "position": {
+    "x": -0.03318,
+    "y": -0.39175,
+    "z": 0.13626
+   }
+  },
+  {
+   "clip": "Draw",
+   "time": 0.0,
+   "bone": "R_thumb3",
+   "position": {
+    "x": 0.08666,
+    "y": -0.33151,
+    "z": -0.19909
+   }
+  },
+  {
+   "clip": "Draw",
+   "time": 0.0,
+   "bone": "gun_base",
+   "position": {
+    "x": 0.09136,
+    "y": -0.3753,
+    "z": -0.19333
+   }
+  },
+  {
+   "clip": "Draw",
+   "time": 0.0,
+   "bone": "gun_boltback",
+   "position": {
+    "x": 0.11718,
+    "y": -0.28839,
+    "z": -0.16309
+   }
+  },
+  {
+   "clip": "Draw",
+   "time": 0.25,
+   "bone": "L_wrist",
+   "position": {
+    "x": -0.07356,
+    "y": -0.10842,
+    "z": 0.09514
+   }
+  },
+  {
+   "clip": "Draw",
+   "time": 0.25,
+   "bone": "R_wrist",
+   "position": {
+    "x": 0.04791,
+    "y": -0.11047,
+    "z": -0.19746
+   }
+  },
+  {
+   "clip": "Draw",
+   "time": 0.25,
+   "bone": "L_point3",
+   "position": {
+    "x": -0.01906,
+    "y": -0.0831,
+    "z": 0.23541
+   }
+  },
+  {
+   "clip": "Draw",
+   "time": 0.25,
+   "bone": "R_thumb3",
+   "position": {
+    "x": 0.00679,
+    "y": -0.04887,
+    "z": -0.13319
+   }
+  },
+  {
+   "clip": "Draw",
+   "time": 0.25,
+   "bone": "gun_base",
+   "position": {
+    "x": 0.02161,
+    "y": -0.09067,
+    "z": -0.13079
+   }
+  },
+  {
+   "clip": "Draw",
+   "time": 0.25,
+   "bone": "gun_boltback",
+   "position": {
+    "x": 0.03258,
+    "y": -0.00103,
+    "z": -0.09951
+   }
+  },
+  {
+   "clip": "Draw",
+   "time": 0.5333333333333333,
+   "bone": "L_wrist",
+   "position": {
+    "x": -0.04394,
+    "y": 0.0096,
+    "z": 0.14854
+   }
+  },
+  {
+   "clip": "Draw",
+   "time": 0.5333333333333333,
+   "bone": "R_wrist",
+   "position": {
+    "x": 0.02437,
+    "y": -0.00904,
+    "z": -0.18629
+   }
+  },
+  {
+   "clip": "Draw",
+   "time": 0.5333333333333333,
+   "bone": "L_point3",
+   "position": {
+    "x": 0.0155,
+    "y": 0.02505,
+    "z": 0.28824
+   }
+  },
+  {
+   "clip": "Draw",
+   "time": 0.5333333333333333,
+   "bone": "R_thumb3",
+   "position": {
+    "x": -0.02068,
+    "y": 0.03738,
+    "z": -0.1126
+   }
+  },
+  {
+   "clip": "Draw",
+   "time": 0.5333333333333333,
+   "bone": "gun_base",
+   "position": {
+    "x": -4e-05,
+    "y": -0.00176,
+    "z": -0.11644
+   }
+  },
+  {
+   "clip": "Draw",
+   "time": 0.5333333333333333,
+   "bone": "gun_boltback",
+   "position": {
+    "x": 0.00031,
+    "y": 0.08394,
+    "z": -0.07414
+   }
+  },
+  {
+   "clip": "Draw",
+   "time": 0.6666666666666666,
+   "bone": "L_wrist",
+   "position": {
+    "x": -0.04394,
+    "y": 0.0097,
+    "z": 0.14841
+   }
+  },
+  {
+   "clip": "Draw",
+   "time": 0.6666666666666666,
+   "bone": "R_wrist",
+   "position": {
+    "x": 0.02444,
+    "y": -0.0068,
+    "z": -0.18652
+   }
+  },
+  {
+   "clip": "Draw",
+   "time": 0.6666666666666666,
+   "bone": "L_point3",
+   "position": {
+    "x": 0.01544,
+    "y": 0.02462,
+    "z": 0.2882
+   }
+  },
+  {
+   "clip": "Draw",
+   "time": 0.6666666666666666,
+   "bone": "R_thumb3",
+   "position": {
+    "x": -0.0208,
+    "y": 0.03903,
+    "z": -0.11257
+   }
+  },
+  {
+   "clip": "Draw",
+   "time": 0.6666666666666666,
+   "bone": "gun_base",
+   "position": {
+    "x": -0.0,
+    "y": 0.0,
+    "z": -0.11663
+   }
+  },
+  {
+   "clip": "Draw",
+   "time": 0.6666666666666666,
+   "bone": "gun_boltback",
+   "position": {
+    "x": -0.0,
+    "y": 0.08546,
+    "z": -0.07385
+   }
+  },
+  {
+   "clip": "Holster",
+   "time": 0.0,
+   "bone": "L_wrist",
+   "position": {
+    "x": -0.04394,
+    "y": 0.0097,
+    "z": 0.14841
+   }
+  },
+  {
+   "clip": "Holster",
+   "time": 0.0,
+   "bone": "R_wrist",
+   "position": {
+    "x": 0.02444,
+    "y": -0.0068,
+    "z": -0.18652
+   }
+  },
+  {
+   "clip": "Holster",
+   "time": 0.0,
+   "bone": "L_point3",
+   "position": {
+    "x": 0.01544,
+    "y": 0.02462,
+    "z": 0.2882
+   }
+  },
+  {
+   "clip": "Holster",
+   "time": 0.0,
+   "bone": "R_thumb3",
+   "position": {
+    "x": -0.0208,
+    "y": 0.03903,
+    "z": -0.11257
+   }
+  },
+  {
+   "clip": "Holster",
+   "time": 0.0,
+   "bone": "gun_base",
+   "position": {
+    "x": -0.0,
+    "y": 0.0,
+    "z": -0.11663
+   }
+  },
+  {
+   "clip": "Holster",
+   "time": 0.0,
+   "bone": "gun_boltback",
+   "position": {
+    "x": -0.0,
+    "y": 0.08546,
+    "z": -0.07385
+   }
+  },
+  {
+   "clip": "Holster",
+   "time": 0.25,
+   "bone": "L_wrist",
+   "position": {
+    "x": -0.03152,
+    "y": 0.00975,
+    "z": 0.13987
+   }
+  },
+  {
+   "clip": "Holster",
+   "time": 0.25,
+   "bone": "R_wrist",
+   "position": {
+    "x": 0.04703,
+    "y": -0.01681,
+    "z": -0.19217
+   }
+  },
+  {
+   "clip": "Holster",
+   "time": 0.25,
+   "bone": "L_point3",
+   "position": {
+    "x": 0.02304,
+    "y": 0.00859,
+    "z": 0.28239
+   }
+  },
+  {
+   "clip": "Holster",
+   "time": 0.25,
+   "bone": "R_thumb3",
+   "position": {
+    "x": 0.00996,
+    "y": 0.037,
+    "z": -0.11906
+   }
+  },
+  {
+   "clip": "Holster",
+   "time": 0.25,
+   "bone": "gun_base",
+   "position": {
+    "x": 0.02151,
+    "y": -0.00569,
+    "z": -0.12323
+   }
+  },
+  {
+   "clip": "Holster",
+   "time": 0.25,
+   "bone": "gun_boltback",
+   "position": {
+    "x": 0.03892,
+    "y": 0.07686,
+    "z": -0.07831
+   }
+  },
+  {
+   "clip": "Holster",
+   "time": 0.5333333333333333,
+   "bone": "L_wrist",
+   "position": {
+    "x": 0.00157,
+    "y": -0.08871,
+    "z": 0.0936
+   }
+  },
+  {
+   "clip": "Holster",
+   "time": 0.5333333333333333,
+   "bone": "R_wrist",
+   "position": {
+    "x": 0.13122,
+    "y": -0.09074,
+    "z": -0.22312
+   }
+  },
+  {
+   "clip": "Holster",
+   "time": 0.5333333333333333,
+   "bone": "L_point3",
+   "position": {
+    "x": 0.02171,
+    "y": -0.13407,
+    "z": 0.23792
+   }
+  },
+  {
+   "clip": "Holster",
+   "time": 0.5333333333333333,
+   "bone": "R_thumb3",
+   "position": {
+    "x": 0.10201,
+    "y": -0.03909,
+    "z": -0.14506
+   }
+  },
+  {
+   "clip": "Holster",
+   "time": 0.5333333333333333,
+   "bone": "gun_base",
+   "position": {
+    "x": 0.09795,
+    "y": -0.0816,
+    "z": -0.15726
+   }
+  },
+  {
+   "clip": "Holster",
+   "time": 0.5333333333333333,
+   "bone": "gun_boltback",
+   "position": {
+    "x": 0.13443,
+    "y": -0.02097,
+    "z": -0.09302
+   }
+  },
+  {
+   "clip": "Holster",
+   "time": 0.6666666666666666,
+   "bone": "L_wrist",
+   "position": {
+    "x": 0.0295,
+    "y": -0.20128,
+    "z": 0.0629
+   }
+  },
+  {
+   "clip": "Holster",
+   "time": 0.6666666666666666,
+   "bone": "R_wrist",
+   "position": {
+    "x": 0.18413,
+    "y": -0.18861,
+    "z": -0.24215
+   }
+  },
+  {
+   "clip": "Holster",
+   "time": 0.6666666666666666,
+   "bone": "L_point3",
+   "position": {
+    "x": 0.02915,
+    "y": -0.26622,
+    "z": 0.201
+   }
+  },
+  {
+   "clip": "Holster",
+   "time": 0.6666666666666666,
+   "bone": "R_thumb3",
+   "position": {
+    "x": 0.15722,
+    "y": -0.14223,
+    "z": -0.16006
+   }
+  },
+  {
+   "clip": "Holster",
+   "time": 0.6666666666666666,
+   "bone": "gun_base",
+   "position": {
+    "x": 0.14723,
+    "y": -0.18162,
+    "z": -0.17798
+   }
+  },
+  {
+   "clip": "Holster",
+   "time": 0.6666666666666666,
+   "bone": "gun_boltback",
+   "position": {
+    "x": 0.18754,
+    "y": -0.13638,
+    "z": -0.10408
+   }
+  },
+  {
+   "clip": "Melee",
+   "time": 0.0,
+   "bone": "L_wrist",
+   "position": {
+    "x": -0.04394,
+    "y": 0.0097,
+    "z": 0.14841
+   }
+  },
+  {
+   "clip": "Melee",
+   "time": 0.0,
+   "bone": "R_wrist",
+   "position": {
+    "x": 0.02444,
+    "y": -0.0068,
+    "z": -0.18652
+   }
+  },
+  {
+   "clip": "Melee",
+   "time": 0.0,
+   "bone": "L_point3",
+   "position": {
+    "x": 0.01544,
+    "y": 0.02462,
+    "z": 0.2882
+   }
+  },
+  {
+   "clip": "Melee",
+   "time": 0.0,
+   "bone": "R_thumb3",
+   "position": {
+    "x": -0.0208,
+    "y": 0.03903,
+    "z": -0.11257
+   }
+  },
+  {
+   "clip": "Melee",
+   "time": 0.0,
+   "bone": "gun_base",
+   "position": {
+    "x": 0.0,
+    "y": 0.0,
+    "z": -0.11663
+   }
+  },
+  {
+   "clip": "Melee",
+   "time": 0.0,
+   "bone": "gun_boltback",
+   "position": {
+    "x": -0.0,
+    "y": 0.08546,
+    "z": -0.07385
+   }
+  },
+  {
+   "clip": "Melee",
+   "time": 0.35,
+   "bone": "L_wrist",
+   "position": {
+    "x": -0.27053,
+    "y": 0.04166,
+    "z": 0.12943
+   }
+  },
+  {
+   "clip": "Melee",
+   "time": 0.35,
+   "bone": "R_wrist",
+   "position": {
+    "x": 0.04446,
+    "y": 0.01069,
+    "z": 0.00058
+   }
+  },
+  {
+   "clip": "Melee",
+   "time": 0.35,
+   "bone": "L_point3",
+   "position": {
+    "x": -0.35695,
+    "y": 0.11026,
+    "z": 0.23485
+   }
+  },
+  {
+   "clip": "Melee",
+   "time": 0.35,
+   "bone": "R_thumb3",
+   "position": {
+    "x": -0.04952,
+    "y": 0.03502,
+    "z": -0.01326
+   }
+  },
+  {
+   "clip": "Melee",
+   "time": 0.35,
+   "bone": "gun_base",
+   "position": {
+    "x": -0.02718,
+    "y": 0.01409,
+    "z": 0.01896
+   }
+  },
+  {
+   "clip": "Melee",
+   "time": 0.35,
+   "bone": "gun_boltback",
+   "position": {
+    "x": -0.07922,
+    "y": 0.09068,
+    "z": -0.00469
+   }
+  },
+  {
+   "clip": "Melee",
+   "time": 0.7666666666666667,
+   "bone": "L_wrist",
+   "position": {
+    "x": -0.04113,
+    "y": 0.00746,
+    "z": 0.14478
+   }
+  },
+  {
+   "clip": "Melee",
+   "time": 0.7666666666666667,
+   "bone": "R_wrist",
+   "position": {
+    "x": 0.04278,
+    "y": 0.00188,
+    "z": -0.18689
+   }
+  },
+  {
+   "clip": "Melee",
+   "time": 0.7666666666666667,
+   "bone": "L_point3",
+   "position": {
+    "x": 0.01127,
+    "y": 0.02143,
+    "z": 0.28743
+   }
+  },
+  {
+   "clip": "Melee",
+   "time": 0.7666666666666667,
+   "bone": "R_thumb3",
+   "position": {
+    "x": -0.00761,
+    "y": 0.04402,
+    "z": -0.11408
+   }
+  },
+  {
+   "clip": "Melee",
+   "time": 0.7666666666666667,
+   "bone": "gun_base",
+   "position": {
+    "x": 0.015,
+    "y": 0.00598,
+    "z": -0.11809
+   }
+  },
+  {
+   "clip": "Melee",
+   "time": 0.7666666666666667,
+   "bone": "gun_boltback",
+   "position": {
+    "x": 0.00949,
+    "y": 0.09031,
+    "z": -0.07346
+   }
+  },
+  {
+   "clip": "Melee",
+   "time": 0.9666666666666667,
+   "bone": "L_wrist",
+   "position": {
+    "x": -0.04394,
+    "y": 0.00723,
+    "z": 0.14842
+   }
+  },
+  {
+   "clip": "Melee",
+   "time": 0.9666666666666667,
+   "bone": "R_wrist",
+   "position": {
+    "x": 0.02444,
+    "y": -0.00927,
+    "z": -0.18653
+   }
+  },
+  {
+   "clip": "Melee",
+   "time": 0.9666666666666667,
+   "bone": "L_point3",
+   "position": {
+    "x": 0.01545,
+    "y": 0.02215,
+    "z": 0.28821
+   }
+  },
+  {
+   "clip": "Melee",
+   "time": 0.9666666666666667,
+   "bone": "R_thumb3",
+   "position": {
+    "x": -0.02079,
+    "y": 0.03656,
+    "z": -0.11258
+   }
+  },
+  {
+   "clip": "Melee",
+   "time": 0.9666666666666667,
+   "bone": "gun_base",
+   "position": {
+    "x": -0.0,
+    "y": -0.00247,
+    "z": -0.11663
+   }
+  },
+  {
+   "clip": "Melee",
+   "time": 0.9666666666666667,
+   "bone": "gun_boltback",
+   "position": {
+    "x": -0.0,
+    "y": 0.08299,
+    "z": -0.07384
+   }
+  },
+  {
+   "clip": "Inspect",
+   "time": 0.0,
+   "bone": "L_wrist",
+   "position": {
+    "x": -0.04394,
+    "y": 0.0097,
+    "z": 0.14841
+   }
+  },
+  {
+   "clip": "Inspect",
+   "time": 0.0,
+   "bone": "R_wrist",
+   "position": {
+    "x": 0.02444,
+    "y": -0.0068,
+    "z": -0.18652
+   }
+  },
+  {
+   "clip": "Inspect",
+   "time": 0.0,
+   "bone": "L_point3",
+   "position": {
+    "x": 0.01544,
+    "y": 0.02462,
+    "z": 0.2882
+   }
+  },
+  {
+   "clip": "Inspect",
+   "time": 0.0,
+   "bone": "R_thumb3",
+   "position": {
+    "x": -0.0208,
+    "y": 0.03903,
+    "z": -0.11257
+   }
+  },
+  {
+   "clip": "Inspect",
+   "time": 0.0,
+   "bone": "gun_base",
+   "position": {
+    "x": 0.0,
+    "y": -0.0,
+    "z": -0.11663
+   }
+  },
+  {
+   "clip": "Inspect",
+   "time": 0.0,
+   "bone": "gun_boltback",
+   "position": {
+    "x": -0.0,
+    "y": 0.08546,
+    "z": -0.07385
+   }
+  },
+  {
+   "clip": "Inspect",
+   "time": 0.18333333333333332,
+   "bone": "L_wrist",
+   "position": {
+    "x": -0.09687,
+    "y": 0.01134,
+    "z": 0.14953
+   }
+  },
+  {
+   "clip": "Inspect",
+   "time": 0.18333333333333332,
+   "bone": "R_wrist",
+   "position": {
+    "x": 0.04853,
+    "y": 0.01127,
+    "z": -0.16792
+   }
+  },
+  {
+   "clip": "Inspect",
+   "time": 0.18333333333333332,
+   "bone": "L_point3",
+   "position": {
+    "x": -0.06731,
+    "y": 0.0177,
+    "z": 0.29911
+   }
+  },
+  {
+   "clip": "Inspect",
+   "time": 0.18333333333333332,
+   "bone": "R_thumb3",
+   "position": {
+    "x": -0.00867,
+    "y": 0.05851,
+    "z": -0.10381
+   }
+  },
+  {
+   "clip": "Inspect",
+   "time": 0.18333333333333332,
+   "bone": "gun_base",
+   "position": {
+    "x": -0.0055,
+    "y": 0.0187,
+    "z": -0.09116
+   }
+  },
+  {
+   "clip": "Inspect",
+   "time": 0.18333333333333332,
+   "bone": "gun_boltback",
+   "position": {
+    "x": -0.01083,
+    "y": 0.10343,
+    "z": -0.04726
+   }
+  },
+  {
+   "clip": "Inspect",
+   "time": 0.4,
+   "bone": "L_wrist",
+   "position": {
+    "x": -0.04305,
+    "y": 0.03219,
+    "z": 0.14747
+   }
+  },
+  {
+   "clip": "Inspect",
+   "time": 0.4,
+   "bone": "R_wrist",
+   "position": {
+    "x": 0.02453,
+    "y": -0.00588,
+    "z": -0.18589
+   }
+  },
+  {
+   "clip": "Inspect",
+   "time": 0.4,
+   "bone": "L_point3",
+   "position": {
+    "x": 0.0159,
+    "y": 0.06176,
+    "z": 0.28509
+   }
+  },
+  {
+   "clip": "Inspect",
+   "time": 0.4,
+   "bone": "R_thumb3",
+   "position": {
+    "x": -0.02327,
+    "y": 0.04249,
+    "z": -0.11525
+   }
+  },
+  {
+   "clip": "Inspect",
+   "time": 0.4,
+   "bone": "gun_base",
+   "position": {
+    "x": -0.0,
+    "y": 0.00485,
+    "z": -0.11663
+   }
+  },
+  {
+   "clip": "Inspect",
+   "time": 0.4,
+   "bone": "gun_boltback",
+   "position": {
+    "x": -0.00543,
+    "y": 0.09319,
+    "z": -0.08056
+   }
+  },
+  {
+   "clip": "Inspect",
+   "time": 0.5,
+   "bone": "L_wrist",
+   "position": {
+    "x": -0.04394,
+    "y": 0.0097,
+    "z": 0.14841
+   }
+  },
+  {
+   "clip": "Inspect",
+   "time": 0.5,
+   "bone": "R_wrist",
+   "position": {
+    "x": 0.02444,
+    "y": -0.0068,
+    "z": -0.18652
+   }
+  },
+  {
+   "clip": "Inspect",
+   "time": 0.5,
+   "bone": "L_point3",
+   "position": {
+    "x": 0.01544,
+    "y": 0.02462,
+    "z": 0.2882
+   }
+  },
+  {
+   "clip": "Inspect",
+   "time": 0.5,
+   "bone": "R_thumb3",
+   "position": {
+    "x": -0.0208,
+    "y": 0.03903,
+    "z": -0.11257
+   }
+  },
+  {
+   "clip": "Inspect",
+   "time": 0.5,
+   "bone": "gun_base",
+   "position": {
+    "x": 0.0,
+    "y": -0.0,
+    "z": -0.11663
+   }
+  },
+  {
+   "clip": "Inspect",
+   "time": 0.5,
+   "bone": "gun_boltback",
+   "position": {
+    "x": -0.0,
+    "y": 0.08546,
+    "z": -0.07385
+   }
+  }
+ ],
+ "world": {
+  "muzzle": {
+   "x": -0.0,
+   "y": 0.09618,
+   "z": 0.96696
+  },
+  "eject": {
+   "x": 0.02,
+   "y": 0.09572,
+   "z": 0.14458
+  },
+  "action": {
+   "x": 0.0,
+   "y": 0.09618,
+   "z": 0.0782
+  },
+  "rightHand": {
+   "position": {
+    "x": 0.02444,
+    "y": 0.00392,
+    "z": -0.08194
+   },
+   "forward": {
+    "x": 0.06257,
+    "y": 0.0038,
+    "z": 0.99803
+   },
+   "up": {
+    "x": 0.98303,
+    "y": -0.173,
+    "z": -0.06097
+   }
+  },
+  "leftHand": {
+   "position": {
+    "x": -0.04394,
+    "y": 0.02042,
+    "z": 0.25299
+   },
+   "forward": {
+    "x": 0.50193,
+    "y": 0.11534,
+    "z": 0.85718
+   },
+   "up": {
+    "x": 0.22083,
+    "y": -0.97531,
+    "z": 0.00193
+   }
+  }
+ },
+ "tris": [
+  8132,
+  3614,
+  1174
+ ]
+}

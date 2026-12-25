@@ -1,0 +1,126 @@
+# What the art of the game was made from, for Tools/assets/check_credits.py.
+# Path under Assets/Game (* = anything) : works of credits.json, or "own" for what our scripts draw, model or bake themselves. A file may fit several lines, all of them count.
+# Nothing to write here for what says it itself: props (prop.json), surfaces (surface.json) and sounds made of recordings from Freesound (Tools/audio/used.json).
+
+# people, undead, hound
+Characters/*/Alpha_[123]*                 : rocketbox
+Characters/*/Alpha_4*                     : rocketbox
+Characters/*/Alpha_5*                     : sketchfab:43a561e941704eefb1ab0614be4f0049
+Characters/*/Bravo_[12]*                  : sketchfab:9e82fabf26194896b5ad4a364d864eab
+Characters/*/Bravo_3*                     : rocketbox
+Characters/*/Bravo_4*                     : sketchfab:43a561e941704eefb1ab0614be4f0049
+Characters/*/Undead_Husk*                 : sketchfab:73ef58af341e46afba1da53366ed79cf
+Characters/*/Undead_Flayed*               : sketchfab:7394bdf26d664810b42b83153411cf74
+Characters/*/Undead_Claws*                : sketchfab:d2f9be4f379a410f8c88745921bde6a0
+Characters/*/Undead_Brute*                : sketchfab:a024c6592c85493ea36f66e74903736f
+Characters/*/BrutePlate*                  : own
+Characters/*/Undead_[SOGNDW]*             : rocketbox
+Characters/*/Hound*                       : rocketbox
+Characters/Clips/SoldierClips.asset       : rocketbox
+Characters/Source~/Clips/soldier.hsb      : rocketbox
+Characters/Clips/UndeadClips.asset        : 100style, rocketbox
+Characters/Source~/Clips/undead.hsb       : 100style, rocketbox
+Characters/Clips/BruteClips.asset         : 100style, rocketbox
+Characters/Source~/Clips/brute.hsb        : 100style, rocketbox
+Characters/*/hound.hsb                    : own
+Characters/Shaders/*                      : own
+# the dead of the White House, its bosses and the dog: Tools/characters/house_list.py
+Characters/*/Dead_*                       : rocketbox
+Characters/*/GoodBoy*                     : rocketbox
+Characters/*HouseThings*                  : own
+Characters/Clips/{Detail,Wailer,Butler,General}Clips.asset : 100style, rocketbox
+Characters/Source~/Clips/{detail,wailer,butler,general}.hsb : 100style, rocketbox
+Characters/Clips/{Burster,Gardener}Clips.asset : 100style
+Characters/Source~/Clips/{burster,gardener}.hsb : 100style
+Characters/Clips/GoodboyClips.asset       : own
+Characters/Source~/Clips/goodboy.hsb      : own
+
+# guns: the animated models, all with the sleeved arms of the pistol (rebuilt by Tools/weapons)
+Weapons/Models/*                          : sketchfab:a8cdd6c2e936484aaf67e1786c8320d9
+Weapons/Models/carbine/*                  : sketchfab:62977bb4c53047a185b9f3a0cdf56b87
+Weapons/Models/longbow/*                  : sketchfab:eae1ba5b43ae4bc89b0647fb5d8a2d27
+Weapons/Models/ak/*                       : sketchfab:b0b1bae40337449189483f6187cf7af7
+Weapons/Models/smg45/*                    : sketchfab:ea3dad7478624495a5a46f40127b0579
+Weapons/Models/smg9/*                     : sketchfab:e77e2cd81dc048b998fd4652da644eb0
+Weapons/Models/warden/*                   : sketchfab:b48999a250b2433da59f705c371a49b2
+Weapons/Models/reaper/*                   : sketchfab:8f9b2ed393f7445995dbb02ff40d462f
+Weapons/Models/spx/*                      : sketchfab:226237e0f49c4f69a9fc5a78df6a236c
+Weapons/Models/sawnoff/*                  : sketchfab:806f8327bed34fc3b0e3911d01f0566d
+Weapons/Models/lmg/*                      : sketchfab:c02dc6663f344008a502148e751c9974
+Weapons/Models/r357/*                     : sketchfab:a34b6d0ddc774744bc3567d6afc0878f
+Weapons/Models/gl6/*                      : sketchfab:f05bbd6934c84c1eac6053e0513e3b16
+Weapons/Models/inferno/*                  : sketchfab:642643c436914386b7f4c662246a9cd9
+Weapons/Models/arc/*                      : sketchfab:ad563e0f84734e9890a69869e39ec4bc
+Weapons/Models/knife/*                    : sketchfab:f3140db917cc43389c14b5b2536c1dc8
+Weapons/Models/throw/*                    : sketchfab:1f9a5c717aae4d0f9b77232b7da4b875
+Weapons/Models/grenades/*frag*            : sketchfab:0d3ae94a74b747c7b725479acdd4fea2
+Weapons/Models/grenades/*                 : own, font:Barlow Condensed
+Weapons/Models/gear/*                     : own
+Weapons/Models/Shared/*                   : own
+Weapons/Resources/Camos/*                 : own
+Weapons/Icons/*                           : own
+
+# zombies
+Zombies/Art/*                             : own
+Zombies/Quest/Art/T_*                     : own
+Zombies/Quest/Art/Fell*.ttf               : font:IM Fell English
+Zombies/Art/Signs/*                       : own, font:Alfa Slab One, font:Bebas Neue, font:Lobster Two, font:Righteous, font:Special Elite, font:Stardos Stencil, font:Yellowtail
+
+# maps: everything built for one map alone is modelled and painted by Tools/maps
+Maps/*                                    : own
+Maps/Blackridge/Textures/T_DeadGrass*     : polyhaven:grass_medium_01, polyhaven:grass_medium_02
+Maps/Blackridge/Textures/T_Firs*          : polyhaven:fir_sapling_medium
+Maps/Blackridge/Textures/T_BlackridgeDecals* : own, font:Oswald
+Maps/Blackridge/Textures/T_BlackridgeSigns*  : own, font:Overpass, font:Special Elite
+Maps/Drydock/Sky/*                        : polyhaven:table_mountain_2_puresky
+Maps/Drydock/Containers/*                 : own, font:archivo, font:Barlow Condensed, font:Saira Condensed
+Maps/Drydock/Models/T_TruckWheel*         : own, font:Saira Condensed
+Maps/Drydock/Decals/*                     : own, font:Barlow Condensed, font:Saira Condensed
+Maps/Highline/Sky/*                       : polyhaven:belfast_sunset_puresky
+Maps/Highline/Decals/*                    : own, font:Barlow Condensed, font:Stardos Stencil
+Maps/Highline/Textures/*                  : own, font:Barlow Condensed, font:Saira Condensed, font:Yellowtail
+Maps/Outpost/Sky/*                        : polyhaven:kloppenheim_05_puresky
+Maps/Outpost/Decals/*                     : own, font:Barlow Condensed
+Maps/Outpost/Models/*Wreck*               : sketchfab:bb65bdfde2c54007a52dfbe1d91d930d
+Trackpad/Range/Sky/*                      : polyhaven:qwantani_late_afternoon_puresky
+Trackpad/Range/*                          : own
+
+# the rest
+Multiplayer/Gunship/*                     : sketchfab:bb65bdfde2c54007a52dfbe1d91d930d
+Multiplayer/Resources/Flag/*              : own, font:archivo
+Vfx/Textures/T_FxExplosion[ABC]*          : unitylabs:vfx-flipbooks
+Vfx/Textures/T_Fx{Puff,Smoke,Wisp,Cloud,Mist,Steam,Fireball,FireWisp,Flame,FlameLick}.png : unitylabs:vfx-flipbooks
+Vfx/*                                     : own
+Rendering/*                               : own
+UI/Fonts/*                                : font:archivo
+UI/*                                      : own
+Audio/Clips/{weapon,tail,suppressed,forge}/* : firearm-sfx
+Audio/Clips/*                             : own
+
+# White House: kits (kit.json) are built by Tools/maps/whitehouse; what is cut from a free model, wears its picture or is a body of the game says so here
+Maps/WhiteHouse/Props/*/SM_*.fbx          : own
+Maps/WhiteHouse/Props/Quest_Phone/*       : sketchfab:5b5d2f1ece3745279f2129fff13933d5
+Maps/WhiteHouse/Props/Piano{Grand,Wreck}/* : sketchfab:371090c279ff4e77a59acdebc25b5892
+Maps/WhiteHouse/Props/SofaTorn/*          : polyhaven:Sofa_01
+Maps/WhiteHouse/Props/Bust{Head,Headless}/* : polyhaven:marble_bust_01
+Maps/WhiteHouse/Props/CabinetSmashed/*    : polyhaven:vintage_cabinet_01
+Maps/WhiteHouse/Props/Body{Chair,Guard,Guest,Kneeling,Seat}*/* : rocketbox
+Maps/WhiteHouse/Props/ArmUnder/*          : rocketbox
+Maps/WhiteHouse/Surfaces/CarpetGreyFilthy/* : polyhaven:poly_wool_herringbone
+Maps/WhiteHouse/Surfaces/ParquetRuin/*    : polyhaven:herringbone_parquet
+Maps/WhiteHouse/Surfaces/PlasterBrick/*   : polyhaven:medieval_red_brick
+Maps/WhiteHouse/Surfaces/WhitePaintRuin/* : polyhaven:sapele_veneer
+Maps/WhiteHouse/Textures/T_*              : own
+Maps/WhiteHouse/Textures/T_Art_*          : rocketbox
+Maps/WhiteHouse/Textures/T_Body*          : rocketbox
+Maps/WhiteHouse/Textures/T_SofaTorn*      : polyhaven:Sofa_01
+Maps/WhiteHouse/Textures/T_ClothStained*  : polyhaven:rough_linen
+Maps/WhiteHouse/Textures/T_{ClockDial,WatchDial}* : own, font:archivo, font:Lobster Two
+Maps/WhiteHouse/Textures/T_{Gauge,WallMap}* : own, font:Oswald
+Maps/WhiteHouse/Textures/T_Screens*       : own, font:Oswald, font:Special Elite
+Maps/WhiteHouse/Textures/T_Newspapers*    : own, font:Alfa Slab One, font:Oswald, font:Special Elite
+Maps/WhiteHouse/Textures/T_Signs*         : own, font:Barlow Condensed, font:Oswald
+Maps/WhiteHouse/Textures/T_AmmoSign*      : own, font:Stardos Stencil
+Maps/WhiteHouse/Textures/T_BedSheets*     : own, font:Covered By Your Grace
+Maps/WhiteHouse/Textures/T_WallCalls*     : own, font:Over the Rainbow
+Maps/WhiteHouse/Textures/T_Papers*        : own, font:Architects Daughter, font:Cedarville Cursive, font:Covered By Your Grace, font:Dekko, font:Gloria Hallelujah, font:IM Fell English, font:Just Me Again Down Here, font:La Belle Aurore, font:Nanum Pen Script, font:Nothing You Could Do, font:Over the Rainbow, font:Patrick Hand, font:Reenie Beanie, font:Shadows Into Light, font:Special Elite, font:Zeyada

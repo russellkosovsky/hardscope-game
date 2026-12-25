@@ -1,0 +1,6 @@
+#!/bin/sh
+# The film tool. Builds itself from film.swift when that changed; needs only the Swift that comes with Xcode.
+here=$(cd "$(dirname "$0")" && pwd); made="$(python3 -I "$here/../where.py" work)/compile_cache"; [ -d "$made" ] || made="$here/../../.swarm/film"
+tool="$made/film_$(shasum "$here/film.swift" | cut -c1-12)"
+if [ ! -x "$tool" ]; then mkdir -p "$made"; swiftc -O -suppress-warnings "$here/film.swift" -o "$tool.$$" >&2 || exit 1; mv "$tool.$$" "$tool"; fi
+exec "$tool" "$@"

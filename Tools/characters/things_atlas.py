@@ -1,0 +1,2 @@
+"""Where each material of the House's things lies in their common 2048 picture: x, y, width, height."""
+CELLS = dict(tray=(0, 0, 1024, 1024), trayback=(1024, 0, 512, 512), brass=(1536, 0, 256, 256), iron=(1792, 0, 256, 256), wood=(1536, 256, 256, 256), leather=(1792, 256, 256, 256), blade=(1024, 512, 512, 512), pouch=(1536, 512, 512, 512), nylon=(0, 1024, 1024, 1024), sack=(1024, 1024, 1024, 512), flag=(1024, 1536, 1024, 512))

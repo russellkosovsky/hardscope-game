@@ -1,0 +1,143 @@
+2048	Assets/Game/Environment/Props/AirconUnit/T_AirconUnit_1_BC.png	solid
+2048	Assets/Game/Environment/Props/AirconUnit/T_AirconUnit_3_BC.png	solid
+256	Assets/Game/Environment/Props/Binder/T_Binder_MAS.png
+256	Assets/Game/Environment/Props/Binder/T_Binder_N.png
+256	Assets/Game/Environment/Props/CementBag/T_CementBag_MAS.png
+128	Assets/Game/Environment/Props/FireExtinguisher/T_FireExtinguisher_1_BC.png
+256	Assets/Game/Environment/Props/FireExtinguisher/T_FireExtinguisher_2_BC.png	solid
+2048	Assets/Game/Environment/Props/Generator/T_Generator_1_BC.png	solid
+256	Assets/Game/Environment/Props/MetalStool/T_MetalStool_MAS.png
+512	Assets/Game/Environment/Props/PalletSacks/T_PalletSacks_1_N.png
+128	Assets/Game/Environment/Props/SecurityCamera/T_SecurityCamera_0_MAS.png
+256	Assets/Game/Environment/Props/SecurityCamera/T_SecurityCamera_0_N.png
+2048	Assets/Game/Environment/Props/SecurityCamera/T_SecurityCamera_1_BC.png	solid
+128	Assets/Game/Environment/Props/SecurityCamera/T_SecurityCamera_1_MAS.png
+256	Assets/Game/Environment/Props/SecurityCamera/T_SecurityCamera_1_N.png
+2048	Assets/Game/Environment/Props/SecurityLight/T_SecurityLight_2_BC.png	solid
+256	Assets/Game/Environment/Props/WallClock/T_WallClock_0_MAS.png
+128	Assets/Game/Environment/Props/WallClock/T_WallClock_1_MAS.png
+2048	Assets/Game/Environment/Props/WallLamp/T_WallLamp_1_BC.png	solid
+256	Assets/Game/Environment/Props/WallLamp/T_WallLamp_1_MAS.png
+256	Assets/Game/Environment/Props/WallLamp/T_WallLamp_1_N.png
+2048	Assets/Game/Environment/Props/Weeds/T_Weeds_BC.png	solid
+256	Assets/Game/Environment/Props/Weeds/T_Weeds_MAS.png
+256	Assets/Game/Environment/Props/Weeds/T_Weeds_N.png
+256	Assets/Game/Environment/Surfaces/Burlap/T_Burlap_MAS.png
+512	Assets/Game/Environment/Surfaces/WoodWeathered/T_WoodWeathered_MAS.png
+512	Assets/Game/Maps/Blackridge/Props/BedDirty/T_BedDirty_0_N.png
+128	Assets/Game/Maps/Blackridge/Props/BookRow/T_BookRow_1_MAS.png
+128	Assets/Game/Maps/Blackridge/Props/BookRow/T_BookRow_1_N.png
+256	Assets/Game/Maps/Blackridge/Props/Clipboard/T_Clipboard_MAS.png
+256	Assets/Game/Maps/Blackridge/Props/Clipboard/T_Clipboard_N.png
+256	Assets/Game/Maps/Blackridge/Props/IVStand/T_IVStand_0_BC.png
+128	Assets/Game/Maps/Blackridge/Props/IVStand/T_IVStand_0_MAS.png
+128	Assets/Game/Maps/Blackridge/Props/IVStand/T_IVStand_0_N.png
+512	Assets/Game/Maps/Blackridge/Props/Ivy/T_Ivy_0_BC.png
+256	Assets/Game/Maps/Blackridge/Props/Ivy/T_Ivy_0_N.png
+2048	Assets/Game/Maps/Blackridge/Props/LampPost/T_LampPost_1_BC.png	solid
+2048	Assets/Game/Maps/Blackridge/Props/Lantern/T_Lantern_1_BC.png	solid
+2048	Assets/Game/Maps/Blackridge/Props/LongcaseClock/T_LongcaseClock_1_BC.png	solid
+2048	Assets/Game/Maps/Blackridge/Props/Nettles/T_Nettles_BC.png	solid
+128	Assets/Game/Maps/Blackridge/Props/Nettles/T_Nettles_MAS.png
+256	Assets/Game/Maps/Blackridge/Props/Nettles/T_Nettles_N.png
+256	Assets/Game/Maps/Blackridge/Props/Roots/T_Roots_0_MAS.png
+256	Assets/Game/Maps/Blackridge/Props/Roots/T_Roots_1_MAS.png
+256	Assets/Game/Maps/Blackridge/Props/WallClock/T_WallClock_0_MAS.png
+128	Assets/Game/Maps/Blackridge/Props/WallClock/T_WallClock_1_MAS.png
+128	Assets/Game/Maps/Blackridge/Props/WallSconce/T_WallSconce_1_MAS.png
+512	Assets/Game/Maps/Blackridge/Surfaces/Cobble/T_Cobble_MAS.png
+512	Assets/Game/Maps/Blackridge/Surfaces/PeeledWood/T_PeeledWood_MAS.png
+512	Assets/Game/Maps/Blackridge/Surfaces/WhiteTile/T_WhiteTile_MAS.png
+256	Assets/Game/Maps/Blackridge/Textures/T_DryLeaves_BC.png
+256	Assets/Game/Maps/Drydock/Decals/T_Hazard_MAS.png
+512	Assets/Game/Maps/Drydock/Models/T_TruckWheel_MAS.png
+512	Assets/Game/Maps/Drydock/Surfaces/ConcreteQuay/T_ConcreteQuay_MAS.png
+512	Assets/Game/Maps/Drydock/Surfaces/PlanksGrey/T_PlanksGrey_MAS.png
+512	Assets/Game/Maps/Highline/Surfaces/DeckPlate/T_DeckPlate_MAS.png
+2048	Assets/Game/Maps/Outpost/Props/AirconUnit/T_AirconUnit_1_BC.png	solid
+2048	Assets/Game/Maps/Outpost/Props/AirconUnit/T_AirconUnit_3_BC.png	solid
+256	Assets/Game/Maps/Outpost/Props/AmmoCan/T_AmmoCan_MAS.png
+2048	Assets/Game/Maps/Outpost/Props/Compressor/T_Compressor_1_BC.png	solid
+2048	Assets/Game/Maps/Outpost/Props/Extinguisher/T_Extinguisher_2_BC.png	solid
+128	Assets/Game/Maps/Outpost/Props/PipeWrench/T_PipeWrench_MAS.png
+256	Assets/Game/Maps/Outpost/Props/PipeWrench/T_PipeWrench_N.png
+256	Assets/Game/Maps/Outpost/Props/RadioOld/T_RadioOld_0_MAS.png
+256	Assets/Game/Maps/Outpost/Props/RadioOld/T_RadioOld_1_MAS.png
+256	Assets/Game/Maps/Outpost/Props/RadioSet/T_RadioSet_MAS.png
+256	Assets/Game/Maps/Outpost/Props/RocksA/T_RocksA_MAS.png
+256	Assets/Game/Maps/Outpost/Props/SatDish/T_SatDish_0_MAS.png
+512	Assets/Game/Maps/Outpost/Props/SatDish/T_SatDish_0_N.png
+2048	Assets/Game/Maps/Outpost/Props/Searchlight/T_Searchlight_1_BC.png	solid
+2048	Assets/Game/Maps/Outpost/Props/ShrubLeafA/T_ShrubLeafA_1_BC.png	solid
+2048	Assets/Game/Maps/Outpost/Props/ShrubLeafA/T_ShrubLeafA_2_BC.png	solid
+256	Assets/Game/Maps/Outpost/Props/Sledgehammer/T_Sledgehammer_MAS.png
+256	Assets/Game/Maps/Outpost/Props/Sledgehammer/T_Sledgehammer_N.png
+256	Assets/Game/Maps/Outpost/Props/Spade/T_Spade_MAS.png
+256	Assets/Game/Maps/Outpost/Props/Spade/T_Spade_N.png
+256	Assets/Game/Maps/WhiteHouse/Props/BustHorse/T_BustHorse_MAS.png
+256	Assets/Game/Maps/WhiteHouse/Props/CandleSeven/T_CandleSeven_1_BC.png	solid
+256	Assets/Game/Maps/WhiteHouse/Props/CandleSeven/T_CandleSeven_1_E.jpg
+256	Assets/Game/Maps/WhiteHouse/Props/CandleSingle/T_CandleSingle_0_MAS.png
+128	Assets/Game/Maps/WhiteHouse/Props/CandleSingle/T_CandleSingle_1_BC.png	solid
+128	Assets/Game/Maps/WhiteHouse/Props/CandleSingle/T_CandleSingle_1_E.jpg
+256	Assets/Game/Maps/WhiteHouse/Props/CandleThree/T_CandleThree_0_MAS.png
+256	Assets/Game/Maps/WhiteHouse/Props/CandleThree/T_CandleThree_1_BC.jpg
+128	Assets/Game/Maps/WhiteHouse/Props/CandleThree/T_CandleThree_1_MAS.png
+128	Assets/Game/Maps/WhiteHouse/Props/CandleThree/T_CandleThree_1_N.png
+128	Assets/Game/Maps/WhiteHouse/Props/CandleThree/T_CandleThree_2_BC.png	solid
+128	Assets/Game/Maps/WhiteHouse/Props/CandleThree/T_CandleThree_2_E.jpg
+256	Assets/Game/Maps/WhiteHouse/Props/ChairLeather/T_ChairLeather_MAS.png
+512	Assets/Game/Maps/WhiteHouse/Props/CoatStand/T_CoatStand_0_N.png
+512	Assets/Game/Maps/WhiteHouse/Props/CoatStand/T_CoatStand_1_N.png
+256	Assets/Game/Maps/WhiteHouse/Props/CoatStand/T_CoatStand_2_MAS.png
+512	Assets/Game/Maps/WhiteHouse/Props/CoatStand/T_CoatStand_2_N.png
+256	Assets/Game/Maps/WhiteHouse/Props/FilmProjector/T_FilmProjector_MAS.png
+256	Assets/Game/Maps/WhiteHouse/Props/Gramophone/T_Gramophone_MAS.png
+256	Assets/Game/Maps/WhiteHouse/Props/HorseRearing/T_HorseRearing_0_MAS.png
+256	Assets/Game/Maps/WhiteHouse/Props/HorseRearing/T_HorseRearing_1_MAS.png
+2048	Assets/Game/Maps/WhiteHouse/Props/LanternHall/T_LanternHall_1_BC.png	solid
+256	Assets/Game/Maps/WhiteHouse/Props/LanternHall/T_LanternHall_1_MAS.png
+512	Assets/Game/Maps/WhiteHouse/Props/LanternHall/T_LanternHall_1_N.png
+256	Assets/Game/Maps/WhiteHouse/Props/Microphone/T_Microphone_MAS.png
+256	Assets/Game/Maps/WhiteHouse/Props/OilLamp/T_OilLamp_MAS.png
+2048	Assets/Game/Maps/WhiteHouse/Props/PlantPot/T_PlantPot_1_BC.png	solid
+256	Assets/Game/Maps/WhiteHouse/Props/PlantPot/T_PlantPot_1_MAS.png
+512	Assets/Game/Maps/WhiteHouse/Props/PlantPot/T_PlantPot_1_N.png
+256	Assets/Game/Maps/WhiteHouse/Props/RockingChair/T_RockingChair_MAS.png
+256	Assets/Game/Maps/WhiteHouse/Props/TeddyBear/T_TeddyBear_MAS.png
+256	Assets/Game/Maps/WhiteHouse/Props/Telephone/T_Telephone_MAS.png
+128	Assets/Game/Maps/WhiteHouse/Props/ToyTrain/T_ToyTrain_0_MAS.png
+128	Assets/Game/Maps/WhiteHouse/Props/ToyTrain/T_ToyTrain_0_N.png
+128	Assets/Game/Maps/WhiteHouse/Props/ToyTrain/T_ToyTrain_1_MAS.png
+128	Assets/Game/Maps/WhiteHouse/Props/ToyTrain/T_ToyTrain_2_MAS.png
+128	Assets/Game/Maps/WhiteHouse/Props/ToyTrain/T_ToyTrain_3_MAS.png
+128	Assets/Game/Maps/WhiteHouse/Props/ToyTrain/T_ToyTrain_3_N.png
+128	Assets/Game/Maps/WhiteHouse/Props/ToyTrain/T_ToyTrain_4_MAS.png
+128	Assets/Game/Maps/WhiteHouse/Props/ToyTrain/T_ToyTrain_4_N.png
+128	Assets/Game/Maps/WhiteHouse/Props/ToyTrain/T_ToyTrain_5_MAS.png
+128	Assets/Game/Maps/WhiteHouse/Props/ToyTrain/T_ToyTrain_5_N.png
+256	Assets/Game/Maps/WhiteHouse/Props/Typewriter/T_Typewriter_MAS.png
+256	Assets/Game/Maps/WhiteHouse/Props/UrnBronze/T_UrnBronze_MAS.png
+256	Assets/Game/Maps/WhiteHouse/Props/VaseBlue/T_VaseBlue_MAS.png
+512	Assets/Game/Maps/WhiteHouse/Props/XmasTree/T_XmasTree_3_MAS.png
+512	Assets/Game/Maps/WhiteHouse/Surfaces/Ash/T_Ash_MAS.png
+256	Assets/Game/Maps/WhiteHouse/Surfaces/Bronze/T_Bronze_MAS.png
+512	Assets/Game/Maps/WhiteHouse/Surfaces/BunkerConcrete/T_BunkerConcrete_MAS.png
+512	Assets/Game/Maps/WhiteHouse/Surfaces/CarpetRedFilthy/T_CarpetRedFilthy_MAS.png
+512	Assets/Game/Maps/WhiteHouse/Surfaces/CeilingRuin/T_CeilingRuin_MAS.png
+512	Assets/Game/Maps/WhiteHouse/Surfaces/FrozenSoil/T_FrozenSoil_MAS.png
+256	Assets/Game/Maps/WhiteHouse/Surfaces/LathWood/T_LathWood_MAS.png
+256	Assets/Game/Maps/WhiteHouse/Surfaces/LinenBlood/T_LinenBlood_MAS.png
+256	Assets/Game/Maps/WhiteHouse/Surfaces/MahoganyFlame/T_MahoganyFlame_MAS.png
+512	Assets/Game/Maps/WhiteHouse/Surfaces/Parquet/T_Parquet_MAS.png
+256	Assets/Game/Maps/WhiteHouse/Surfaces/PlasterGrey/T_PlasterGrey_MAS.png
+256	Assets/Game/Maps/WhiteHouse/Surfaces/SilkGold/T_SilkGold_MAS.png
+256	Assets/Game/Maps/WhiteHouse/Surfaces/SilkGreen/T_SilkGreen_MAS.png
+256	Assets/Game/Maps/WhiteHouse/Surfaces/SilkRed/T_SilkRed_MAS.png
+256	Assets/Game/Maps/WhiteHouse/Surfaces/Silver/T_Silver_MAS.png
+256	Assets/Game/Maps/WhiteHouse/Surfaces/VelvetGold/T_VelvetGold_MAS.png
+512	Assets/Game/Maps/WhiteHouse/Surfaces/WallpaperBedroom/T_WallpaperBedroom_MAS.png
+256	Assets/Game/Maps/WhiteHouse/Surfaces/WallpaperNursery/T_WallpaperNursery_MAS.png
+256	Assets/Game/Maps/WhiteHouse/Surfaces/WalnutDark/T_WalnutDark_MAS.png
+512	Assets/Game/Maps/WhiteHouse/Surfaces/WhiteStone/T_WhiteStone_MAS.png
+512	Assets/Game/Maps/WhiteHouse/Surfaces/WhiteStoneSoot/T_WhiteStoneSoot_MAS.png

@@ -1,0 +1,28 @@
+*.cs text eol=lf
+*.shader text eol=lf
+*.hlsl text eol=lf
+*.meta text eol=lf
+*.fbx binary
+*.glb binary
+*.png binary
+*.jpg binary
+*.tga binary
+*.tif binary
+*.exr binary
+*.hdr binary
+*.wav binary
+*.ogg binary
+*.mp3 binary
+*.ttf binary
+*.otf binary
+LightingData.asset binary
+NavMesh*.asset binary
+Assets/Game/Maps/WhiteHouse/ZM_WhiteHouse_Geometry.asset binary
+Assets/Game/Characters/Bodies/**/*.asset binary
+Assets/Game/Characters/Clips/*.asset binary
+*.hsb binary
+
+# Scenes and their baked files are taken whole or not at all, never merged line by line
+Assets/Game/Maps/WhiteHouse/ZM_WhiteHouse* -merge
+Assets/Game/Maps/WhiteHouse/ZM_WhiteHouse/** -merge
+Assets/Game/Maps/WhiteHouse/NavMesh_Nav.asset -merge

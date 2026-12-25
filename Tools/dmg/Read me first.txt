@@ -1,0 +1,134 @@
+HARDSCOPE, test build VERSION
+A shooter for the Mac: matches against bots or with friends, and Zombies.
+Thank you for trying it!
+
+
+OPENING IT THE FIRST TIME
+
+macOS will refuse to open the game the first time. That is expected: this is a
+private test build without a paid Apple developer signature. You allow it once,
+by hand. It takes a minute, and you need the password of an administrator of
+this Mac (usually your own) or Touch ID.
+
+1. Drag HARDSCOPE onto Applications and wait until it is copied. Then open your
+   Applications folder and double-click HARDSCOPE there. macOS looks through the
+   whole game first; that can take half a minute.
+2. A window says: "HARDSCOPE" Not Opened. Click Done, NOT Move to Trash.
+3. Open the Apple menu at the top left of the screen, then System Settings.
+   Click Privacy & Security on the left and scroll down to Security. It says:
+   "HARDSCOPE" was blocked to protect your Mac. Click Open Anyway beside it.
+   (If that line is missing, do step 2 again. It stays for about an hour.)
+4. macOS asks once more. Click Open Anyway, then give the password or use
+   Touch ID. The game opens. If it does not, double-click it once more.
+
+From now on it opens like any other app. You can eject the disk and throw the
+downloaded file away.
+
+On macOS 14 and older the window in step 2 is worded differently: click Cancel
+or OK there. The button in step 4 may just say Open. On macOS 12, step 3 is in
+System Preferences > Security & Privacy > General.
+
+If macOS says the game is damaged, the download was cut short: get it again.
+
+
+WHAT YOU NEED
+
+A Mac with macOS 12 or later and about SIZE of free space. Apple silicon is
+best. The game picks a picture quality for your Mac. If it does not run
+smoothly, choose Performance under Settings > Picture, and tell us. It has not
+been tried on Intel Macs or on Macs with 8 GB of memory yet, so your experience
+there helps the most.
+
+
+PLAYING
+
+In the main menu choose Multiplayer (you against computer players, called bots),
+Play together (with friends, see below) or Zombies (you alone against the dead).
+You need no internet and no account. The first time you play a map, loading can
+take up to half a minute longer.
+
+Zombies has two maps. The new one is the White House, three weeks after the end
+of the world. It is large and dark and does not explain itself: look around.
+
+It is made for the MacBook trackpad: one finger looks, a second finger resting
+on the pad aims, a press fires. The first time you start it, the game offers a
+minute of practice that shows you; later it is under Firing range in the main
+menu. With a mouse, the left button fires and the right one aims. A gamepad
+works too.
+
+  W A S D  move                 R      reload
+  Shift    sprint, hold breath  E      use, pick up, buy
+  Space    jump, climb          V      knife
+  Ctrl     crouch, slide        Q  G   grenades
+  C        lie down             2 3 X  change weapon
+  Tab      scoreboard           1 4-6  killstreaks
+  Esc      pause
+
+You run by yourself when you move forward; Shift makes you faster for a moment.
+Press Ctrl once to crouch and again to stand up; C works the same way.
+Killstreaks are rewards for several kills in one life, in Multiplayer only.
+Every key can be changed under Settings > Keys.
+
+While you play on the trackpad, Cmd-Tab, Mission Control and swipes between
+Spaces are off, so that no stray finger throws you out. Press Esc first, then
+they work. To keep them on all the time, turn off Settings > Trackpad > Block
+system gestures.
+
+While you play on a Force Touch trackpad, the game switches the Mac's own click
+off and makes the pad vibrate itself. The click comes back when you pause,
+switch apps or quit, and also after a crash: a small helper inside the game sees
+to that. If your trackpad ever stops clicking all the same, start HARDSCOPE once
+or restart the Mac. Nothing is installed for this. To keep the normal click,
+turn off Settings > Trackpad > Silence the Mac's click.
+
+
+PLAYING TOGETHER
+
+Up to twelve people, each on their own Mac, in the same Wi-Fi and with the same
+version of the game (main menu, bottom right): give everybody this disk image.
+
+1. Everybody chooses Play together in the main menu. macOS asks once whether
+   HARDSCOPE may find devices on your local network: click Allow. If macOS also
+   asks about incoming connections, allow that too.
+2. One of you hosts a game, best the one with the fastest Mac. The others see it
+   in the list and join.
+3. The host chooses one of three modes and a map and starts. Bots fill the empty
+   places. Zombies is for one person only.
+
+If the list stays empty: is everybody in the same Wi-Fi? Guest networks in
+hotels and offices often keep the devices apart; a phone's hotspot works. Look
+under System Settings > Privacy & Security > Local Network whether HARDSCOPE is
+switched on. You can also type the address that the host's lobby shows.
+
+The match goes on while somebody has the menu open, and it ends when the host
+leaves. Nothing goes over the internet.
+
+
+TELLING US HOW IT WAS
+
+Before you quit, or when something goes wrong, open Settings > Game in the game
+and press Save to Desktop beside Test report. Then send the file that appears on
+your desktop to whoever gave you the game.
+
+It is plain text about your Mac, your settings and how the game ran, without
+your name. macOS may ask whether the game may use your desktop: allow it. If the
+game closed by itself, start it again and save the report at once: it remembers
+only one time back. A sentence at the top about what you were doing helps most.
+The game itself sends nothing anywhere. Only while you play together do your
+Macs talk to each other, inside your own network.
+
+
+REMOVING IT
+
+Quit the game, then move HARDSCOPE from Applications to the Trash. What it has
+saved (settings, progress, logs) is small and does no harm. To remove that too,
+choose Go > Go to Folder in the Finder, paste one line at a time, and throw away
+what you find there:
+
+  ~/Library/Application Support/Hardscope
+  ~/Library/Logs/Hardscope
+  ~/Library/Preferences/com.hardscope.game.plist
+
+
+The game is made with Unity. Models, sounds and textures are by many people who
+share their work: Credits in the main menu names all of them.

@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Now</title>
+<style>
+/* Colours and typefaces: look.css. What a person asks all day: how is it going, how do I open it, what is new. */
+* { box-sizing: border-box; margin: 0 } html { background: var(--page); color: var(--ink); font: 17px/1.5 Text, system-ui, sans-serif }
+button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; text-align: left } :focus-visible { outline: 2px solid var(--amber); outline-offset: 2px }
+main { max-width: 1340px; margin: 0 auto; padding: 38px 24px 90px; display: grid; grid-template-columns: minmax(0, 1fr) 372px; grid-template-areas: "news play" "landed play"; gap: 0 72px; align-content: start }
+h2 { font: 400 26px/1.15 Display, Text; } small, .soft { color: var(--ink3); font-size: 15px }
+#news { grid-area: news } #news > p { font-size: 27px; line-height: 1.36; max-width: 30em; white-space: pre-line; text-wrap: pretty } #news > small { display: block; padding-top: 10px }
+#news ol { list-style: none; padding: 22px 0 0 } #news li, .hour { display: grid; grid-template-columns: 74px minmax(0, 1fr) } #news li { padding: 7px 0; color: var(--ink2); white-space: pre-line } time { font: 16px/1.6 Numerals, Text; color: var(--ink3) }
+#landed { grid-area: landed; padding-top: 52px } #landed header { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 4px 20px; padding-bottom: 14px }
+.day { font: 400 19px/1.2 Display, Text; padding: 22px 0 10px } .hour { border-top: 1px solid var(--line); padding: 10px 0 12px } .hour > div > * { display: block; padding: 4px 0; max-width: 44em }
+summary { cursor: pointer; list-style: none } summary::-webkit-details-marker { display: none } summary:hover { color: var(--amber) } details p { color: var(--ink2); padding: 6px 0 8px 16px; border-left: 3px solid var(--edge); margin: 6px 0; white-space: pre-line; font-size: 16px }
+.egg { color: var(--ink3) } .egg button { text-decoration: underline; text-underline-offset: 3px; margin-left: 12px; color: var(--ink2) } .egg button:hover { color: var(--ink) }
+.has { color: var(--good); border-top: 2px solid; padding: 8px 0 14px !important; margin-top: 8px; max-width: none !important } .do { border: 1px solid var(--edge); font: 400 19px/1.2 Display, Text; padding: 9px 18px 10px; color: var(--ink) } .do:hover { background: var(--ink); color: var(--page); border-color: var(--ink) }
+#play { grid-area: play } #play h2 { padding-bottom: 14px } #play article { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 2px 16px; align-items: center; padding: 14px 0; border-top: 1px solid var(--line) } #play article b { font-weight: 400; overflow-wrap: anywhere } #play small { display: block } #play .on { color: var(--good) }
+#play .first { background: var(--card); border: 0; padding: 20px 20px 22px; margin-bottom: 6px; display: block } #play .first b { font: 400 30px/1.15 Display, Text } #play .first .do { margin-top: 16px; background: var(--ink); color: var(--page); border-color: var(--ink); font-size: 23px; padding: 12px 26px 13px } #play .first .do:hover { background: var(--amber); border-color: var(--amber) }
+.said { grid-column: 1 / -1; padding-top: 8px; color: var(--amber); font-size: 15.5px } #disk { padding-top: 18px; border-top: 1px solid var(--line) }
+@media (max-width: 980px) { main { grid-template-columns: minmax(0, 1fr); grid-template-areas: "news" "play" "landed"; padding: 26px 16px 60px } #news > p { font-size: 23px } #play { padding-top: 38px } #news li, .hour { grid-template-columns: 58px minmax(0, 1fr) } }
+</style>
+</head>
+<body>
+<hs-bar></hs-bar>
+<main><section id="news"></section><section id="play"></section><section id="landed"></section></main>
+<script>
+'use strict';
+const $ = s => document.querySelector(s), el = (tag, props = {}, ...kids) => { const e = Object.assign(document.createElement(tag), props); e.append(...kids.filter(k => k != null)); return e; };
+const date = t => new Date(typeof t === 'number' ? t * 1000 : t), hm = t => date(t).toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' }), today = t => date(t).toDateString() === new Date().toDateString(), day = t => date(t).toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long' }), when = t => `${today(t) ? 'today' : date(t).toLocaleDateString('en-GB', { weekday: 'long' })}, ${hm(t)}`;
+const ago = t => { const m = Math.round((Date.now() - date(t)) / 60000); return m < 1 ? 'just now' : m < 60 ? `${m} minute${m > 1 ? 's' : ''} ago` : m < 48 * 60 ? `${Math.round(m / 60)} hour${m >= 90 ? 's' : ''} ago` : `${Math.round(m / 1440)} days ago`; };
+let s = null, count = 60, shown = '', told = {}; const open = new Set(), known = {};
+
+function news() {
+  const [last, ...earlier] = s.lines; $('#news').replaceChildren(...(last ? [el('p', { textContent: last.text }), el('small', { textContent: `Written ${when(last.time)}, ${ago(last.time)}` })] : [el('p', { textContent: 'Nobody has written here yet how it is going.' }), el('small', { textContent: 'What has landed below is always up to date.' })]),
+    earlier.length ? el('ol', {}, ...earlier.slice(0, 6).map(l => el('li', {}, el('time', { textContent: today(l.time) ? hm(l.time) : date(l.time).toLocaleDateString('en-GB', { weekday: 'short' }) }), l.text))) : '');
+}
+async function start(b) { told = { [b.name]: 'One moment ...' }; play(); try { const r = await fetch('/now/open', { method: 'POST', body: JSON.stringify({ name: b.name }) }), a = await r.json(); told[b.name] = (r.ok ? a.said : a) + '.'; } catch { told[b.name] = 'The server does not answer.'; } play(); setTimeout(() => { delete told[b.name]; play(); }, 12000); }
+function play() {
+  const about = b => [`Version ${b.version}`, when(b.time), b.size].join(', '), row = (b, i) => el('article', { className: i ? '' : 'first' }, el('div', {}, el('b', { textContent: b.name }), el('small', { textContent: about(b) }), b.running ? el('small', { className: 'on', textContent: 'Is running' }) : null), el('button', { className: 'do', textContent: b.running ? 'Show it' : i ? 'Open' : 'Open the game', onclick: () => start(b) }), told[b.name] ? el('p', { className: 'said', textContent: told[b.name] }) : null);
+  $('#play').replaceChildren(el('h2', { textContent: 'Play' }), ...(s.builds.length ? s.builds.map(row) : [el('p', { className: 'soft', textContent: 'There is no finished game in the folder Build yet.' })]), el('p', { id: 'disk', className: 'soft', textContent: `${s.disk} are free on this Mac.` }));
+}
+/* By the hour. What has to do with the secret of the White House says no more than that, until somebody clicks. */
+function landed() {
+  const kids = []; let d = '', h = '', box = null, eggs = null;
+  for (const l of s.landings) {
+    const has = s.builds.slice(0, 3).filter(b => b.commit && (l.commit.startsWith(b.commit) || b.commit.startsWith(l.commit))); if (day(l.time) !== d) { d = day(l.time); h = ''; if (!today(l.time) || kids.length) kids.push(el('p', { className: 'day', textContent: today(l.time) ? 'Today' : d })); }
+    const hour = hm(l.time).slice(0, 2) + ':00'; if (hour !== h) { h = hour; box = el('div'); eggs = null; kids.push(el('div', { className: 'hour' }, el('time', { textContent: hour }), box)); }
+    if (has.length) { box.append(el('p', { className: 'has', textContent: `${has.map(b => b.name).join(' and ')} ${has.length > 1 ? 'have' : 'has'} everything from here on` })); eggs = null; }
+    if (l.hidden && !known[l.commit]) { if (!eggs) { eggs = { all: [], line: el('p', { className: 'egg' }) }; box.append(eggs.line); } eggs.all.push(l.commit); const all = eggs.all; eggs.line.replaceChildren(all.length > 1 ? `Easter egg work, ${all.length} landings` : 'Easter egg work', el('button', { textContent: 'Show it anyway', title: 'It gives away the secret of the White House', onclick: async () => { for (const c of all) known[c] = await (await fetch('/now/landing?' + c)).json(); landed(); } })); continue; }
+    eggs = null; const t = known[l.commit] || l; if (t.whole === t.text) { box.append(el('p', { textContent: t.text })); continue; }
+    const more = el('details', { open: open.has(l.commit), ontoggle: e => e.target.open ? open.add(l.commit) : open.delete(l.commit) }, el('summary', { textContent: t.text, title: 'Click for all of it' }), el('p', { textContent: t.whole })); box.append(more);
+  }
+  $('#landed').replaceChildren(el('header', {}, el('h2', { textContent: 'What has landed' }), el('span', { className: 'soft', textContent: `${s.hour} in the last hour, ${s.total.toLocaleString('en-US')} in all` })), ...kids, s.landings.length < s.total ? el('button', { className: 'do', textContent: 'Show earlier ones', onclick: async () => { count *= 4; await load(); } }) : '');
+}
+/* Asks again every quarter of a minute, and draws again only what has changed, so that nothing moves under the hand. */
+async function load() { try { s = await (await fetch('/now/state?' + count)).json(); } catch { return; } const now = JSON.stringify([s.lines, s.builds, s.landings.map(l => l.commit), s.disk, s.hour]); if (now !== shown) { shown = now; play(); landed(); } news(); }
+load(); setInterval(() => document.hidden || load(), 15000); addEventListener('visibilitychange', () => document.hidden || load());
+</script>
+</body>
+</html>
