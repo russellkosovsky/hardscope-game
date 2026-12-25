@@ -1,0 +1,25 @@
+{
+ "name": "ClothesPile",
+ "surface": "Fabric",
+ "collider": "none",
+ "still": true,
+ "mats": [
+  "LinenGrey",
+  "LinenWhite",
+  "VelvetGreen",
+  "LeatherBlack",
+  "SilkBlueGold"
+ ],
+ "size": [
+  1.286,
+  0.231,
+  1.06
+ ],
+ "tris": [
+  4716,
+  2121,
+  707
+ ],
+ "parts": [],
+ "boxes": []
+}

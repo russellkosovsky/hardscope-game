@@ -1,0 +1,40 @@
+{
+ "name": "CoatRailHalf",
+ "surface": "Fabric",
+ "collider": "boxes",
+ "still": true,
+ "mats": [
+  "Chrome",
+  "LeatherOxblood",
+  "VelvetRed",
+  "LinenGrey",
+  "VelvetBlue",
+  "LeatherBlack"
+ ],
+ "size": [
+  1.832,
+  1.696,
+  0.633
+ ],
+ "tris": [
+  3464,
+  1558,
+  518
+ ],
+ "parts": [],
+ "boxes": [
+  {
+   "c": [
+    0.0,
+    0.85,
+    0.0
+   ],
+   "s": [
+    1.85,
+    1.7,
+    0.45
+   ],
+   "part": ""
+  }
+ ]
+}

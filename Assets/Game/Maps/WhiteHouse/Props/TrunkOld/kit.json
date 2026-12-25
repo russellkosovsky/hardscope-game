@@ -1,0 +1,36 @@
+{
+ "name": "TrunkOld",
+ "surface": "Wood",
+ "collider": "boxes",
+ "still": true,
+ "mats": [
+  "LeatherOxblood",
+  "WalnutDark",
+  "Brass",
+  "LeatherBlack"
+ ],
+ "size": [
+  1.059,
+  0.598,
+  0.528
+ ],
+ "tris": [
+  1020
+ ],
+ "parts": [],
+ "boxes": [
+  {
+   "c": [
+    0.0,
+    0.29,
+    0.0
+   ],
+   "s": [
+    0.96,
+    0.58,
+    0.52
+   ],
+   "part": ""
+  }
+ ]
+}

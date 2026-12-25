@@ -1,0 +1,28 @@
+{
+ "name": "TableRound",
+ "surface": "Wood",
+ "collider": "box",
+ "size": [
+  1.1999999284744263,
+  0.8618476986885071,
+  1.1999999284744263
+ ],
+ "tris": [
+  2400,
+  1080,
+  360
+ ],
+ "source": "polyhaven:round_wooden_table_01",
+ "materials": [
+  {
+   "alpha": "OPAQUE",
+   "cutoff": 0.5,
+   "doubleSided": true,
+   "source": "round_wooden_table_01",
+   "bc": "T_TableRound_BC.jpg",
+   "n": "T_TableRound_N.png",
+   "mas": "T_TableRound_MAS.png",
+   "name": "M_TableRound"
+  }
+ ]
+}

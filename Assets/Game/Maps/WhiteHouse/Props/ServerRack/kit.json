@@ -1,0 +1,43 @@
+{
+ "name": "ServerRack",
+ "surface": "Metal",
+ "collider": "boxes",
+ "still": true,
+ "mats": [
+  "PlasticBlack",
+  "Charcoal",
+  "PlasticGrey",
+  "BulbOff",
+  "GlowGreen",
+  "GlowRed",
+  "EnamelRed",
+  "VelvetBlue",
+  "PaintYellow"
+ ],
+ "size": [
+  0.6,
+  2.0,
+  0.974
+ ],
+ "tris": [
+  4332,
+  1424,
+  606
+ ],
+ "parts": [],
+ "boxes": [
+  {
+   "c": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "s": [
+    0.6,
+    2.0,
+    0.92
+   ],
+   "part": ""
+  }
+ ]
+}

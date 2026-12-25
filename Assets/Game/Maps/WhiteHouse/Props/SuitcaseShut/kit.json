@@ -1,0 +1,36 @@
+{
+ "name": "SuitcaseShut",
+ "surface": "Fabric",
+ "collider": "boxes",
+ "still": true,
+ "mats": [
+  "LeatherOxblood",
+  "WalnutDark",
+  "Brass",
+  "LeatherBlack"
+ ],
+ "size": [
+  0.946,
+  0.511,
+  0.982
+ ],
+ "tris": [
+  1012
+ ],
+ "parts": [],
+ "boxes": [
+  {
+   "c": [
+    0.0,
+    0.23,
+    0.0
+   ],
+   "s": [
+    0.7,
+    0.46,
+    0.22
+   ],
+   "part": ""
+  }
+ ]
+}

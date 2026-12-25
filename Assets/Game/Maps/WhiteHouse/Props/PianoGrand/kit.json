@@ -1,0 +1,52 @@
+{
+ "name": "PianoGrand",
+ "surface": "Wood",
+ "collider": "boxes",
+ "still": true,
+ "mats": [
+  "SteelDark",
+  "LacquerBlack",
+  "GoldLeaf",
+  "Brass",
+  "Ivory"
+ ],
+ "size": [
+  1.55,
+  1.661,
+  2.639
+ ],
+ "tris": [
+  13827,
+  6221,
+  3524
+ ],
+ "parts": [],
+ "boxes": [
+  {
+   "c": [
+    0.0,
+    0.66,
+    -0.1
+   ],
+   "s": [
+    1.45,
+    0.62,
+    2.0
+   ],
+   "part": ""
+  },
+  {
+   "c": [
+    0.0,
+    0.66,
+    1.0
+   ],
+   "s": [
+    1.45,
+    0.34,
+    0.45
+   ],
+   "part": ""
+  }
+ ]
+}

@@ -1,0 +1,29 @@
+{
+ "name": "StatueTorso",
+ "surface": "Concrete",
+ "collider": "convex",
+ "size": [
+  0.9578636884689331,
+  2.1999998092651367,
+  1.1495137214660645
+ ],
+ "tris": [
+  7000,
+  3150,
+  1050
+ ],
+ "source": "sketchfab:89cc764f02d6475f909c7dd7a41990ce",
+ "materials": [
+  {
+   "alpha": "OPAQUE",
+   "cutoff": 0.5,
+   "doubleSided": true,
+   "source": "Material.001",
+   "bc": "T_StatueTorso_BC.jpg",
+   "n": "T_StatueTorso_N.png",
+   "metallic": 0.0,
+   "smoothness": 0.1565084580073287,
+   "name": "M_StatueTorso"
+  }
+ ]
+}

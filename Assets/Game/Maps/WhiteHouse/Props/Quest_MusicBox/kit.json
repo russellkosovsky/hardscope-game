@@ -1,0 +1,82 @@
+{
+ "name": "Quest_MusicBox",
+ "surface": "Wood",
+ "collider": "none",
+ "still": false,
+ "mats": [
+  "Brass",
+  "Mahogany",
+  "MahoganyFlame",
+  "Charcoal",
+  "VelvetRed",
+  "Silver",
+  "SteelGrey",
+  "SilkRed",
+  "MirrorOld",
+  "Ivory",
+  "EnamelRed",
+  "Porcelain"
+ ],
+ "size": [
+  0.24,
+  0.149,
+  0.146
+ ],
+ "tris": [
+  2144,
+  846,
+  314,
+  200,
+  150,
+  714
+ ],
+ "parts": [
+  {
+   "name": "Lid",
+   "pos": [
+    0.0,
+    0.09,
+    0.005
+   ],
+   "euler": [
+    0,
+    0,
+    0
+   ],
+   "parent": "",
+   "mesh": "Part_Lid"
+  },
+  {
+   "name": "Crank",
+   "pos": [
+    -0.103,
+    0.052,
+    0.0735
+   ],
+   "euler": [
+    0,
+    0,
+    0
+   ],
+   "parent": "",
+   "mesh": "Part_Crank"
+  },
+  {
+   "name": "Dancer",
+   "pos": [
+    -0.045,
+    0.081,
+    0.0735
+   ],
+   "euler": [
+    0,
+    0,
+    0
+   ],
+   "parent": "",
+   "mesh": "Part_Dancer"
+  }
+ ],
+ "boxes": [],
+ "prefab": "Resources/Zm/Quest_MusicBox.prefab"
+}

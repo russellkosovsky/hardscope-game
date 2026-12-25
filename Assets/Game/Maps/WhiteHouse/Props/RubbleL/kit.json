@@ -1,0 +1,53 @@
+{
+ "name": "RubbleL",
+ "surface": "Concrete",
+ "collider": "boxes",
+ "still": true,
+ "mats": [
+  "RubbleFloor",
+  "BrickBare",
+  "PlasterGrey",
+  "LathWood",
+  "WoodBurnt",
+  "WalnutDark"
+ ],
+ "size": [
+  3.569,
+  1.235,
+  3.733
+ ],
+ "tris": [
+  2292,
+  984,
+  336
+ ],
+ "parts": [],
+ "boxes": [
+  {
+   "c": [
+    0.0,
+    0.216,
+    0.0
+   ],
+   "s": [
+    2.4000000000000004,
+    0.432,
+    2.4000000000000004
+   ],
+   "part": ""
+  },
+  {
+   "c": [
+    0.0,
+    0.504,
+    0.0
+   ],
+   "s": [
+    1.2800000000000002,
+    0.36,
+    1.2800000000000002
+   ],
+   "part": ""
+  }
+ ]
+}

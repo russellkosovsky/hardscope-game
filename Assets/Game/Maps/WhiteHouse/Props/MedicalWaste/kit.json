@@ -1,0 +1,24 @@
+{
+ "name": "MedicalWaste",
+ "surface": "Fabric",
+ "collider": "none",
+ "still": true,
+ "mats": [
+  "LinenBlood",
+  "LinenWhite",
+  "GlassClear",
+  "Crystal",
+  "Enamel",
+  "VelvetBlue"
+ ],
+ "size": [
+  1.161,
+  0.058,
+  1.145
+ ],
+ "tris": [
+  1354
+ ],
+ "parts": [],
+ "boxes": []
+}

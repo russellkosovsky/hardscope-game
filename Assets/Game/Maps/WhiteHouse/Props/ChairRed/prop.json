@@ -1,0 +1,28 @@
+{
+ "name": "ChairRed",
+ "surface": "Fabric",
+ "collider": "box",
+ "size": [
+  0.674040675163269,
+  1.059999942779541,
+  0.6653213500976562
+ ],
+ "tris": [
+  2999,
+  1349,
+  449
+ ],
+ "source": "polyhaven:GreenChair_01",
+ "materials": [
+  {
+   "alpha": "OPAQUE",
+   "cutoff": 0.5,
+   "doubleSided": true,
+   "source": "GreenChair_01",
+   "bc": "T_ChairRed_BC.jpg",
+   "n": "T_ChairRed_N.png",
+   "mas": "T_ChairRed_MAS.png",
+   "name": "M_ChairRed"
+  }
+ ]
+}

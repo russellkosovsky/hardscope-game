@@ -1,0 +1,34 @@
+{
+ "name": "HeliCrash",
+ "surface": "Metal",
+ "collider": "mesh",
+ "size": [
+  10.768522262573242,
+  4.907131195068359,
+  8.890050888061523
+ ],
+ "tris": [
+  14999,
+  6749,
+  2249
+ ],
+ "source": "sketchfab:91366449ce6842f784748a914e29d641",
+ "materials": [
+  {
+   "alpha": "OPAQUE",
+   "cutoff": 0.5,
+   "doubleSided": true,
+   "source": "wire_224086086",
+   "bc": "T_HeliCrash_BC.jpg",
+   "n": "T_HeliCrash_N.png",
+   "mas": "T_HeliCrash_MAS.png",
+   "e": "T_HeliCrash_E.jpg",
+   "emission": [
+    1,
+    1,
+    1
+   ],
+   "name": "M_HeliCrash"
+  }
+ ]
+}

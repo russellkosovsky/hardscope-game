@@ -1,0 +1,71 @@
+{
+ "name": "Quest_EyePortrait1",
+ "surface": "Wood",
+ "collider": "none",
+ "still": false,
+ "mats": [
+  "GoldLeaf",
+  "Brass",
+  "Art_Eye1"
+ ],
+ "size": [
+  1.244,
+  1.494,
+  0.07
+ ],
+ "tris": [
+  132,
+  2
+ ],
+ "parts": [
+  {
+   "name": "Canvas",
+   "pos": [
+    0.0,
+    1.725,
+    0.01
+   ],
+   "euler": [
+    0,
+    0,
+    0
+   ],
+   "parent": "",
+   "mesh": "Part_Canvas"
+  },
+  {
+   "name": "EyeL",
+   "pos": [
+    0.07083,
+    1.83665,
+    0.014
+   ],
+   "euler": [
+    0,
+    0,
+    0
+   ],
+   "parent": "",
+   "mesh": "",
+   "scale": 0.0744
+  },
+  {
+   "name": "EyeR",
+   "pos": [
+    -0.07159,
+    1.83731,
+    0.014
+   ],
+   "euler": [
+    0,
+    0,
+    0
+   ],
+   "parent": "",
+   "mesh": "",
+   "scale": 0.0744
+  }
+ ],
+ "boxes": [],
+ "prefab": "Resources/Zm/Quest_EyePortrait1.prefab"
+}

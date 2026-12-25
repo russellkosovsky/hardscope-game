@@ -1,0 +1,25 @@
+{
+ "name": "Wreath",
+ "surface": "Grass",
+ "collider": "none",
+ "still": true,
+ "mats": [
+  "EnamelGreen",
+  "Snow",
+  "GlowBulb",
+  "EnamelRed",
+  "VelvetRed"
+ ],
+ "size": [
+  0.732,
+  0.869,
+  0.251
+ ],
+ "tris": [
+  2264,
+  1015,
+  338
+ ],
+ "parts": [],
+ "boxes": []
+}

@@ -1,0 +1,28 @@
+{
+ "name": "RockingHorse",
+ "surface": "Wood",
+ "collider": "box",
+ "size": [
+  1.0499999523162842,
+  0.6002368927001953,
+  0.4696570336818695
+ ],
+ "tris": [
+  4000,
+  1800,
+  600
+ ],
+ "source": "sketchfab:cef5f4c0aece4e8f8d670c0f27114d69",
+ "materials": [
+  {
+   "alpha": "OPAQUE",
+   "cutoff": 0.5,
+   "doubleSided": true,
+   "source": "DefaultMaterial",
+   "bc": "T_RockingHorse_BC.jpg",
+   "n": "T_RockingHorse_N.png",
+   "mas": "T_RockingHorse_MAS.png",
+   "name": "M_RockingHorse"
+  }
+ ]
+}

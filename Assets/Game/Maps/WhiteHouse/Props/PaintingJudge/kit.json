@@ -1,0 +1,21 @@
+{
+ "name": "PaintingJudge",
+ "surface": "Wood",
+ "collider": "none",
+ "still": true,
+ "mats": [
+  "GoldLeaf",
+  "Art_Judge",
+  "Brass"
+ ],
+ "size": [
+  1.221,
+  1.461,
+  0.081
+ ],
+ "tris": [
+  742
+ ],
+ "parts": [],
+ "boxes": []
+}

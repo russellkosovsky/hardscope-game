@@ -1,0 +1,21 @@
+{
+ "name": "FlareLit",
+ "surface": "Metal",
+ "collider": "none",
+ "still": true,
+ "mats": [
+  "EnamelRed",
+  "PaperOld",
+  "GlowRed"
+ ],
+ "size": [
+  0.355,
+  0.04,
+  0.046
+ ],
+ "tris": [
+  282
+ ],
+ "parts": [],
+ "boxes": []
+}

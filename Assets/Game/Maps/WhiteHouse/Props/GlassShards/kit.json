@@ -1,0 +1,20 @@
+{
+ "name": "GlassShards",
+ "surface": "Glass",
+ "collider": "none",
+ "still": true,
+ "mats": [
+  "GlassShard",
+  "GlassEdge"
+ ],
+ "size": [
+  1.642,
+  0.035,
+  1.468
+ ],
+ "tris": [
+  768
+ ],
+ "parts": [],
+ "boxes": []
+}

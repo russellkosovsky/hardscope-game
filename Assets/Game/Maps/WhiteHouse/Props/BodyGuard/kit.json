@@ -1,0 +1,21 @@
+{
+ "name": "BodyGuard",
+ "surface": "Fabric",
+ "collider": "none",
+ "still": true,
+ "mats": [
+  "BodyGuard"
+ ],
+ "size": [
+  2.06,
+  0.351,
+  0.976
+ ],
+ "tris": [
+  5200,
+  2340,
+  780
+ ],
+ "parts": [],
+ "boxes": []
+}

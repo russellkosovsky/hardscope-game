@@ -1,0 +1,51 @@
+{
+ "name": "ScreensWall",
+ "surface": "Glass",
+ "collider": "boxes",
+ "still": true,
+ "mats": [
+  "PlasticBlack",
+  "WalnutDark",
+  "LacquerBlack",
+  "Screens",
+  "GlowRed",
+  "GlowGreen"
+ ],
+ "size": [
+  4.62,
+  2.425,
+  0.36
+ ],
+ "tris": [
+  1304
+ ],
+ "parts": [],
+ "boxes": [
+  {
+   "c": [
+    0.0,
+    1.2,
+    0.08
+   ],
+   "s": [
+    4.6,
+    2.4,
+    0.16
+   ],
+   "part": ""
+  },
+  {
+   "c": [
+    0.0,
+    0.26,
+    0.17
+   ],
+   "s": [
+    4.6,
+    0.52,
+    0.36
+   ],
+   "part": ""
+  }
+ ]
+}

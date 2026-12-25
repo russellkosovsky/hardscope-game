@@ -1,0 +1,28 @@
+{
+ "name": "TeddyBear",
+ "surface": "Fabric",
+ "collider": "none",
+ "size": [
+  0.3799999952316284,
+  0.19737060368061066,
+  0.2727366089820862
+ ],
+ "tris": [
+  1999,
+  898,
+  299
+ ],
+ "source": "sketchfab:f7f6c575184e4b95b43f2e5fd9cebe4c",
+ "materials": [
+  {
+   "alpha": "OPAQUE",
+   "cutoff": 0.5,
+   "doubleSided": true,
+   "source": "Teddy_Inst",
+   "bc": "T_TeddyBear_BC.jpg",
+   "n": "T_TeddyBear_N.png",
+   "mas": "T_TeddyBear_MAS.png",
+   "name": "M_TeddyBear"
+  }
+ ]
+}

@@ -1,0 +1,20 @@
+{
+ "name": "CarpetState",
+ "surface": "Fabric",
+ "collider": "none",
+ "still": true,
+ "mats": [
+  "CarpetStatePic",
+  "VelvetRed"
+ ],
+ "size": [
+  6.018,
+  0.014,
+  4.012
+ ],
+ "tris": [
+  12
+ ],
+ "parts": [],
+ "boxes": []
+}

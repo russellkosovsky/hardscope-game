@@ -1,0 +1,22 @@
+{
+ "name": "PaintingStorm",
+ "surface": "Wood",
+ "collider": "none",
+ "still": true,
+ "mats": [
+  "WalnutDark",
+  "Art_Storm",
+  "GoldLeaf",
+  "Brass"
+ ],
+ "size": [
+  1.464,
+  1.058,
+  0.038
+ ],
+ "tris": [
+  142
+ ],
+ "parts": [],
+ "boxes": []
+}

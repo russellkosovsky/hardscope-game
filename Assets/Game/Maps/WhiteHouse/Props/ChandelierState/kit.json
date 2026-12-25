@@ -1,0 +1,25 @@
+{
+ "name": "ChandelierState",
+ "surface": "Metal",
+ "collider": "none",
+ "still": true,
+ "mats": [
+  "GoldLeaf",
+  "Brass",
+  "Wax",
+  "GlowBulb",
+  "CrystalBright"
+ ],
+ "size": [
+  1.49,
+  2.13,
+  1.49
+ ],
+ "tris": [
+  11642,
+  5238,
+  1745
+ ],
+ "parts": [],
+ "boxes": []
+}

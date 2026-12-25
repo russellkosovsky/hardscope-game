@@ -1,0 +1,19 @@
+{
+ "name": "WallFrameTall",
+ "surface": "Wood",
+ "collider": "none",
+ "still": true,
+ "mats": [
+  "GoldLeaf"
+ ],
+ "size": [
+  1.32,
+  3.12,
+  0.033
+ ],
+ "tris": [
+  192
+ ],
+ "parts": [],
+ "boxes": []
+}

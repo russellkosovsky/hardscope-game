@@ -1,0 +1,19 @@
+{
+ "name": "DadoPanel",
+ "surface": "Wood",
+ "collider": "none",
+ "still": true,
+ "mats": [
+  "WhitePaint"
+ ],
+ "size": [
+  1.2,
+  0.95,
+  0.042
+ ],
+ "tris": [
+  106
+ ],
+ "parts": [],
+ "boxes": []
+}

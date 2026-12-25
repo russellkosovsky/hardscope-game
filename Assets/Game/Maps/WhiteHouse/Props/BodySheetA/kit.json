@@ -1,0 +1,23 @@
+{
+ "name": "BodySheetA",
+ "surface": "Fabric",
+ "collider": "none",
+ "still": true,
+ "mats": [
+  "SheetSoiled",
+  "BodyGuestMan",
+  "ShoeSole"
+ ],
+ "size": [
+  1.384,
+  0.296,
+  2.004
+ ],
+ "tris": [
+  5522,
+  2483,
+  828
+ ],
+ "parts": [],
+ "boxes": []
+}

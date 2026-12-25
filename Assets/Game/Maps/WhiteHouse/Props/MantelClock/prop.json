@@ -1,0 +1,38 @@
+{
+ "name": "MantelClock",
+ "surface": "Wood",
+ "collider": "none",
+ "size": [
+  0.4399999976158142,
+  0.20625966787338257,
+  0.1621609330177307
+ ],
+ "tris": [
+  3000,
+  1350,
+  450
+ ],
+ "source": "polyhaven:mantel_clock_01",
+ "materials": [
+  {
+   "alpha": "OPAQUE",
+   "cutoff": 0.5,
+   "doubleSided": true,
+   "source": "mantel_clock_01",
+   "bc": "T_MantelClock_0_BC.jpg",
+   "n": "T_MantelClock_0_N.png",
+   "mas": "T_MantelClock_0_MAS.png",
+   "name": "M_MantelClock_0"
+  },
+  {
+   "alpha": "BLEND",
+   "cutoff": 0.5,
+   "doubleSided": true,
+   "source": "mantel_clock_01_glass",
+   "bc": "T_MantelClock_1_BC.png",
+   "n": "T_MantelClock_1_N.png",
+   "mas": "T_MantelClock_1_MAS.png",
+   "name": "M_MantelClock_1"
+  }
+ ]
+}

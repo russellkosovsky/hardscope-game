@@ -1,0 +1,28 @@
+{
+ "name": "FilmProjector",
+ "surface": "Metal",
+ "collider": "none",
+ "size": [
+  0.2155742645263672,
+  0.4599999785423279,
+  0.4551088213920593
+ ],
+ "tris": [
+  2000,
+  900,
+  300
+ ],
+ "source": "sketchfab:20522093ca104af39e00fcdcaa400e0b",
+ "materials": [
+  {
+   "alpha": "OPAQUE",
+   "cutoff": 0.5,
+   "doubleSided": true,
+   "source": "filmoscope_low",
+   "bc": "T_FilmProjector_BC.jpg",
+   "n": "T_FilmProjector_N.png",
+   "mas": "T_FilmProjector_MAS.png",
+   "name": "M_FilmProjector"
+  }
+ ]
+}

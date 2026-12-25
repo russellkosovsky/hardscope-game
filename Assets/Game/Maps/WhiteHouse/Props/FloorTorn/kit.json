@@ -1,0 +1,24 @@
+{
+ "name": "FloorTorn",
+ "surface": "Wood",
+ "collider": "none",
+ "still": true,
+ "mats": [
+  "Charcoal",
+  "Bark",
+  "Mahogany",
+  "PaperOld",
+  "Iron"
+ ],
+ "size": [
+  1.8,
+  0.079,
+  1.344
+ ],
+ "tris": [
+  3232,
+  1454
+ ],
+ "parts": [],
+ "boxes": []
+}

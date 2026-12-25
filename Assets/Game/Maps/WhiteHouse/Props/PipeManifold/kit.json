@@ -1,0 +1,41 @@
+{
+ "name": "PipeManifold",
+ "surface": "Metal",
+ "collider": "boxes",
+ "still": true,
+ "mats": [
+  "EnamelRed",
+  "SteelDark",
+  "EnamelGreen",
+  "Iron",
+  "SteelGrey",
+  "Brass",
+  "Gauge"
+ ],
+ "size": [
+  2.09,
+  2.2,
+  0.37
+ ],
+ "tris": [
+  3608,
+  1621,
+  537
+ ],
+ "parts": [],
+ "boxes": [
+  {
+   "c": [
+    0.05,
+    1.1,
+    0.18
+   ],
+   "s": [
+    2.2,
+    2.2,
+    0.3
+   ],
+   "part": ""
+  }
+ ]
+}

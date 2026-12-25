@@ -1,0 +1,35 @@
+{
+ "name": "SheetedBowed",
+ "surface": "Fabric",
+ "collider": "boxes",
+ "still": true,
+ "mats": [
+  "LinenWhite"
+ ],
+ "size": [
+  1.542,
+  1.533,
+  1.533
+ ],
+ "tris": [
+  3900,
+  1755,
+  584
+ ],
+ "parts": [],
+ "boxes": [
+  {
+   "c": [
+    0.0,
+    0.82,
+    0.05
+   ],
+   "s": [
+    0.6,
+    1.62,
+    0.56
+   ],
+   "part": ""
+  }
+ ]
+}

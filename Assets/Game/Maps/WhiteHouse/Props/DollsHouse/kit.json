@@ -1,0 +1,55 @@
+{
+ "name": "DollsHouse",
+ "surface": "Wood",
+ "collider": "boxes",
+ "still": true,
+ "mats": [
+  "WhitePaint",
+  "Charcoal",
+  "EnamelGreen",
+  "Brick1814",
+  "GlowEmber",
+  "Iron",
+  "Mahogany",
+  "GlowBulb"
+ ],
+ "size": [
+  1.52,
+  1.073,
+  0.56
+ ],
+ "tris": [
+  3824,
+  1527,
+  545
+ ],
+ "parts": [],
+ "boxes": [
+  {
+   "c": [
+    0.0,
+    0.24,
+    0.3
+   ],
+   "s": [
+    1.5,
+    0.48,
+    0.56
+   ],
+   "part": ""
+  },
+  {
+   "c": [
+    0.0,
+    0.72,
+    0.3
+   ],
+   "s": [
+    1.45,
+    0.56,
+    0.46
+   ],
+   "part": ""
+  }
+ ]
+}

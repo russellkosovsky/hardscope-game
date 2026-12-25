@@ -1,0 +1,19 @@
+{
+ "name": "SnowDriftA",
+ "surface": "Sand",
+ "collider": "none",
+ "still": true,
+ "mats": [
+  "Snow"
+ ],
+ "size": [
+  2.808,
+  0.384,
+  1.403
+ ],
+ "tris": [
+  616
+ ],
+ "parts": [],
+ "boxes": []
+}

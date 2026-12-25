@@ -1,0 +1,23 @@
+{
+ "name": "WindowJagged",
+ "surface": "Wood",
+ "collider": "none",
+ "still": true,
+ "mats": [
+  "WhitePaintRuin",
+  "GlassShard",
+  "GlassEdge"
+ ],
+ "size": [
+  1.5,
+  2.8,
+  0.307
+ ],
+ "tris": [
+  1668,
+  750,
+  248
+ ],
+ "parts": [],
+ "boxes": []
+}

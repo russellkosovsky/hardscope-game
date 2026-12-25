@@ -1,0 +1,24 @@
+{
+ "name": "PaintingFallen",
+ "surface": "Wood",
+ "collider": "none",
+ "still": true,
+ "mats": [
+  "CanvasBack",
+  "Slashed_Merchant",
+  "GoldLeaf",
+  "Splinter"
+ ],
+ "size": [
+  1.59,
+  0.136,
+  1.715
+ ],
+ "tris": [
+  2654,
+  1194,
+  392
+ ],
+ "parts": [],
+ "boxes": []
+}

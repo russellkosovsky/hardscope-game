@@ -1,0 +1,34 @@
+{
+ "name": "BeamsFallen",
+ "surface": "Wood",
+ "collider": "boxes",
+ "still": true,
+ "mats": [
+  "WoodBurnt",
+  "LathWood"
+ ],
+ "size": [
+  2.883,
+  0.662,
+  1.774
+ ],
+ "tris": [
+  540
+ ],
+ "parts": [],
+ "boxes": [
+  {
+   "c": [
+    0.0,
+    0.2,
+    0.0
+   ],
+   "s": [
+    2.4,
+    0.4,
+    0.9
+   ],
+   "part": ""
+  }
+ ]
+}

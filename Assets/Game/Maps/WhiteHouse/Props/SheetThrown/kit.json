@@ -1,0 +1,21 @@
+{
+ "name": "SheetThrown",
+ "surface": "Fabric",
+ "collider": "none",
+ "still": true,
+ "mats": [
+  "LinenWhite"
+ ],
+ "size": [
+  1.736,
+  0.16,
+  1.92
+ ],
+ "tris": [
+  3000,
+  1350,
+  449
+ ],
+ "parts": [],
+ "boxes": []
+}

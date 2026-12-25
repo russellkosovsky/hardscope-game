@@ -1,0 +1,35 @@
+{
+ "name": "DoorLeafMahogany",
+ "surface": "Wood",
+ "collider": "boxes",
+ "still": true,
+ "mats": [
+  "Mahogany",
+  "MahoganyFlame",
+  "Brass"
+ ],
+ "size": [
+  1.0,
+  2.6,
+  0.21
+ ],
+ "tris": [
+  1148
+ ],
+ "parts": [],
+ "boxes": [
+  {
+   "c": [
+    0.0,
+    1.3,
+    0.0
+   ],
+   "s": [
+    1.0,
+    2.6,
+    0.05
+   ],
+   "part": ""
+  }
+ ]
+}

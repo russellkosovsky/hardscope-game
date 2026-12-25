@@ -1,0 +1,22 @@
+{
+ "name": "BustHeadless",
+ "surface": "Tile",
+ "collider": "convex",
+ "still": true,
+ "mats": [
+  "BustMarble",
+  "MarbleWhite"
+ ],
+ "size": [
+  0.33,
+  0.41,
+  0.291
+ ],
+ "tris": [
+  2539,
+  1142,
+  380
+ ],
+ "parts": [],
+ "boxes": []
+}

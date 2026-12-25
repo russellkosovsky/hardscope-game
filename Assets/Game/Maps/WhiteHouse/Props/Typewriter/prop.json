@@ -1,0 +1,28 @@
+{
+ "name": "Typewriter",
+ "surface": "Metal",
+ "collider": "none",
+ "size": [
+  0.36936962604522705,
+  0.20940688252449036,
+  0.3999999761581421
+ ],
+ "tris": [
+  3499,
+  1573,
+  524
+ ],
+ "source": "sketchfab:22536ec10cc2462db661e5279d83ab7e",
+ "materials": [
+  {
+   "alpha": "OPAQUE",
+   "cutoff": 0.5,
+   "doubleSided": true,
+   "source": "pasted__norm2kSG",
+   "bc": "T_Typewriter_BC.jpg",
+   "n": "T_Typewriter_N.png",
+   "mas": "T_Typewriter_MAS.png",
+   "name": "M_Typewriter"
+  }
+ ]
+}

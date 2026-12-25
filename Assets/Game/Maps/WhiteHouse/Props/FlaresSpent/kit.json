@@ -1,0 +1,22 @@
+{
+ "name": "FlaresSpent",
+ "surface": "Metal",
+ "collider": "none",
+ "still": true,
+ "mats": [
+  "EnamelRed",
+  "PaperOld",
+  "Charcoal"
+ ],
+ "size": [
+  1.716,
+  0.028,
+  0.285
+ ],
+ "tris": [
+  2964,
+  1333
+ ],
+ "parts": [],
+ "boxes": []
+}

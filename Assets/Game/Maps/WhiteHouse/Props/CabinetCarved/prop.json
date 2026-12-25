@@ -1,0 +1,28 @@
+{
+ "name": "CabinetCarved",
+ "surface": "Wood",
+ "collider": "box",
+ "size": [
+  1.6747972965240479,
+  2.299999952316284,
+  1.0877370834350586
+ ],
+ "tris": [
+  5000,
+  2250,
+  750
+ ],
+ "source": "polyhaven:GothicCabinet_01",
+ "materials": [
+  {
+   "alpha": "OPAQUE",
+   "cutoff": 0.5,
+   "doubleSided": true,
+   "source": "GothicCabinet_01",
+   "bc": "T_CabinetCarved_BC.jpg",
+   "n": "T_CabinetCarved_N.png",
+   "mas": "T_CabinetCarved_MAS.png",
+   "name": "M_CabinetCarved"
+  }
+ ]
+}

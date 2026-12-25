@@ -1,0 +1,8 @@
+{
+ "name": "HedgeSnow",
+ "surface": "Grass",
+ "metres": 1.0,
+ "normal": 1,
+ "height": true,
+ "source": "own"
+}

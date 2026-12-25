@@ -1,0 +1,8 @@
+{
+ "name": "Bronze",
+ "surface": "Metal",
+ "metres": 0.8,
+ "normal": 1,
+ "height": true,
+ "source": "own"
+}

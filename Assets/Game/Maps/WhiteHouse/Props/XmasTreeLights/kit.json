@@ -1,0 +1,22 @@
+{
+ "name": "XmasTreeLights",
+ "surface": "Glass",
+ "collider": "none",
+ "still": true,
+ "mats": [
+  "GlowBulb",
+  "Rubber"
+ ],
+ "size": [
+  4.638,
+  5.653,
+  4.475
+ ],
+ "tris": [
+  6388,
+  2874,
+  2476
+ ],
+ "parts": [],
+ "boxes": []
+}

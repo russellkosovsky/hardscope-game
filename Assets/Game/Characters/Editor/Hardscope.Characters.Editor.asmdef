@@ -1,0 +1,1 @@
+{ "name": "Hardscope.Characters.Editor", "rootNamespace": "Hardscope.EditorTools", "references": ["Hardscope.Core", "Hardscope.Characters", "Hardscope.Harness", "Hardscope.Harness.Editor", "Unity.RenderPipelines.Universal.Runtime", "Unity.RenderPipelines.Core.Runtime"], "includePlatforms": ["Editor"], "autoReferenced": true }

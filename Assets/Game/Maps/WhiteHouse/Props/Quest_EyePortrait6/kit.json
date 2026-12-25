@@ -1,0 +1,86 @@
+{
+ "name": "Quest_EyePortrait6",
+ "surface": "Wood",
+ "collider": "none",
+ "still": false,
+ "mats": [
+  "GoldLeaf",
+  "Brass",
+  "WalnutDark",
+  "Art_Eye6"
+ ],
+ "size": [
+  1.059,
+  1.244,
+  0.073
+ ],
+ "tris": [
+  202
+ ],
+ "parts": [
+  {
+   "name": "Door",
+   "pos": [
+    0.528,
+    1.4,
+    0.0
+   ],
+   "euler": [
+    0,
+    0,
+    0
+   ],
+   "parent": "",
+   "mesh": "Part_Door"
+  },
+  {
+   "name": "EyeL",
+   "pos": [
+    -0.47218,
+    0.08976,
+    0.014
+   ],
+   "euler": [
+    0,
+    0,
+    0
+   ],
+   "parent": "Door",
+   "mesh": "",
+   "scale": 0.0595
+  },
+  {
+   "name": "EyeR",
+   "pos": [
+    -0.58342,
+    0.08941,
+    0.014
+   ],
+   "euler": [
+    0,
+    0,
+    0
+   ],
+   "parent": "Door",
+   "mesh": "",
+   "scale": 0.0595
+  },
+  {
+   "name": "Shelf",
+   "pos": [
+    0.0,
+    1.02,
+    -0.125
+   ],
+   "euler": [
+    0,
+    0,
+    0
+   ],
+   "parent": "",
+   "mesh": ""
+  }
+ ],
+ "boxes": [],
+ "prefab": "Resources/Zm/Quest_EyePortrait6.prefab"
+}

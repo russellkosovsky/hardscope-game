@@ -1,0 +1,38 @@
+{
+ "name": "HorseRearing",
+ "surface": "Tile",
+ "collider": "convex",
+ "size": [
+  0.3425314426422119,
+  0.46000000834465027,
+  0.22540250420570374
+ ],
+ "tris": [
+  4999,
+  2249,
+  749
+ ],
+ "source": "polyhaven:horse_statue_01",
+ "materials": [
+  {
+   "alpha": "OPAQUE",
+   "cutoff": 0.5,
+   "doubleSided": true,
+   "source": "horse_statue_01",
+   "bc": "T_HorseRearing_0_BC.jpg",
+   "n": "T_HorseRearing_0_N.png",
+   "mas": "T_HorseRearing_0_MAS.png",
+   "name": "M_HorseRearing_0"
+  },
+  {
+   "alpha": "OPAQUE",
+   "cutoff": 0.5,
+   "doubleSided": true,
+   "source": "horse_statue_01_base",
+   "bc": "T_HorseRearing_1_BC.jpg",
+   "n": "T_HorseRearing_1_N.png",
+   "mas": "T_HorseRearing_1_MAS.png",
+   "name": "M_HorseRearing_1"
+  }
+ ]
+}

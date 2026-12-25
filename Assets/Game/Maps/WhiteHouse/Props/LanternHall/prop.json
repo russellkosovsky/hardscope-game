@@ -1,0 +1,64 @@
+{
+ "name": "LanternHall",
+ "surface": "Metal",
+ "collider": "none",
+ "size": [
+  0.7919484376907349,
+  1.2000000476837158,
+  0.7857491970062256
+ ],
+ "tris": [
+  5000,
+  2250,
+  750
+ ],
+ "source": "polyhaven:lantern_chandelier_01",
+ "materials": [
+  {
+   "alpha": "OPAQUE",
+   "cutoff": 0.5,
+   "doubleSided": true,
+   "source": "lantern_chandelier_01",
+   "bc": "T_LanternHall_0_BC.jpg",
+   "n": "T_LanternHall_0_N.png",
+   "mas": "T_LanternHall_0_MAS.png",
+   "name": "M_LanternHall_0"
+  },
+  {
+   "alpha": "BLEND",
+   "cutoff": 0.5,
+   "doubleSided": true,
+   "source": "lantern_chandelier_01_glass",
+   "bc": "T_LanternHall_1_BC.png",
+   "n": "T_LanternHall_1_N.png",
+   "mas": "T_LanternHall_1_MAS.png",
+   "color": [
+    1,
+    1,
+    1,
+    0.25
+   ],
+   "name": "M_LanternHall_1"
+  },
+  {
+   "alpha": "OPAQUE",
+   "cutoff": 0.5,
+   "doubleSided": true,
+   "source": "lantern_chandelier_01_lamp",
+   "color": [
+    0.906331789156457,
+    0.8721104679163877,
+    0.7694461941813041,
+    1.0
+   ],
+   "metallic": 0.0,
+   "smoothness": 0.8335772156715393,
+   "emission": [
+    1,
+    0.7282659411430359,
+    0.4313444495201111
+   ],
+   "name": "M_LanternHall_2"
+  }
+ ]
+}

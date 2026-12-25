@@ -1,0 +1,35 @@
+{
+ "name": "SheetedMirror",
+ "surface": "Fabric",
+ "collider": "boxes",
+ "still": true,
+ "mats": [
+  "LinenWhite"
+ ],
+ "size": [
+  1.446,
+  1.919,
+  1.031
+ ],
+ "tris": [
+  3899,
+  1753,
+  584
+ ],
+ "parts": [],
+ "boxes": [
+  {
+   "c": [
+    0.0,
+    0.92,
+    0.0
+   ],
+   "s": [
+    0.86,
+    1.84,
+    0.4
+   ],
+   "part": ""
+  }
+ ]
+}

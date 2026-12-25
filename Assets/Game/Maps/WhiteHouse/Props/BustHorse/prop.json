@@ -1,0 +1,28 @@
+{
+ "name": "BustHorse",
+ "surface": "Metal",
+ "collider": "convex",
+ "size": [
+  0.28233957290649414,
+  0.550000011920929,
+  0.4389128088951111
+ ],
+ "tris": [
+  4000,
+  1799,
+  600
+ ],
+ "source": "polyhaven:horse_head",
+ "materials": [
+  {
+   "alpha": "OPAQUE",
+   "cutoff": 0.5,
+   "doubleSided": true,
+   "source": "horse_head",
+   "bc": "T_BustHorse_BC.jpg",
+   "n": "T_BustHorse_N.png",
+   "mas": "T_BustHorse_MAS.png",
+   "name": "M_BustHorse"
+  }
+ ]
+}

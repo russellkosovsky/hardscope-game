@@ -1,0 +1,43 @@
+{
+ "name": "Quest_Lever",
+ "surface": "Metal",
+ "collider": "none",
+ "still": false,
+ "mats": [
+  "Iron",
+  "SteelGrey",
+  "Bronze",
+  "Charcoal",
+  "PaintYellow",
+  "Chrome",
+  "EnamelRed"
+ ],
+ "size": [
+  0.36,
+  1.026,
+  0.298
+ ],
+ "tris": [
+  820,
+  316
+ ],
+ "parts": [
+  {
+   "name": "Mover",
+   "pos": [
+    0.0,
+    0.0,
+    0.13
+   ],
+   "euler": [
+    -50,
+    0,
+    0
+   ],
+   "parent": "",
+   "mesh": "Part_Mover"
+  }
+ ],
+ "boxes": [],
+ "prefab": "Resources/Zm/Quest_Lever.prefab"
+}

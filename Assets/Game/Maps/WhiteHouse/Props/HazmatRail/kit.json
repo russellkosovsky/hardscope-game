@@ -1,0 +1,41 @@
+{
+ "name": "HazmatRail",
+ "surface": "Fabric",
+ "collider": "boxes",
+ "still": true,
+ "mats": [
+  "WalnutDark",
+  "SteelGrey",
+  "SteelDark",
+  "HazmatYellow",
+  "Rubber",
+  "GlassBlack",
+  "PlasticBlack"
+ ],
+ "size": [
+  2.176,
+  2.099,
+  0.357
+ ],
+ "tris": [
+  4488,
+  2013,
+  662
+ ],
+ "parts": [],
+ "boxes": [
+  {
+   "c": [
+    0.0,
+    0.9,
+    0.2
+   ],
+   "s": [
+    2.0,
+    1.8,
+    0.4
+   ],
+   "part": ""
+  }
+ ]
+}

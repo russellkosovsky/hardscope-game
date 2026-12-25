@@ -1,0 +1,26 @@
+{
+ "name": "ShellHoleBed",
+ "surface": "Concrete",
+ "collider": "none",
+ "still": true,
+ "mats": [
+  "PlasterGrey",
+  "BrickBare",
+  "LathWood",
+  "BarkWood",
+  "WhiteStone",
+  "Snow"
+ ],
+ "size": [
+  3.133,
+  3.385,
+  2.127
+ ],
+ "tris": [
+  14336,
+  6451,
+  2142
+ ],
+ "parts": [],
+ "boxes": []
+}

@@ -1,0 +1,35 @@
+{
+ "name": "SandbagWall",
+ "surface": "Fabric",
+ "collider": "boxes",
+ "still": true,
+ "mats": [
+  "Burlap"
+ ],
+ "size": [
+  1.964,
+  1.057,
+  0.594
+ ],
+ "tris": [
+  3864,
+  1656,
+  1288
+ ],
+ "parts": [],
+ "boxes": [
+  {
+   "c": [
+    0.0,
+    0.5,
+    0.0
+   ],
+   "s": [
+    1.75,
+    1.0,
+    0.52
+   ],
+   "part": ""
+  }
+ ]
+}

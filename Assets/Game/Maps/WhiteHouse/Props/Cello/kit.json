@@ -1,0 +1,27 @@
+{
+ "name": "Cello",
+ "surface": "Wood",
+ "collider": "none",
+ "still": true,
+ "mats": [
+  "MahoganyFlame",
+  "LacquerBlack",
+  "Mahogany",
+  "Silver",
+  "Charcoal",
+  "SteelDark",
+  "Ivory"
+ ],
+ "size": [
+  1.557,
+  0.344,
+  0.662
+ ],
+ "tris": [
+  2066,
+  928,
+  302
+ ],
+ "parts": [],
+ "boxes": []
+}

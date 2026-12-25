@@ -1,0 +1,36 @@
+{
+ "name": "TrapChandelier",
+ "surface": "Metal",
+ "collider": "none",
+ "still": false,
+ "mats": [
+  "GoldLeaf",
+  "Brass",
+  "Wax",
+  "GlowBulb",
+  "CrystalBright"
+ ],
+ "size": [
+  1.699,
+  2.428,
+  1.699
+ ],
+ "tris": [
+  11642,
+  5238,
+  1746
+ ],
+ "parts": [],
+ "boxes": [],
+ "prefab": "Resources/Zm/TrapChandelier.prefab",
+ "lamp": [
+  0,
+  -1.5,
+  0,
+  1,
+  0.72,
+  0.42,
+  3.0,
+  7.0
+ ]
+}

@@ -1,0 +1,89 @@
+{
+ "name": "Quest_Eagle",
+ "surface": "Concrete",
+ "collider": "none",
+ "still": false,
+ "mats": [
+  "StoneGrey",
+  "Seal",
+  "Bronze",
+  "EagleEyes"
+ ],
+ "size": [
+  0.8,
+  1.793,
+  0.8
+ ],
+ "tris": [
+  5154,
+  2174,
+  1419,
+  240,
+  1172,
+  1172
+ ],
+ "parts": [
+  {
+   "name": "Eyes",
+   "pos": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "euler": [
+    0,
+    0,
+    0
+   ],
+   "parent": "",
+   "mesh": "Part_Eyes"
+  },
+  {
+   "name": "Beak",
+   "pos": [
+    0.0,
+    1.63,
+    0.64667
+   ],
+   "euler": [
+    0,
+    0,
+    0
+   ],
+   "parent": "",
+   "mesh": ""
+  },
+  {
+   "name": "WingL",
+   "pos": [
+    0.15,
+    1.43,
+    0.415
+   ],
+   "euler": [
+    0,
+    0,
+    0
+   ],
+   "parent": "",
+   "mesh": "Part_WingL"
+  },
+  {
+   "name": "WingR",
+   "pos": [
+    -0.15,
+    1.43,
+    0.415
+   ],
+   "euler": [
+    0,
+    0,
+    0
+   ],
+   "parent": "",
+   "mesh": "Part_WingR"
+  }
+ ],
+ "boxes": [],
+ "prefab": "Resources/Zm/Quest_Eagle.prefab"
+}

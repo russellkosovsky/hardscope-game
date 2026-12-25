@@ -1,0 +1,22 @@
+{
+ "name": "LathPatchC",
+ "surface": "Wood",
+ "collider": "none",
+ "still": true,
+ "mats": [
+  "Charcoal",
+  "Bark",
+  "WalnutDark",
+  "PlasterLath"
+ ],
+ "size": [
+  0.734,
+  0.513,
+  0.029
+ ],
+ "tris": [
+  776
+ ],
+ "parts": [],
+ "boxes": []
+}

@@ -1,0 +1,21 @@
+{
+ "name": "BodySeated",
+ "surface": "Fabric",
+ "collider": "none",
+ "still": true,
+ "mats": [
+  "BodySeated"
+ ],
+ "size": [
+  0.663,
+  0.889,
+  1.203
+ ],
+ "tris": [
+  5199,
+  2338,
+  779
+ ],
+ "parts": [],
+ "boxes": []
+}

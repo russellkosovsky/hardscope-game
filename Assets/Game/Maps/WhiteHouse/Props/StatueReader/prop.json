@@ -1,0 +1,28 @@
+{
+ "name": "StatueReader",
+ "surface": "Concrete",
+ "collider": "convex",
+ "size": [
+  1.4860424995422363,
+  1.75,
+  1.572837471961975
+ ],
+ "tris": [
+  9000,
+  4050,
+  1350
+ ],
+ "source": "polyhaven:gothic_statue",
+ "materials": [
+  {
+   "alpha": "OPAQUE",
+   "cutoff": 0.5,
+   "doubleSided": true,
+   "source": "gothic_statue",
+   "bc": "T_StatueReader_BC.jpg",
+   "n": "T_StatueReader_N.png",
+   "mas": "T_StatueReader_MAS.png",
+   "name": "M_StatueReader"
+  }
+ ]
+}

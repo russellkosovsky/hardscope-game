@@ -1,0 +1,28 @@
+{
+ "name": "VaseBlue",
+ "surface": "Tile",
+ "collider": "convex",
+ "size": [
+  0.3597257733345032,
+  0.6199999451637268,
+  0.3597257733345032
+ ],
+ "tris": [
+  2200,
+  989,
+  330
+ ],
+ "source": "polyhaven:antique_ceramic_vase_01",
+ "materials": [
+  {
+   "alpha": "OPAQUE",
+   "cutoff": 0.5,
+   "doubleSided": true,
+   "source": "antique_ceramic_vase_01",
+   "bc": "T_VaseBlue_BC.jpg",
+   "n": "T_VaseBlue_N.png",
+   "mas": "T_VaseBlue_MAS.png",
+   "name": "M_VaseBlue"
+  }
+ ]
+}

@@ -1,0 +1,37 @@
+{
+ "name": "CandelabraFloor",
+ "surface": "Metal",
+ "collider": "boxes",
+ "still": true,
+ "mats": [
+  "GoldLeaf",
+  "Wax",
+  "GlowBulb"
+ ],
+ "size": [
+  0.536,
+  1.798,
+  0.604
+ ],
+ "tris": [
+  2671,
+  1200,
+  400
+ ],
+ "parts": [],
+ "boxes": [
+  {
+   "c": [
+    0.0,
+    0.8,
+    0.0
+   ],
+   "s": [
+    0.3,
+    1.6,
+    0.3
+   ],
+   "part": ""
+  }
+ ]
+}

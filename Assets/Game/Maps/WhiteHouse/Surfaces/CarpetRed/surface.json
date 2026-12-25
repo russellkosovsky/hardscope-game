@@ -1,0 +1,8 @@
+{
+ "name": "CarpetRed",
+ "surface": "Fabric",
+ "metres": 1.2,
+ "normal": 1,
+ "height": true,
+ "source": "own"
+}

@@ -1,0 +1,23 @@
+{
+ "name": "RunnerRucked",
+ "surface": "Fabric",
+ "collider": "none",
+ "still": true,
+ "mats": [
+  "CarpetRed",
+  "LinenGrey",
+  "VelvetGold"
+ ],
+ "size": [
+  2.06,
+  0.183,
+  3.191
+ ],
+ "tris": [
+  4720,
+  2124,
+  708
+ ],
+ "parts": [],
+ "boxes": []
+}

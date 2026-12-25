@@ -1,0 +1,25 @@
+{
+ "name": "PaintingSlashed1",
+ "surface": "Wood",
+ "collider": "none",
+ "still": true,
+ "mats": [
+  "CanvasBack",
+  "Slashed_General",
+  "Void",
+  "GoldLeaf",
+  "Splinter"
+ ],
+ "size": [
+  1.174,
+  1.403,
+  0.088
+ ],
+ "tris": [
+  2752,
+  1237,
+  412
+ ],
+ "parts": [],
+ "boxes": []
+}

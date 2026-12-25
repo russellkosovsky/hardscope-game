@@ -1,0 +1,23 @@
+{
+ "name": "TubeCaged",
+ "surface": "Metal",
+ "collider": "none",
+ "still": true,
+ "mats": [
+  "SteelGrey",
+  "Enamel",
+  "GlowTube",
+  "PlasticGrey",
+  "SteelDark"
+ ],
+ "size": [
+  1.3,
+  0.137,
+  0.162
+ ],
+ "tris": [
+  678
+ ],
+ "parts": [],
+ "boxes": []
+}

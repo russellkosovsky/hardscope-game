@@ -1,0 +1,78 @@
+{
+ "name": "ToyTrain",
+ "surface": "Wood",
+ "collider": "none",
+ "size": [
+  0.5200000405311584,
+  0.1257983148097992,
+  0.0826113224029541
+ ],
+ "tris": [
+  2999,
+  1349,
+  449
+ ],
+ "source": "sketchfab:603e2997eaa24f8283ac7692e47e71f5",
+ "materials": [
+  {
+   "alpha": "OPAQUE",
+   "cutoff": 0.5,
+   "doubleSided": true,
+   "source": "Engine_Upper_Body",
+   "bc": "T_ToyTrain_0_BC.jpg",
+   "n": "T_ToyTrain_0_N.png",
+   "mas": "T_ToyTrain_0_MAS.png",
+   "name": "M_ToyTrain_0"
+  },
+  {
+   "alpha": "OPAQUE",
+   "cutoff": 0.5,
+   "doubleSided": true,
+   "source": "Coal_Car_All_Wheels",
+   "bc": "T_ToyTrain_1_BC.jpg",
+   "n": "T_ToyTrain_1_N.png",
+   "mas": "T_ToyTrain_1_MAS.png",
+   "name": "M_ToyTrain_1"
+  },
+  {
+   "alpha": "OPAQUE",
+   "cutoff": 0.5,
+   "doubleSided": true,
+   "source": "Engine_Wheels",
+   "bc": "T_ToyTrain_2_BC.jpg",
+   "n": "T_ToyTrain_2_N.png",
+   "mas": "T_ToyTrain_2_MAS.png",
+   "name": "M_ToyTrain_2"
+  },
+  {
+   "alpha": "OPAQUE",
+   "cutoff": 0.5,
+   "doubleSided": true,
+   "source": "Engine_Steam_Assesories",
+   "bc": "T_ToyTrain_3_BC.jpg",
+   "n": "T_ToyTrain_3_N.png",
+   "mas": "T_ToyTrain_3_MAS.png",
+   "name": "M_ToyTrain_3"
+  },
+  {
+   "alpha": "OPAQUE",
+   "cutoff": 0.5,
+   "doubleSided": true,
+   "source": "Engine_Bottom_Body",
+   "bc": "T_ToyTrain_4_BC.jpg",
+   "n": "T_ToyTrain_4_N.png",
+   "mas": "T_ToyTrain_4_MAS.png",
+   "name": "M_ToyTrain_4"
+  },
+  {
+   "alpha": "OPAQUE",
+   "cutoff": 0.5,
+   "doubleSided": true,
+   "source": "Coal_Car_Body",
+   "bc": "T_ToyTrain_5_BC.jpg",
+   "n": "T_ToyTrain_5_N.png",
+   "mas": "T_ToyTrain_5_MAS.png",
+   "name": "M_ToyTrain_5"
+  }
+ ]
+}

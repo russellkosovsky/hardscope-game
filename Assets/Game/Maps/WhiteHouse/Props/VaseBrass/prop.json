@@ -1,0 +1,28 @@
+{
+ "name": "VaseBrass",
+ "surface": "Metal",
+ "collider": "convex",
+ "size": [
+  0.24292129278182983,
+  0.7400000095367432,
+  0.24292130768299103
+ ],
+ "tris": [
+  2399,
+  1079,
+  358
+ ],
+ "source": "polyhaven:brass_vase_01",
+ "materials": [
+  {
+   "alpha": "OPAQUE",
+   "cutoff": 0.5,
+   "doubleSided": true,
+   "source": "brass_vase_001",
+   "bc": "T_VaseBrass_BC.jpg",
+   "n": "T_VaseBrass_N.png",
+   "mas": "T_VaseBrass_MAS.png",
+   "name": "M_VaseBrass"
+  }
+ ]
+}

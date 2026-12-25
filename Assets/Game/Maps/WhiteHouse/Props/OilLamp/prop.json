@@ -1,0 +1,28 @@
+{
+ "name": "OilLamp",
+ "surface": "Glass",
+ "collider": "none",
+ "size": [
+  0.2614970803260803,
+  0.559999942779541,
+  0.2614970803260803
+ ],
+ "tris": [
+  2600,
+  1170,
+  389
+ ],
+ "source": "polyhaven:vintage_oil_lamp",
+ "materials": [
+  {
+   "alpha": "OPAQUE",
+   "cutoff": 0.5,
+   "doubleSided": true,
+   "source": "vintage_oil_lamp",
+   "bc": "T_OilLamp_BC.jpg",
+   "n": "T_OilLamp_N.png",
+   "mas": "T_OilLamp_MAS.png",
+   "name": "M_OilLamp"
+  }
+ ]
+}

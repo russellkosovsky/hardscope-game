@@ -1,0 +1,35 @@
+{
+ "name": "DoorLeafWhite",
+ "surface": "Wood",
+ "collider": "boxes",
+ "still": true,
+ "mats": [
+  "WhitePaint",
+  "GlassClear",
+  "Brass"
+ ],
+ "size": [
+  1.0,
+  2.6,
+  0.21
+ ],
+ "tris": [
+  1112
+ ],
+ "parts": [],
+ "boxes": [
+  {
+   "c": [
+    0.0,
+    1.3,
+    0.0
+   ],
+   "s": [
+    1.0,
+    2.6,
+    0.05
+   ],
+   "part": ""
+  }
+ ]
+}

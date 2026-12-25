@@ -1,0 +1,26 @@
+{
+ "name": "PlatterRoast",
+ "surface": "Metal",
+ "collider": "none",
+ "still": true,
+ "mats": [
+  "Silver",
+  "RoastCold",
+  "Ivory",
+  "PaintOlive",
+  "PotatoCold",
+  "Bark"
+ ],
+ "size": [
+  0.64,
+  0.152,
+  0.359
+ ],
+ "tris": [
+  2380,
+  1060,
+  352
+ ],
+ "parts": [],
+ "boxes": []
+}

@@ -1,0 +1,28 @@
+{
+ "name": "Harp",
+ "surface": "Wood",
+ "collider": "box",
+ "size": [
+  0.5240439176559448,
+  1.7200000286102295,
+  0.9813046455383301
+ ],
+ "tris": [
+  5499,
+  2474,
+  824
+ ],
+ "source": "sketchfab:30eb1bb7c1ae48fa97a500fe4e8faf66",
+ "materials": [
+  {
+   "alpha": "OPAQUE",
+   "cutoff": 0.5,
+   "doubleSided": false,
+   "source": "Harp",
+   "bc": "T_Harp_BC.jpg",
+   "n": "T_Harp_N.png",
+   "mas": "T_Harp_MAS.png",
+   "name": "M_Harp"
+  }
+ ]
+}

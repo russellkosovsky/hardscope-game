@@ -1,0 +1,21 @@
+{
+ "name": "BodyGuestWoman",
+ "surface": "Fabric",
+ "collider": "none",
+ "still": true,
+ "mats": [
+  "BodyGuestWoman"
+ ],
+ "size": [
+  1.781,
+  0.368,
+  1.034
+ ],
+ "tris": [
+  5998,
+  2698,
+  899
+ ],
+ "parts": [],
+ "boxes": []
+}

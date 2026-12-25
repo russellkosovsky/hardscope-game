@@ -1,0 +1,36 @@
+{
+ "name": "RubbleS",
+ "surface": "Concrete",
+ "collider": "boxes",
+ "still": true,
+ "mats": [
+  "RubbleFloor",
+  "PlasterGrey",
+  "BrickBare",
+  "LathWood"
+ ],
+ "size": [
+  0.901,
+  0.293,
+  0.975
+ ],
+ "tris": [
+  852
+ ],
+ "parts": [],
+ "boxes": [
+  {
+   "c": [
+    0.0,
+    0.042,
+    0.0
+   ],
+   "s": [
+    0.63,
+    0.084,
+    0.63
+   ],
+   "part": ""
+  }
+ ]
+}

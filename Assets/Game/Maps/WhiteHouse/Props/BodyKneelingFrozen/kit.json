@@ -1,0 +1,25 @@
+{
+ "name": "BodyKneelingFrozen",
+ "surface": "Fabric",
+ "collider": "none",
+ "still": true,
+ "mats": [
+  "BodyKneelingFrozen",
+  "Snow",
+  "LeatherOxblood",
+  "LeatherBlack",
+  "Brass"
+ ],
+ "size": [
+  0.793,
+  1.058,
+  0.878
+ ],
+ "tris": [
+  6130,
+  2758,
+  904
+ ],
+ "parts": [],
+ "boxes": []
+}

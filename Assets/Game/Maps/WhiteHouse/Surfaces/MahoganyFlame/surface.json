@@ -1,0 +1,8 @@
+{
+ "name": "MahoganyFlame",
+ "surface": "Wood",
+ "metres": 1.2,
+ "normal": 1,
+ "height": true,
+ "source": "polyhaven:rosewood_veneer1"
+}

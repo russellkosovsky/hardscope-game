@@ -1,0 +1,56 @@
+{
+ "name": "BookcaseSpilled",
+ "surface": "Wood",
+ "collider": "boxes",
+ "still": true,
+ "mats": [
+  "WhitePaint",
+  "Brass",
+  "LeatherBlack",
+  "GoldLeaf",
+  "VelvetGreen",
+  "WalnutDark",
+  "LeatherOxblood",
+  "PaperOld",
+  "VelvetBlue"
+ ],
+ "size": [
+  2.425,
+  2.847,
+  1.382
+ ],
+ "tris": [
+  4672,
+  2018,
+  618
+ ],
+ "parts": [],
+ "boxes": [
+  {
+   "c": [
+    0.0,
+    0.31,
+    0.2
+   ],
+   "s": [
+    2.2,
+    0.62,
+    0.42
+   ],
+   "part": ""
+  },
+  {
+   "c": [
+    0.0,
+    1.7,
+    0.18
+   ],
+   "s": [
+    2.2,
+    2.2,
+    0.36
+   ],
+   "part": ""
+  }
+ ]
+}

@@ -1,0 +1,23 @@
+{
+ "name": "CoatHeapA",
+ "surface": "Fabric",
+ "collider": "none",
+ "still": true,
+ "mats": [
+  "LeatherBlack",
+  "Fur",
+  "VelvetBlue"
+ ],
+ "size": [
+  1.253,
+  0.265,
+  0.962
+ ],
+ "tris": [
+  2832,
+  1273,
+  424
+ ],
+ "parts": [],
+ "boxes": []
+}

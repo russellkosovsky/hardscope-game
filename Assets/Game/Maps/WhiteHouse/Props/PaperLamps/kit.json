@@ -1,0 +1,20 @@
+{
+ "name": "PaperLamps",
+ "surface": "Fabric",
+ "collider": "none",
+ "still": true,
+ "mats": [
+  "Papers",
+  "PaperOld"
+ ],
+ "size": [
+  0.377,
+  0.375,
+  0.015
+ ],
+ "tris": [
+  328
+ ],
+ "parts": [],
+ "boxes": []
+}

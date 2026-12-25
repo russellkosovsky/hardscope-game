@@ -1,0 +1,22 @@
+{
+ "name": "Quest_Cord",
+ "surface": "Metal",
+ "collider": "none",
+ "still": false,
+ "mats": [
+  "Brass",
+  "EnamelRed",
+  "VelvetGreen"
+ ],
+ "size": [
+  0.027,
+  0.318,
+  0.125
+ ],
+ "tris": [
+  536
+ ],
+ "parts": [],
+ "boxes": [],
+ "prefab": "Resources/Zm/Quest_Cord.prefab"
+}

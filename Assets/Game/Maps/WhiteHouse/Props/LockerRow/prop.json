@@ -1,0 +1,28 @@
+{
+ "name": "LockerRow",
+ "surface": "Metal",
+ "collider": "box",
+ "size": [
+  2.70902156829834,
+  1.9500000476837158,
+  0.8317909240722656
+ ],
+ "tris": [
+  2340,
+  1052,
+  351
+ ],
+ "source": "sketchfab:7a3386def79e4c728f077907a9a27a71",
+ "materials": [
+  {
+   "alpha": "OPAQUE",
+   "cutoff": 0.5,
+   "doubleSided": true,
+   "source": "Steel_locker",
+   "bc": "T_LockerRow_BC.jpg",
+   "n": "T_LockerRow_N.png",
+   "mas": "T_LockerRow_MAS.png",
+   "name": "M_LockerRow"
+  }
+ ]
+}

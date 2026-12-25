@@ -1,0 +1,21 @@
+{
+ "name": "BodyChairA",
+ "surface": "Fabric",
+ "collider": "none",
+ "still": true,
+ "mats": [
+  "BodyChairA"
+ ],
+ "size": [
+  0.63,
+  1.425,
+  0.906
+ ],
+ "tris": [
+  5200,
+  2340,
+  779
+ ],
+ "parts": [],
+ "boxes": []
+}

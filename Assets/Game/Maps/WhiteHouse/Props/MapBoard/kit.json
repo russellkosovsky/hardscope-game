@@ -1,0 +1,21 @@
+{
+ "name": "MapBoard",
+ "surface": "Glass",
+ "collider": "none",
+ "still": true,
+ "mats": [
+  "PlasticBlack",
+  "WallMap",
+  "SteelDark"
+ ],
+ "size": [
+  3.1,
+  1.9,
+  0.066
+ ],
+ "tris": [
+  86
+ ],
+ "parts": [],
+ "boxes": []
+}

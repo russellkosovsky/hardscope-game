@@ -1,0 +1,25 @@
+{
+ "name": "BrickHeap",
+ "surface": "Dirt",
+ "collider": "none",
+ "still": true,
+ "mats": [
+  "PlasterGrey",
+  "BrickBare",
+  "WhiteStone",
+  "LathWood",
+  "BarkWood"
+ ],
+ "size": [
+  3.126,
+  0.711,
+  1.403
+ ],
+ "tris": [
+  5872,
+  2641,
+  748
+ ],
+ "parts": [],
+ "boxes": []
+}

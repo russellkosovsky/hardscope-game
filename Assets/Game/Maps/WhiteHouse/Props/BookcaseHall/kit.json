@@ -1,0 +1,56 @@
+{
+ "name": "BookcaseHall",
+ "surface": "Wood",
+ "collider": "boxes",
+ "still": true,
+ "mats": [
+  "WhitePaint",
+  "Brass",
+  "LeatherBlack",
+  "GoldLeaf",
+  "PaperOld",
+  "WalnutDark",
+  "VelvetBlue",
+  "LeatherOxblood",
+  "VelvetGreen"
+ ],
+ "size": [
+  2.3,
+  2.77,
+  0.466
+ ],
+ "tris": [
+  3388,
+  1494,
+  470
+ ],
+ "parts": [],
+ "boxes": [
+  {
+   "c": [
+    0.0,
+    0.31,
+    0.2
+   ],
+   "s": [
+    2.2,
+    0.62,
+    0.42
+   ],
+   "part": ""
+  },
+  {
+   "c": [
+    0.0,
+    1.7,
+    0.18
+   ],
+   "s": [
+    2.2,
+    2.2,
+    0.36
+   ],
+   "part": ""
+  }
+ ]
+}

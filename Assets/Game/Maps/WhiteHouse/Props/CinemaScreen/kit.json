@@ -1,0 +1,53 @@
+{
+ "name": "CinemaScreen",
+ "surface": "Fabric",
+ "collider": "boxes",
+ "still": true,
+ "mats": [
+  "PlasticBlack",
+  "FilmScreen",
+  "WalnutDark",
+  "Mahogany",
+  "VelvetRed",
+  "VelvetGold"
+ ],
+ "size": [
+  5.04,
+  3.14,
+  0.54
+ ],
+ "tris": [
+  5620,
+  2529,
+  843
+ ],
+ "parts": [],
+ "boxes": [
+  {
+   "c": [
+    0.0,
+    0.32,
+    0.25
+   ],
+   "s": [
+    5.0,
+    0.64,
+    0.5
+   ],
+   "part": ""
+  },
+  {
+   "c": [
+    0.0,
+    1.8,
+    0.08
+   ],
+   "s": [
+    5.0,
+    2.4,
+    0.16
+   ],
+   "part": ""
+  }
+ ]
+}

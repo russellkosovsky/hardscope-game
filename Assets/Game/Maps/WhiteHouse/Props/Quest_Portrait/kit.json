@@ -1,0 +1,43 @@
+{
+ "name": "Quest_Portrait",
+ "surface": "Wood",
+ "collider": "none",
+ "still": false,
+ "mats": [
+  "GoldLeaf",
+  "Seal",
+  "Brass",
+  "Bronze",
+  "Art_Host"
+ ],
+ "size": [
+  2.253,
+  2.897,
+  0.119
+ ],
+ "tris": [
+  4080,
+  1731,
+  952,
+  2
+ ],
+ "parts": [
+  {
+   "name": "Canvas",
+   "pos": [
+    0.0,
+    2.1,
+    0.022
+   ],
+   "euler": [
+    0,
+    0,
+    0
+   ],
+   "parent": "",
+   "mesh": "Part_Canvas"
+  }
+ ],
+ "boxes": [],
+ "prefab": "Resources/Zm/Quest_Portrait.prefab"
+}

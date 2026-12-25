@@ -1,0 +1,28 @@
+{
+ "name": "CinemaSeat",
+ "surface": "Fabric",
+ "collider": "box",
+ "size": [
+  0.8639230132102966,
+  1.0,
+  0.5963606834411621
+ ],
+ "tris": [
+  2400,
+  1080,
+  360
+ ],
+ "source": "sketchfab:87815e72aa35450198e1cd98e888d68f",
+ "materials": [
+  {
+   "alpha": "OPAQUE",
+   "cutoff": 0.5,
+   "doubleSided": true,
+   "source": "Material.001",
+   "bc": "T_CinemaSeat_BC.jpg",
+   "n": "T_CinemaSeat_N.png",
+   "mas": "T_CinemaSeat_MAS.png",
+   "name": "M_CinemaSeat"
+  }
+ ]
+}

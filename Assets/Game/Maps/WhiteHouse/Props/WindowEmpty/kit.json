@@ -1,0 +1,19 @@
+{
+ "name": "WindowEmpty",
+ "surface": "Wood",
+ "collider": "none",
+ "still": true,
+ "mats": [
+  "WhitePaintRuin"
+ ],
+ "size": [
+  1.5,
+  2.8,
+  0.26
+ ],
+ "tris": [
+  548
+ ],
+ "parts": [],
+ "boxes": []
+}

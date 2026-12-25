@@ -1,0 +1,20 @@
+{
+ "name": "BanisterPiece",
+ "surface": "Wood",
+ "collider": "none",
+ "still": true,
+ "mats": [
+  "WhitePaint",
+  "Bark"
+ ],
+ "size": [
+  1.9,
+  0.137,
+  0.9
+ ],
+ "tris": [
+  792
+ ],
+ "parts": [],
+ "boxes": []
+}

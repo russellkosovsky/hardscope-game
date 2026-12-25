@@ -1,0 +1,28 @@
+{
+ "name": "SofaLeather",
+ "surface": "Fabric",
+ "collider": "box",
+ "size": [
+  1.9500001668930054,
+  0.7655646800994873,
+  0.8823838233947754
+ ],
+ "tris": [
+  2728,
+  1227,
+  409
+ ],
+ "source": "polyhaven:sofa_02",
+ "materials": [
+  {
+   "alpha": "OPAQUE",
+   "cutoff": 0.5,
+   "doubleSided": true,
+   "source": "sofa_02",
+   "bc": "T_SofaLeather_BC.jpg",
+   "n": "T_SofaLeather_N.png",
+   "mas": "T_SofaLeather_MAS.png",
+   "name": "M_SofaLeather"
+  }
+ ]
+}

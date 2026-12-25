@@ -1,0 +1,41 @@
+{
+ "name": "SuitcaseOpen",
+ "surface": "Fabric",
+ "collider": "boxes",
+ "still": true,
+ "mats": [
+  "LeatherOxblood",
+  "SilkGold",
+  "LinenWhite",
+  "VelvetBlue",
+  "LinenGrey",
+  "SilkRed",
+  "PaperOld"
+ ],
+ "size": [
+  1.112,
+  0.251,
+  1.275
+ ],
+ "tris": [
+  4320,
+  1931,
+  615
+ ],
+ "parts": [],
+ "boxes": [
+  {
+   "c": [
+    0.0,
+    0.07,
+    -0.2
+   ],
+   "s": [
+    0.7,
+    0.14,
+    0.9
+   ],
+   "part": ""
+  }
+ ]
+}

@@ -1,0 +1,27 @@
+{
+ "name": "GunStand",
+ "surface": "Wood",
+ "collider": "none",
+ "still": false,
+ "mats": [
+  "BarkWood",
+  "PlankRaw",
+  "Iron",
+  "SteelDark",
+  "EnamelRed",
+  "GlassClear",
+  "GlowBulb",
+  "Snow"
+ ],
+ "size": [
+  1.726,
+  2.06,
+  0.44
+ ],
+ "tris": [
+  1452
+ ],
+ "parts": [],
+ "boxes": [],
+ "prefab": "Resources/Zm/GunStand.prefab"
+}

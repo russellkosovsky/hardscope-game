@@ -1,0 +1,21 @@
+{
+ "name": "PaintingHarbour",
+ "surface": "Wood",
+ "collider": "none",
+ "still": true,
+ "mats": [
+  "GoldLeaf",
+  "Art_Harbour",
+  "Brass"
+ ],
+ "size": [
+  1.456,
+  1.05,
+  0.046
+ ],
+ "tris": [
+  110
+ ],
+ "parts": [],
+ "boxes": []
+}

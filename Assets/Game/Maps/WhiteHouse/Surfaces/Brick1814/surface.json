@@ -1,0 +1,8 @@
+{
+ "name": "Brick1814",
+ "surface": "Concrete",
+ "metres": 2.4,
+ "normal": 1,
+ "height": true,
+ "source": "polyhaven:medieval_red_brick"
+}

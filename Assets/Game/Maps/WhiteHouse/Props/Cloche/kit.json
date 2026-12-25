@@ -1,0 +1,19 @@
+{
+ "name": "Cloche",
+ "surface": "Metal",
+ "collider": "none",
+ "still": true,
+ "mats": [
+  "Silver"
+ ],
+ "size": [
+  0.384,
+  0.229,
+  0.381
+ ],
+ "tris": [
+  434
+ ],
+ "parts": [],
+ "boxes": []
+}

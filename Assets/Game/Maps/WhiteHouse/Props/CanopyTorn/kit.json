@@ -1,0 +1,20 @@
+{
+ "name": "CanopyTorn",
+ "surface": "Fabric",
+ "collider": "none",
+ "still": true,
+ "mats": [
+  "LinenWhite"
+ ],
+ "size": [
+  1.855,
+  1.031,
+  2.25
+ ],
+ "tris": [
+  2688,
+  1209
+ ],
+ "parts": [],
+ "boxes": []
+}

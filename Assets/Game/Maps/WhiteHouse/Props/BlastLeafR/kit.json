@@ -1,0 +1,39 @@
+{
+ "name": "BlastLeafR",
+ "surface": "Metal",
+ "collider": "boxes",
+ "still": false,
+ "mats": [
+  "SteelGrey",
+  "Iron",
+  "PlasticBlack",
+  "PaintYellow",
+  "Chrome"
+ ],
+ "size": [
+  1.32,
+  2.5,
+  0.371
+ ],
+ "tris": [
+  2336,
+  1050,
+  342
+ ],
+ "parts": [],
+ "boxes": [
+  {
+   "c": [
+    0.0,
+    1.25,
+    0.0
+   ],
+   "s": [
+    1.295,
+    2.5,
+    0.3
+   ],
+   "part": ""
+  }
+ ]
+}

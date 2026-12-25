@@ -1,0 +1,19 @@
+{
+ "name": "PaperCloak",
+ "surface": "Fabric",
+ "collider": "none",
+ "still": true,
+ "mats": [
+  "Papers"
+ ],
+ "size": [
+  0.319,
+  0.379,
+  0.018
+ ],
+ "tris": [
+  324
+ ],
+ "parts": [],
+ "boxes": []
+}

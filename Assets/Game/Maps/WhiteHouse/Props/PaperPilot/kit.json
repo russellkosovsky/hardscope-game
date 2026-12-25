@@ -1,0 +1,19 @@
+{
+ "name": "PaperPilot",
+ "surface": "Fabric",
+ "collider": "none",
+ "still": true,
+ "mats": [
+  "Papers"
+ ],
+ "size": [
+  0.36,
+  0.3,
+  0.025
+ ],
+ "tris": [
+  324
+ ],
+ "parts": [],
+ "boxes": []
+}

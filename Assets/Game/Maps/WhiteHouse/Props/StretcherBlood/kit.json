@@ -1,0 +1,38 @@
+{
+ "name": "StretcherBlood",
+ "surface": "Fabric",
+ "collider": "boxes",
+ "still": true,
+ "mats": [
+  "WalnutDark",
+  "SteelDark",
+  "LinenBlood",
+  "LinenGrey"
+ ],
+ "size": [
+  2.2,
+  0.169,
+  0.578
+ ],
+ "tris": [
+  1816,
+  816,
+  272
+ ],
+ "parts": [],
+ "boxes": [
+  {
+   "c": [
+    0.0,
+    0.1,
+    0.0
+   ],
+   "s": [
+    2.1,
+    0.2,
+    0.6
+   ],
+   "part": ""
+  }
+ ]
+}

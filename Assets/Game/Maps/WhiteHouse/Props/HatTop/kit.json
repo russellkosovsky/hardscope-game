@@ -1,0 +1,21 @@
+{
+ "name": "HatTop",
+ "surface": "Fabric",
+ "collider": "none",
+ "still": true,
+ "mats": [
+  "LacquerBlack",
+  "VelvetBlue",
+  "VelvetRed"
+ ],
+ "size": [
+  0.294,
+  0.152,
+  0.334
+ ],
+ "tris": [
+  540
+ ],
+ "parts": [],
+ "boxes": []
+}

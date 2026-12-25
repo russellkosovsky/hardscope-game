@@ -1,0 +1,37 @@
+{
+ "name": "FloodStand",
+ "surface": "Metal",
+ "collider": "boxes",
+ "still": true,
+ "mats": [
+  "PaintYellow",
+  "SteelDark",
+  "GlassBlack",
+  "GlowBulb",
+  "Rubber"
+ ],
+ "size": [
+  1.413,
+  1.969,
+  0.95
+ ],
+ "tris": [
+  844
+ ],
+ "parts": [],
+ "boxes": [
+  {
+   "c": [
+    0.0,
+    0.95,
+    0.0
+   ],
+   "s": [
+    0.45,
+    1.9,
+    0.45
+   ],
+   "part": ""
+  }
+ ]
+}

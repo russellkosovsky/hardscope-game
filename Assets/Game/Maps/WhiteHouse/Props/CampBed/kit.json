@@ -1,0 +1,38 @@
+{
+ "name": "CampBed",
+ "surface": "Fabric",
+ "collider": "boxes",
+ "still": true,
+ "mats": [
+  "SteelDark",
+  "PaintOlive",
+  "LinenWhite",
+  "LinenGrey"
+ ],
+ "size": [
+  1.955,
+  0.553,
+  0.708
+ ],
+ "tris": [
+  2040,
+  917,
+  305
+ ],
+ "parts": [],
+ "boxes": [
+  {
+   "c": [
+    0.0,
+    0.23,
+    0.0
+   ],
+   "s": [
+    1.95,
+    0.46,
+    0.7
+   ],
+   "part": ""
+  }
+ ]
+}

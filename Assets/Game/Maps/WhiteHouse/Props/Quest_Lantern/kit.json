@@ -1,0 +1,60 @@
+{
+ "name": "Quest_Lantern",
+ "surface": "Metal",
+ "collider": "none",
+ "still": false,
+ "mats": [
+  "Iron",
+  "Brass",
+  "Charcoal",
+  "GlowEmber",
+  "GlowFlame",
+  "GlassLantern"
+ ],
+ "size": [
+  0.144,
+  0.341,
+  0.125
+ ],
+ "tris": [
+  2650,
+  1192,
+  397,
+  108,
+  12
+ ],
+ "parts": [
+  {
+   "name": "Flame",
+   "pos": [
+    0.0,
+    -0.275,
+    0.0
+   ],
+   "euler": [
+    0,
+    0,
+    0
+   ],
+   "parent": "",
+   "mesh": "Part_Flame"
+  },
+  {
+   "name": "Glass",
+   "pos": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "euler": [
+    0,
+    0,
+    0
+   ],
+   "parent": "",
+   "mesh": "Part_Glass"
+  }
+ ],
+ "boxes": [],
+ "prefab": "Resources/Zm/Quest_Lantern.prefab"
+}

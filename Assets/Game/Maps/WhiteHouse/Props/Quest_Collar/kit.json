@@ -1,0 +1,25 @@
+{
+ "name": "Quest_Collar",
+ "surface": "Fabric",
+ "collider": "none",
+ "still": false,
+ "mats": [
+  "LeatherOxblood",
+  "LinenWhite",
+  "Brass",
+  "Silver"
+ ],
+ "size": [
+  0.146,
+  0.035,
+  0.171
+ ],
+ "tris": [
+  2022,
+  908,
+  302
+ ],
+ "parts": [],
+ "boxes": [],
+ "prefab": "Resources/Zm/Quest_Collar.prefab"
+}

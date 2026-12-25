@@ -1,0 +1,57 @@
+{
+ "name": "DressingTable",
+ "surface": "Wood",
+ "collider": "boxes",
+ "still": true,
+ "mats": [
+  "MahoganyFlame",
+  "Mahogany",
+  "Brass",
+  "MirrorOld",
+  "WalnutDark",
+  "GlassClear",
+  "EnamelGreen",
+  "VelvetBlue",
+  "Porcelain",
+  "Silver"
+ ],
+ "size": [
+  1.15,
+  1.427,
+  0.487
+ ],
+ "tris": [
+  2306,
+  1037,
+  338
+ ],
+ "parts": [],
+ "boxes": [
+  {
+   "c": [
+    0.0,
+    0.38,
+    0.25
+   ],
+   "s": [
+    1.12,
+    0.76,
+    0.46
+   ],
+   "part": ""
+  },
+  {
+   "c": [
+    0.0,
+    1.08,
+    0.12
+   ],
+   "s": [
+    0.66,
+    0.64,
+    0.1
+   ],
+   "part": ""
+  }
+ ]
+}

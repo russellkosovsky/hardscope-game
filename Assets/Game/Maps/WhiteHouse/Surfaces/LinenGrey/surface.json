@@ -1,0 +1,8 @@
+{
+ "name": "LinenGrey",
+ "surface": "Fabric",
+ "metres": 0.5,
+ "normal": 1,
+ "height": true,
+ "source": "polyhaven:poly_wool_herringbone"
+}

@@ -1,0 +1,68 @@
+{
+ "name": "PianoWreck",
+ "surface": "Wood",
+ "collider": "boxes",
+ "still": true,
+ "mats": [
+  "SteelDark",
+  "LacquerDusty",
+  "GoldLeaf",
+  "Brass",
+  "Ivory",
+  "WalnutDark",
+  "Splinter",
+  "LacquerBlack"
+ ],
+ "size": [
+  2.084,
+  1.063,
+  3.572
+ ],
+ "tris": [
+  12077,
+  5420,
+  4154
+ ],
+ "parts": [],
+ "boxes": [
+  {
+   "c": [
+    0.3,
+    0.55,
+    -0.1
+   ],
+   "s": [
+    0.85,
+    0.62,
+    2.3
+   ],
+   "part": ""
+  },
+  {
+   "c": [
+    -0.42,
+    0.36,
+    0.2
+   ],
+   "s": [
+    0.75,
+    0.62,
+    2.0
+   ],
+   "part": ""
+  },
+  {
+   "c": [
+    -1.15,
+    0.2,
+    -0.16
+   ],
+   "s": [
+    0.85,
+    0.4,
+    1.8
+   ],
+   "part": ""
+  }
+ ]
+}

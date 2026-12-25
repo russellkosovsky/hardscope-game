@@ -1,0 +1,20 @@
+{
+ "name": "PaperTheatre",
+ "surface": "Fabric",
+ "collider": "none",
+ "still": true,
+ "mats": [
+  "Papers",
+  "Iron"
+ ],
+ "size": [
+  0.38,
+  0.36,
+  0.014
+ ],
+ "tris": [
+  388
+ ],
+ "parts": [],
+ "boxes": []
+}

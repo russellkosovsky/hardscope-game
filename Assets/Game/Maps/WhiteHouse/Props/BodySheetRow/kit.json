@@ -1,0 +1,25 @@
+{
+ "name": "BodySheetRow",
+ "surface": "Fabric",
+ "collider": "none",
+ "still": true,
+ "mats": [
+  "SheetSoiled",
+  "BodySeatedC",
+  "ShoeSole",
+  "SkinDead",
+  "BodyGuestMan"
+ ],
+ "size": [
+  3.672,
+  0.371,
+  2.224
+ ],
+ "tris": [
+  11614,
+  5225,
+  1742
+ ],
+ "parts": [],
+ "boxes": []
+}

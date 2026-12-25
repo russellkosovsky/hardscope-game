@@ -1,0 +1,26 @@
+{
+ "name": "ShellHoleDining",
+ "surface": "Concrete",
+ "collider": "none",
+ "still": true,
+ "mats": [
+  "PlasterGrey",
+  "BrickBare",
+  "LathWood",
+  "BarkWood",
+  "WhiteStone",
+  "Snow"
+ ],
+ "size": [
+  2.999,
+  3.385,
+  2.299
+ ],
+ "tris": [
+  15082,
+  6785,
+  2250
+ ],
+ "parts": [],
+ "boxes": []
+}

@@ -1,0 +1,50 @@
+{
+ "name": "TopiaryCone",
+ "surface": "Wood",
+ "collider": "boxes",
+ "still": true,
+ "mats": [
+  "WhitePaint",
+  "HedgeSnow",
+  "Snow"
+ ],
+ "size": [
+  0.951,
+  2.4,
+  0.91
+ ],
+ "tris": [
+  2094,
+  941,
+  314
+ ],
+ "parts": [],
+ "boxes": [
+  {
+   "c": [
+    0.0,
+    0.3,
+    0.0
+   ],
+   "s": [
+    0.66,
+    0.6,
+    0.66
+   ],
+   "part": ""
+  },
+  {
+   "c": [
+    0.0,
+    1.2,
+    0.0
+   ],
+   "s": [
+    0.6,
+    1.4,
+    0.6
+   ],
+   "part": ""
+  }
+ ]
+}

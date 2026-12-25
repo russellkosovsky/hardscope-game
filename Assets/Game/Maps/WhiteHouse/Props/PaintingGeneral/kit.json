@@ -1,0 +1,21 @@
+{
+ "name": "PaintingGeneral",
+ "surface": "Wood",
+ "collider": "none",
+ "still": true,
+ "mats": [
+  "GoldLeaf",
+  "Art_General",
+  "Brass"
+ ],
+ "size": [
+  1.221,
+  1.461,
+  0.081
+ ],
+ "tris": [
+  742
+ ],
+ "parts": [],
+ "boxes": []
+}

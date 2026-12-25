@@ -1,0 +1,8 @@
+{
+ "name": "OakOld",
+ "surface": "Wood",
+ "metres": 0.9,
+ "normal": 1,
+ "height": true,
+ "source": "own"
+}

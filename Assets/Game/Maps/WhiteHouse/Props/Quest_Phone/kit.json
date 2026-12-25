@@ -1,0 +1,37 @@
+{
+ "name": "Quest_Phone",
+ "surface": "Wood",
+ "collider": "none",
+ "still": false,
+ "prefab": "Resources/Zm/Quest_Phone.prefab",
+ "mats": [
+  "Telephone"
+ ],
+ "size": [
+  0.383,
+  0.18,
+  0.23
+ ],
+ "tris": [
+  2576,
+  608
+ ],
+ "parts": [
+  {
+   "name": "Handset",
+   "pos": [
+    0.0,
+    0.1495,
+    0.05884
+   ],
+   "euler": [
+    0,
+    0,
+    0
+   ],
+   "parent": "",
+   "mesh": "Part_Handset"
+  }
+ ],
+ "boxes": []
+}

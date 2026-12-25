@@ -1,0 +1,21 @@
+{
+ "name": "PaintingStill",
+ "surface": "Wood",
+ "collider": "none",
+ "still": true,
+ "mats": [
+  "GoldLeaf",
+  "Art_Still",
+  "Brass"
+ ],
+ "size": [
+  1.056,
+  0.849,
+  0.046
+ ],
+ "tris": [
+  110
+ ],
+ "parts": [],
+ "boxes": []
+}

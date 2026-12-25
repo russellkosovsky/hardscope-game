@@ -1,0 +1,20 @@
+{
+ "name": "Blinds",
+ "surface": "Metal",
+ "collider": "none",
+ "still": true,
+ "mats": [
+  "Enamel",
+  "LinenWhite"
+ ],
+ "size": [
+  1.38,
+  2.225,
+  0.05
+ ],
+ "tris": [
+  384
+ ],
+ "parts": [],
+ "boxes": []
+}

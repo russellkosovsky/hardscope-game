@@ -1,0 +1,44 @@
+{
+ "name": "Quest_Kennel",
+ "surface": "Wood",
+ "collider": "none",
+ "still": false,
+ "mats": [
+  "WalnutDark",
+  "WhitePaintRuin",
+  "WhitePaint",
+  "PaperOld",
+  "SteelGrey",
+  "Snow",
+  "VelvetRed"
+ ],
+ "size": [
+  1.34,
+  1.052,
+  1.26
+ ],
+ "tris": [
+  9028,
+  4062,
+  1095
+ ],
+ "parts": [
+  {
+   "name": "Mouth",
+   "pos": [
+    0.0,
+    0.33,
+    1.11
+   ],
+   "euler": [
+    0,
+    0,
+    0
+   ],
+   "parent": "",
+   "mesh": ""
+  }
+ ],
+ "boxes": [],
+ "prefab": "Resources/Zm/Quest_Kennel.prefab"
+}

@@ -1,0 +1,22 @@
+{
+ "name": "ChainShackle",
+ "surface": "Metal",
+ "collider": "none",
+ "still": true,
+ "mats": [
+  "Iron",
+  "Bronze"
+ ],
+ "size": [
+  0.162,
+  1.073,
+  0.074
+ ],
+ "tris": [
+  2230,
+  1003,
+  332
+ ],
+ "parts": [],
+ "boxes": []
+}

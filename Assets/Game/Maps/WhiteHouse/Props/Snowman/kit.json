@@ -1,0 +1,53 @@
+{
+ "name": "Snowman",
+ "surface": "Sand",
+ "collider": "boxes",
+ "still": true,
+ "mats": [
+  "Snow",
+  "LacquerBlack",
+  "VelvetRed",
+  "Charcoal",
+  "PaintYellow",
+  "Bark"
+ ],
+ "size": [
+  1.72,
+  1.827,
+  0.926
+ ],
+ "tris": [
+  2200,
+  985,
+  328
+ ],
+ "parts": [],
+ "boxes": [
+  {
+   "c": [
+    0.0,
+    0.45,
+    0.0
+   ],
+   "s": [
+    0.8,
+    0.9,
+    0.8
+   ],
+   "part": ""
+  },
+  {
+   "c": [
+    0.0,
+    1.2,
+    0.0
+   ],
+   "s": [
+    0.5,
+    0.9,
+    0.5
+   ],
+   "part": ""
+  }
+ ]
+}

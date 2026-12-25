@@ -1,0 +1,21 @@
+{
+ "name": "PaintingSinger",
+ "surface": "Wood",
+ "collider": "none",
+ "still": true,
+ "mats": [
+  "GoldLeaf",
+  "Art_Singer",
+  "Brass"
+ ],
+ "size": [
+  1.081,
+  1.281,
+  0.081
+ ],
+ "tris": [
+  742
+ ],
+ "parts": [],
+ "boxes": []
+}

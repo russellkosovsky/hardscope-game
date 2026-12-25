@@ -1,0 +1,42 @@
+{
+ "name": "GunCage",
+ "surface": "Metal",
+ "collider": "none",
+ "still": false,
+ "mats": [
+  "Iron",
+  "Charcoal",
+  "Bronze",
+  "SteelDark",
+  "Chrome",
+  "Brass"
+ ],
+ "size": [
+  1.6,
+  0.8,
+  0.416
+ ],
+ "tris": [
+  524,
+  784
+ ],
+ "parts": [
+  {
+   "name": "Door",
+   "pos": [
+    -0.72,
+    0.0,
+    0.358
+   ],
+   "euler": [
+    0,
+    0,
+    0
+   ],
+   "parent": "",
+   "mesh": "Part_Door"
+  }
+ ],
+ "boxes": [],
+ "prefab": "Resources/Zm/GunCage.prefab"
+}

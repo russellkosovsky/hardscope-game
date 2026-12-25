@@ -1,0 +1,60 @@
+{
+ "name": "Quest_Valve",
+ "surface": "Metal",
+ "collider": "none",
+ "still": false,
+ "mats": [
+  "Iron",
+  "Bronze",
+  "Silver",
+  "Charcoal",
+  "Enamel",
+  "EnamelRed",
+  "Ice"
+ ],
+ "size": [
+  0.42,
+  0.991,
+  0.515
+ ],
+ "tris": [
+  1943,
+  874,
+  290,
+  850
+ ],
+ "parts": [
+  {
+   "name": "Wheel",
+   "pos": [
+    0.0,
+    0.955,
+    0.0
+   ],
+   "euler": [
+    0,
+    0,
+    0
+   ],
+   "parent": "",
+   "mesh": "Part_Wheel"
+  },
+  {
+   "name": "Spout",
+   "pos": [
+    0.0,
+    0.585,
+    0.248
+   ],
+   "euler": [
+    0,
+    0,
+    0
+   ],
+   "parent": "",
+   "mesh": ""
+  }
+ ],
+ "boxes": [],
+ "prefab": "Resources/Zm/Quest_Valve.prefab"
+}

@@ -1,0 +1,28 @@
+{
+ "name": "ChairLeather",
+ "surface": "Fabric",
+ "collider": "box",
+ "size": [
+  0.436520516872406,
+  0.9799999594688416,
+  0.5803416967391968
+ ],
+ "tris": [
+  2999,
+  1349,
+  449
+ ],
+ "source": "polyhaven:dining_chair_02",
+ "materials": [
+  {
+   "alpha": "OPAQUE",
+   "cutoff": 0.5,
+   "doubleSided": true,
+   "source": "dining_chair_02",
+   "bc": "T_ChairLeather_BC.jpg",
+   "n": "T_ChairLeather_N.png",
+   "mas": "T_ChairLeather_MAS.png",
+   "name": "M_ChairLeather"
+  }
+ ]
+}

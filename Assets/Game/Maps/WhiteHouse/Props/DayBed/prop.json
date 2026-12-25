@@ -1,0 +1,28 @@
+{
+ "name": "DayBed",
+ "surface": "Fabric",
+ "collider": "box",
+ "size": [
+  1.9500000476837158,
+  1.1144559383392334,
+  0.8450021743774414
+ ],
+ "tris": [
+  2699,
+  1214,
+  404
+ ],
+ "source": "polyhaven:vintage_day_bed",
+ "materials": [
+  {
+   "alpha": "OPAQUE",
+   "cutoff": 0.5,
+   "doubleSided": true,
+   "source": "vintage_day_bed",
+   "bc": "T_DayBed_BC.jpg",
+   "n": "T_DayBed_N.png",
+   "mas": "T_DayBed_MAS.png",
+   "name": "M_DayBed"
+  }
+ ]
+}

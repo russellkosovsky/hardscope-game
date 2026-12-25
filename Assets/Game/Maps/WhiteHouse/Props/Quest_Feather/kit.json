@@ -1,0 +1,21 @@
+{
+ "name": "Quest_Feather",
+ "surface": "Metal",
+ "collider": "none",
+ "still": false,
+ "mats": [
+  "Brass",
+  "Bronze"
+ ],
+ "size": [
+  0.075,
+  0.304,
+  0.029
+ ],
+ "tris": [
+  638
+ ],
+ "parts": [],
+ "boxes": [],
+ "prefab": "Resources/Zm/Quest_Feather.prefab"
+}

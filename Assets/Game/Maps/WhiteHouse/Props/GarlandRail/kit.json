@@ -1,0 +1,23 @@
+{
+ "name": "GarlandRail",
+ "surface": "Grass",
+ "collider": "none",
+ "still": true,
+ "mats": [
+  "EnamelGreen",
+  "Snow",
+  "GlowBulb"
+ ],
+ "size": [
+  2.149,
+  0.323,
+  0.24
+ ],
+ "tris": [
+  1828,
+  822,
+  274
+ ],
+ "parts": [],
+ "boxes": []
+}

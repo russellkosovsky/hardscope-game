@@ -1,0 +1,25 @@
+{
+ "name": "ToyBlocks",
+ "surface": "Wood",
+ "collider": "none",
+ "still": true,
+ "mats": [
+  "Ivory",
+  "PaintYellow",
+  "VelvetBlue",
+  "EnamelGreen",
+  "EnamelRed"
+ ],
+ "size": [
+  0.692,
+  0.385,
+  0.342
+ ],
+ "tris": [
+  1808,
+  700,
+  266
+ ],
+ "parts": [],
+ "boxes": []
+}

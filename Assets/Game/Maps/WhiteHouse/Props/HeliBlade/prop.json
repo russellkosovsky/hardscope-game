@@ -1,0 +1,32 @@
+{
+ "name": "HeliBlade",
+ "surface": "Metal",
+ "collider": "box",
+ "size": [
+  0.4315187931060791,
+  0.9645054340362549,
+  6.5903520584106445
+ ],
+ "tris": [
+  44
+ ],
+ "source": "sketchfab:91366449ce6842f784748a914e29d641",
+ "materials": [
+  {
+   "alpha": "OPAQUE",
+   "cutoff": 0.5,
+   "doubleSided": true,
+   "source": "wire_224086086",
+   "bc": "T_HeliBlade_BC.jpg",
+   "n": "T_HeliBlade_N.png",
+   "mas": "T_HeliBlade_MAS.png",
+   "e": "T_HeliBlade_E.jpg",
+   "emission": [
+    1,
+    1,
+    1
+   ],
+   "name": "M_HeliBlade"
+  }
+ ]
+}

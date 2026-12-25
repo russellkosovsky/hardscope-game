@@ -1,0 +1,38 @@
+{
+ "name": "PlantPot",
+ "surface": "Dirt",
+ "collider": "box",
+ "size": [
+  0.7918640375137329,
+  0.949999988079071,
+  0.742431104183197
+ ],
+ "tris": [
+  7000,
+  3149,
+  1050
+ ],
+ "source": "polyhaven:potted_plant_02",
+ "materials": [
+  {
+   "alpha": "OPAQUE",
+   "cutoff": 0.5,
+   "doubleSided": true,
+   "source": "potted_plant_02_pot",
+   "bc": "T_PlantPot_0_BC.jpg",
+   "n": "T_PlantPot_0_N.png",
+   "mas": "T_PlantPot_0_MAS.png",
+   "name": "M_PlantPot_0"
+  },
+  {
+   "alpha": "MASK",
+   "cutoff": 0.5,
+   "doubleSided": true,
+   "source": "potted_plant_02_leaves",
+   "bc": "T_PlantPot_1_BC.png",
+   "n": "T_PlantPot_1_N.png",
+   "mas": "T_PlantPot_1_MAS.png",
+   "name": "M_PlantPot_1"
+  }
+ ]
+}

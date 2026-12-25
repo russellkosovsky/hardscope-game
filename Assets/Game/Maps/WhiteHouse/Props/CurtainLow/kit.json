@@ -1,0 +1,23 @@
+{
+ "name": "CurtainLow",
+ "surface": "Fabric",
+ "collider": "none",
+ "still": true,
+ "mats": [
+  "SilkGold",
+  "VelvetGold",
+  "GoldLeaf"
+ ],
+ "size": [
+  2.24,
+  3.519,
+  0.245
+ ],
+ "tris": [
+  5436,
+  2446,
+  815
+ ],
+ "parts": [],
+ "boxes": []
+}

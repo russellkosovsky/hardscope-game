@@ -1,0 +1,22 @@
+{
+ "name": "PlateStacks",
+ "surface": "Glass",
+ "collider": "none",
+ "still": true,
+ "mats": [
+  "Porcelain",
+  "GoldLeaf"
+ ],
+ "size": [
+  0.766,
+  0.161,
+  0.42
+ ],
+ "tris": [
+  7524,
+  3384,
+  1128
+ ],
+ "parts": [],
+ "boxes": []
+}

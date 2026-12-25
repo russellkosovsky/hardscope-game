@@ -1,0 +1,8 @@
+{
+ "name": "LinenWhite",
+ "surface": "Fabric",
+ "metres": 0.5,
+ "normal": 1,
+ "height": true,
+ "source": "polyhaven:rough_linen"
+}

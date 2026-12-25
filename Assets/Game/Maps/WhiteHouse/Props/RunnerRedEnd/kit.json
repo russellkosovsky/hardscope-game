@@ -1,0 +1,20 @@
+{
+ "name": "RunnerRedEnd",
+ "surface": "Fabric",
+ "collider": "none",
+ "still": true,
+ "mats": [
+  "CarpetRed",
+  "VelvetGold"
+ ],
+ "size": [
+  2.0,
+  0.015,
+  1.17
+ ],
+ "tris": [
+  710
+ ],
+ "parts": [],
+ "boxes": []
+}

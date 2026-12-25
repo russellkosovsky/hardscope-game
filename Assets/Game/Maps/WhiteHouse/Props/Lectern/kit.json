@@ -1,0 +1,40 @@
+{
+ "name": "Lectern",
+ "surface": "Wood",
+ "collider": "boxes",
+ "still": true,
+ "mats": [
+  "WalnutDark",
+  "Mahogany",
+  "VelvetBlue",
+  "Brass",
+  "Seal",
+  "MahoganyFlame",
+  "Enamel",
+  "PlasticBlack"
+ ],
+ "size": [
+  0.72,
+  1.375,
+  0.525
+ ],
+ "tris": [
+  1030
+ ],
+ "parts": [],
+ "boxes": [
+  {
+   "c": [
+    0.0,
+    0.58,
+    0.0
+   ],
+   "s": [
+    0.68,
+    1.16,
+    0.5
+   ],
+   "part": ""
+  }
+ ]
+}

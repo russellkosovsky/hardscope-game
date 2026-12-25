@@ -1,0 +1,23 @@
+{
+ "name": "Quest_Bowl",
+ "surface": "Metal",
+ "collider": "none",
+ "still": false,
+ "mats": [
+  "Enamel",
+  "EnamelRed",
+  "Charcoal",
+  "Iron"
+ ],
+ "size": [
+  0.262,
+  0.072,
+  0.262
+ ],
+ "tris": [
+  1023
+ ],
+ "parts": [],
+ "boxes": [],
+ "prefab": "Resources/Zm/Quest_Bowl.prefab"
+}

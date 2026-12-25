@@ -1,0 +1,19 @@
+{
+ "name": "SnowFloorA",
+ "surface": "Sand",
+ "collider": "none",
+ "still": true,
+ "mats": [
+  "Snow"
+ ],
+ "size": [
+  2.52,
+  0.327,
+  1.849
+ ],
+ "tris": [
+  840
+ ],
+ "parts": [],
+ "boxes": []
+}

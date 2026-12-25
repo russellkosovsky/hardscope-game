@@ -1,0 +1,1 @@
+{ "name": "Hardscope.Characters.Scenarios", "rootNamespace": "Hardscope", "references": ["Hardscope.Core", "Hardscope.Characters", "Hardscope.Harness", "Hardscope.Vfx.Gallery", "Unity.RenderPipelines.Universal.Runtime", "Unity.RenderPipelines.Core.Runtime"], "autoReferenced": true }

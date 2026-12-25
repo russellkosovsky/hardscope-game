@@ -1,0 +1,28 @@
+{
+ "name": "Gramophone",
+ "surface": "Wood",
+ "collider": "box",
+ "size": [
+  0.48979026079177856,
+  0.7799999713897705,
+  0.5137019157409668
+ ],
+ "tris": [
+  3599,
+  1619,
+  538
+ ],
+ "source": "sketchfab:5e892fc786db4ca1b36738ab5e40e64d",
+ "materials": [
+  {
+   "alpha": "OPAQUE",
+   "cutoff": 0.5,
+   "doubleSided": true,
+   "source": "Scene_-_Root",
+   "bc": "T_Gramophone_BC.jpg",
+   "n": "T_Gramophone_N.png",
+   "mas": "T_Gramophone_MAS.png",
+   "name": "M_Gramophone"
+  }
+ ]
+}

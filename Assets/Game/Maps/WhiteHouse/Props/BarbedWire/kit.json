@@ -1,0 +1,35 @@
+{
+ "name": "BarbedWire",
+ "surface": "Metal",
+ "collider": "boxes",
+ "still": true,
+ "mats": [
+  "Iron"
+ ],
+ "size": [
+  2.066,
+  0.768,
+  0.778
+ ],
+ "tris": [
+  1690,
+  1170,
+  1170
+ ],
+ "parts": [],
+ "boxes": [
+  {
+   "c": [
+    0.0,
+    0.35,
+    0.0
+   ],
+   "s": [
+    2.0,
+    0.7,
+    0.55
+   ],
+   "part": ""
+  }
+ ]
+}

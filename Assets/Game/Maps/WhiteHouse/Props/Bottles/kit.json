@@ -1,0 +1,24 @@
+{
+ "name": "Bottles",
+ "surface": "Glass",
+ "collider": "none",
+ "still": true,
+ "mats": [
+  "EnamelGreen",
+  "PaperOld",
+  "GlassBlack",
+  "LeatherOxblood"
+ ],
+ "size": [
+  0.514,
+  0.323,
+  0.175
+ ],
+ "tris": [
+  2268,
+  1020,
+  340
+ ],
+ "parts": [],
+ "boxes": []
+}

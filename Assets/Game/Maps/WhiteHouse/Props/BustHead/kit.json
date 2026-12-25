@@ -1,0 +1,22 @@
+{
+ "name": "BustHead",
+ "surface": "Tile",
+ "collider": "none",
+ "still": true,
+ "mats": [
+  "BustMarble",
+  "MarbleWhite"
+ ],
+ "size": [
+  0.564,
+  0.262,
+  0.667
+ ],
+ "tris": [
+  2687,
+  1200,
+  402
+ ],
+ "parts": [],
+ "boxes": []
+}

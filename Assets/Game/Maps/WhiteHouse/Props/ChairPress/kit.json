@@ -1,0 +1,48 @@
+{
+ "name": "ChairPress",
+ "surface": "Fabric",
+ "collider": "boxes",
+ "still": true,
+ "mats": [
+  "PlasticBlack",
+  "WalnutDark",
+  "VelvetBlue"
+ ],
+ "size": [
+  0.555,
+  0.95,
+  0.508
+ ],
+ "tris": [
+  556
+ ],
+ "parts": [],
+ "boxes": [
+  {
+   "c": [
+    0.0,
+    0.24,
+    0.0
+   ],
+   "s": [
+    0.54,
+    0.48,
+    0.45
+   ],
+   "part": ""
+  },
+  {
+   "c": [
+    0.0,
+    0.68,
+    -0.22
+   ],
+   "s": [
+    0.5,
+    0.54,
+    0.08
+   ],
+   "part": ""
+  }
+ ]
+}

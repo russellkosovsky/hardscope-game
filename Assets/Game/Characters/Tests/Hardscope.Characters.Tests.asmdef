@@ -1,0 +1,1 @@
+{ "name": "Hardscope.Characters.Tests", "rootNamespace": "Hardscope", "references": ["Hardscope.Core", "Hardscope.Characters", "UnityEngine.TestRunner", "UnityEditor.TestRunner"], "includePlatforms": ["Editor"], "overrideReferences": true, "precompiledReferences": ["nunit.framework.dll"], "autoReferenced": false, "defineConstraints": ["UNITY_INCLUDE_TESTS"] }

@@ -1,0 +1,26 @@
+{
+ "name": "GuardSpill",
+ "surface": "Metal",
+ "collider": "none",
+ "still": true,
+ "mats": [
+  "Brass",
+  "Gunmetal",
+  "PlasticBlack",
+  "GlassBlack",
+  "PlasticGrey",
+  "Rubber"
+ ],
+ "size": [
+  0.94,
+  0.04,
+  0.776
+ ],
+ "tris": [
+  3328,
+  1496,
+  496
+ ],
+ "parts": [],
+ "boxes": []
+}

@@ -1,0 +1,25 @@
+{
+ "name": "PaintingSlashed2",
+ "surface": "Wood",
+ "collider": "none",
+ "still": true,
+ "mats": [
+  "CanvasBack",
+  "Slashed_Bride",
+  "Void",
+  "GoldLeaf",
+  "Splinter"
+ ],
+ "size": [
+  1.046,
+  1.233,
+  0.077
+ ],
+ "tris": [
+  3524,
+  1585,
+  528
+ ],
+ "parts": [],
+ "boxes": []
+}

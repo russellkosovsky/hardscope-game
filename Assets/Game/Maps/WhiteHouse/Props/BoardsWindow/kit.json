@@ -1,0 +1,34 @@
+{
+ "name": "BoardsWindow",
+ "surface": "Wood",
+ "collider": "boxes",
+ "still": true,
+ "mats": [
+  "PlankRaw",
+  "Iron"
+ ],
+ "size": [
+  2.151,
+  2.286,
+  0.068
+ ],
+ "tris": [
+  828
+ ],
+ "parts": [],
+ "boxes": [
+  {
+   "c": [
+    0.0,
+    0.0,
+    0.03
+   ],
+   "s": [
+    1.9,
+    2.2,
+    0.06
+   ],
+   "part": ""
+  }
+ ]
+}

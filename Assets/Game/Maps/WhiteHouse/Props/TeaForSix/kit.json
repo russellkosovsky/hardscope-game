@@ -1,0 +1,26 @@
+{
+ "name": "TeaForSix",
+ "surface": "Tile",
+ "collider": "none",
+ "still": true,
+ "mats": [
+  "Silver",
+  "Porcelain",
+  "GoldLeaf",
+  "Enamel",
+  "WalnutDark",
+  "PaperOld"
+ ],
+ "size": [
+  1.025,
+  0.202,
+  0.784
+ ],
+ "tris": [
+  5066,
+  2278,
+  759
+ ],
+ "parts": [],
+ "boxes": []
+}

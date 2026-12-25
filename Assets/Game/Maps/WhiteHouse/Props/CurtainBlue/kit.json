@@ -1,0 +1,23 @@
+{
+ "name": "CurtainBlue",
+ "surface": "Fabric",
+ "collider": "none",
+ "still": true,
+ "mats": [
+  "SilkBlueGold",
+  "VelvetGold",
+  "GoldLeaf"
+ ],
+ "size": [
+  2.24,
+  4.419,
+  0.245
+ ],
+ "tris": [
+  6942,
+  3123,
+  1041
+ ],
+ "parts": [],
+ "boxes": []
+}

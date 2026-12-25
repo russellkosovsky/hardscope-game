@@ -1,0 +1,22 @@
+{
+ "name": "BodySheetB",
+ "surface": "Fabric",
+ "collider": "none",
+ "still": true,
+ "mats": [
+  "SheetSoiled",
+  "SkinDead"
+ ],
+ "size": [
+  1.253,
+  0.37,
+  2.193
+ ],
+ "tris": [
+  5172,
+  2327,
+  774
+ ],
+ "parts": [],
+ "boxes": []
+}

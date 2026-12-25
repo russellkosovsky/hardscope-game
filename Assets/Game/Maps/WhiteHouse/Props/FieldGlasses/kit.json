@@ -1,0 +1,21 @@
+{
+ "name": "FieldGlasses",
+ "surface": "Metal",
+ "collider": "none",
+ "still": true,
+ "mats": [
+  "LacquerBlack",
+  "GlassBlack",
+  "LeatherOxblood"
+ ],
+ "size": [
+  0.208,
+  0.058,
+  0.21
+ ],
+ "tris": [
+  770
+ ],
+ "parts": [],
+ "boxes": []
+}

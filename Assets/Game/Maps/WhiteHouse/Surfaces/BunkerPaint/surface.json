@@ -1,0 +1,8 @@
+{
+ "name": "BunkerPaint",
+ "surface": "Concrete",
+ "metres": 2.6,
+ "normal": 1,
+ "height": true,
+ "source": "polyhaven:concrete_wall_008"
+}

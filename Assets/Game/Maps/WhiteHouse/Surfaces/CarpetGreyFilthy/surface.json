@@ -1,0 +1,8 @@
+{
+ "name": "CarpetGreyFilthy",
+ "surface": "Fabric",
+ "metres": 2.0,
+ "normal": 1,
+ "height": true,
+ "source": "own"
+}

@@ -1,0 +1,22 @@
+{
+ "name": "Quest_Key",
+ "surface": "Metal",
+ "collider": "none",
+ "still": false,
+ "mats": [
+  "Silver",
+  "LinenWhite",
+  "PaperOld"
+ ],
+ "size": [
+  0.29,
+  0.017,
+  0.081
+ ],
+ "tris": [
+  1006
+ ],
+ "parts": [],
+ "boxes": [],
+ "prefab": "Resources/Zm/Quest_Key.prefab"
+}

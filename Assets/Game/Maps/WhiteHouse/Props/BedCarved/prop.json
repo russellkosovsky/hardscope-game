@@ -1,0 +1,28 @@
+{
+ "name": "BedCarved",
+ "surface": "Wood",
+ "collider": "box",
+ "size": [
+  1.574297308921814,
+  1.6165473461151123,
+  2.1500000953674316
+ ],
+ "tris": [
+  6500,
+  2925,
+  975
+ ],
+ "source": "polyhaven:GothicBed_01",
+ "materials": [
+  {
+   "alpha": "OPAQUE",
+   "cutoff": 0.5,
+   "doubleSided": true,
+   "source": "GothicBed_01",
+   "bc": "T_BedCarved_BC.jpg",
+   "n": "T_BedCarved_N.png",
+   "mas": "T_BedCarved_MAS.png",
+   "name": "M_BedCarved"
+  }
+ ]
+}

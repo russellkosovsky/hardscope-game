@@ -1,0 +1,22 @@
+{
+ "name": "PaintingWinter",
+ "surface": "Wood",
+ "collider": "none",
+ "still": true,
+ "mats": [
+  "WalnutDark",
+  "Art_Winter",
+  "GoldLeaf",
+  "Brass"
+ ],
+ "size": [
+  1.264,
+  0.92,
+  0.038
+ ],
+ "tris": [
+  142
+ ],
+ "parts": [],
+ "boxes": []
+}

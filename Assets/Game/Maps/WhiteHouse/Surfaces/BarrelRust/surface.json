@@ -1,0 +1,8 @@
+{
+ "name": "BarrelRust",
+ "surface": "Metal",
+ "metres": 1.0,
+ "normal": 1,
+ "height": true,
+ "source": "own"
+}

@@ -1,0 +1,20 @@
+{
+ "name": "PaperBalcony",
+ "surface": "Fabric",
+ "collider": "none",
+ "still": true,
+ "mats": [
+  "Papers",
+  "Iron"
+ ],
+ "size": [
+  0.379,
+  0.359,
+  0.018
+ ],
+ "tris": [
+  388
+ ],
+ "parts": [],
+ "boxes": []
+}

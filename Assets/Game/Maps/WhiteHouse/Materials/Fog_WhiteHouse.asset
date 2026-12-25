@@ -1,0 +1,151 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &-7241377331080136857
+MonoBehaviour:
+  m_ObjectHideFlags: 3
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6bd486065ce11414fa40e631affc4900, type: 3}
+  m_Name: ProbeVolumesOptions
+  m_EditorClassIdentifier: Unity.RenderPipelines.Core.Runtime::UnityEngine.Rendering.ProbeVolumesOptions
+  active: 1
+  normalBias:
+    m_OverrideState: 1
+    m_Value: 0.38
+  viewBias:
+    m_OverrideState: 1
+    m_Value: 0.12
+  scaleBiasWithMinProbeDistance:
+    m_OverrideState: 0
+    m_Value: 0
+  samplingNoise:
+    m_OverrideState: 0
+    m_Value: 0.1
+  animateSamplingNoise:
+    m_OverrideState: 0
+    m_Value: 1
+  leakReductionMode:
+    m_OverrideState: 1
+    m_Value: 2
+  minValidDotProductValue:
+    m_OverrideState: 0
+    m_Value: 0.1
+  occlusionOnlyReflectionNormalization:
+    m_OverrideState: 0
+    m_Value: 1
+  intensityMultiplier:
+    m_OverrideState: 0
+    m_Value: 1
+  skyOcclusionIntensityMultiplier:
+    m_OverrideState: 0
+    m_Value: 1
+  worldOffset:
+    m_OverrideState: 0
+    m_Value: {x: 0, y: 0, z: 0}
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d7fd9488000d3734a9e00ee676215985, type: 3}
+  m_Name: Fog_WhiteHouse
+  m_EditorClassIdentifier: Unity.RenderPipelines.Core.Runtime::UnityEngine.Rendering.VolumeProfile
+  components:
+  - {fileID: 5623543378333598033}
+  - {fileID: -7241377331080136857}
+--- !u!114 &5623543378333598033
+MonoBehaviour:
+  m_ObjectHideFlags: 3
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d36880d8ecb6d4cf1bcf8af388612970, type: 3}
+  m_Name: FogVolumeComponent
+  m_EditorClassIdentifier: Unity.RenderPipelines.Universal.Runtime::UnityEngine.Rendering.Universal.FogVolumeComponent
+  active: 1
+  analyticFogColor:
+    m_OverrideState: 0
+    m_Value: {r: 0.5, g: 0.5, b: 0.5, a: 1}
+  volumetricFogAlbedo:
+    m_OverrideState: 0
+    m_Value: {r: 0.5, g: 0.5, b: 0.5, a: 1}
+  anisotropy:
+    m_OverrideState: 1
+    m_Value: 0.45
+  lightFilter:
+    m_OverrideState: 0
+    m_Value: 0
+  multipleScatteringIntensity:
+    m_OverrideState: 0
+    m_Value: 0
+  denoisingMode:
+    m_OverrideState: 0
+    m_Value: 1
+  volumetricLightingDensityCutoff:
+    m_OverrideState: 0
+    m_Value: 0
+  enableLightCookies:
+    m_OverrideState: 0
+    m_Value: 1
+  screenResolutionPercentage:
+    m_OverrideState: 0
+    m_Value: 12.5
+  volumeSliceCount:
+    m_OverrideState: 0
+    m_Value: 64
+  cutoffDistance:
+    m_OverrideState: 0
+    m_Value: 64
+  sliceDistributionUniformity:
+    m_OverrideState: 0
+    m_Value: 0.75
+  analyticFogBaseHeight:
+    m_OverrideState: 0
+    m_Value: 0
+  analyticFogMaximumHeight:
+    m_OverrideState: 0
+    m_Value: 50
+  maxFogDistance:
+    m_OverrideState: 0
+    m_Value: 5000
+  analyticFogEnabled:
+    m_OverrideState: 0
+    m_Value: 0
+  analyticFogDensityMode:
+    m_OverrideState: 0
+    m_Value: 0
+  analyticFogDensity:
+    m_OverrideState: 0
+    m_Value: 0.01
+  volumetricFogEnabled:
+    m_OverrideState: 0
+    m_Value: 0
+  volumetricFogDensityMode:
+    m_OverrideState: 1
+    m_Value: 2
+  volumetricFogDensity:
+    m_OverrideState: 1
+    m_Value: 0.055
+  volumetricFogDensityTexture:
+    m_OverrideState: 1
+    m_Value: {fileID: 11700000, guid: 2ccff8401899d46298e18b092a9b3e98, type: 2}
+  volumetricFogDensityTextureTiling:
+    m_OverrideState: 1
+    m_Value: 0.0078125
+  volumetricFogBaseHeight:
+    m_OverrideState: 0
+    m_Value: 0
+  volumetricFogMaximumHeight:
+    m_OverrideState: 0
+    m_Value: 50

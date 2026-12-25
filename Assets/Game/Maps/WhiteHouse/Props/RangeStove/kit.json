@@ -1,0 +1,51 @@
+{
+ "name": "RangeStove",
+ "surface": "Metal",
+ "collider": "boxes",
+ "still": true,
+ "mats": [
+  "Iron",
+  "Brass",
+  "Charcoal",
+  "Bronze"
+ ],
+ "size": [
+  1.66,
+  1.5,
+  0.793
+ ],
+ "tris": [
+  2056,
+  924,
+  289
+ ],
+ "parts": [],
+ "boxes": [
+  {
+   "c": [
+    0.0,
+    0.45,
+    0.36
+   ],
+   "s": [
+    1.64,
+    0.9,
+    0.72
+   ],
+   "part": ""
+  },
+  {
+   "c": [
+    0.0,
+    1.2,
+    0.08
+   ],
+   "s": [
+    1.6,
+    0.6,
+    0.2
+   ],
+   "part": ""
+  }
+ ]
+}

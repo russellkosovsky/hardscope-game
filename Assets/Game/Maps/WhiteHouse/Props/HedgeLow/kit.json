@@ -1,0 +1,34 @@
+{
+ "name": "HedgeLow",
+ "surface": "Grass",
+ "collider": "boxes",
+ "still": true,
+ "mats": [
+  "HedgeSnow",
+  "Snow"
+ ],
+ "size": [
+  2.105,
+  0.519,
+  0.567
+ ],
+ "tris": [
+  310
+ ],
+ "parts": [],
+ "boxes": [
+  {
+   "c": [
+    0.0,
+    0.24,
+    0.0
+   ],
+   "s": [
+    2.0,
+    0.48,
+    0.5
+   ],
+   "part": ""
+  }
+ ]
+}

@@ -1,0 +1,54 @@
+{
+ "name": "CandleThree",
+ "surface": "Metal",
+ "collider": "none",
+ "size": [
+  0.24755537509918213,
+  0.3799999952316284,
+  0.09233809262514114
+ ],
+ "tris": [
+  2199,
+  989,
+  329
+ ],
+ "source": "polyhaven:brass_candleholders",
+ "materials": [
+  {
+   "alpha": "OPAQUE",
+   "cutoff": 0.5,
+   "doubleSided": true,
+   "source": "brass_candleholders_02",
+   "bc": "T_CandleThree_0_BC.jpg",
+   "n": "T_CandleThree_0_N.png",
+   "mas": "T_CandleThree_0_MAS.png",
+   "name": "M_CandleThree_0"
+  },
+  {
+   "alpha": "OPAQUE",
+   "cutoff": 0.5,
+   "doubleSided": true,
+   "source": "brass_candleholders_candles",
+   "bc": "T_CandleThree_1_BC.jpg",
+   "n": "T_CandleThree_1_N.png",
+   "mas": "T_CandleThree_1_MAS.png",
+   "name": "M_CandleThree_1"
+  },
+  {
+   "alpha": "BLEND",
+   "cutoff": 0.5,
+   "doubleSided": true,
+   "source": "brass_candleholders_flame",
+   "bc": "T_CandleThree_2_BC.png",
+   "metallic": 0.0,
+   "smoothness": 0.0,
+   "e": "T_CandleThree_2_E.jpg",
+   "emission": [
+    1,
+    1,
+    1
+   ],
+   "name": "M_CandleThree_2"
+  }
+ ]
+}

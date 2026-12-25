@@ -1,0 +1,63 @@
+{
+ "name": "XmasTree",
+ "surface": "Wood",
+ "collider": "none",
+ "size": [
+  5.011128902435303,
+  7.200000762939453,
+  3.525006055831909
+ ],
+ "tris": [
+  10828,
+  4871,
+  1624
+ ],
+ "source": "sketchfab:f1c1e890de674fccabcad59e16e8e4d5",
+ "materials": [
+  {
+   "alpha": "OPAQUE",
+   "cutoff": 0.5,
+   "doubleSided": true,
+   "source": "lambert5",
+   "bc": "T_XmasTree_0_BC.jpg",
+   "n": "T_XmasTree_0_N.png",
+   "mas": "T_XmasTree_0_MAS.png",
+   "name": "M_XmasTree_0"
+  },
+  {
+   "alpha": "OPAQUE",
+   "cutoff": 0.5,
+   "doubleSided": true,
+   "source": "lambert6",
+   "bc": "T_XmasTree_1_BC.jpg",
+   "n": "T_XmasTree_1_N.png",
+   "mas": "T_XmasTree_1_MAS.png",
+   "emission": [
+    0.395178644912048,
+    0.0862119843989739,
+    0.0
+   ],
+   "name": "M_XmasTree_1"
+  },
+  {
+   "alpha": "OPAQUE",
+   "cutoff": 0.5,
+   "doubleSided": true,
+   "source": "lambert9",
+   "bc": "T_XmasTree_2_BC.jpg",
+   "n": "T_XmasTree_2_N.png",
+   "mas": "T_XmasTree_2_MAS.png",
+   "name": "M_XmasTree_2"
+  },
+  {
+   "alpha": "OPAQUE",
+   "cutoff": 0.5,
+   "doubleSided": true,
+   "source": "lambert1",
+   "bc": "T_XmasTree_3_BC.jpg",
+   "n": "T_XmasTree_3_N.png",
+   "mas": "T_XmasTree_3_MAS.png",
+   "name": "M_XmasTree_3"
+  }
+ ]
+}

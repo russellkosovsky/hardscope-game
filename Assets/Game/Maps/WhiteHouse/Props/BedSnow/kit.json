@@ -1,0 +1,21 @@
+{
+ "name": "BedSnow",
+ "surface": "Dirt",
+ "collider": "none",
+ "still": true,
+ "mats": [
+  "Snow"
+ ],
+ "size": [
+  2.821,
+  2.54,
+  2.897
+ ],
+ "tris": [
+  3644,
+  1638,
+  545
+ ],
+ "parts": [],
+ "boxes": []
+}

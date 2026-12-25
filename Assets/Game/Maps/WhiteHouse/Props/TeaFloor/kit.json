@@ -1,0 +1,22 @@
+{
+ "name": "TeaFloor",
+ "surface": "Tile",
+ "collider": "none",
+ "still": true,
+ "mats": [
+  "Porcelain",
+  "GoldLeaf",
+  "Silver",
+  "WalnutDark"
+ ],
+ "size": [
+  0.803,
+  0.108,
+  0.817
+ ],
+ "tris": [
+  956
+ ],
+ "parts": [],
+ "boxes": []
+}

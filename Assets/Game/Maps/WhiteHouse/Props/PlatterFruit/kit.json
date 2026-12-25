@@ -1,0 +1,27 @@
+{
+ "name": "PlatterFruit",
+ "surface": "Metal",
+ "collider": "none",
+ "still": true,
+ "mats": [
+  "Silver",
+  "EnamelRed",
+  "Bark",
+  "PaintOlive",
+  "PotatoCold",
+  "LeatherOxblood",
+  "GrapeCold"
+ ],
+ "size": [
+  0.64,
+  0.194,
+  0.359
+ ],
+ "tris": [
+  3752,
+  1688,
+  562
+ ],
+ "parts": [],
+ "boxes": []
+}

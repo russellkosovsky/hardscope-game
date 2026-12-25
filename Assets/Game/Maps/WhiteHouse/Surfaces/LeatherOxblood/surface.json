@@ -1,0 +1,8 @@
+{
+ "name": "LeatherOxblood",
+ "surface": "Fabric",
+ "metres": 0.7,
+ "normal": 1,
+ "height": true,
+ "source": "polyhaven:brown_leather"
+}

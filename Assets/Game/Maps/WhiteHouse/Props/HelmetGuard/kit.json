@@ -1,0 +1,22 @@
+{
+ "name": "HelmetGuard",
+ "surface": "Metal",
+ "collider": "none",
+ "still": true,
+ "mats": [
+  "GuardBlack",
+  "Gunmetal",
+  "Rubber",
+  "LinenGrey"
+ ],
+ "size": [
+  0.272,
+  0.29,
+  0.29
+ ],
+ "tris": [
+  1352
+ ],
+ "parts": [],
+ "boxes": []
+}

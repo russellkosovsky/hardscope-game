@@ -1,0 +1,23 @@
+{
+ "name": "CurtainGreen",
+ "surface": "Fabric",
+ "collider": "none",
+ "still": true,
+ "mats": [
+  "SilkGreen",
+  "VelvetGold",
+  "GoldLeaf"
+ ],
+ "size": [
+  2.24,
+  4.119,
+  0.245
+ ],
+ "tris": [
+  6942,
+  3122,
+  1041
+ ],
+ "parts": [],
+ "boxes": []
+}

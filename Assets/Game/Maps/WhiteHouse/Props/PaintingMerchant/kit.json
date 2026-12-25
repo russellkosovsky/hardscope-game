@@ -1,0 +1,22 @@
+{
+ "name": "PaintingMerchant",
+ "surface": "Wood",
+ "collider": "none",
+ "still": true,
+ "mats": [
+  "WalnutDark",
+  "Art_Merchant",
+  "GoldLeaf",
+  "Brass"
+ ],
+ "size": [
+  0.984,
+  1.184,
+  0.038
+ ],
+ "tris": [
+  142
+ ],
+ "parts": [],
+ "boxes": []
+}

@@ -1,0 +1,22 @@
+{
+ "name": "BodySeatB",
+ "surface": "Fabric",
+ "collider": "none",
+ "still": true,
+ "mats": [
+  "BodySeatB",
+  "LinenGrey"
+ ],
+ "size": [
+  0.704,
+  1.471,
+  0.865
+ ],
+ "tris": [
+  5789,
+  2605,
+  867
+ ],
+ "parts": [],
+ "boxes": []
+}

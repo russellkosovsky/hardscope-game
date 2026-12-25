@@ -1,0 +1,20 @@
+{
+ "name": "PaperHallPicture",
+ "surface": "Fabric",
+ "collider": "none",
+ "still": true,
+ "mats": [
+  "Papers",
+  "PaperOld"
+ ],
+ "size": [
+  0.357,
+  0.396,
+  0.013
+ ],
+ "tris": [
+  328
+ ],
+ "parts": [],
+ "boxes": []
+}

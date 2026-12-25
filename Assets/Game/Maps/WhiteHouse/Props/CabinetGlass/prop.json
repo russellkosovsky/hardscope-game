@@ -1,0 +1,53 @@
+{
+ "name": "CabinetGlass",
+ "surface": "Wood",
+ "collider": "box",
+ "size": [
+  2.0352821350097656,
+  2.249999761581421,
+  0.674283504486084
+ ],
+ "tris": [
+  8000,
+  3600,
+  1199
+ ],
+ "source": "polyhaven:vintage_cabinet_01",
+ "materials": [
+  {
+   "alpha": "OPAQUE",
+   "cutoff": 0.5,
+   "doubleSided": true,
+   "source": "vintage_cabinet_01_a",
+   "bc": "T_CabinetGlass_0_BC.jpg",
+   "n": "T_CabinetGlass_0_N.png",
+   "mas": "T_CabinetGlass_0_MAS.png",
+   "name": "M_CabinetGlass_0"
+  },
+  {
+   "alpha": "OPAQUE",
+   "cutoff": 0.5,
+   "doubleSided": true,
+   "source": "vintage_cabinet_01_b",
+   "bc": "T_CabinetGlass_1_BC.jpg",
+   "n": "T_CabinetGlass_1_N.png",
+   "mas": "T_CabinetGlass_1_MAS.png",
+   "name": "M_CabinetGlass_1"
+  },
+  {
+   "alpha": "BLEND",
+   "cutoff": 0.5,
+   "doubleSided": true,
+   "source": "vintage_cabinet_01_glass",
+   "color": [
+    0.18974827810079856,
+    0.18974827810079856,
+    0.18974827810079856,
+    0.30000001192092896
+   ],
+   "n": "T_CabinetGlass_2_N.png",
+   "mas": "T_CabinetGlass_2_MAS.png",
+   "name": "M_CabinetGlass_2"
+  }
+ ]
+}

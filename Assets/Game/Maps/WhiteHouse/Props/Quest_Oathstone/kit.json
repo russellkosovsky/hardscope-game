@@ -1,0 +1,56 @@
+{
+ "name": "Quest_Oathstone",
+ "surface": "Concrete",
+ "collider": "none",
+ "still": false,
+ "mats": [
+  "StoneGrey",
+  "Bronze",
+  "GoldLeaf",
+  "Charcoal"
+ ],
+ "size": [
+  1.885,
+  0.953,
+  1.885
+ ],
+ "tris": [
+  6652,
+  2987,
+  972
+ ],
+ "parts": [
+  {
+   "name": "Rest",
+   "pos": [
+    0.0,
+    0.932,
+    0.0
+   ],
+   "euler": [
+    0,
+    0,
+    0
+   ],
+   "parent": "",
+   "mesh": ""
+  },
+  {
+   "name": "Ring",
+   "pos": [
+    0.0,
+    0.954,
+    0.0
+   ],
+   "euler": [
+    0,
+    0,
+    0
+   ],
+   "parent": "",
+   "mesh": ""
+  }
+ ],
+ "boxes": [],
+ "prefab": "Resources/Zm/Quest_Oathstone.prefab"
+}

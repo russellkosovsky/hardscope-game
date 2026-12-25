@@ -1,0 +1,41 @@
+{
+ "name": "BarricadeA",
+ "surface": "Wood",
+ "collider": "boxes",
+ "still": true,
+ "mats": [
+  "MahoganyFlame",
+  "Mahogany",
+  "GoldLeaf",
+  "VelvetRed",
+  "PlankRaw",
+  "LinenWhite",
+  "Rubber"
+ ],
+ "size": [
+  2.771,
+  1.97,
+  1.541
+ ],
+ "tris": [
+  4974,
+  2235,
+  740
+ ],
+ "parts": [],
+ "boxes": [
+  {
+   "c": [
+    0.0,
+    0.75,
+    0.0
+   ],
+   "s": [
+    2.5,
+    1.5,
+    0.95
+   ],
+   "part": ""
+  }
+ ]
+}

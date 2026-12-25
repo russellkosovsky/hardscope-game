@@ -1,0 +1,21 @@
+{
+ "name": "PaintingFalls",
+ "surface": "Wood",
+ "collider": "none",
+ "still": true,
+ "mats": [
+  "GoldLeaf",
+  "Art_Falls",
+  "Brass"
+ ],
+ "size": [
+  1.561,
+  1.155,
+  0.081
+ ],
+ "tris": [
+  742
+ ],
+ "parts": [],
+ "boxes": []
+}

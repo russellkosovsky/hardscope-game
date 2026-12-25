@@ -1,0 +1,8 @@
+{
+ "name": "LinenBlood",
+ "surface": "Fabric",
+ "metres": 1.0,
+ "normal": 1,
+ "height": true,
+ "source": "polyhaven:rough_linen"
+}

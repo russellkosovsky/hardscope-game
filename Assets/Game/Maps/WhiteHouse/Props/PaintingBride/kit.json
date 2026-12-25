@@ -1,0 +1,21 @@
+{
+ "name": "PaintingBride",
+ "surface": "Wood",
+ "collider": "none",
+ "still": true,
+ "mats": [
+  "GoldLeaf",
+  "Art_Bride",
+  "Brass"
+ ],
+ "size": [
+  1.081,
+  1.281,
+  0.081
+ ],
+ "tris": [
+  742
+ ],
+ "parts": [],
+ "boxes": []
+}

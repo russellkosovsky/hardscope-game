@@ -1,0 +1,30 @@
+{
+ "name": "Quest_Standard",
+ "surface": "Wood",
+ "collider": "none",
+ "still": false,
+ "mats": [
+  "WalnutDark",
+  "Bronze",
+  "LinenGrey",
+  "GoldLeaf",
+  "VelvetRed",
+  "Charcoal",
+  "GlowEmber",
+  "Seal",
+  "FrozenSoil"
+ ],
+ "size": [
+  0.949,
+  2.881,
+  0.24
+ ],
+ "tris": [
+  3150,
+  1417,
+  472
+ ],
+ "parts": [],
+ "boxes": [],
+ "prefab": "Resources/Zm/Quest_Standard.prefab"
+}

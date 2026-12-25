@@ -1,0 +1,28 @@
+{
+ "name": "ArmchairCream",
+ "surface": "Fabric",
+ "collider": "box",
+ "size": [
+  0.8364123106002808,
+  1.0499999523162842,
+  0.754912793636322
+ ],
+ "tris": [
+  3600,
+  1619,
+  540
+ ],
+ "source": "polyhaven:ArmChair_01",
+ "materials": [
+  {
+   "alpha": "OPAQUE",
+   "cutoff": 0.5,
+   "doubleSided": true,
+   "source": "Armchair_01",
+   "bc": "T_ArmchairCream_BC.jpg",
+   "n": "T_ArmchairCream_N.png",
+   "mas": "T_ArmchairCream_MAS.png",
+   "name": "M_ArmchairCream"
+  }
+ ]
+}

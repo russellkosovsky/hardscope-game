@@ -1,0 +1,20 @@
+{
+ "name": "PaperBlueFloor",
+ "surface": "Fabric",
+ "collider": "none",
+ "still": true,
+ "mats": [
+  "Papers",
+  "PaperOld"
+ ],
+ "size": [
+  0.393,
+  0.379,
+  0.008
+ ],
+ "tris": [
+  328
+ ],
+ "parts": [],
+ "boxes": []
+}

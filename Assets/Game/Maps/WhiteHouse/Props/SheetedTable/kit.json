@@ -1,0 +1,35 @@
+{
+ "name": "SheetedTable",
+ "surface": "Fabric",
+ "collider": "boxes",
+ "still": true,
+ "mats": [
+  "LinenWhite"
+ ],
+ "size": [
+  1.841,
+  1.083,
+  1.14
+ ],
+ "tris": [
+  2992,
+  1345,
+  447
+ ],
+ "parts": [],
+ "boxes": [
+  {
+   "c": [
+    0.0,
+    0.4,
+    0.0
+   ],
+   "s": [
+    1.55,
+    0.8,
+    0.85
+   ],
+   "part": ""
+  }
+ ]
+}

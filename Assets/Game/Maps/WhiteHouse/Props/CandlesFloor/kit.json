@@ -1,0 +1,21 @@
+{
+ "name": "CandlesFloor",
+ "surface": "Metal",
+ "collider": "none",
+ "still": true,
+ "mats": [
+  "Wax",
+  "Charcoal",
+  "GlowFlame"
+ ],
+ "size": [
+  0.312,
+  0.197,
+  0.413
+ ],
+ "tris": [
+  1484
+ ],
+ "parts": [],
+ "boxes": []
+}

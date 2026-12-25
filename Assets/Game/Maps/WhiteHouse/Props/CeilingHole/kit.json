@@ -1,0 +1,25 @@
+{
+ "name": "CeilingHole",
+ "surface": "Wood",
+ "collider": "none",
+ "still": true,
+ "mats": [
+  "Void",
+  "CeilingRuin",
+  "PlasterGrey",
+  "WoodBurnt",
+  "LathWood"
+ ],
+ "size": [
+  2.889,
+  0.444,
+  2.257
+ ],
+ "tris": [
+  1946,
+  874,
+  290
+ ],
+ "parts": [],
+ "boxes": []
+}

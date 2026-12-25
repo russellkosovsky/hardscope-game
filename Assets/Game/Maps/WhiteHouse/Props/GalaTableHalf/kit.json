@@ -1,0 +1,59 @@
+{
+ "name": "GalaTableHalf",
+ "surface": "Wood",
+ "collider": "boxes",
+ "still": true,
+ "mats": [
+  "Mahogany",
+  "ClothStained",
+  "GoldLeaf",
+  "Porcelain",
+  "LinenWhite",
+  "Silver",
+  "GlassClear",
+  "Wax",
+  "BulbOff",
+  "GlassShard",
+  "GlassEdge",
+  "Splinter"
+ ],
+ "size": [
+  1.907,
+  0.794,
+  2.071
+ ],
+ "tris": [
+  7201,
+  3238,
+  1079
+ ],
+ "parts": [],
+ "boxes": [
+  {
+   "c": [
+    0.37,
+    0.3,
+    0.0
+   ],
+   "s": [
+    0.62,
+    0.6,
+    1.46
+   ],
+   "part": ""
+  },
+  {
+   "c": [
+    -0.2,
+    0.13,
+    0.0
+   ],
+   "s": [
+    0.56,
+    0.26,
+    1.46
+   ],
+   "part": ""
+  }
+ ]
+}

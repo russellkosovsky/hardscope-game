@@ -1,0 +1,19 @@
+{
+ "name": "SnowDriftWall",
+ "surface": "Sand",
+ "collider": "none",
+ "still": true,
+ "mats": [
+  "Snow"
+ ],
+ "size": [
+  3.0,
+  0.413,
+  0.652
+ ],
+ "tris": [
+  304
+ ],
+ "parts": [],
+ "boxes": []
+}

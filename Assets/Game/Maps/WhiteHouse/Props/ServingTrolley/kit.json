@@ -1,0 +1,41 @@
+{
+ "name": "ServingTrolley",
+ "surface": "Metal",
+ "collider": "boxes",
+ "still": true,
+ "mats": [
+  "Brass",
+  "Rubber",
+  "Silver",
+  "Porcelain",
+  "EnamelGreen",
+  "PaperOld",
+  "GlassBlack"
+ ],
+ "size": [
+  1.049,
+  1.046,
+  0.504
+ ],
+ "tris": [
+  3008,
+  1349,
+  446
+ ],
+ "parts": [],
+ "boxes": [
+  {
+   "c": [
+    0.0,
+    0.46,
+    0.0
+   ],
+   "s": [
+    0.95,
+    0.92,
+    0.52
+   ],
+   "part": ""
+  }
+ ]
+}

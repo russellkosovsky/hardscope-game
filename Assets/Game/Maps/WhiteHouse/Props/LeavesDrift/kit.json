@@ -1,0 +1,23 @@
+{
+ "name": "LeavesDrift",
+ "surface": "Dirt",
+ "collider": "none",
+ "still": true,
+ "mats": [
+  "Mahogany",
+  "LeatherOxblood",
+  "WalnutDark",
+  "Bark",
+  "PaperOld"
+ ],
+ "size": [
+  1.963,
+  0.124,
+  0.764
+ ],
+ "tris": [
+  1280
+ ],
+ "parts": [],
+ "boxes": []
+}

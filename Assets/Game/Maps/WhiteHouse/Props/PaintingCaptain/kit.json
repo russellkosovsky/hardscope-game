@@ -1,0 +1,21 @@
+{
+ "name": "PaintingCaptain",
+ "surface": "Wood",
+ "collider": "none",
+ "still": true,
+ "mats": [
+  "GoldLeaf",
+  "Art_Captain",
+  "Brass"
+ ],
+ "size": [
+  0.976,
+  1.176,
+  0.046
+ ],
+ "tris": [
+  110
+ ],
+ "parts": [],
+ "boxes": []
+}

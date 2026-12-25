@@ -1,0 +1,28 @@
+{
+ "name": "Telephone",
+ "surface": "Wood",
+ "collider": "none",
+ "size": [
+  0.42000001668930054,
+  0.18953938782215118,
+  0.23192349076271057
+ ],
+ "tris": [
+  3184,
+  1432,
+  477
+ ],
+ "source": "sketchfab:5b5d2f1ece3745279f2129fff13933d5",
+ "materials": [
+  {
+   "alpha": "OPAQUE",
+   "cutoff": 0.5,
+   "doubleSided": true,
+   "source": "Material.001",
+   "bc": "T_Telephone_BC.jpg",
+   "n": "T_Telephone_N.png",
+   "mas": "T_Telephone_MAS.png",
+   "name": "M_Telephone"
+  }
+ ]
+}

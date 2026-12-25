@@ -1,0 +1,24 @@
+{
+ "name": "TinsScatter",
+ "surface": "Metal",
+ "collider": "none",
+ "still": true,
+ "mats": [
+  "SteelDark",
+  "EnamelRed",
+  "PaintOlive",
+  "Bronze"
+ ],
+ "size": [
+  1.123,
+  0.116,
+  0.88
+ ],
+ "tris": [
+  1740,
+  782,
+  261
+ ],
+ "parts": [],
+ "boxes": []
+}

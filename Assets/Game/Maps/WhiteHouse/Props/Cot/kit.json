@@ -1,0 +1,38 @@
+{
+ "name": "Cot",
+ "surface": "Metal",
+ "collider": "boxes",
+ "still": true,
+ "mats": [
+  "WhitePaint",
+  "Brass",
+  "LinenWhite",
+  "Net"
+ ],
+ "size": [
+  1.378,
+  1.728,
+  0.841
+ ],
+ "tris": [
+  2532,
+  1138,
+  367
+ ],
+ "parts": [],
+ "boxes": [
+  {
+   "c": [
+    0.0,
+    0.5,
+    0.0
+   ],
+   "s": [
+    1.2,
+    1.0,
+    0.66
+   ],
+   "part": ""
+  }
+ ]
+}

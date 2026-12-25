@@ -1,0 +1,19 @@
+{
+ "name": "PaperMusic",
+ "surface": "Fabric",
+ "collider": "none",
+ "still": true,
+ "mats": [
+  "Papers"
+ ],
+ "size": [
+  0.42,
+  0.319,
+  0.015
+ ],
+ "tris": [
+  324
+ ],
+ "parts": [],
+ "boxes": []
+}

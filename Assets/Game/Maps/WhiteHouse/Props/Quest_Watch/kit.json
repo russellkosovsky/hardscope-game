@@ -1,0 +1,81 @@
+{
+ "name": "Quest_Watch",
+ "surface": "Tile",
+ "collider": "none",
+ "still": false,
+ "mats": [
+  "MarbleBlack",
+  "WhiteStoneSoot",
+  "Bronze",
+  "MarbleWhiteDirty",
+  "Brass",
+  "LacquerBlack",
+  "GlassClear",
+  "Porcelain",
+  "BloodWet",
+  "Charcoal",
+  "WatchDial"
+ ],
+ "size": [
+  0.36,
+  1.472,
+  0.36
+ ],
+ "tris": [
+  2740,
+  1232,
+  405,
+  956,
+  109,
+  91
+ ],
+ "parts": [
+  {
+   "name": "Dial",
+   "pos": [
+    0.0,
+    1.232,
+    0.203
+   ],
+   "euler": [
+    -50,
+    0,
+    0
+   ],
+   "parent": "",
+   "mesh": "Part_Dial"
+  },
+  {
+   "name": "Hour",
+   "pos": [
+    0.0,
+    0.0,
+    0.0032
+   ],
+   "euler": [
+    0,
+    0,
+    0
+   ],
+   "parent": "Dial",
+   "mesh": "Part_Hour"
+  },
+  {
+   "name": "Minute",
+   "pos": [
+    0.0,
+    0.0,
+    0.0062
+   ],
+   "euler": [
+    0,
+    0,
+    0
+   ],
+   "parent": "Dial",
+   "mesh": "Part_Minute"
+  }
+ ],
+ "boxes": [],
+ "prefab": "Resources/Zm/Quest_Watch.prefab"
+}

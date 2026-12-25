@@ -1,0 +1,28 @@
+{
+ "name": "SofaBlue",
+ "surface": "Fabric",
+ "collider": "box",
+ "size": [
+  1.9499999284744263,
+  0.9883781671524048,
+  0.8165159225463867
+ ],
+ "tris": [
+  4000,
+  1800,
+  600
+ ],
+ "source": "polyhaven:Sofa_01",
+ "materials": [
+  {
+   "alpha": "OPAQUE",
+   "cutoff": 0.5,
+   "doubleSided": true,
+   "source": "Sofa_01",
+   "bc": "T_SofaBlue_BC.jpg",
+   "n": "T_SofaBlue_N.png",
+   "mas": "T_SofaBlue_MAS.png",
+   "name": "M_SofaBlue"
+  }
+ ]
+}

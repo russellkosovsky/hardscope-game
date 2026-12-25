@@ -1,0 +1,36 @@
+{
+ "name": "StudioLight",
+ "surface": "Metal",
+ "collider": "boxes",
+ "still": true,
+ "mats": [
+  "SteelDark",
+  "Rubber",
+  "PlasticBlack",
+  "BulbOff"
+ ],
+ "size": [
+  0.732,
+  2.198,
+  0.839
+ ],
+ "tris": [
+  782
+ ],
+ "parts": [],
+ "boxes": [
+  {
+   "c": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "s": [
+    0.4,
+    2.0,
+    0.4
+   ],
+   "part": ""
+  }
+ ]
+}

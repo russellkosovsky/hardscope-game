@@ -1,0 +1,38 @@
+{
+ "name": "DoorLeafSteel",
+ "surface": "Metal",
+ "collider": "boxes",
+ "still": true,
+ "mats": [
+  "SteelGrey",
+  "SteelDark",
+  "EnamelRed",
+  "PaintYellow"
+ ],
+ "size": [
+  1.145,
+  2.4,
+  0.233
+ ],
+ "tris": [
+  2964,
+  1330,
+  424
+ ],
+ "parts": [],
+ "boxes": [
+  {
+   "c": [
+    0.0,
+    1.2,
+    0.0
+   ],
+   "s": [
+    1.1,
+    2.4,
+    0.1
+   ],
+   "part": ""
+  }
+ ]
+}

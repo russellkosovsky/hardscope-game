@@ -1,0 +1,25 @@
+{
+ "name": "Violin",
+ "surface": "Wood",
+ "collider": "none",
+ "still": true,
+ "mats": [
+  "MahoganyFlame",
+  "LacquerBlack",
+  "Ivory",
+  "Silver",
+  "Charcoal"
+ ],
+ "size": [
+  0.732,
+  0.084,
+  0.257
+ ],
+ "tris": [
+  2034,
+  914,
+  301
+ ],
+ "parts": [],
+ "boxes": []
+}

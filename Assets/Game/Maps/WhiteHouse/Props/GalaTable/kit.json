@@ -1,0 +1,45 @@
+{
+ "name": "GalaTable",
+ "surface": "Wood",
+ "collider": "boxes",
+ "still": true,
+ "mats": [
+  "LinenWhite",
+  "GoldLeaf",
+  "Porcelain",
+  "Silver",
+  "GlassClear",
+  "WalnutDark",
+  "EnamelGreen",
+  "Charcoal",
+  "VelvetRed",
+  "Wax",
+  "GlowBulb"
+ ],
+ "size": [
+  2.447,
+  1.382,
+  1.66
+ ],
+ "tris": [
+  11881,
+  5259,
+  1756
+ ],
+ "parts": [],
+ "boxes": [
+  {
+   "c": [
+    0.0,
+    0.385,
+    0.0
+   ],
+   "s": [
+    2.4,
+    0.77,
+    1.5
+   ],
+   "part": ""
+  }
+ ]
+}

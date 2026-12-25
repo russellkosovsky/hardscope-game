@@ -1,0 +1,21 @@
+{
+ "name": "PaintingEnvoy",
+ "surface": "Wood",
+ "collider": "none",
+ "still": true,
+ "mats": [
+  "GoldLeaf",
+  "Art_Envoy",
+  "Brass"
+ ],
+ "size": [
+  1.116,
+  1.356,
+  0.046
+ ],
+ "tris": [
+  110
+ ],
+ "parts": [],
+ "boxes": []
+}

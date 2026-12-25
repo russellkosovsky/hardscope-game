@@ -1,0 +1,19 @@
+{
+ "name": "SnowFloorB",
+ "surface": "Sand",
+ "collider": "none",
+ "still": true,
+ "mats": [
+  "Snow"
+ ],
+ "size": [
+  3.988,
+  0.484,
+  3.43
+ ],
+ "tris": [
+  840
+ ],
+ "parts": [],
+ "boxes": []
+}

@@ -1,0 +1,22 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: eedbdc8beabdc452c90254b27114d873, type: 3}
+  m_Name: Wardrobe_gala
+  m_EditorClassIdentifier: Hardscope.Characters::Hardscope.Wardrobe
+  bodies:
+  - {fileID: 11400000, guid: 02229100723f54ad8bbb0cc3c2169e6f, type: 2}
+  - {fileID: 11400000, guid: 09da7f4ac4fa94393aca9f28111627a7, type: 2}
+  - {fileID: 11400000, guid: 811c2eb0d0e354448bd393239398c595, type: 2}
+  - {fileID: 11400000, guid: 2e945c86a85fc4f608f14f365a3a7b62, type: 2}
+  - {fileID: 11400000, guid: 52a3fa8b9f78440a4a6034d786b8b0b9, type: 2}
+  - {fileID: 11400000, guid: cd61f438b3ecc42beaa9b40f6ffe6721, type: 2}
+  - {fileID: 11400000, guid: 2e945c86a85fc4f608f14f365a3a7b62, type: 2}

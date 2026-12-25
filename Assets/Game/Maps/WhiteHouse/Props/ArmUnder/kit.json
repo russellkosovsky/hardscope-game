@@ -1,0 +1,19 @@
+{
+ "name": "ArmUnder",
+ "surface": "Fabric",
+ "collider": "none",
+ "still": true,
+ "mats": [
+  "BodyGuestMan"
+ ],
+ "size": [
+  0.168,
+  0.155,
+  0.559
+ ],
+ "tris": [
+  1046
+ ],
+ "parts": [],
+ "boxes": []
+}

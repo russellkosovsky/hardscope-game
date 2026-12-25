@@ -1,0 +1,55 @@
+{
+ "name": "CoatStand",
+ "surface": "Wood",
+ "collider": "box",
+ "size": [
+  0.5260641574859619,
+  1.9000000953674316,
+  0.5273145437240601
+ ],
+ "tris": [
+  5000,
+  2250,
+  750
+ ],
+ "source": "sketchfab:7818b79c9c87488287c9a1cf62bf1548",
+ "materials": [
+  {
+   "alpha": "OPAQUE",
+   "cutoff": 0.5,
+   "doubleSided": true,
+   "source": "Material.001",
+   "bc": "T_CoatStand_0_BC.jpg",
+   "n": "T_CoatStand_0_N.png",
+   "metallic": 0.0,
+   "smoothness": 0.0,
+   "name": "M_CoatStand_0"
+  },
+  {
+   "alpha": "OPAQUE",
+   "cutoff": 0.5,
+   "doubleSided": true,
+   "source": "Material.002",
+   "color": [
+    0.0713820561835603,
+    0.05460481458305153,
+    0.026163,
+    1.0
+   ],
+   "n": "T_CoatStand_1_N.png",
+   "metallic": 0.0,
+   "smoothness": 0.34222263435041167,
+   "name": "M_CoatStand_1"
+  },
+  {
+   "alpha": "OPAQUE",
+   "cutoff": 0.5,
+   "doubleSided": true,
+   "source": "WoodCoatRack",
+   "bc": "T_CoatStand_2_BC.jpg",
+   "n": "T_CoatStand_2_N.png",
+   "mas": "T_CoatStand_2_MAS.png",
+   "name": "M_CoatStand_2"
+  }
+ ]
+}

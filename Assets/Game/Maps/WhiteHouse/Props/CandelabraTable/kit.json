@@ -1,0 +1,23 @@
+{
+ "name": "CandelabraTable",
+ "surface": "Metal",
+ "collider": "none",
+ "still": true,
+ "mats": [
+  "GoldLeaf",
+  "Wax",
+  "GlowBulb"
+ ],
+ "size": [
+  0.373,
+  0.59,
+  0.355
+ ],
+ "tris": [
+  2098,
+  943,
+  314
+ ],
+ "parts": [],
+ "boxes": []
+}

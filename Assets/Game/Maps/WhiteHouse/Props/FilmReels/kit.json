@@ -1,0 +1,21 @@
+{
+ "name": "FilmReels",
+ "surface": "Metal",
+ "collider": "none",
+ "still": true,
+ "mats": [
+  "SteelDark",
+  "LacquerBlack",
+  "FilmStrip"
+ ],
+ "size": [
+  0.722,
+  0.112,
+  0.565
+ ],
+ "tris": [
+  1050
+ ],
+ "parts": [],
+ "boxes": []
+}

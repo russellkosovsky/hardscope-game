@@ -1,0 +1,56 @@
+{
+ "name": "GalaTableEnd",
+ "surface": "Wood",
+ "collider": "boxes",
+ "still": true,
+ "mats": [
+  "LinenWhite",
+  "GoldLeaf",
+  "Porcelain",
+  "Silver",
+  "GlassClear",
+  "EnamelGreen",
+  "WalnutDark",
+  "Charcoal",
+  "VelvetRed"
+ ],
+ "size": [
+  1.807,
+  0.962,
+  1.661
+ ],
+ "tris": [
+  5887,
+  2597,
+  872
+ ],
+ "parts": [],
+ "boxes": [
+  {
+   "c": [
+    0.0,
+    0.385,
+    0.0
+   ],
+   "s": [
+    1.0,
+    0.77,
+    1.5
+   ],
+   "part": ""
+  },
+  {
+   "c": [
+    -0.7,
+    0.385,
+    0.0
+   ],
+   "s": [
+    0.6,
+    0.77,
+    1.1
+   ],
+   "part": ""
+  }
+ ]
+}

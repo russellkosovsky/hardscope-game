@@ -1,0 +1,19 @@
+{
+ "name": "PaperHost",
+ "surface": "Fabric",
+ "collider": "none",
+ "still": true,
+ "mats": [
+  "Papers"
+ ],
+ "size": [
+  0.34,
+  0.339,
+  0.027
+ ],
+ "tris": [
+  324
+ ],
+ "parts": [],
+ "boxes": []
+}

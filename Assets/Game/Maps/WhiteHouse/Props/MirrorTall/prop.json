@@ -1,0 +1,28 @@
+{
+ "name": "MirrorTall",
+ "surface": "Glass",
+ "collider": "none",
+ "size": [
+  1.2421355247497559,
+  1.899999976158142,
+  0.06627760082483292
+ ],
+ "tris": [
+  4999,
+  2249,
+  749
+ ],
+ "source": "polyhaven:ornate_mirror_01",
+ "materials": [
+  {
+   "alpha": "OPAQUE",
+   "cutoff": 0.5,
+   "doubleSided": true,
+   "source": "ornate_mirror_01",
+   "bc": "T_MirrorTall_BC.jpg",
+   "n": "T_MirrorTall_N.png",
+   "mas": "T_MirrorTall_MAS.png",
+   "name": "M_MirrorTall"
+  }
+ ]
+}

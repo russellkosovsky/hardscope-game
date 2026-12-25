@@ -1,0 +1,53 @@
+{
+ "name": "DeconShower",
+ "surface": "Metal",
+ "collider": "boxes",
+ "still": true,
+ "mats": [
+  "Chrome",
+  "Brass",
+  "PaintYellow",
+  "PlasticBlack",
+  "SteelDark",
+  "Charcoal"
+ ],
+ "size": [
+  1.964,
+  2.43,
+  1.2
+ ],
+ "tris": [
+  1798,
+  755,
+  242
+ ],
+ "parts": [],
+ "boxes": [
+  {
+   "c": [
+    0.92,
+    1.2,
+    0.0
+   ],
+   "s": [
+    0.12,
+    2.4,
+    1.15
+   ],
+   "part": ""
+  },
+  {
+   "c": [
+    -0.92,
+    1.2,
+    0.0
+   ],
+   "s": [
+    0.12,
+    2.4,
+    1.15
+   ],
+   "part": ""
+  }
+ ]
+}

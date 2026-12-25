@@ -1,0 +1,46 @@
+{
+ "name": "TriageTable",
+ "surface": "Wood",
+ "collider": "boxes",
+ "still": true,
+ "mats": [
+  "MahoganyFlame",
+  "Mahogany",
+  "LinenBlood",
+  "Enamel",
+  "BloodWet",
+  "Chrome",
+  "GlassClear",
+  "EnamelGreen",
+  "LeatherOxblood",
+  "Porcelain",
+  "LinenWhite",
+  "EnamelRed"
+ ],
+ "size": [
+  1.8,
+  0.955,
+  0.83
+ ],
+ "tris": [
+  2936,
+  1315,
+  437
+ ],
+ "parts": [],
+ "boxes": [
+  {
+   "c": [
+    0.0,
+    0.4,
+    0.0
+   ],
+   "s": [
+    1.8,
+    0.8,
+    0.8
+   ],
+   "part": ""
+  }
+ ]
+}

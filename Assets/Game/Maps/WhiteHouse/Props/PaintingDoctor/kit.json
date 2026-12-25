@@ -1,0 +1,22 @@
+{
+ "name": "PaintingDoctor",
+ "surface": "Wood",
+ "collider": "none",
+ "still": true,
+ "mats": [
+  "WalnutDark",
+  "Art_Doctor",
+  "GoldLeaf",
+  "Brass"
+ ],
+ "size": [
+  0.864,
+  1.039,
+  0.038
+ ],
+ "tris": [
+  142
+ ],
+ "parts": [],
+ "boxes": []
+}

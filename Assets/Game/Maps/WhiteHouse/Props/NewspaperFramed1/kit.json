@@ -1,0 +1,20 @@
+{
+ "name": "NewspaperFramed1",
+ "surface": "Wood",
+ "collider": "none",
+ "still": true,
+ "mats": [
+  "LacquerBlack",
+  "Newspapers"
+ ],
+ "size": [
+  0.494,
+  0.654,
+  0.016
+ ],
+ "tris": [
+  50
+ ],
+ "parts": [],
+ "boxes": []
+}

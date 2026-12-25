@@ -1,0 +1,8 @@
+{
+ "name": "Fur",
+ "surface": "Fabric",
+ "metres": 0.6,
+ "normal": 1,
+ "height": true,
+ "source": "own"
+}

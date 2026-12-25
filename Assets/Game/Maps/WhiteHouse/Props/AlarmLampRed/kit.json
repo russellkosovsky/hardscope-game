@@ -1,0 +1,21 @@
+{
+ "name": "AlarmLampRed",
+ "surface": "Glass",
+ "collider": "none",
+ "still": true,
+ "mats": [
+  "SteelGrey",
+  "GlowRed",
+  "SteelDark"
+ ],
+ "size": [
+  0.18,
+  0.18,
+  0.172
+ ],
+ "tris": [
+  460
+ ],
+ "parts": [],
+ "boxes": []
+}

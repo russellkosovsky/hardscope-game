@@ -1,0 +1,36 @@
+{
+ "name": "GardenLamp",
+ "surface": "Metal",
+ "collider": "boxes",
+ "still": true,
+ "mats": [
+  "Iron",
+  "GlassClear",
+  "GlowBulb",
+  "Snow"
+ ],
+ "size": [
+  0.532,
+  2.95,
+  0.38
+ ],
+ "tris": [
+  854
+ ],
+ "parts": [],
+ "boxes": [
+  {
+   "c": [
+    0.0,
+    1.4,
+    0.0
+   ],
+   "s": [
+    0.18,
+    2.8,
+    0.18
+   ],
+   "part": ""
+  }
+ ]
+}

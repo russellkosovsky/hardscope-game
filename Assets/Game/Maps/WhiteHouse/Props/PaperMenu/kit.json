@@ -1,0 +1,19 @@
+{
+ "name": "PaperMenu",
+ "surface": "Fabric",
+ "collider": "none",
+ "still": true,
+ "mats": [
+  "Papers"
+ ],
+ "size": [
+  0.28,
+  0.42,
+  0.024
+ ],
+ "tris": [
+  324
+ ],
+ "parts": [],
+ "boxes": []
+}

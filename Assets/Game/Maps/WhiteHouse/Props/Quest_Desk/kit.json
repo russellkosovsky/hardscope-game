@@ -1,0 +1,116 @@
+{
+ "name": "Quest_Desk",
+ "surface": "Wood",
+ "collider": "none",
+ "still": false,
+ "mats": [
+  "Mahogany",
+  "LeatherOxblood",
+  "GoldLeaf",
+  "MahoganyFlame",
+  "Brass",
+  "WalnutDark",
+  "Seal",
+  "Silver",
+  "Charcoal",
+  "WhitePaint",
+  "EnamelGreen",
+  "Brick1814",
+  "GlowEmber",
+  "Iron"
+ ],
+ "size": [
+  1.84,
+  0.783,
+  0.9
+ ],
+ "tris": [
+  2740,
+  1230,
+  396,
+  610,
+  2928,
+  56,
+  56,
+  56
+ ],
+ "parts": [
+  {
+   "name": "Front",
+   "pos": [
+    0.0,
+    0.105,
+    0.848
+   ],
+   "euler": [
+    0,
+    0,
+    0
+   ],
+   "parent": "",
+   "mesh": "Part_Front"
+  },
+  {
+   "name": "House",
+   "pos": [
+    0.0,
+    0.225,
+    0.62
+   ],
+   "euler": [
+    0,
+    0,
+    0
+   ],
+   "parent": "",
+   "mesh": "Part_House"
+  },
+  {
+   "name": "Slot1",
+   "pos": [
+    0.075,
+    0.163,
+    0.0
+   ],
+   "euler": [
+    0,
+    0,
+    0
+   ],
+   "parent": "House",
+   "mesh": "Part_Slot1"
+  },
+  {
+   "name": "Slot2",
+   "pos": [
+    0.0,
+    0.163,
+    0.0
+   ],
+   "euler": [
+    0,
+    0,
+    0
+   ],
+   "parent": "House",
+   "mesh": "Part_Slot2"
+  },
+  {
+   "name": "Slot3",
+   "pos": [
+    -0.075,
+    0.163,
+    0.0
+   ],
+   "euler": [
+    0,
+    0,
+    0
+   ],
+   "parent": "House",
+   "mesh": "Part_Slot3"
+  }
+ ],
+ "boxes": [],
+ "prefab": "Resources/Zm/Quest_Desk.prefab"
+}

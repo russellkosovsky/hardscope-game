@@ -1,0 +1,23 @@
+{
+ "name": "BodyBag",
+ "surface": "Fabric",
+ "collider": "none",
+ "still": true,
+ "mats": [
+  "PlasticBlack",
+  "SteelDark",
+  "Rubber"
+ ],
+ "size": [
+  1.95,
+  0.224,
+  0.735
+ ],
+ "tris": [
+  1682,
+  755,
+  251
+ ],
+ "parts": [],
+ "boxes": []
+}

@@ -1,0 +1,36 @@
+{
+ "name": "FireBarrel",
+ "surface": "Metal",
+ "collider": "boxes",
+ "still": true,
+ "mats": [
+  "BarrelRust",
+  "Charcoal",
+  "GlowEmber",
+  "WoodBurnt"
+ ],
+ "size": [
+  0.604,
+  1.121,
+  0.6
+ ],
+ "tris": [
+  1152
+ ],
+ "parts": [],
+ "boxes": [
+  {
+   "c": [
+    0.0,
+    0.45,
+    0.0
+   ],
+   "s": [
+    0.54,
+    0.9,
+    0.54
+   ],
+   "part": ""
+  }
+ ]
+}

@@ -1,0 +1,39 @@
+{
+ "name": "TvCamera",
+ "surface": "Metal",
+ "collider": "boxes",
+ "still": true,
+ "mats": [
+  "PlasticBlack",
+  "SteelDark",
+  "Rubber",
+  "PlasticGrey",
+  "GlassBlack",
+  "Screens",
+  "GlowRed"
+ ],
+ "size": [
+  1.145,
+  1.603,
+  1.378
+ ],
+ "tris": [
+  1468
+ ],
+ "parts": [],
+ "boxes": [
+  {
+   "c": [
+    0.0,
+    0.85,
+    0.0
+   ],
+   "s": [
+    0.6,
+    1.7,
+    0.6
+   ],
+   "part": ""
+  }
+ ]
+}

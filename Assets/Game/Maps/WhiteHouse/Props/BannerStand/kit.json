@@ -1,0 +1,38 @@
+{
+ "name": "BannerStand",
+ "surface": "Fabric",
+ "collider": "boxes",
+ "still": true,
+ "mats": [
+  "Brass",
+  "MahoganyFlame",
+  "SilkBlueGold",
+  "VelvetGold"
+ ],
+ "size": [
+  0.617,
+  2.62,
+  0.34
+ ],
+ "tris": [
+  2034,
+  915,
+  305
+ ],
+ "parts": [],
+ "boxes": [
+  {
+   "c": [
+    0.0,
+    1.2,
+    0.0
+   ],
+   "s": [
+    0.24,
+    2.4,
+    0.24
+   ],
+   "part": ""
+  }
+ ]
+}

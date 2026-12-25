@@ -1,0 +1,21 @@
+{
+ "name": "SheetRope",
+ "surface": "Fabric",
+ "collider": "none",
+ "still": true,
+ "mats": [
+  "LinenWhite"
+ ],
+ "size": [
+  0.527,
+  3.165,
+  1.994
+ ],
+ "tris": [
+  1692,
+  761,
+  253
+ ],
+ "parts": [],
+ "boxes": []
+}

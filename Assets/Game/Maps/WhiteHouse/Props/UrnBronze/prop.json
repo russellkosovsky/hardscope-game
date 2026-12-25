@@ -1,0 +1,28 @@
+{
+ "name": "UrnBronze",
+ "surface": "Metal",
+ "collider": "convex",
+ "size": [
+  0.23057980835437775,
+  0.5600000023841858,
+  0.23058000206947327
+ ],
+ "tris": [
+  2000,
+  899,
+  300
+ ],
+ "source": "polyhaven:brass_vase_03",
+ "materials": [
+  {
+   "alpha": "OPAQUE",
+   "cutoff": 0.5,
+   "doubleSided": true,
+   "source": "brass_vase_03",
+   "bc": "T_UrnBronze_BC.jpg",
+   "n": "T_UrnBronze_N.png",
+   "mas": "T_UrnBronze_MAS.png",
+   "name": "M_UrnBronze"
+  }
+ ]
+}

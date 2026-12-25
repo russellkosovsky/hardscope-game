@@ -1,0 +1,21 @@
+{
+ "name": "BodyGuestManB",
+ "surface": "Fabric",
+ "collider": "none",
+ "still": true,
+ "mats": [
+  "BodyGuestManB"
+ ],
+ "size": [
+  2.154,
+  0.334,
+  1.269
+ ],
+ "tris": [
+  5200,
+  2340,
+  779
+ ],
+ "parts": [],
+ "boxes": []
+}

@@ -1,0 +1,20 @@
+{
+ "name": "PaperLevers",
+ "surface": "Fabric",
+ "collider": "none",
+ "still": true,
+ "mats": [
+  "Papers",
+  "Iron"
+ ],
+ "size": [
+  0.4,
+  0.36,
+  0.014
+ ],
+ "tris": [
+  388
+ ],
+ "parts": [],
+ "boxes": []
+}

@@ -1,0 +1,28 @@
+{
+ "name": "RockingChair",
+ "surface": "Wood",
+ "collider": "box",
+ "size": [
+  0.7259724140167236,
+  1.0199999809265137,
+  0.8544851541519165
+ ],
+ "tris": [
+  4200,
+  1890,
+  630
+ ],
+ "source": "polyhaven:Rockingchair_01",
+ "materials": [
+  {
+   "alpha": "OPAQUE",
+   "cutoff": 0.5,
+   "doubleSided": true,
+   "source": "Rockingchair_01",
+   "bc": "T_RockingChair_BC.jpg",
+   "n": "T_RockingChair_N.png",
+   "mas": "T_RockingChair_MAS.png",
+   "name": "M_RockingChair"
+  }
+ ]
+}

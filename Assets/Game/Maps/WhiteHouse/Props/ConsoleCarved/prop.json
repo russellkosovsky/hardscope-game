@@ -1,0 +1,28 @@
+{
+ "name": "ConsoleCarved",
+ "surface": "Wood",
+ "collider": "box",
+ "size": [
+  1.5,
+  0.9226107597351074,
+  0.5728460550308228
+ ],
+ "tris": [
+  4500,
+  2025,
+  675
+ ],
+ "source": "polyhaven:ClassicConsole_01",
+ "materials": [
+  {
+   "alpha": "OPAQUE",
+   "cutoff": 0.5,
+   "doubleSided": true,
+   "source": "ClassicConsole_01",
+   "bc": "T_ConsoleCarved_BC.jpg",
+   "n": "T_ConsoleCarved_N.png",
+   "mas": "T_ConsoleCarved_MAS.png",
+   "name": "M_ConsoleCarved"
+  }
+ ]
+}

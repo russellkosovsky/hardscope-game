@@ -1,0 +1,28 @@
+{
+ "name": "Microphone",
+ "surface": "Metal",
+ "collider": "none",
+ "size": [
+  0.15429066121578217,
+  0.3400000035762787,
+  0.15429069101810455
+ ],
+ "tris": [
+  1800,
+  810,
+  270
+ ],
+ "source": "sketchfab:a5986b39102f47c5b32b212365dd7276",
+ "materials": [
+  {
+   "alpha": "OPAQUE",
+   "cutoff": 0.5,
+   "doubleSided": true,
+   "source": "Scene_-_Root",
+   "bc": "T_Microphone_BC.jpg",
+   "n": "T_Microphone_N.png",
+   "mas": "T_Microphone_MAS.png",
+   "name": "M_Microphone"
+  }
+ ]
+}

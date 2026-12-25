@@ -1,0 +1,8 @@
+{
+ "name": "SteelGrey",
+ "surface": "Metal",
+ "metres": 1.2,
+ "normal": 1,
+ "height": true,
+ "source": "own"
+}

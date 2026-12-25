@@ -1,0 +1,8 @@
+{
+ "name": "WhiteStoneSoot",
+ "surface": "Concrete",
+ "metres": 2.5,
+ "normal": 1,
+ "height": true,
+ "source": "own"
+}

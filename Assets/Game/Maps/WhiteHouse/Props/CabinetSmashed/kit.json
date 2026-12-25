@@ -1,0 +1,55 @@
+{
+ "name": "CabinetSmashed",
+ "surface": "Wood",
+ "collider": "boxes",
+ "still": true,
+ "mats": [
+  "CabinetGlass.0",
+  "CabinetGlass.1",
+  "Void",
+  "GlassShard",
+  "WalnutDark",
+  "Porcelain",
+  "GlassEdge",
+  "Splinter"
+ ],
+ "size": [
+  2.112,
+  2.251,
+  1.523
+ ],
+ "tris": [
+  11147,
+  5014,
+  1666
+ ],
+ "parts": [],
+ "boxes": [
+  {
+   "c": [
+    0.0,
+    0.45,
+    0.0
+   ],
+   "s": [
+    2.02,
+    0.9,
+    0.64
+   ],
+   "part": ""
+  },
+  {
+   "c": [
+    0.0,
+    1.55,
+    -0.13
+   ],
+   "s": [
+    2.0,
+    1.4,
+    0.4
+   ],
+   "part": ""
+  }
+ ]
+}

@@ -1,0 +1,78 @@
+{
+ "name": "Quest_Clock",
+ "surface": "Wood",
+ "collider": "none",
+ "still": false,
+ "mats": [
+  "Mahogany",
+  "MahoganyFlame",
+  "Brass",
+  "WalnutDark",
+  "GlassClear",
+  "ClockDial",
+  "LacquerBlack",
+  "Silver"
+ ],
+ "size": [
+  0.652,
+  2.375,
+  0.401
+ ],
+ "tris": [
+  4730,
+  2120,
+  685,
+  109,
+  91,
+  260
+ ],
+ "parts": [
+  {
+   "name": "Hour",
+   "pos": [
+    0.0,
+    1.775,
+    0.3035
+   ],
+   "euler": [
+    0,
+    0,
+    0
+   ],
+   "parent": "",
+   "mesh": "Part_Hour"
+  },
+  {
+   "name": "Minute",
+   "pos": [
+    0.0,
+    1.775,
+    0.309
+   ],
+   "euler": [
+    0,
+    0,
+    0
+   ],
+   "parent": "",
+   "mesh": "Part_Minute"
+  },
+  {
+   "name": "Pendulum",
+   "pos": [
+    0.0,
+    1.4,
+    0.215
+   ],
+   "euler": [
+    0,
+    0,
+    0
+   ],
+   "parent": "",
+   "mesh": "Part_Pendulum"
+  }
+ ],
+ "boxes": [],
+ "prefab": "Resources/Zm/Quest_Clock.prefab"
+}

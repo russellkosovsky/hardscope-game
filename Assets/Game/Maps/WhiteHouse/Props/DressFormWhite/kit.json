@@ -1,0 +1,37 @@
+{
+ "name": "DressFormWhite",
+ "surface": "Fabric",
+ "collider": "boxes",
+ "still": true,
+ "mats": [
+  "LinenWhite",
+  "Mahogany",
+  "VelvetBlue"
+ ],
+ "size": [
+  1.12,
+  1.692,
+  1.261
+ ],
+ "tris": [
+  3554,
+  1599,
+  532
+ ],
+ "parts": [],
+ "boxes": [
+  {
+   "c": [
+    0.0,
+    0.85,
+    0.0
+   ],
+   "s": [
+    0.62,
+    1.7,
+    0.56
+   ],
+   "part": ""
+  }
+ ]
+}

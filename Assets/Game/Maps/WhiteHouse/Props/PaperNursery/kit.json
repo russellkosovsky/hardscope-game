@@ -1,0 +1,20 @@
+{
+ "name": "PaperNursery",
+ "surface": "Fabric",
+ "collider": "none",
+ "still": true,
+ "mats": [
+  "Papers",
+  "PaperOld"
+ ],
+ "size": [
+  0.435,
+  0.397,
+  0.026
+ ],
+ "tris": [
+  328
+ ],
+ "parts": [],
+ "boxes": []
+}

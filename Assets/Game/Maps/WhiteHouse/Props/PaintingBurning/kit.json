@@ -1,0 +1,21 @@
+{
+ "name": "PaintingBurning",
+ "surface": "Wood",
+ "collider": "none",
+ "still": true,
+ "mats": [
+  "GoldLeaf",
+  "Art_Burning",
+  "Brass"
+ ],
+ "size": [
+  2.061,
+  1.499,
+  0.081
+ ],
+ "tris": [
+  742
+ ],
+ "parts": [],
+ "boxes": []
+}

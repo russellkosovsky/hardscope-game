@@ -1,0 +1,29 @@
+{
+ "name": "AmmoLocker",
+ "surface": "Metal",
+ "collider": "none",
+ "still": false,
+ "mats": [
+  "SteelGrey",
+  "AmmoSign",
+  "PaintOlive",
+  "SteelDark",
+  "PaintYellow",
+  "Gunmetal",
+  "Brass",
+  "GlowBulb"
+ ],
+ "size": [
+  1.1,
+  1.7,
+  0.51
+ ],
+ "tris": [
+  4510,
+  1996,
+  570
+ ],
+ "parts": [],
+ "boxes": [],
+ "prefab": "Resources/Zm/AmmoLocker.prefab"
+}

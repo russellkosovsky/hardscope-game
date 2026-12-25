@@ -1,0 +1,27 @@
+{
+ "name": "ShoesPile",
+ "surface": "Fabric",
+ "collider": "none",
+ "still": true,
+ "mats": [
+  "VelvetRed",
+  "Charcoal",
+  "Rubber",
+  "LeatherBlack",
+  "LeatherOxblood",
+  "LinenWhite",
+  "WalnutDark"
+ ],
+ "size": [
+  1.191,
+  0.179,
+  0.963
+ ],
+ "tris": [
+  2975,
+  1336,
+  426
+ ],
+ "parts": [],
+ "boxes": []
+}

@@ -1,0 +1,21 @@
+{
+ "name": "PipesTorn",
+ "surface": "Metal",
+ "collider": "none",
+ "still": true,
+ "mats": [
+  "Iron",
+  "Bronze",
+  "SteelDark"
+ ],
+ "size": [
+  2.4,
+  0.958,
+  0.296
+ ],
+ "tris": [
+  367
+ ],
+ "parts": [],
+ "boxes": []
+}

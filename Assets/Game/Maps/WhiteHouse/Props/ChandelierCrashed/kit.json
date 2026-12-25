@@ -1,0 +1,39 @@
+{
+ "name": "ChandelierCrashed",
+ "surface": "Metal",
+ "collider": "boxes",
+ "still": true,
+ "mats": [
+  "GoldLeaf",
+  "Brass",
+  "Wax",
+  "BulbOff",
+  "CrystalBright"
+ ],
+ "size": [
+  2.535,
+  1.429,
+  2.978
+ ],
+ "tris": [
+  19810,
+  8912,
+  3174
+ ],
+ "parts": [],
+ "boxes": [
+  {
+   "c": [
+    0.0,
+    0.35,
+    0.0
+   ],
+   "s": [
+    1.3,
+    0.7,
+    1.3
+   ],
+   "part": ""
+  }
+ ]
+}

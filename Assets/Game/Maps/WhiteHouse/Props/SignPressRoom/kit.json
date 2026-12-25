@@ -1,0 +1,20 @@
+{
+ "name": "SignPressRoom",
+ "surface": "Metal",
+ "collider": "none",
+ "still": true,
+ "mats": [
+  "Brass",
+  "Signs"
+ ],
+ "size": [
+  0.474,
+  0.129,
+  0.014
+ ],
+ "tris": [
+  206
+ ],
+ "parts": [],
+ "boxes": []
+}

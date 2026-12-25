@@ -1,0 +1,20 @@
+{
+ "name": "PaperPantry",
+ "surface": "Fabric",
+ "collider": "none",
+ "still": true,
+ "mats": [
+  "Papers",
+  "Iron"
+ ],
+ "size": [
+  0.319,
+  0.359,
+  0.025
+ ],
+ "tris": [
+  388
+ ],
+ "parts": [],
+ "boxes": []
+}

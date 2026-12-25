@@ -1,0 +1,43 @@
+{
+ "name": "ChandelierShades",
+ "surface": "Metal",
+ "collider": "none",
+ "size": [
+  1.0285999774932861,
+  1.100000023841858,
+  1.123809814453125
+ ],
+ "tris": [
+  9000,
+  4050,
+  1350
+ ],
+ "source": "polyhaven:Chandelier_01",
+ "materials": [
+  {
+   "alpha": "OPAQUE",
+   "cutoff": 0.5,
+   "doubleSided": true,
+   "source": "basecolor_classic_chandelier_1",
+   "bc": "T_ChandelierShades_0_BC.jpg",
+   "n": "T_ChandelierShades_0_N.png",
+   "mas": "T_ChandelierShades_0_MAS.png",
+   "name": "M_ChandelierShades_0"
+  },
+  {
+   "alpha": "OPAQUE",
+   "cutoff": 0.5,
+   "doubleSided": true,
+   "source": "lamps_classic_chandelier_1",
+   "color": [
+    0.9063317593127924,
+    0.9063317593127924,
+    0.9063317593127924,
+    1.0
+   ],
+   "metallic": 0.0,
+   "smoothness": 0.6772727370262146,
+   "name": "M_ChandelierShades_1"
+  }
+ ]
+}

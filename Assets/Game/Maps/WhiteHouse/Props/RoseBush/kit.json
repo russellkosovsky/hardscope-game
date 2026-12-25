@@ -1,0 +1,21 @@
+{
+ "name": "RoseBush",
+ "surface": "Grass",
+ "collider": "none",
+ "still": true,
+ "mats": [
+  "Bark",
+  "Snow",
+  "RoseDead"
+ ],
+ "size": [
+  0.644,
+  0.912,
+  0.686
+ ],
+ "tris": [
+  1041
+ ],
+ "parts": [],
+ "boxes": []
+}

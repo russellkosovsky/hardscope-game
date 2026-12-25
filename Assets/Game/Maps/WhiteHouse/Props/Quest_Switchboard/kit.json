@@ -1,0 +1,611 @@
+{
+ "name": "Quest_Switchboard",
+ "surface": "Wood",
+ "collider": "none",
+ "still": false,
+ "mats": [
+  "WalnutDark",
+  "Mahogany",
+  "MahoganyFlame",
+  "Bakelite",
+  "Brass",
+  "Bronze",
+  "Ivory",
+  "EnamelRed",
+  "Chrome",
+  "VelvetGreen",
+  "Charcoal",
+  "PlateBlank",
+  "JewelLamp"
+ ],
+ "size": [
+  1.708,
+  1.983,
+  0.52
+ ],
+ "tris": [
+  6552,
+  2922,
+  924,
+  272,
+  2,
+  60,
+  272,
+  2,
+  60,
+  272,
+  2,
+  60,
+  272,
+  2,
+  60,
+  272,
+  2,
+  60,
+  272,
+  2,
+  60,
+  272,
+  2,
+  60,
+  272,
+  2,
+  60,
+  272,
+  2,
+  60,
+  272,
+  2,
+  60,
+  272,
+  2,
+  60,
+  272,
+  2,
+  60
+ ],
+ "parts": [
+  {
+   "name": "Socket0",
+   "pos": [
+    0.45,
+    1.65,
+    0.236
+   ],
+   "euler": [
+    0,
+    0,
+    0
+   ],
+   "parent": "",
+   "mesh": "Part_Socket0"
+  },
+  {
+   "name": "Plate0",
+   "pos": [
+    0.45,
+    1.755,
+    0.2415
+   ],
+   "euler": [
+    0,
+    0,
+    0
+   ],
+   "parent": "",
+   "mesh": "Part_Plate0"
+  },
+  {
+   "name": "Lamp0",
+   "pos": [
+    0.545,
+    1.65,
+    0.238
+   ],
+   "euler": [
+    0,
+    0,
+    0
+   ],
+   "parent": "",
+   "mesh": "Part_Lamp0"
+  },
+  {
+   "name": "Socket1",
+   "pos": [
+    0.15,
+    1.65,
+    0.236
+   ],
+   "euler": [
+    0,
+    0,
+    0
+   ],
+   "parent": "",
+   "mesh": "Part_Socket1"
+  },
+  {
+   "name": "Plate1",
+   "pos": [
+    0.15,
+    1.755,
+    0.2415
+   ],
+   "euler": [
+    0,
+    0,
+    0
+   ],
+   "parent": "",
+   "mesh": "Part_Plate1"
+  },
+  {
+   "name": "Lamp1",
+   "pos": [
+    0.245,
+    1.65,
+    0.238
+   ],
+   "euler": [
+    0,
+    0,
+    0
+   ],
+   "parent": "",
+   "mesh": "Part_Lamp1"
+  },
+  {
+   "name": "Socket2",
+   "pos": [
+    -0.15,
+    1.65,
+    0.236
+   ],
+   "euler": [
+    0,
+    0,
+    0
+   ],
+   "parent": "",
+   "mesh": "Part_Socket2"
+  },
+  {
+   "name": "Plate2",
+   "pos": [
+    -0.15,
+    1.755,
+    0.2415
+   ],
+   "euler": [
+    0,
+    0,
+    0
+   ],
+   "parent": "",
+   "mesh": "Part_Plate2"
+  },
+  {
+   "name": "Lamp2",
+   "pos": [
+    -0.055,
+    1.65,
+    0.238
+   ],
+   "euler": [
+    0,
+    0,
+    0
+   ],
+   "parent": "",
+   "mesh": "Part_Lamp2"
+  },
+  {
+   "name": "Socket3",
+   "pos": [
+    -0.45,
+    1.65,
+    0.236
+   ],
+   "euler": [
+    0,
+    0,
+    0
+   ],
+   "parent": "",
+   "mesh": "Part_Socket3"
+  },
+  {
+   "name": "Plate3",
+   "pos": [
+    -0.45,
+    1.755,
+    0.2415
+   ],
+   "euler": [
+    0,
+    0,
+    0
+   ],
+   "parent": "",
+   "mesh": "Part_Plate3"
+  },
+  {
+   "name": "Lamp3",
+   "pos": [
+    -0.355,
+    1.65,
+    0.238
+   ],
+   "euler": [
+    0,
+    0,
+    0
+   ],
+   "parent": "",
+   "mesh": "Part_Lamp3"
+  },
+  {
+   "name": "Socket4",
+   "pos": [
+    0.45,
+    1.35,
+    0.236
+   ],
+   "euler": [
+    0,
+    0,
+    0
+   ],
+   "parent": "",
+   "mesh": "Part_Socket4"
+  },
+  {
+   "name": "Plate4",
+   "pos": [
+    0.45,
+    1.455,
+    0.2415
+   ],
+   "euler": [
+    0,
+    0,
+    0
+   ],
+   "parent": "",
+   "mesh": "Part_Plate4"
+  },
+  {
+   "name": "Lamp4",
+   "pos": [
+    0.545,
+    1.35,
+    0.238
+   ],
+   "euler": [
+    0,
+    0,
+    0
+   ],
+   "parent": "",
+   "mesh": "Part_Lamp4"
+  },
+  {
+   "name": "Socket5",
+   "pos": [
+    0.15,
+    1.35,
+    0.236
+   ],
+   "euler": [
+    0,
+    0,
+    0
+   ],
+   "parent": "",
+   "mesh": "Part_Socket5"
+  },
+  {
+   "name": "Plate5",
+   "pos": [
+    0.15,
+    1.455,
+    0.2415
+   ],
+   "euler": [
+    0,
+    0,
+    0
+   ],
+   "parent": "",
+   "mesh": "Part_Plate5"
+  },
+  {
+   "name": "Lamp5",
+   "pos": [
+    0.245,
+    1.35,
+    0.238
+   ],
+   "euler": [
+    0,
+    0,
+    0
+   ],
+   "parent": "",
+   "mesh": "Part_Lamp5"
+  },
+  {
+   "name": "Socket6",
+   "pos": [
+    -0.15,
+    1.35,
+    0.236
+   ],
+   "euler": [
+    0,
+    0,
+    0
+   ],
+   "parent": "",
+   "mesh": "Part_Socket6"
+  },
+  {
+   "name": "Plate6",
+   "pos": [
+    -0.15,
+    1.455,
+    0.2415
+   ],
+   "euler": [
+    0,
+    0,
+    0
+   ],
+   "parent": "",
+   "mesh": "Part_Plate6"
+  },
+  {
+   "name": "Lamp6",
+   "pos": [
+    -0.055,
+    1.35,
+    0.238
+   ],
+   "euler": [
+    0,
+    0,
+    0
+   ],
+   "parent": "",
+   "mesh": "Part_Lamp6"
+  },
+  {
+   "name": "Socket7",
+   "pos": [
+    -0.45,
+    1.35,
+    0.236
+   ],
+   "euler": [
+    0,
+    0,
+    0
+   ],
+   "parent": "",
+   "mesh": "Part_Socket7"
+  },
+  {
+   "name": "Plate7",
+   "pos": [
+    -0.45,
+    1.455,
+    0.2415
+   ],
+   "euler": [
+    0,
+    0,
+    0
+   ],
+   "parent": "",
+   "mesh": "Part_Plate7"
+  },
+  {
+   "name": "Lamp7",
+   "pos": [
+    -0.355,
+    1.35,
+    0.238
+   ],
+   "euler": [
+    0,
+    0,
+    0
+   ],
+   "parent": "",
+   "mesh": "Part_Lamp7"
+  },
+  {
+   "name": "Socket8",
+   "pos": [
+    0.45,
+    1.05,
+    0.236
+   ],
+   "euler": [
+    0,
+    0,
+    0
+   ],
+   "parent": "",
+   "mesh": "Part_Socket8"
+  },
+  {
+   "name": "Plate8",
+   "pos": [
+    0.45,
+    1.155,
+    0.2415
+   ],
+   "euler": [
+    0,
+    0,
+    0
+   ],
+   "parent": "",
+   "mesh": "Part_Plate8"
+  },
+  {
+   "name": "Lamp8",
+   "pos": [
+    0.545,
+    1.05,
+    0.238
+   ],
+   "euler": [
+    0,
+    0,
+    0
+   ],
+   "parent": "",
+   "mesh": "Part_Lamp8"
+  },
+  {
+   "name": "Socket9",
+   "pos": [
+    0.15,
+    1.05,
+    0.236
+   ],
+   "euler": [
+    0,
+    0,
+    0
+   ],
+   "parent": "",
+   "mesh": "Part_Socket9"
+  },
+  {
+   "name": "Plate9",
+   "pos": [
+    0.15,
+    1.155,
+    0.2415
+   ],
+   "euler": [
+    0,
+    0,
+    0
+   ],
+   "parent": "",
+   "mesh": "Part_Plate9"
+  },
+  {
+   "name": "Lamp9",
+   "pos": [
+    0.245,
+    1.05,
+    0.238
+   ],
+   "euler": [
+    0,
+    0,
+    0
+   ],
+   "parent": "",
+   "mesh": "Part_Lamp9"
+  },
+  {
+   "name": "Socket10",
+   "pos": [
+    -0.15,
+    1.05,
+    0.236
+   ],
+   "euler": [
+    0,
+    0,
+    0
+   ],
+   "parent": "",
+   "mesh": "Part_Socket10"
+  },
+  {
+   "name": "Plate10",
+   "pos": [
+    -0.15,
+    1.155,
+    0.2415
+   ],
+   "euler": [
+    0,
+    0,
+    0
+   ],
+   "parent": "",
+   "mesh": "Part_Plate10"
+  },
+  {
+   "name": "Lamp10",
+   "pos": [
+    -0.055,
+    1.05,
+    0.238
+   ],
+   "euler": [
+    0,
+    0,
+    0
+   ],
+   "parent": "",
+   "mesh": "Part_Lamp10"
+  },
+  {
+   "name": "Socket11",
+   "pos": [
+    -0.45,
+    1.05,
+    0.236
+   ],
+   "euler": [
+    0,
+    0,
+    0
+   ],
+   "parent": "",
+   "mesh": "Part_Socket11"
+  },
+  {
+   "name": "Plate11",
+   "pos": [
+    -0.45,
+    1.155,
+    0.2415
+   ],
+   "euler": [
+    0,
+    0,
+    0
+   ],
+   "parent": "",
+   "mesh": "Part_Plate11"
+  },
+  {
+   "name": "Lamp11",
+   "pos": [
+    -0.355,
+    1.05,
+    0.238
+   ],
+   "euler": [
+    0,
+    0,
+    0
+   ],
+   "parent": "",
+   "mesh": "Part_Lamp11"
+  }
+ ],
+ "boxes": [],
+ "prefab": "Resources/Zm/Quest_Switchboard.prefab"
+}

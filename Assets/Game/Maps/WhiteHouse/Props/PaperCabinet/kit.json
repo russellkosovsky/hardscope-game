@@ -1,0 +1,19 @@
+{
+ "name": "PaperCabinet",
+ "surface": "Fabric",
+ "collider": "none",
+ "still": true,
+ "mats": [
+  "Papers"
+ ],
+ "size": [
+  0.338,
+  0.419,
+  0.027
+ ],
+ "tris": [
+  324
+ ],
+ "parts": [],
+ "boxes": []
+}

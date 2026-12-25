@@ -1,0 +1,25 @@
+{
+ "name": "CurtainFallen",
+ "surface": "Fabric",
+ "collider": "none",
+ "still": true,
+ "mats": [
+  "CurtainFilthy",
+  "VelvetRed",
+  "GoldLeaf",
+  "Splinter",
+  "Iron"
+ ],
+ "size": [
+  2.0,
+  3.352,
+  1.703
+ ],
+ "tris": [
+  8606,
+  3867,
+  1285
+ ],
+ "parts": [],
+ "boxes": []
+}

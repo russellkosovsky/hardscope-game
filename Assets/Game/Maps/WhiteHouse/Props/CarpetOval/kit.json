@@ -1,0 +1,20 @@
+{
+ "name": "CarpetOval",
+ "surface": "Fabric",
+ "collider": "none",
+ "still": true,
+ "mats": [
+  "CarpetOvalPic",
+  "VelvetGold"
+ ],
+ "size": [
+  6.419,
+  0.014,
+  5.216
+ ],
+ "tris": [
+  216
+ ],
+ "parts": [],
+ "boxes": []
+}

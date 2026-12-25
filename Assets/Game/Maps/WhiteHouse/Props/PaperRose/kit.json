@@ -1,0 +1,20 @@
+{
+ "name": "PaperRose",
+ "surface": "Fabric",
+ "collider": "none",
+ "still": true,
+ "mats": [
+  "Papers",
+  "Iron"
+ ],
+ "size": [
+  0.34,
+  0.34,
+  0.025
+ ],
+ "tris": [
+  388
+ ],
+ "parts": [],
+ "boxes": []
+}

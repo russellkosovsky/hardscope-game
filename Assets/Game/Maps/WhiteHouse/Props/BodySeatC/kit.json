@@ -1,0 +1,21 @@
+{
+ "name": "BodySeatC",
+ "surface": "Fabric",
+ "collider": "none",
+ "still": true,
+ "mats": [
+  "BodySeatC"
+ ],
+ "size": [
+  0.675,
+  1.513,
+  0.867
+ ],
+ "tris": [
+  5000,
+  2249,
+  749
+ ],
+ "parts": [],
+ "boxes": []
+}

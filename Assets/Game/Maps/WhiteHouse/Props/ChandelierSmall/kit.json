@@ -1,0 +1,25 @@
+{
+ "name": "ChandelierSmall",
+ "surface": "Metal",
+ "collider": "none",
+ "still": true,
+ "mats": [
+  "GoldLeaf",
+  "Brass",
+  "Wax",
+  "GlowBulb",
+  "CrystalBright"
+ ],
+ "size": [
+  0.77,
+  1.321,
+  0.77
+ ],
+ "tris": [
+  7376,
+  3318,
+  1106
+ ],
+ "parts": [],
+ "boxes": []
+}

@@ -1,0 +1,38 @@
+{
+ "name": "ChairGalaBroken",
+ "surface": "Wood",
+ "collider": "boxes",
+ "still": true,
+ "mats": [
+  "GoldLeaf",
+  "Splinter",
+  "VelvetRed",
+  "Wadding"
+ ],
+ "size": [
+  1.079,
+  0.471,
+  0.957
+ ],
+ "tris": [
+  1842,
+  827,
+  276
+ ],
+ "parts": [],
+ "boxes": [
+  {
+   "c": [
+    0.16,
+    0.16,
+    0.02
+   ],
+   "s": [
+    0.46,
+    0.32,
+    0.44
+   ],
+   "part": ""
+  }
+ ]
+}

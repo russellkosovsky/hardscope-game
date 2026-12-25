@@ -1,0 +1,53 @@
+{
+ "name": "CeilingFallen",
+ "surface": "Wood",
+ "collider": "boxes",
+ "still": true,
+ "mats": [
+  "LathWood",
+  "WoodBurnt",
+  "PlasterGrey",
+  "CeilingRuin",
+  "RubbleFloor",
+  "BrickBare"
+ ],
+ "size": [
+  2.913,
+  1.19,
+  3.001
+ ],
+ "tris": [
+  1868,
+  810,
+  274
+ ],
+ "parts": [],
+ "boxes": [
+  {
+   "c": [
+    0.0,
+    0.18,
+    0.0
+   ],
+   "s": [
+    2.4,
+    0.36,
+    1.8
+   ],
+   "part": ""
+  },
+  {
+   "c": [
+    -0.3,
+    0.55,
+    0.0
+   ],
+   "s": [
+    1.4,
+    0.5,
+    1.5
+   ],
+   "part": ""
+  }
+ ]
+}

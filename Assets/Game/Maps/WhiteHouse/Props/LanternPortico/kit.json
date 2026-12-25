@@ -1,0 +1,25 @@
+{
+ "name": "LanternPortico",
+ "surface": "Metal",
+ "collider": "none",
+ "still": true,
+ "mats": [
+  "Iron",
+  "GoldLeaf",
+  "GlassClear",
+  "Wax",
+  "GlowBulb"
+ ],
+ "size": [
+  0.599,
+  1.6,
+  0.599
+ ],
+ "tris": [
+  2388,
+  1074,
+  357
+ ],
+ "parts": [],
+ "boxes": []
+}
