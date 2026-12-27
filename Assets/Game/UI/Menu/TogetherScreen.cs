@@ -16,7 +16,7 @@ namespace Hardscope
 
         protected override void Build()
         {
-            Header("Play together"); First = _host = Button(Root, "Host a game", Ui.TopLeft, new Vector2(M, -316), new Vector2(Left, 84), Host_, primary: true); Say("You choose the map and the rules. Friends on the same Wi-Fi see your game by themselves.", -418);
+            Header("Play together"); First = _host = Button(Root, "Host a game", Ui.TopLeft, new Vector2(M, -316), new Vector2(Left, 84), Host_, primary: true); Say("You choose the map and the rules. Friends on the same Wi-Fi see your game by themselves." + (Online.Nights ? $" Everybody needs version {Application.version}." : ""), -418);
             _name = Field("Your name", -186, Left, Together.LongestName, Together.Fits, () => Together.Mine, "", (s, _) => { if (s != "") Together.Mine = s; });
             _to = Field("Join by address", -536, Left - 176, 40, c => c < 128 && (char.IsLetterOrDigit(c) || c is '.' or ':' or '-'), () => _address, "192.168.", (s, enter) => { if (s != "") _address = s; if (enter && _address != "") Join(_address, _address); }); _join = Button(Root, "Join", Ui.TopLeft, new Vector2(M + Left - 160, -568), new Vector2(160, 64), () => { if (_address != "") Join(_address, _address); else _to.Begin(); }); Say("Only when a game does not show up here. The host finds the address in the lobby.", -648);
             Say("The first time, macOS asks whether HARDSCOPE may find devices on your network, and perhaps whether it may accept incoming connections. Choose Allow, or nobody finds anybody.", -770);

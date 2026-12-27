@@ -39,14 +39,15 @@ namespace Hardscope
         public override void Interact(Actor user)
         {
             if (_stage != Stage.Ready) return;
-            if (!Mode.PowerOn) { Services.Audio.Play2D(Cues.UiDeny); return; }
-            if (Mode.Pay(_cost, "Trap")) StartCoroutine(Run());
+            var who = Mode.Who(user); if (!Mode.PowerOn) { who.Deny(); return; }
+            if (Mode.Pay(who, _cost, "Trap")) { Mode.Wire?.Thing(this, ZmStep.Running, who); StartCoroutine(Run()); }
         }
+        internal override void Heard(ZmStep step, ZmPerson who, string detail, int number) { StopAllCoroutines(); if (_fx) _fx.SetActive(false); _crackle?.Stop(0.1f); _switch.SetPowered(true); StartCoroutine(Run()); }
 
         // ---- the chandelier
         void Hang()
         {
-            _ceiling = Physics.Raycast(_centre + Vector3.up * 1.5f, Vector3.up, out var roof, 12f, 1 << Layers.Default, QueryTriggerInteraction.Ignore) ? roof.point.y : _centre.y + 4.8f; _lamp = ZmArt.Spawn("TrapChandelier", transform, Vector3.one).transform; _lamp.SetPositionAndRotation(_centre, _turn);
+            _ceiling = Physics.Raycast(_centre + Vector3.up * 1.5f, Vector3.up, out var roof, 12f, Layers.SolidMask, QueryTriggerInteraction.Ignore) ? roof.point.y : _centre.y + 4.8f; _lamp = ZmArt.Spawn("TrapChandelier", transform, Vector3.one).transform; _lamp.SetPositionAndRotation(_centre, _turn);
             // Wherever its origin is: it hangs a hand below the ceiling and comes to lie on the floor.
             var b = new Bounds(_centre, Vector3.zero); foreach (var r in _lamp.GetComponentsInChildren<Renderer>()) b.Encapsulate(r.bounds); foreach (var c in _lamp.GetComponentsInChildren<Collider>()) c.enabled = false; _high = _ceiling - 0.45f - (b.max.y - _centre.y); _low = _centre.y + (_centre.y - b.min.y) - 0.12f;
             _rope = GameObject.CreatePrimitive(PrimitiveType.Cylinder).transform; Destroy(_rope.GetComponent<Collider>()); _rope.SetParent(transform, false); _rope.GetComponent<Renderer>().sharedMaterial = ZmArt.Tinted(new Color(0.09f, 0.08f, 0.07f)); Lift(_high, b.max.y - _centre.y); _top = b.max.y - _centre.y;
@@ -72,7 +73,7 @@ namespace Hardscope
             Lift(_low, _top); _lamp.rotation = _turn * Quaternion.Euler(4f, 0f, -5f); Burn(false); Services.Vfx.Dust(SurfaceType.Wood, _centre, Vector3.up, 6f); Services.Vfx.Shake(_centre, 1f, 18f); GameEvents.RaiseNoise(new NoiseEvent { Position = _centre, Radius = 40f }); var list = Mode.Undead.Alive;
             for (var i = list.Count - 1; i >= 0; i--) if (i < list.Count && Inside(list[i].transform.position)) { var z = list[i]; z.ApplyDamage(new DamageInfo { Amount = z.Kind == UndeadKind.Brute ? z.MaxHealth * 0.3f : 1e6f, Type = DamageType.Explosion, Zone = HitZone.Chest, Point = z.BodyCenter, Direction = Vector3.down, Normal = Vector3.up, Force = 120f }); }
             for (var i = ZmBosses.Everybody.Count - 1; i >= 0; i--) if (ZmBosses.Everybody[i] is var b && Inside(b.transform.position)) b.ApplyDamage(new DamageInfo { Amount = b.MaxHealth, Type = DamageType.Explosion, Zone = HitZone.Chest, Point = b.BodyCenter, Direction = Vector3.down, Normal = Vector3.up });      // as much as anything takes from him at once
-            if (Mode.HeroUp && Inside(Mode.Hero.transform.position)) Mode.Harm(new DamageInfo { Amount = 80f, Type = DamageType.Explosion, Zone = HitZone.Chest, Point = Mode.Hero.BodyCenter, Direction = Vector3.down, Normal = Vector3.up }, ZmHarm.Chandelier);
+            foreach (var p in Mode.People) if (p.Here && p.Up && Inside(p.Actor.transform.position)) Mode.Harm(p, new DamageInfo { Amount = 80f, Type = DamageType.Explosion, Zone = HitZone.Chest, Point = p.Actor.BodyCenter, Direction = Vector3.down, Normal = Vector3.up }, ZmHarm.Chandelier);
         }
         IEnumerator Winch()
         {
@@ -100,7 +101,7 @@ namespace Hardscope
                 if (!_lamp) Services.Vfx.Play("zm/arc_hit", z.BodyCenter, Quaternion.identity);
             }
             for (var i = ZmBosses.Everybody.Count - 1; i >= 0; i--) if (ZmBosses.Everybody[i] is var b && Inside(b.transform.position)) { b.ApplyDamage(new DamageInfo { Amount = 60f, Type = DamageType.Electric, Zone = HitZone.Chest, Point = b.BodyCenter, Direction = -b.transform.forward, Normal = b.transform.forward }); Services.Vfx.Play("zm/arc_hit", b.BodyCenter, Quaternion.identity); }
-            if (Mode.HeroUp && Inside(Mode.Hero.transform.position)) Mode.Harm(new DamageInfo { Amount = 22f, Type = DamageType.Electric, Zone = HitZone.Chest, Point = Mode.Hero.BodyCenter, Direction = Vector3.up, Normal = Vector3.up }, _lamp ? ZmHarm.Chandelier : ZmHarm.Current);
+            foreach (var p in Mode.People) if (p.Here && p.Up && Inside(p.Actor.transform.position)) Mode.Harm(p, new DamageInfo { Amount = 22f, Type = DamageType.Electric, Zone = HitZone.Chest, Point = p.Actor.BodyCenter, Direction = Vector3.up, Normal = Vector3.up }, _lamp ? ZmHarm.Chandelier : ZmHarm.Current);
         }
     }
 }

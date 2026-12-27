@@ -26,8 +26,8 @@ namespace Hardscope
         {
             var flat = to - from; flat.y = 0f; var far = flat.magnitude; if (far < 0.05f || to.y - from.y < 0.3f) return; _way = flat / far; _side = new Vector3(_way.z, 0f, -_way.x); _face = Quaternion.LookRotation(_way); _to = to; _start = Time.time; _for = Mathf.Max(0.2f, seconds); _shot = 0f; T = 0f;
             // Where the wall is and how high its edge: what is seen, not the invisible ramps.
-            var near = Mathf.Max(0.2f, far - 0.35f); for (var i = 0; i < 3; i++) if (Physics.Raycast(new Vector3(from.x, to.y - 0.08f - i * 0.14f, from.z) - _way * 0.1f, _way, out var wall, far + 0.2f, Layers.SightMask, QueryTriggerInteraction.Ignore)) near = Mathf.Min(near, wall.distance - 0.1f);
-            _edge = from + _way * near; _edge.y = Physics.Raycast(new Vector3(_edge.x, to.y + 0.45f, _edge.z) + _way * 0.08f, Vector3.down, out var top, 0.9f, Layers.SightMask, QueryTriggerInteraction.Ignore) ? top.point.y : to.y;
+            var near = Mathf.Max(0.2f, far - 0.35f); for (var i = 0; i < 3; i++) if (Physics.Raycast(new Vector3(from.x, to.y - 0.08f - i * 0.14f, from.z) - _way * 0.1f, _way, out var wall, far + 0.2f, Layers.SolidMask, QueryTriggerInteraction.Ignore)) near = Mathf.Min(near, wall.distance - 0.1f);
+            _edge = from + _way * near; _edge.y = Physics.Raycast(new Vector3(_edge.x, to.y + 0.45f, _edge.z) + _way * 0.08f, Vector3.down, out var top, 0.9f, Layers.SolidMask, QueryTriggerInteraction.Ignore) ? top.point.y : to.y;
             var l = rig[Bone.L_Foot]; var r = rig[Bone.R_Foot]; _leftFrom = l.position; _rightFrom = r.position; _leftTurn = l.rotation; _rightTurn = r.rotation;
         }
         public void Clear() { T = -1f; _start = -99f; }

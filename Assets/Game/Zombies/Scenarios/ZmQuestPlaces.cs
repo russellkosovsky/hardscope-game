@@ -19,7 +19,7 @@ namespace Hardscope
                 // Where a person can stand to use it, and whether he gets there from the start on his feet.
                 Vector3? stand = null; for (var far = 0.7f; far < 1.7f && stand == null; far += 0.2f) for (var a = 0f; a <= 60f && stand == null; a += 20f) foreach (var s in new[] { 1f, -1f })
                 {
-                    var p = at.At + Quaternion.Euler(0, a * s, 0) * at.Out * far; if (!Physics.Raycast(new Vector3(p.x, mid.y + 0.2f, p.z), Vector3.down, out var floor, 3f, 1 << Layers.Default, QueryTriggerInteraction.Ignore) || !NavMesh.SamplePosition(floor.point, out var h, 0.6f, NavMesh.AllAreas) || Flat(h.position - p) > 0.3f) continue;
+                    var p = at.At + Quaternion.Euler(0, a * s, 0) * at.Out * far; if (!Physics.Raycast(new Vector3(p.x, mid.y + 0.2f, p.z), Vector3.down, out var floor, 3f, Layers.SolidMask, QueryTriggerInteraction.Ignore) || !NavMesh.SamplePosition(floor.point, out var h, 0.6f, NavMesh.AllAreas) || Flat(h.position - p) > 0.3f) continue;
                     if (Physics.CheckCapsule(h.position + Vector3.up * 0.5f, h.position + Vector3.up * 1.5f, 0.28f, Layers.MoveMask, QueryTriggerInteraction.Ignore) || Physics.Linecast(h.position + Vector3.up * 1.62f, mid, Layers.SightMask, QueryTriggerInteraction.Ignore) || !NavMesh.CalculatePath(start, h.position, NavMesh.AllAreas, path) || path.status != NavMeshPathStatus.PathComplete) continue; stand = h.position; break;
                 }
                 T.Expect(stand != null, $"{m.id}: one can walk to it, stand before it and see it");

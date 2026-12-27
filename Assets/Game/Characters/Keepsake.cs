@@ -85,6 +85,6 @@ namespace Hardscope
             // Over the edge of a step it falls, and rolls on below.
             var (up, turn) = Edge(); var y = Floor(p, out var h) ? h.point.y + up : p.y; if (p.y > y + 0.02f) { _drop += 9.81f * dt; p.y = Mathf.Max(y, p.y - _drop * dt); } else { _drop = 0f; p.y = y; } transform.SetPositionAndRotation(p, turn); if (s >= 1f && _drop <= 0f) { _does = Does.Lies; transform.SetPositionAndRotation(p, Quaternion.LookRotation(Vector3.up, turn * Vector3.up)); }
         }
-        static bool Hits(Vector3 p, Vector3 way, float far, out RaycastHit h) => Physics.SphereCast(p, 0.08f, way, out h, far, Layers.SightMask, QueryTriggerInteraction.Ignore) && Mathf.Abs(h.normal.y) < 0.6f;
+        static bool Hits(Vector3 p, Vector3 way, float far, out RaycastHit h) => Physics.SphereCast(p, 0.08f, way, out h, far, Layers.SolidMask, QueryTriggerInteraction.Ignore) && Mathf.Abs(h.normal.y) < 0.6f;
     }
 }

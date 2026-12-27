@@ -26,10 +26,10 @@ namespace Hardscope
             new(DeadEye, "Dead Eye", "Aims faster and steadier, better headshots", 1500, new Color(0.85f, 0.8f, 0.7f), new Color(0.95f, 0.78f, 0.47f))
         };
 
-        readonly ZombiesMode _mode; readonly List<string> _owned = new();
+        readonly ZombiesMode _mode; readonly ZmPerson _who; readonly List<string> _owned = new();
         public int SecondWindsSold { get; private set; }
         public int Count => _owned.Count;
-        public ZmPerks(ZombiesMode mode) => _mode = mode;
+        public ZmPerks(ZombiesMode mode, ZmPerson who) { _mode = mode; _who = who; }
 
         public static bool TryFind(string name, out Info info)
         {
@@ -43,13 +43,13 @@ namespace Hardscope
         public void Grant(in Info p)
         {
             if (Has(p.Id)) return;
-            _owned.Add(p.Id); HudState.Perks.Add(p.Id); if (p.Id == SecondWind) SecondWindsSold++;
-            Apply(); if (p.Id == Ironhide) { _mode.Hero.MaxHealth = _mode.Numbers.ironhide; _mode.Hero.Heal(_mode.Numbers.ironhide); }
-            GameEvents.Announce(p.Name.ToUpperInvariant(), p.Line, AnnounceKind.Good);
+            _owned.Add(p.Id); if (_who.Mine) HudState.Perks.Add(p.Id); if (p.Id == SecondWind) SecondWindsSold++; _mode.Wire?.Life(_who);
+            Apply(); if (p.Id == Ironhide) { _who.Actor.MaxHealth = _mode.Numbers.ironhide; _who.Actor.Heal(_mode.Numbers.ironhide); }
+            _who.Tell(p.Name.ToUpperInvariant(), p.Line, AnnounceKind.Good);
         }
 
         /// <summary>The reward of a secret: all six at once, and they stay until the morning. Only Second Wind is used up when it helps.</summary>
-        public void GrantForTheNight() { Kept = true; foreach (var p in All) if (!Has(p.Id)) { _owned.Add(p.Id); HudState.Perks.Add(p.Id); if (p.Id == Ironhide) { _mode.Hero.MaxHealth = _mode.Numbers.ironhide; _mode.Hero.Heal(_mode.Numbers.ironhide); } } Apply(); GameEvents.Announce("ALL SIX TONICS", "For the rest of the night", AnnounceKind.Good); }
+        public void GrantForTheNight() { Kept = true; foreach (var p in All) if (!Has(p.Id)) { _owned.Add(p.Id); if (_who.Mine) HudState.Perks.Add(p.Id); if (p.Id == Ironhide) { _who.Actor.MaxHealth = _mode.Numbers.ironhide; _who.Actor.Heal(_mode.Numbers.ironhide); } } Apply(); _who.Tell("ALL SIX TONICS", "For the rest of the night", AnnounceKind.Good); }
         public bool Kept { get; private set; }
 
         /// <summary>Back on one's feet: Second Wind is used up and so many of the others go with it, the newest first. Returns the line that says so.</summary>
@@ -58,20 +58,28 @@ namespace Hardscope
             var again = SecondWindsSold < SecondWindLimit ? ". Second Wind is for sale again" : ". That was the last Second Wind"; if (Kept) { LoseAll(); return "Second Wind is used up"; }
             _owned.Remove(SecondWind); if (_owned.Count <= takes) { LoseAll(); return "All tonics have worn off" + again; }
             var gone = ""; for (; takes > 0; takes--) { TryFind(_owned[^1], out var p); _owned.RemoveAt(_owned.Count - 1); gone += (gone == "" ? "" : ", ") + p.Name; }
-            HudState.Perks.Clear(); HudState.Perks.AddRange(_owned); Apply(); return (gone == "" ? "Second Wind is used up" : gone + (gone.Contains(',') ? " have" : " has") + " worn off") + again;
+            Show(); Apply(); _mode.Wire?.Life(_who); return (gone == "" ? "Second Wind is used up" : gone + (gone.Contains(',') ? " have" : " has") + " worn off") + again;
         }
-        public void LoseAll() { if (Kept) { _owned.Remove(SecondWind); HudState.Perks.Remove(SecondWind); } else { _owned.Clear(); HudState.Perks.Clear(); } Apply(); }
+        public void LoseAll() { if (Kept) _owned.Remove(SecondWind); else _owned.Clear(); Show(); Apply(); _mode.Wire?.Life(_who); }
+        /// <summary>Guest: the host says what they have drunk.</summary>
+        internal void Hear(List<string> owned, int sold)
+        {
+            SecondWindsSold = sold; var hide = !Has(Ironhide) && owned.Contains(Ironhide); _owned.Clear(); _owned.AddRange(owned); Show(); Apply(); if (hide && _who.Mine) { _who.Actor.MaxHealth = _mode.Numbers.ironhide; _who.Actor.Heal(_mode.Numbers.ironhide); }
+        }
+        void Show() { if (!_who.Mine) return; HudState.Perks.Clear(); HudState.Perks.AddRange(_owned); }
+        /// <summary>In the order they were drunk, for the wire.</summary>
+        public System.Collections.Generic.IReadOnlyList<string> Owned => _owned;
 
         /// <summary>Writes the player's modifiers from scratch: perks plus whatever power-up is running.</summary>
         public void Apply()
         {
-            var m = _mode.Player?.Modifiers; if (m == null) return;
+            var m = _who.Player?.Modifiers; if (m == null) return;
             m.Clear(); m.Deathblow = _mode.PowerUps.Deathblow;
             if (Has(Quickhands)) m.Reload = 2f;
             if (Has(HairTrigger)) { m.FireRate = 1.33f; m.Damage = 2f; }
             if (Has(Fleetfoot)) { m.Move = 1.08f; m.Sprint = 1.15f; }
             if (Has(DeadEye)) { m.AdsSpeed = 1.5f; m.Sway = 0.25f; m.HeadshotDamage = 1.6f; }
-            m.Move *= _mode.HeroSlow;
+            m.Move *= _who.Slow;
         }
     }
 }

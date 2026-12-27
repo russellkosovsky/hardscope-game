@@ -22,29 +22,32 @@ PAUSE = 3 * 3600
 SESSIONS = [
     ('From an empty folder to the first beta', 'Three maps for matches against bots, an asylum for the nights against the undead, guns that one feels in the trackpad, and a disk image to give away.'),
     ('Playing together, and the White House', 'Matches with friends on the same Wi-Fi, and a fifth place: the White House, built in an evening and in ruins by the morning.'),
+    ('Out into the world', 'The game and its source become public, with a disk image that anybody can download.'),
+    ('Bullets, blades and company', 'Shots go through gaps and thin walls, the replay after a death can be followed, the knife has weight, and friends come along into the nights against the undead.'),
+    ('The second release', 'All of that goes public.'),
 ]
 # What the agents worked on: name, one sentence for the page, and how the names of its agents begin. The first pattern that fits counts. An agent that fits none is put under "Other" and named when this runs.
 AREAS = [
     ('Controls and movement', 'One finger looks, a second one aims, a press fires, and the pad kicks back like a gun. Running, sliding and climbing too.', r'trackpad|haptics|impact|click guard|feel-|recoil|player'),
     ('The first four places', 'A container port, a desert camp, a building site above a city and an abandoned asylum. They began as grey boxes.', r'map:|drydock|outpost|blackridge|highline|power-|zfight'),
     ('Soldiers', 'Their bodies, faces and clothes, how they walk, climb stairs, aim, and fall.', r'characters|body-|gait|stairs|arms|death|falls|cloth|teams|skin'),
-    ('The undead', 'How they rise, walk, leap and die, the rounds they come in, their bosses, and the machines that help against them.', r'zombies|undead|zm-|legs-|hounds|drink|znuke|wind-|claws|places|forge|whbodies|whundead|whboss'),
-    ('Guns', 'Models, sights, attachments and camouflage, reloading by hand, and where one finds a better gun.', r'armory|gear-|camo|sights?-|hands-|guns-|pistol|wharms'),
+    ('The undead', 'How they rise, walk, leap and die, the rounds they come in, their bosses, and the machines that help against them.', r'(?!zombies for several|undead over)(?:zombies|undead|zm-|legs-|hounds|drink|znuke|wind-|claws|places|forge|whbodies|whundead|whboss|payoff)'),
+    ('Guns', 'Models, sights, attachments and camouflage, reloading by hand, and where one finds a better gun.', r'bullets|a melee|armory|gear-|camo|sights?-|hands-|guns-|pistol|wharms'),
     ('Effects', 'Explosions, smoke, blood, breaking glass, and the flash at the muzzle.', r'fx|flash-|boom|nuke-|glass|looks-'),
     ('Bots and modes', 'Computer players for five kinds of match: how they move and aim, where everybody starts, and that both sides have a chance.', r'bots|balance|still-|spawns|flag'),
-    ('Menus and display', 'Everything one reads on the screen: menus, classes, the display in play, the replay after a death.', r'interface|hud|report|perks|killcam'),
+    ('Menus and display', 'Everything one reads on the screen: menus, classes, the display in play, the replay after a death.', r'interface|hud|report|perks|killcam|slower, smoother kill|why:'),
     ('Sound', 'Shots, steps, voices, music, and another kind of silence for every wing of the White House.', r'sound|whsound'),
     ('Speed, memory, light', 'For a smooth picture a laptop has eight thousandths of a second. These agents looked for every one of them.', r'perf|look-|closeup|hang|leak|warmup|whperf|speed'),
-    ('Testing and judging', 'Agents that play, film, look at pictures and read code, to find what is wrong before the owner does.', r'qa|review|fixes|critic|film|reel|whplay|whlook|proof|look|hunt'),
+    ('Testing and judging', 'Agents that play, film, look at pictures and read code, to find what is wrong before the owner does.', r'qa|newcomer|corners|review|fixes|critic|film|reel|whplay|whlook|proof|look|hunt'),
     ('How hard it is', 'Scripted players, careful and careless ones, play whole nights until every round is harder than the last and still fair.', r'whtune|tune'),
-    ('The White House', 'The fifth place: the house, its garden and its bunker, built in an evening, then wrecked room by room.', r'whshell|whprops|props|whruin|whpaper|whscare|dhouse|dupper|dwest|deast|dgrounds|scene'),
+    ('The White House', 'The fifth place: the house, its garden and its bunker, built in an evening, then wrecked room by room.', r'shapes:|rooms:|whshell|whprops|props|whruin|whpaper|whscare|dhouse|dupper|dwest|deast|dgrounds|scene'),
     ('Easter eggs', 'What is hidden in the White House: a large secret and three small ones. This page gives nothing away.', r'whquest|secret'),
-    ('Playing together', 'Several Macs on one Wi-Fi see the same match: finding each other, the lobby, every shot and every fall.', r'link|lobby|motion|fight|match|menu|play'),
-    ('Release and documents', 'The disk image, the credits, the read-me files, the story, the overview site and this page.', r'release|dmg|clean|story|words|numbers|pages'),
+    ('Playing together', 'Several Macs on one Wi-Fi see the same match: finding each other, the lobby, every shot and every fall.', r'study: zombies|zombies for several|undead over|co-op|link|lobby|motion|fight|match|menu|play'),
+    ('Release and documents', 'The disk image, the credits, the read-me files, the story, the overview site and this page.', r'rename:|a question of|claude code|release|dmg|clean|story|words|numbers|pages'),
 ]
 LEAD = ('The lead', 'One agent talks with the owner, cuts every wish into tasks, hands them out, and puts the results together.')
 RENAME = [(r'Blackridge', 'Blackstone'), (r'^blackridge-', 'blackstone-'),  # the asylum's name until 24 December 2026
-          (r'the seven-step Easter egg', 'the secret of the map'), (r'three bosses with', 'bosses with'), (r"friend's Mac", "somebody else's Mac"), (r'for the friend', 'for the first tester'), (r'^the conversation itself$', 'The lead')]
+          (r'the seven-step Easter egg', 'the secret of the map'), (r'three bosses with', 'bosses with'), (r"friend's Mac", "somebody else's Mac"), (r'for the friend', 'for the first tester'), (r'^the conversation itself$', 'The lead'), (r'^Claude Code with API credits$', 'A question of the owner')]
 # Marks on the time line. Look every time up (git reflog, logs, records), and quote nobody. The third text, when there is one, stands beside the mark in the first picture of the page: only the few that everybody should see.
 MOMENTS = [
     ('2026-12-22 19:24', 'The foundation lands. The first twelve agents start'),
@@ -83,6 +86,12 @@ MOMENTS = [
     ('2026-12-24 13:05', 'The next build, a smoother one: things in rooms nobody sees no longer throw shadows'),
     ('2026-12-24 13:45', 'These pages become one site with one look, light by default. It is called the overview site'),
     ('2026-12-24 13:59', 'The house is lit and baked for the seventh time. Every room now mirrors itself, and no longer the night sky'),
+    ('2026-12-25 14:40', 'The game and its source are public', 'public'),
+    ('2026-12-26 13:19', 'The knife and the rifle butt hit whoever stands before them'),
+    ('2026-12-26 13:34', 'Bullets go through the gaps of stairs and railings', 'through the stairs'),
+    ('2026-12-26 13:51', 'The replay after a death is slower and smoother, and one press skips it'),
+    ('2026-12-26 16:02', 'The first stone for nights against the undead with friends'),
+    ('2026-12-26 19:42', 'Two to four friends hold out together in the asylum', 'nights with friends'),
 ]
 # What went wrong: when, what, a few sentences, and what it cost. {hours}, {agents} and so on are filled in from the count: hours and agents between the two moments of STOPPED, full: how many agents of the session stopped with a full memory.
 WRONG = [

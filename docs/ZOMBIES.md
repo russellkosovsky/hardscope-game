@@ -140,6 +140,17 @@ Every end says in one line why (`ZmFate`, set in `ZombiesMode.LastBreath` at the
 - Something new that hurts the hero goes through `ZombiesMode.Harm(damage, ZmHarm)`, a boss's move through `ZmBoss.Hurt(..., by:)`; without it the end screen stays silent.
 - `ZmFateTests`: blows in, line out, and every combination is short enough. `python3 -I Tools/app.py play HowItEnded .swarm/how --seconds 600 [-- -hsMap ZM_WhiteHouse]`: nine deaths on Blackstone and ten in the White House by their real causes, with pictures. `ZmNight` writes a WHY line for each time somebody goes down: what the game said, and beside it who struck by its own count.
 
+## One to four people (26 December; the network is not in yet)
+`ZmPerson` is one of them: body, hands, purse, tonics, forged guns, down or out, where the dead find them. `ZombiesMode.Me` is the one whose screen this is, `People` are all. `Hero`, `Points`, `Perks` and the like are short for Me and right for whatever is about the screen; whatever is about the world asks `Of(actor)`, `Nearest(place)` or goes through `People`.
+- **Alone nothing is different.** All that friends change hangs on `Together` (more than one person). Proof: `ZmNight` with `-hsBlind 1 -hsSame 1 -hsFixed 60` plays the same night again and writes a TRACK line every second. Two runs of one version part after three to four and a half minutes, by a centimetre at first (the crowd steering of Unity is not repeatable for ever); so did the version before the rebuild and the one after it.
+- The dead go for the nearest who is up, a storey counts as three times its height, and those who have fewer after them are preferred (`ZombieActor.Choose`, twice a second). The next one comes in for whoever has the fewest (`UndeadDirector.Next`).
+- How many: times 1.6, 2.1, 2.6 for two, three, four people; 32 at once instead of 24 (`ZmRules.More`, `Crowded`).
+- Own: points, guns, tonics, what lies in the Forge, what the crate offers. Shared: doors, power, windows, power-ups; the Nuke and the Barricade pay everybody.
+- No Second Wind and somebody else still up: down for 40 s. A friend who holds the use key for 3 s (`ZmLift`) gets them up with all their tonics; the 40 s stand still meanwhile, and whoever lets go begins again. The host counts (`Lift`, `Climb`), so it does not matter whose Mac is a moment behind. Nobody came: out, watching a friend (`ZmWatch`), back in the next round with a pistol and their points. All down: over.
+- Over the wire: a guest's own Mac judges the blows. When one would have killed, it lies down at once, says so (`IZmWire.Fell`), and the host decides (`ZombiesMode.Fell`) and tells everybody (`Life`, heard as `Told`).
+- `IZmWire` is what the network has to bring; null alone. White House: bosses, secret and dread still know only Me.
+- `... play ZmFriends .swarm/f --seconds 900 -- -hsPeople 4 -hsRounds 3`: all of this with test people on one Mac (under a minute).
+
 ## Checking it
 
 - `python3 -I Tools/app.py play ZmSuite .swarm/s --seconds 900`: every rule, 8 rounds, the real player (4 minutes).

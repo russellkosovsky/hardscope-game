@@ -140,6 +140,8 @@ namespace Hardscope
             GameEvents.RaiseKilled(kill);
         }
 
+        /// <summary>What this hit will cost, as far as this Mac can know without the host. For the kill marker of a guest.</summary>
+        public virtual float Foresee(in DamageInfo info) => info.Amount;
         /// <summary>Armour, perks, friendly fire and so on. Return the damage to apply.</summary>
         protected virtual float ModifyIncomingDamage(in DamageInfo info) => info.Amount;
         protected virtual void OnDamaged(in DamageInfo info, bool killed) { }

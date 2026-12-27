@@ -9,7 +9,7 @@ namespace Hardscope
     /// </summary>
     static class StepEdges
     {
-        public const int Layer = 16, Mask = Layers.SightMask | 1 << Layer; const float Half = 0.09f; static Scene _done;
+        public const int Layer = 16, Mask = Layers.SolidMask | 1 << Layer; const float Half = 0.09f; static Scene _done;
 
         /// <summary>Once per map, while it is loading: the first body that is built asks for it.</summary>
         public static void Ready()
@@ -17,7 +17,7 @@ namespace Hardscope
             var s = SceneManager.GetActiveScene(); if (s == _done) return; _done = s;
             foreach (var c in Object.FindObjectsByType<MeshCollider>(FindObjectsInactive.Exclude))
             {
-                if (!c.sharedMesh || c.gameObject.layer != Layers.Default || !c.sharedMesh.name.EndsWith("_Ramp", System.StringComparison.Ordinal)) continue;
+                if (!c.sharedMesh || c.gameObject.layer is not (Layers.Default or Layers.Hull) || !c.sharedMesh.name.EndsWith("_Ramp", System.StringComparison.Ordinal)) continue;
                 Add("Step_Edges", c.transform, c.sharedMesh, c.sharedMaterial).position += Shift(c);
             }
             // Outside Outpost's wall the ground is only drawn: a body blown over it, or filmed there, went through the sand head first.

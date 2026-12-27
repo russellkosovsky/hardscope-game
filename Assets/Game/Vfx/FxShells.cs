@@ -81,7 +81,7 @@ namespace Hardscope
         static void Fly(ref Piece s, float dt)
         {
             s.V += Physics.gravity * dt; var step = s.V * dt; var d = step.magnitude;
-            if (d > 1e-5f && Physics.Raycast(s.P, step / d, out var h, d + 0.012f, 1 << Layers.Default, QueryTriggerInteraction.Ignore))
+            if (d > 1e-5f && Physics.Raycast(s.P, step / d, out var h, d + 0.012f, Layers.SolidMask, QueryTriggerInteraction.Ignore))
             {
                 s.P = h.point + h.normal * 0.008f; var hit = Mathf.Abs(Vector3.Dot(s.V, h.normal)); s.V = Vector3.Reflect(s.V, h.normal) * 0.36f + new Vector3(Random.Range(-.25f, .25f), 0, Random.Range(-.25f, .25f)); s.Spin *= 0.55f;
                 if (s.Bounces++ == 0 && !s.Quiet) Services.Audio.PlayAt(s.Big ? Cues.ShellDropShotgun : Cues.ShellDrop, s.P, Mathf.Clamp01(hit * 0.15f), Random.Range(0.92f, 1.08f));

@@ -12,7 +12,7 @@ namespace Hardscope
 
         void Stand(Transform at, float back)
         {
-            var p = at.position + at.forward * back; if (Physics.Raycast(p + Vector3.up * 0.5f, Vector3.down, out var h, 5f, 1 << Layers.Default, QueryTriggerInteraction.Ignore)) p = h.point;
+            var p = at.position + at.forward * back; if (Physics.Raycast(p + Vector3.up * 0.5f, Vector3.down, out var h, 5f, Layers.SolidMask, QueryTriggerInteraction.Ignore)) p = h.point;
             _p.Teleport(p + Vector3.up * 0.02f, Quaternion.LookRotation(-at.forward).eulerAngles.y);
         }
         IEnumerator Prompted(ZmUsable u, float back, string what, bool shot = true)

@@ -31,7 +31,7 @@ namespace Hardscope
             var n = Steps.Count; var v = new Vector3[n * 4]; var uv = new Vector2[n * 4]; var t = new int[n * 6]; var r = new System.Random(1814);
             for (var i = 0; i < n; i++)
             {
-                var dir = turns[i]; var side = Vector3.Cross(Vector3.up, dir).normalized * (i % 2 == 0 ? -1f : 1f); var p = Steps[i] + side * Apart; var up = Vector3.up; if (Physics.Raycast(p + Vector3.up * 0.5f, Vector3.down, out var h, 1.4f, 1 << Layers.Default, QueryTriggerInteraction.Ignore)) { p = h.point; up = h.normal; }
+                var dir = turns[i]; var side = Vector3.Cross(Vector3.up, dir).normalized * (i % 2 == 0 ? -1f : 1f); var p = Steps[i] + side * Apart; var up = Vector3.up; if (Physics.Raycast(p + Vector3.up * 0.5f, Vector3.down, out var h, 1.4f, Layers.SolidMask, QueryTriggerInteraction.Ignore)) { p = h.point; up = h.normal; }
                 p += up * 0.006f; Steps[i] = p; var ahead = Vector3.ProjectOnPlane(Quaternion.AngleAxis((float)r.NextDouble() * 14f - 7f, up) * dir, up).normalized; var right = Vector3.Cross(up, ahead); var foot = i % 2 == 0 ? 1f : 0f;
                 for (var k = 0; k < 4; k++) { var x = k is 1 or 2 ? 0.5f : -0.5f; var y = k > 1 ? 0.5f : -0.5f; v[i * 4 + k] = p + right * (x * Wide) + ahead * (y * Long); uv[i * 4 + k] = new Vector2(foot > 0f ? 0.5f - x : 0.5f + x, 0.5f + y); }
                 t[i * 6] = i * 4; t[i * 6 + 1] = i * 4 + 3; t[i * 6 + 2] = i * 4 + 1; t[i * 6 + 3] = i * 4 + 1; t[i * 6 + 4] = i * 4 + 3; t[i * 6 + 5] = i * 4 + 2;

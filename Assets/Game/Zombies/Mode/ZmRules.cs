@@ -5,6 +5,9 @@ namespace Hardscope
     /// <summary>The numbers of the mode. Pure functions, so they can be tested and tuned in one place.</summary>
     public static class ZmRules
     {
+        /// <summary>With friends: so many at most at once; how many more come for two, three and four; seconds on the floor before one is out, seconds a friend kneels beside one, and what it pays.</summary>
+        public const int MostAlive = 32, LiftPoints = 100; public const float BleedSeconds = 40f, LiftSeconds = 3f;
+        public static float More(int people) => people switch { < 2 => 1f, 2 => 1.6f, 3 => 2.1f, _ => 2.6f };
         public const int MaxAlive = 24, Planks = 6, StartPoints = 500, FirstBruteRound = 10;
         public const int HitPoints = 10, KillPoints = 60, HeadshotPoints = 100, KnifePoints = 130, BoardPoints = 10, NukePoints = 400, BarricadePoints = 200, BrutePoints = 500;
         /// <summary>The special ones of a map (ZmSheet). Clean: the weakness was played, a head for the Detail, the middle of the breath for the Wailer. Cloud: a Burster's gas took three others.</summary>

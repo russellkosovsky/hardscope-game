@@ -215,7 +215,7 @@ namespace Hardscope
         void Watch(string name, ZmBoss b, Actor me)
         {
             if (!_beside) { _beside = new GameObject("Beside").AddComponent<Camera>(); _beside.enabled = false; _beside.nearClipPlane = 0.05f; _beside.fieldOfView = 55; UnityEngine.Rendering.Universal.CameraExtensions.GetUniversalAdditionalCameraData(_beside).renderPostProcessing = true; }
-            var mid = (b.BodyCenter + me.BodyCenter) * 0.5f; var along = b.BodyCenter - me.BodyCenter; along.y = 0f; var side = Vector3.Cross(Vector3.up, along.normalized); var far = Mathf.Max(5f, along.magnitude * 0.8f + 2.5f); if (Physics.SphereCast(mid, 0.2f, side, out _, far, 1 << Layers.Default)) side = -side; if (Physics.SphereCast(mid, 0.2f, side, out var h, far, 1 << Layers.Default)) far = Mathf.Max(1.5f, h.distance);
+            var mid = (b.BodyCenter + me.BodyCenter) * 0.5f; var along = b.BodyCenter - me.BodyCenter; along.y = 0f; var side = Vector3.Cross(Vector3.up, along.normalized); var far = Mathf.Max(5f, along.magnitude * 0.8f + 2.5f); if (Physics.SphereCast(mid, 0.2f, side, out _, far, Layers.SolidMask)) side = -side; if (Physics.SphereCast(mid, 0.2f, side, out var h, far, Layers.SolidMask)) far = Mathf.Max(1.5f, h.distance);
             _beside.transform.position = mid + side * far + Vector3.up * 1.4f; _beside.transform.rotation = Quaternion.LookRotation(mid - _beside.transform.position); _t.Shot(name + "_side", _beside, 640, 400); _t.Shot(name + "_eye", null, 640, 400);
         }
     }

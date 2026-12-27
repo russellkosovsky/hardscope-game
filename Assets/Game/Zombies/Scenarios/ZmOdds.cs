@@ -62,7 +62,7 @@ namespace Hardscope
 
         SortedDictionary<string, string> Body(Actor z)
         {
-            var d = new SortedDictionary<string, string>(StringComparer.Ordinal); var now = Time.time; var seen = new HashSet<object>(); bool Stop(object o) => o is ZombiesMode or UndeadDirector;
+            var d = new SortedDictionary<string, string>(StringComparer.Ordinal); var now = Time.time; var seen = new HashSet<object>(); bool Stop(object o) => o is ZombiesMode or UndeadDirector or ZmPerson;
             foreach (var c in z.GetComponentsInChildren<Component>(true))
             {
                 if (!c) continue; var way = c.name; for (var p = c.transform; p != z.transform && p.parent && p.parent != z.transform; p = p.parent) way = p.parent.name + "/" + way; way += ":" + c.GetType().Name;

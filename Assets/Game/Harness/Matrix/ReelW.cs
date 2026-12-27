@@ -55,10 +55,10 @@ namespace Hardscope
             // -hsCheck 1: no film, three small pictures of the way and what the camera would go through. For a look after the rooms have changed.
             if (ScenarioRunner.Arg("-hsCheck") == "1")
             {
-                var met = new HashSet<string>(); for (var u = 0f; u <= 1f; u += 0.05f) foreach (var c in Physics.OverlapSphere(Vector3.Lerp(Eyes(r.From), Eyes(r.To), u), 0.25f, 1 << Layers.Default, QueryTriggerInteraction.Ignore)) met.Add($"{c.name} at {u:0.00}"); if (met.Count > 0) T.Fail($"{r.N}: the camera goes through {string.Join(", ", met.Take(6))}");
+                var met = new HashSet<string>(); for (var u = 0f; u <= 1f; u += 0.05f) foreach (var c in Physics.OverlapSphere(Vector3.Lerp(Eyes(r.From), Eyes(r.To), u), 0.25f, Layers.SolidMask, QueryTriggerInteraction.Ignore)) met.Add($"{c.name} at {u:0.00}"); if (met.Count > 0) T.Fail($"{r.N}: the camera goes through {string.Join(", ", met.Take(6))}");
                 foreach (var u in new[] { 0f, 0.5f, 1f }) { Eye(Vector3.Lerp(Eyes(r.From), Eyes(r.To), u), Vector3.Lerp(r.See, r.ToSee, u), r.Fov); yield return W(u == 0f ? 1.2f : 0.3f); for (var i = 0; i < 6; i++) Capture.Render(Cam, 640, 414, false); T.Shot($"{r.N}_{u * 2:0}", Cam, 800, 517); } yield break;
             }
-            if (Physics.CheckSphere(Eyes(r.From), 0.2f, 1 << Layers.Default, QueryTriggerInteraction.Ignore)) T.Fail($"{r.N}: something stands where the camera begins"); Eye(Eyes(r.From), r.See, r.Fov); yield return W(1.5f); var film = T.Film(r.N, r.Title, 6, Cam, look: r.Ask ?? "Does the room feel real? What looks wrong?");
+            if (Physics.CheckSphere(Eyes(r.From), 0.2f, Layers.SolidMask, QueryTriggerInteraction.Ignore)) T.Fail($"{r.N}: something stands where the camera begins"); Eye(Eyes(r.From), r.See, r.Fov); yield return W(1.5f); var film = T.Film(r.N, r.Title, 6, Cam, look: r.Ask ?? "Does the room feel real? What looks wrong?");
             for (var u = 0f; !film.Done; u = Mathf.Min(1, u + Time.deltaTime / 6)) { var k = Mathf.SmoothStep(0, 1, u); Cam.Aim(Vector3.Lerp(Eyes(r.From), Eyes(r.To), k), Vector3.Lerp(r.See, r.ToSee, k)); yield return null; }
         }
 

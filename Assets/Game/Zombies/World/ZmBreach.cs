@@ -20,7 +20,7 @@ namespace Hardscope
 
         public static ZmBreach Create(Vector3 at, Transform parent)
         {
-            if (!Physics.Raycast(at + Vector3.up * 1.2f, Vector3.down, out var h, 4f, 1 << Layers.Default, QueryTriggerInteraction.Ignore)) return null;
+            if (!Physics.Raycast(at + Vector3.up * 1.2f, Vector3.down, out var h, 4f, Layers.SolidMask, QueryTriggerInteraction.Ignore)) return null;
             var ground = Surface.Of(h.collider); var b = new GameObject("Breach").AddComponent<ZmBreach>(); b.transform.SetParent(parent, false); b.transform.SetPositionAndRotation(h.point, Quaternion.Euler(0, at.x * 57f + at.z * 31f, 0));
             b._kind = ground is SurfaceType.Dirt or SurfaceType.Grass or SurfaceType.Sand or SurfaceType.Gravel ? Kind.Earth : ground == SurfaceType.Wood ? Kind.Boards : MapInfo.Current && MapInfo.Current.IsIndoor(h.point + Vector3.up) ? Kind.Lid : Kind.Paving; b.Through = b._kind switch { Kind.Boards => SurfaceType.Wood, Kind.Lid => SurfaceType.Concrete, _ => SurfaceType.Dirt }; b.Build(new System.Random((int)(at.x * 13f + at.z * 71f))); return b;
         }

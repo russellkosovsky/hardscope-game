@@ -80,6 +80,7 @@ namespace Hardscope
 
         public void PlayShot(WeaponDef weapon, Vector3 position, bool firstPerson, bool suppressed = false, bool upgraded = false)
         {
+            if (HudState.Quiet) return;
             if (!weapon) return; var plain = weapon.plain ? weapon.plain : weapon; if (!_guns.TryGetValue(plain, out var gun)) _guns[plain] = gun = new Gun(_bank, plain);
             if (firstPerson)
             {

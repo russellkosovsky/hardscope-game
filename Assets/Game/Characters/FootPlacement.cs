@@ -115,7 +115,7 @@ namespace Hardscope
         static bool Uneven(in Foot f, float level) => f.On.Found || Mathf.Abs(f.To.y - level) > 0.045f || f.Normal.y < 0.966f;
 
         // ------------------------------------------------------------ the ground
-        static bool Down(Vector3 p, float from, out RaycastHit h) => Physics.Raycast(new Vector3(p.x, from + 1.15f, p.z), Vector3.down, out h, 2.4f, Layers.SightMask, QueryTriggerInteraction.Ignore) && h.normal.y > 0.6f;
+        static bool Down(Vector3 p, float from, out RaycastHit h) => Physics.Raycast(new Vector3(p.x, from + 1.15f, p.z), Vector3.down, out h, 2.4f, Layers.SolidMask, QueryTriggerInteraction.Ignore) && h.normal.y > 0.6f;
 
         /// <summary>The next foothold of one who walks: where the clip would put it; on a flight and uphill one step beyond the other foot.</summary>
         void Land(ref Foot f, Vector3 body, Quaternion facing, float side, float size)
@@ -151,8 +151,8 @@ namespace Hardscope
         void Edges(ref Foot f, Quaternion facing, float size)
         {
             const float far = 0.45f; var climbs = f.To.y > f.From.y; var up = climbs ? _way : -_way; var into = far; var next = 0f; var p = f.To;
-            if (Physics.Raycast(new Vector3(p.x, p.y - 0.03f, p.z) - up * far, up, out var h, far, Layers.SightMask, QueryTriggerInteraction.Ignore) && Mathf.Abs(h.normal.y) < 0.3f) { var n = new Vector3(-h.normal.x, 0f, -h.normal.z).normalized; into = (far - h.distance) * Vector3.Dot(up, n); up = n; }
-            if (Physics.Raycast(new Vector3(p.x, p.y + 0.07f, p.z), up, out h, far, Layers.SightMask, QueryTriggerInteraction.Ignore)) next = h.distance;
+            if (Physics.Raycast(new Vector3(p.x, p.y - 0.03f, p.z) - up * far, up, out var h, far, Layers.SolidMask, QueryTriggerInteraction.Ignore) && Mathf.Abs(h.normal.y) < 0.3f) { var n = new Vector3(-h.normal.x, 0f, -h.normal.z).normalized; into = (far - h.distance) * Vector3.Dot(up, n); up = n; }
+            if (Physics.Raycast(new Vector3(p.x, p.y + 0.07f, p.z), up, out h, far, Layers.SolidMask, QueryTriggerInteraction.Ignore)) next = h.distance;
             if (into >= far && next <= 0f) return; var depth = next > 0f ? into + next : 9f; var rise = Mathf.Abs(f.To.y - f.From.y); var many = next > 0f && into < far ? Mathf.Max(1, Mathf.RoundToInt(Mathf.Abs(Vector3.Dot(f.To - f.From, up)) / depth)) : 1;
             var t = new Tread { Up = up, Y = p.y, Rise = rise / many, Depth = depth, Into = into, Index = many > 1 ? 50 : 0, Last = many > 1 ? 100 : climbs ? 0 : 1, Ramp = p.y, Felt = true }; if (many > 1) Stride(t); Place(ref f, p, t, facing * Vector3.forward, size); if (many < 2) { f.Shift += f.To - p; f.Shift.y = 0f; f.Level = f.To.y; if (!f.Taken) f.On = default; }
         }

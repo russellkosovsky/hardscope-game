@@ -79,7 +79,7 @@ namespace Hardscope
                 if (Enough) yield return null;
             }
             // Rays from each piece of a thing, from four corners and the middle: first back to the light, for what stands in the shade of a wall all over has no shadow of its own, then on to where the light ends. The furthest one counts.
-            _ask = new NativeArray<RaycastCommand>(Batch * 5, Allocator.Persistent); _got = new NativeArray<RaycastHit>(Batch * 5 * Hits, Allocator.Persistent); var how = new QueryParameters(1 << Layers.Default, false, QueryTriggerInteraction.Ignore, false); var lit = new List<Beam>(beams.Count);
+            _ask = new NativeArray<RaycastCommand>(Batch * 5, Allocator.Persistent); _got = new NativeArray<RaycastHit>(Batch * 5 * Hits, Allocator.Persistent); var how = new QueryParameters(Layers.SolidMask, false, QueryTriggerInteraction.Ignore, false); var lit = new List<Beam>(beams.Count);
             for (var turn = 0; turn < 2; turn++)
             {
                 var all = turn == 0 ? beams : lit; for (var from = 0; from < all.Count; from += Batch)

@@ -14,6 +14,7 @@
     --find          guests find the game in the list by themselves instead of being given the address
     --rubbish k     game k feeds its own match with spoilt messages for half a minute; nothing is compared, but no game may stumble
     --arms gl6      everybody carries this gun too, and flashes or smoke in plenty
+    --plan "zm@ZM_Blackridge" --from 5     a night of Zombies (scenario NetNight, test hands on every Mac) from this round on, for --time seconds; alone in its plan. --mortal: whoever falls is down, else health comes back; with --clumsy they are struck down in turn, and help each other; --house: guest 1 walks round the house and uses everything; --falls: down, helped, out and back by a script; --drops: every power-up, picked up by the host and by guests; --full: hounds and Brutes too; --slow k:90: guest k has its map in so late; --meter 28: nobody shoots, and the host's picture is timed from 28 of the dead on (p0/meter.txt), the guests draw nothing
     --pictures 2    a match and game     --fps 60     --port 47900     --base <commit>     --no-make  use the game as it was put together last time
 Uses the finished game with this copy's code in it, like Tools/app.py. Stops only what it has started."""
 import fcntl, glob, json, os, re, signal, subprocess, sys, time
@@ -26,14 +27,17 @@ def pair(s): k, t = s.split(':'); return int(k), t if t in ('class', 'countdown'
 def stood(out):
     """The longest time a game stood still between the first and the last second of play: such a Mac says nothing about the network. The second in which all bodies are made, before play, is not in it."""
     worst = 0.0
-    for f in glob.glob(f'{out}/p*/match*.tsv'):
+    for f in glob.glob(f'{out}/p*/match*.tsv') + glob.glob(f'{out}/p*/night*.tsv'):
         lines = [l.rstrip('\n').split('\t') for l in open(f, errors='replace') if l[:2] in ('T\t', 'F\t', 'W\t')]; begin = min((float(l[1]) for l in lines if l[0] == 'F' and l[2] == 'Playing'), default=1e18); end = min((float(l[1]) for l in lines if l[0] == 'W'), default=1e18)
         worst = max([worst] + [float(l[2]) for l in lines if l[0] == 'T' and begin < float(l[1]) < end])
     return worst
 def main(a):
-    o = lambda k, d=None: app.opt(a, k, d); find = '--find' in a; friends = '--friends' in a; ready = '--no-make' in a; a[:] = [x for x in a if x not in ('--find', '--no-make', '--friends')]
+    o = lambda k, d=None: app.opt(a, k, d); find = '--find' in a; friends = '--friends' in a; ready = '--no-make' in a; meter = o('--meter'); a[:] = [x for x in a if x not in ('--find', '--no-make', '--friends')]
     mode, where, n = o('--mode', 'tdm'), o('--map', 'MP_Drydock'), int(o('--matches', '1')); plan = o('--plan') or ';'.join([f'{mode}@{where}'] * n); guests = int(o('--guests', '3')); lag, jitter, loss = float(o('--lag', '5')), float(o('--jitter', '0')), float(o('--loss', '0'))
     arms = o('--arms'); crowd, churn = int(o('--crowd', '0')), o('--churn'); rubbish = o('--rubbish'); bots, score, length, fps, port, pics, base = o('--bots', '6'), o('--score'), float(o('--time', '240')), o('--fps', '60'), o('--port', str(20000 + os.getpid() % 20000)), o('--pictures', '0'), o('--base'); leave, kill, late, grant, nuke = o('--leave'), o('--kill'), o('--late'), o('--grant'), o('--nuke')
+    dark = plan.startswith('zm@'); level = o('--from', '1'); more = [x for k, x in (('--mortal', '-hsMortal'), ('--house', '-hsHouse'), ('--falls', '-hsFalls'), ('--drops', '-hsDrops'), ('--full', '-hsFull'), ('--clumsy', '-hsClumsy')) if k in a]; a[:] = [x for x in a if x not in ('--mortal', '--house', '--falls', '--drops', '--full', '--clumsy')]
+    if dark and ';' in plan: sys.exit('one night at a time')
+    slow = o('--slow'); slow = pair(slow) if slow else None
     if len(a) != 1 or a[0].startswith('-') or not 1 <= guests <= 3: sys.exit(__doc__)
     out = os.path.abspath(a[0]); os.makedirs(out, exist_ok=True); lock = open(f'{ROOT}/.swarm_app.lock', 'w'); fcntl.flock(lock, fcntl.LOCK_EX); ready or app.make(base); turn = app.turn(); matches = plan.count(';') + 1
     leave = pair(leave) if leave else None; kill = pair(kill) if kill else None; late = int(late) if late else None; games = {}; killed = {}; began = time.time(); slept = 0.0
@@ -41,6 +45,10 @@ def main(a):
         d = f'{out}/p{k}'; subprocess.run(['/bin/rm', '-rf', d], check=True); os.makedirs(d)
         args = [f'{app.APP}/Contents/MacOS/HARDSCOPE', '-batchmode', '-scenario', 'NetPlay', '-hsOut', d, '-hsSeconds', str(int(matches * (length + 120))), '-hsFixed', '0', '-logFile', f'{d}/player.log', '-hsNetLocal', '-hsNetPort', port, '-hsNetAddress', f'127.0.0.1:{port}',
                 '-hsNetRole', 'guest' if k else 'host', '-hsNetNumber', str(k), '-hsNetPeople', str(guests + 1 + crowd - (late is not None)), '-hsNetPlan', plan, '-hsNetBots', bots, '-hsNetTime', str(length), '-hsNetFps', fps, '-hsNetPictures', pics, '-hsNetLag', str(lag), '-hsNetJitter', str(jitter), '-hsNetLoss', str(loss)]
+        if dark: args[args.index('NetPlay')] = 'NetNight'; args += ['-hsNotes', '-hsMap', plan[3:], '-hsFrom', level] + [y for x in more for y in (x, '1')]
+        if meter: args += ['-hsGentle', '1'] + (['-nographics'] if k else ['-hsMeter', meter, '-force-gfx-jobs', 'native'])
+        if meter and k == 0: args[args.index('-hsNetFps') + 1] = '1000'
+        if slow and slow[0] == k: args += ['-hsNetSlow', str(slow[1])]
         if score: args += ['-hsNetScore', score]
         if grant: args += ['-hsNetGrant', grant]
         if nuke: args += ['-hsNetNuke', nuke]
@@ -67,7 +75,7 @@ def main(a):
             time.sleep(0.5); now = time.time()
             if os.path.exists(app.S + '/owner.asleep') or now - tick > 5: slept += now - tick  # the owner plays and our jobs rest, or the whole Mac has been asleep
             tick = now
-            if played is None and 'match 0 playing' in status(f'{out}/p0'): played = now
+            if played is None and (' playing' if dark else 'match 0 playing') in status(f'{out}/p0'): played = now
             if played and late is not None and late not in games and now - played > 6: start(late)
             if played and kill and kill[0] not in killed and now - played > kill[1]: killed[kill[0]] = True; stop(games[kill[0]], signal.SIGKILL)
             if now - began - slept > limit: print(f'given up after {limit:.0f} s'); given = True; break

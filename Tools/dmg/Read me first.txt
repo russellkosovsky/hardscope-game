@@ -43,7 +43,7 @@ there helps the most.
 PLAYING
 
 In the main menu choose Multiplayer (you against computer players, called bots),
-Play together (with friends, see below) or Zombies (you alone against the dead).
+Play together (with friends, see below) or Zombies (alone or with friends).
 You need no internet and no account. The first time you play a map, loading can
 take up to half a minute longer.
 
@@ -92,8 +92,8 @@ version of the game (main menu, bottom right): give everybody this disk image.
    asks about incoming connections, allow that too.
 2. One of you hosts a game, best the one with the fastest Mac. The others see it
    in the list and join.
-3. The host chooses one of three modes and a map and starts. Bots fill the empty
-   places. Zombies is for one person only.
+3. The host chooses a mode and a map and starts. In matches, bots fill the empty
+   places. Zombies is for two to four friends, on Blackstone.
 
 If the list stays empty: is everybody in the same Wi-Fi? Guest networks in
 hotels and offices often keep the devices apart; a phone's hotspot works. Look

@@ -26,7 +26,7 @@ namespace Hardscope
             foreach (var k in new[] { MarkerType.ZmPlayerSpawn, MarkerType.ZmWallBuy, MarkerType.ZmPerk, MarkerType.ZmForge, MarkerType.ZmPower, MarkerType.ZmBox, MarkerType.ZmBarrier, MarkerType.ZmRiser, MarkerType.ZmHoundSpawn })
                 foreach (var mk in MapMarker.Find(k))
                 {
-                    var p = mk.transform.position + (k is MarkerType.ZmRiser or MarkerType.ZmHoundSpawn or MarkerType.ZmPlayerSpawn ? Vector3.zero : mk.transform.forward * (k == MarkerType.ZmForge ? 1.9f : 1.3f)); if (Physics.Raycast(p + Vector3.up * 0.3f, Vector3.down, out var h, 3f, 1 << Layers.Default, QueryTriggerInteraction.Ignore)) p = h.point;
+                    var p = mk.transform.position + (k is MarkerType.ZmRiser or MarkerType.ZmHoundSpawn or MarkerType.ZmPlayerSpawn ? Vector3.zero : mk.transform.forward * (k == MarkerType.ZmForge ? 1.9f : 1.3f)); if (Physics.Raycast(p + Vector3.up * 0.3f, Vector3.down, out var h, 3f, Layers.SolidMask, QueryTriggerInteraction.Ignore)) p = h.point;
                     if (!NavMesh.SamplePosition(p, out var n, 1.2f, NavMesh.AllAreas) || spots.Any(s => (s.at - n.position).sqrMagnitude < 9f)) continue; spots.Add((n.position, mk.zone));
                 }
             foreach (var g in m.Gates) foreach (var side in new[] { 1.3f, -1.3f }) if (NavMesh.SamplePosition(g.transform.TransformPoint(0, 0.2f, side), out var n, 1.2f, NavMesh.AllAreas) && !spots.Any(s => (s.at - n.position).sqrMagnitude < 4f)) spots.Add((n.position, m.Numbers.ZoneAt(n.position, g.Zones.Split(',')[side > 0 ? 1 : 0]))); // where the map says what is where, that is better than the side of a door
@@ -50,7 +50,7 @@ namespace Hardscope
         {
             string Of(Component c) { var x = c.transform; while (x.parent && x.parent.parent && !x.name.StartsWith("P_") && !x.name.StartsWith("Quest")) x = x.parent; return x.name.StartsWith("P_") || x.name.StartsWith("Quest") ? $"{x.name} ({c.name}) at {x.position.x:0.00}/{x.position.z:0.00}" : $"{c.name} in {c.transform.parent?.name}"; }
             string Floor(Bounds b) => $"x {b.min.x:0.00} to {b.max.x:0.00}, z {b.min.z:0.00} to {b.max.z:0.00}, {b.min.y - at.y:0.0} to {b.max.y - at.y:0.0} m high";
-            foreach (var c in Physics.OverlapSphere(at + Vector3.up * 0.9f, 3f, 1 << Layers.Default, QueryTriggerInteraction.Ignore).OrderBy(c => c.name)) if (c.bounds.max.y > at.y + 0.35f && c.bounds.min.y < at.y + 1.8f && c.bounds.size.x < 5f && c.bounds.size.z < 5f) yield return $"{Of(c)}: {Floor(c.bounds)}";
+            foreach (var c in Physics.OverlapSphere(at + Vector3.up * 0.9f, 3f, Layers.SolidMask, QueryTriggerInteraction.Ignore).OrderBy(c => c.name)) if (c.bounds.max.y > at.y + 0.35f && c.bounds.min.y < at.y + 1.8f && c.bounds.size.x < 5f && c.bounds.size.z < 5f) yield return $"{Of(c)}: {Floor(c.bounds)}";
             foreach (var o in Object.FindObjectsByType<NavMeshObstacle>(FindObjectsInactive.Exclude)) if ((o.transform.position - at).sqrMagnitude < 12f) yield return $"obstacle {Of(o)}: size {o.size:0.0}, carving {o.carving}";
         }
 

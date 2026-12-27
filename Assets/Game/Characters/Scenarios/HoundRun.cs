@@ -58,7 +58,7 @@ namespace Hardscope
         {
             readonly HoundRun _o; readonly List<Vector3>[] _pads = new List<Vector3>[4], _tips = new List<Vector3>[4]; readonly List<float>[] _over = new List<float>[4]; readonly List<Vector3>[] _body = { new(), new(), new() }; readonly List<float> _nod = new(), _bend = new();
             public Log(HoundRun o) { _o = o; for (var i = 0; i < 4; i++) { _pads[i] = new(); _tips[i] = new(); _over[i] = new(); } }
-            static float Floor(Vector3 p) => Physics.Raycast(p + Vector3.up * 0.5f, Vector3.down, out var h, 1.6f, Layers.SightMask, QueryTriggerInteraction.Ignore) ? Treads.At(h, p, out var t) ? t.Y : h.point.y - ((p.x - h.point.x) * h.normal.x + (p.z - h.point.z) * h.normal.z) / h.normal.y : p.y - 1f;
+            static float Floor(Vector3 p) => Physics.Raycast(p + Vector3.up * 0.5f, Vector3.down, out var h, 1.6f, Layers.SolidMask, QueryTriggerInteraction.Ignore) ? Treads.At(h, p, out var t) ? t.Y : h.point.y - ((p.x - h.point.x) * h.normal.x + (p.z - h.point.z) * h.normal.z) / h.normal.y : p.y - 1f;
             public void Add()
             {
                 var root = _o._dog.transform; for (var i = 0; i < 4; i++) { var high = i < 2 ? 0.058f : 0.047f; var tip = i < 2 ? 0.085f : 0.09f; var b = _o._paw[i]; var p = b.TransformPoint(0, -high, 0); var q = b.TransformPoint(0, -high, tip); _pads[i].Add(p); _tips[i].Add(q); _over[i].Add(Mathf.Min(p.y - Floor(p), q.y - Floor(q))); }

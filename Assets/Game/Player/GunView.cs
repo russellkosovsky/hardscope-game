@@ -159,6 +159,8 @@ namespace Hardscope
 
         /// <summary>A push on the held weapon: metres and degrees at the peak.</summary>
         public void Push(Vector3 move, Vector3 turn) { _kickMove.Kick(move * 100f); _kickTurn.Kick(turn * 85f); }
+        /// <summary>The body's share of a blow, on top of the clip.</summary>
+        public void Swing(BlowKey[] way) { _blow = way; _blowAt = 0f; } BlowKey[] _blow; float _blowAt;
         /// <summary>The blade stands still for a moment in what it has hit.</summary>
         public void Halt(float seconds) => _halt = seconds;
         public void OnLand(float impact) { var k = Mathf.Clamp(impact, 1f, 12f); _inertia.Kick(new Vector3(0f, -k * 0.075f, 0f)); _swayTurn.Kick(new Vector3(k * 6f, 0f, UnityEngine.Random.Range(-1f, 1f) * k * 2.5f)); }
@@ -168,7 +170,7 @@ namespace Hardscope
         {
             _clock += dt; if (_drink.Step(dt)) BringArm(); var drinks = _throw != null && _drink.InHand; var held = drinks ? _throw : _now ?? _throw; if (held == null || !held.Rig) { HoldUp(dt, looked, Vector3.zero); return; }
             if (held.LeftMoved) { held.Left.localPosition = held.LeftAt; held.LeftMoved = false; }
-            held.Clips?.Evaluate(_halt > 0f ? dt * 0.12f : dt); _halt -= dt; var m = _p.Motor; var rig = held.Rig; var hip = 1f - ads;
+            var beat = _halt > 0f ? dt * 0.12f : dt; held.Clips?.Evaluate(beat); _halt -= dt; Vector3 blowMove = default, blowTurn = default; if (_blow != null) { _blowAt += beat; if (_blowAt >= _blow[^1].Time) _blow = null; else (blowMove, blowTurn) = Blows.At(_blow, _blowAt); } var m = _p.Motor; var rig = held.Rig; var hip = 1f - ads;
 
             // Where the hands want to be.
             var aim = 1f - Mathf.Pow(1f - ads, 2.4f); sprint = Curve.InOut(sprint) * (1f - aim);
@@ -195,7 +197,7 @@ namespace Hardscope
             }
 
             // Walls: pull the barrel up and back instead of poking through.
-            var room = Physics.Raycast(_p.View.EyePosition, _p.View.Forward, out var wall, 0.85f, Layers.SightMask, QueryTriggerInteraction.Ignore) ? 1f - Mathf.InverseLerp(0.4f, 0.85f, wall.distance) : 0f;
+            var room = Physics.Raycast(_p.View.EyePosition, _p.View.Forward, out var wall, 0.85f, Layers.SolidMask, QueryTriggerInteraction.Ignore) ? 1f - Mathf.InverseLerp(0.4f, 0.85f, wall.distance) : 0f;
             _tuck = Smooth.Damp(_tuck, room * (1f - 0.8f * aim), 0.05f, dt); position += new Vector3(0.01f, -0.035f, -0.1f) * _tuck; extra += new Vector3(-16f, -10f, 6f) * _tuck;
 
             // The gun lags a turning body and catches up.
@@ -215,7 +217,7 @@ namespace Hardscope
             _p.View.Gun.fieldOfView = Fov.Zoomed(rig.modelFov, Mathf.Lerp(1f, 1.12f, aim));
             // Turn about the grip, or about the eye when aiming so the sights stay near the middle.
             var pivot = Vector3.Lerp(new Vector3(0.09f, -0.13f, 0.26f), new Vector3(0f, -0.03f, 0.12f), aim); var q = Quaternion.Euler(spin);
-            held.Root.localPosition = pivot + q * (position - pivot); held.Root.localRotation = q * turn;
+            q *= Quaternion.Euler(blowTurn); held.Root.localPosition = pivot + blowMove + q * (position - pivot); held.Root.localRotation = q * turn;
             if (drinks) { held.Root.SetLocalPositionAndRotation(Vector3.zero, Quaternion.identity); _drink.Show(transform, ToHands, (_swayMove.Value + bob + breath + _inertia.Value) * 0.5f); if (_drink.Gulp()) _p.View.Jolt(new Vector3(-0.3f, 0f, 0f)); } _p.View.Glance = _drink.Glance;
             if (held.Belt != null && _p.Weapons.Current is { } gun) held.Belt.Tick(dt, gun.Mag, Mathf.Min(gun.MagSize, gun.Mag + gun.Reserve), clip is VmAction.Reload or VmAction.ReloadEmpty);
 

@@ -33,8 +33,8 @@ namespace Hardscope
 
             // A Crate Sale puts a crate on the very spot the player stands on.
             hero.Invulnerable = true; var spot = m.Crates.Spots.First(s => s != m.Crates.Active); player.Teleport(spot.transform.position + Vector3.up * 0.15f, 0); yield return new WaitForSeconds(0.3f); m.PowerUps.Collect(ZmPowerUp.CrateSale, hero.transform.position); yield return new WaitForSeconds(0.3f);
-            var inside = Physics.CheckCapsule(hero.transform.position + Vector3.up * 0.4f, hero.transform.position + Vector3.up * 1.4f, 0.2f, 1 << Layers.Default, QueryTriggerInteraction.Ignore); t.Expect(!inside, "the crate does not close around the player"); player.Teleport(spot.transform.position + spot.transform.forward * 2f + Vector3.up * 0.1f, 180); yield return new WaitForSeconds(0.4f);
-            t.Expect(Physics.CheckBox(spot.transform.position + Vector3.up * 0.4f, new Vector3(0.3f, 0.1f, 0.2f), spot.transform.rotation, 1 << Layers.Default, QueryTriggerInteraction.Ignore), "and is solid again once they step off");
+            var inside = Physics.CheckCapsule(hero.transform.position + Vector3.up * 0.4f, hero.transform.position + Vector3.up * 1.4f, 0.2f, Layers.SolidMask, QueryTriggerInteraction.Ignore); t.Expect(!inside, "the crate does not close around the player"); player.Teleport(spot.transform.position + spot.transform.forward * 2f + Vector3.up * 0.1f, 180); yield return new WaitForSeconds(0.4f);
+            t.Expect(Physics.CheckBox(spot.transform.position + Vector3.up * 0.4f, new Vector3(0.3f, 0.1f, 0.2f), spot.transform.rotation, Layers.SolidMask, QueryTriggerInteraction.Ignore), "and is solid again once they step off");
 
             // Standing on the furniture is not safe: a table so wide that nobody at its edge could touch the middle, in the open and with a storey above it.
             foreach (var (floor, where) in new[] { (m.HeroGround, "a table"), (UnderAStorey(), "a table with a storey above it") })
@@ -91,7 +91,7 @@ namespace Hardscope
             var best = Vector3.zero; var room = 1.7f;
             for (var y = -4f; y < 8f; y++) for (var x = -50f; x < 50f; x++) for (var z = -50f; z < 50f; z++)
                 if (NavMesh.SamplePosition(new Vector3(x, y, z), out var at, 0.5f, NavMesh.AllAreas) && NavMesh.SamplePosition(at.position + Vector3.up * 4f, out _, 0.4f, NavMesh.AllAreas))
-                    while (room < 3f && !Physics.CheckBox(at.position + Vector3.up * 1.3f, new Vector3(room, 1.1f, room), Quaternion.identity, 1 << Layers.Default, QueryTriggerInteraction.Ignore)) { best = at.position; room += 0.1f; }
+                    while (room < 3f && !Physics.CheckBox(at.position + Vector3.up * 1.3f, new Vector3(room, 1.1f, room), Quaternion.identity, Layers.SolidMask, QueryTriggerInteraction.Ignore)) { best = at.position; room += 0.1f; }
             return best;
         }
 

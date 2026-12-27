@@ -89,6 +89,12 @@ namespace Hardscope
             var other = New(version: "0.2 (new)", shape: 2); other.S.Join("127.0.0.1"); Run(0.1); Assert.IsNotEmpty(other.S.Trouble); g.S.Search(true); Assert.AreEqual("", g.S.Trouble); Run(1); Assert.IsFalse(g.S.Games.Single().SameVersion);
         }
         [Test] public void TwelveAreEnough() { var all = Lobby(12); Assert.AreEqual((6, 6), (all[0].S.Seats.Count(s => s.Team == Team.Alpha), all[0].S.Seats.Count(s => s.Team == Team.Bravo))); var late = New(); late.S.Join("127.0.0.1"); Run(0.1); StringAssert.Contains("full", late.S.Trouble); all[5].S.Leave(); Run(0.1); late.S.Join("127.0.0.1"); Run(0.1); Assert.AreEqual(6, late.S.Me); }
+        [Test] public void FourAreEnoughForZombies()
+        {
+            var h = New("Host"); h.S.KnowsMap = _ => true; h.S.Host(new MatchConfig { scene = "ZM_Blackridge" }); Assert.AreEqual(GameMode.Zombies, h.S.Config.mode); var found = New(); found.S.KnowsMap = _ => true; found.S.Search(true); Run(1); Assert.AreEqual((4, GameMode.Zombies), (found.S.Games.Single().Room, found.S.Games.Single().Mode));
+            Mac Friend() { var g = New(); g.S.KnowsMap = _ => true; g.S.Join("127.0.0.1"); Run(0.1); return g; } var all = new[] { Friend(), Friend(), Friend() }; Assert.AreEqual(4, h.S.Seats.Count); var late = Friend(); StringAssert.Contains("full: 4 people", late.S.Trouble);
+            h.S.SetConfig(new MatchConfig { scene = "MP_Outpost" }); Run(0.1); late.S.Join("127.0.0.1"); Run(0.1); Assert.AreEqual(5, h.S.Seats.Count); h.S.SetConfig(new MatchConfig { scene = "ZM_Blackridge" }); h.S.Launch(); Run(0.1); Assert.AreEqual(OnlineState.Lobby, h.S.State, "five do not begin"); all[0].S.Leave(); Run(0.1); h.S.Launch(); Run(0.1); Assert.AreEqual((OnlineState.Loading, GameMode.Zombies), (h.S.State, late.In.mode));
+        }
         [Test] public void NobodyAnswers() { var g = New(); g.S.Join("127.0.0.1"); Run(4.8); Assert.AreEqual(OnlineState.Connecting, g.S.State); Run(0.5); Assert.AreEqual(OnlineState.Off, g.S.State); StringAssert.Contains("127.0.0.1", g.S.Trouble); g.S.Leave(); g.S.Search(false); Assert.IsNotEmpty(g.S.Trouble, "it stays until something new begins"); }
         [Test] public void MacOsIsStillAsking() { var g = New(); g.S.NoWay = _ => true; g.S.Join("127.0.0.1"); Run(20, 0.1); Assert.AreEqual(OnlineState.Connecting, g.S.State); Run(12, 0.1); StringAssert.Contains("System Settings", g.S.Trouble); }
         [Test] public void TheFirewallOverThereAsks()

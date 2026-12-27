@@ -12,6 +12,8 @@ namespace Hardscope
         public bool Ready => _stage == Stage.Ready;
         /// <summary>The gun that lies in it.</summary>
         public WeaponDef Inside => _stage == Stage.Idle ? null : _gun;
+        /// <summary>Whose gun it is; nobody else can take it.</summary>
+        public ZmPerson Owner { get; private set; }
 
         public static ZmForge Create(MapMarker m) { var f = MakeAtWall<ZmForge>(m, "Forge"); f._cost = m.cost > 0 ? m.cost : Cost; f.Build(); return f; }
 
@@ -27,27 +29,36 @@ namespace Hardscope
 
         Vector3 Slot => _machine.slot ? _machine.slot.position : transform.TransformPoint(0, 1.25f, 0.6f);
         /// <summary>How often the gun in hand has been in here.</summary>
-        int Step => !Mode.Player.CurrentUpgraded ? 0 : Mode.Player.CurrentWeapon.temper == Temper.None ? 1 : 2;
+        static int StepIn(IPlayer hands) => !hands.CurrentUpgraded ? 0 : hands.CurrentWeapon.temper == Temper.None ? 1 : 2;
         bool Twice => Mode.Numbers.shop.forgeAgainFrom > 0;
         /// <summary>What it asks for the gun in hand now, 0: it will not take it.</summary>
-        public int Price { get { var w = Mode.Player.CurrentWeapon; var shop = Mode.Numbers.shop; return !w || w.weaponClass == WeaponClass.Melee ? 0 : Step switch { 0 => _cost, 1 => Twice && Mode.Round >= shop.forgeAgainFrom ? shop.forgeAgain : 0, _ => shop.drawAgain }; } }
+        public int Price => PriceFor(Mode.Player);
+        int PriceFor(IPlayer hands) { var w = hands.CurrentWeapon; var shop = Mode.Numbers.shop; return !w || w.weaponClass == WeaponClass.Melee ? 0 : StepIn(hands) switch { 0 => _cost, 1 => Twice && Mode.Round >= shop.forgeAgainFrom ? shop.forgeAgain : 0, _ => shop.drawAgain }; }
 
         public override string Prompt(Actor user)
         {
             if (_stage == Stage.Working || Time.time < _rests) return null;
-            if (_stage == Stage.Ready) return _take;
+            var who = Mode.Who(user); if (_stage == Stage.Ready) return who == Owner ? _take : null;
             if (!Mode.PowerOn) return Mode.NeedsPower;
-            var w = Mode.Player.CurrentWeapon; if (!w || w.weaponClass == WeaponClass.Melee) return null;
-            return Step switch { 0 => _buy, 1 => !Twice ? "This one cannot get any better" : Price > 0 ? _again : _cold, _ => _draw };
+            var hands = who.Player; var w = hands?.CurrentWeapon; if (!w || w.weaponClass == WeaponClass.Melee) return null;
+            return StepIn(hands) switch { 0 => _buy, 1 => !Twice ? "This one cannot get any better" : PriceFor(hands) > 0 ? _again : _cold, _ => _draw };
         }
 
         public override void Interact(Actor user)
         {
-            if (_stage == Stage.Ready) { Take(); _rests = Time.time + 0.7f; return; }
+            var who = Mode.Who(user); var hands = who.Player; if (hands == null) return; if (_stage == Stage.Ready) { if (who != Owner) return; Take(); _rests = Time.time + 0.7f; return; }
             // The key pressed twice must not put in, and pay for, the gun that is just leaving the hand.
-            if (Time.time < _rests) return; var price = Price; if (_stage == Stage.Working || !Mode.PowerOn || price == 0) { Services.Audio.Play2D(Cues.UiDeny); return; }
-            var step = Step; var w = Mode.Player.CurrentWeapon; if (!Mode.Pay(price, "Forge")) return;
-            _temper = step == 0 ? Temper.None : ZmTempers.Draw(w.temper); _gun = Tempering.Forge(w, _temper); _take = "Take the " + Named; Mode.Player.RemoveCurrentWeapon(); StartCoroutine(Work(step));
+            if (Time.time < _rests) return; var price = PriceFor(hands); if (_stage == Stage.Working || !Mode.PowerOn || price == 0) { who.Deny(); return; }
+            var step = StepIn(hands); var w = hands.CurrentWeapon; if (!Mode.Pay(who, price, "Forge")) return; Owner = who;
+            _temper = step == 0 ? Temper.None : ZmTempers.Draw(w.temper); _gun = Tempering.Forge(w, _temper); _take = "Take the " + Named; hands.RemoveCurrentWeapon(); Mode.Wire?.Thing(this, ZmStep.Working, who, _gun.id, step * 16 + (int)_temper); _step = step; StartCoroutine(Work(step));
+        }
+        int _step;
+        internal override string Stands => _stage == Stage.Idle || !_gun ? "empty" : $"{_gun.id} of {Owner?.Id}";
+        internal override void Retell(IZmWire w) { if (_stage != Stage.Idle && _gun) w.Thing(this, ZmStep.Working, Owner, _gun.id, _step * 16 + (int)_temper); }
+        internal override void Heard(ZmStep step, ZmPerson who, string detail, int number)
+        {
+            StopAllCoroutines(); _hum?.Stop(0.2f); if (step != ZmStep.Working) { if (_stage != Stage.Idle) Clear(); _rests = Time.time + 0.7f; return; }
+            var gun = WeaponCatalog.Get(detail); if (!gun || who == null) return; Owner = who; _temper = (Temper)(number % 16); _gun = Tempering.Forge(gun, _temper); _take = "Take the " + Named; StartCoroutine(Work(number / 16));
         }
         string Named => string.IsNullOrEmpty(_gun.forgeName) ? _gun.displayName : _gun.forgeName;
 
@@ -88,10 +99,10 @@ namespace Hardscope
 
         void Take()
         {
-            var g = _gun; var t = _temper; var name = Named; Clear(); Mode.Forged.Add(g.id); if (t != Temper.None) Mode.Tempered[g.id] = t; else Mode.Tempered.Remove(g.id); Mode.Player.GiveWeapon(g, true); GameEvents.Announce(name.ToUpperInvariant(), t == Temper.None ? "Forged" : Tempering.Line(t), AnnounceKind.Good);
+            var g = _gun; var t = _temper; var name = Named; var who = Owner; Clear(); who.Forged.Add(g.id); if (t != Temper.None) who.Tempered[g.id] = t; else who.Tempered.Remove(g.id); who.Player?.GiveWeapon(g, true); who.Tell(name.ToUpperInvariant(), t == Temper.None ? "Forged" : Tempering.Line(t), AnnounceKind.Good);
         }
-        Temper Before => Mode.Tempered.TryGetValue(_gun.id, out var t) ? t : Temper.None;
-        void Clear() { _stage = Stage.Idle; _gun = null; foreach (Transform c in _shown) Destroy(c.gameObject); }
+        Temper Before => Owner.Tempered.TryGetValue(_gun.id, out var t) ? t : Temper.None;
+        void Clear() { if (_stage != Stage.Idle) Mode.Wire?.Thing(this, ZmStep.Shut, null); _stage = Stage.Idle; _gun = null; foreach (Transform c in _shown) Destroy(c.gameObject); }
         void Show(bool forged, Temper temper = Temper.None) { foreach (Transform c in _shown) Destroy(c.gameObject); ZmGun.Show(_gun, _shown, forged, temper); }
     }
 }

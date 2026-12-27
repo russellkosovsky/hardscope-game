@@ -32,7 +32,7 @@ namespace Hardscope
         static string _version;
         /// <summary>For tests: one more Mac in this process, only on 127.0.0.1. Whoever asks for it gives it its frames (Poll, Flush).</summary>
         public static NetSession Another() => new(() => new UdpLink(), () => new LanBeacon(true), () => Time.realtimeSinceStartupAsDouble, _version, NetSession.Shape()) { Local = true, Failed = Debug.LogException };
-        static bool Knows(string scene) { var c = MapCatalog.Instance; return c && Array.Exists(c.maps, m => m.scene == scene && !m.zombies) && Application.CanStreamedLevelBeLoaded(scene); }
+        static bool Knows(string scene) { var c = MapCatalog.Instance; return c && Array.Exists(c.maps, m => m.scene == scene) && Application.CanStreamedLevelBeLoaded(scene); }
         /// <summary>The commit this build was made from, see BuildCommit.</summary>
         static string Commit() { try { return File.ReadAllText(Application.streamingAssetsPath + "/commit.txt").Trim(); } catch (Exception e) when (e is IOException or UnauthorizedAccessException) { return "unknown"; } }
         static bool Has(string arg) => Array.IndexOf(Environment.GetCommandLineArgs(), arg) >= 0;

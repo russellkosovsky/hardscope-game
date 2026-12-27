@@ -54,7 +54,7 @@ namespace Hardscope
         {
             if (_vest <= 0f || d.Zone is HitZone.Head or HitZone.Neck || d.Type is DamageType.Fire or DamageType.Electric or DamageType.Gas) return a;
             _vest -= a; Services.Audio.PlayAt(WhCues.DetailPlate, d.Point, 0.9f, Random.Range(0.94f, 1.06f)); if (_vest > 0f) { Visual.ArmourLeft(_vest / (MaxHealth * ZmRules.VestHolds)); if (d.Type == DamageType.Bullet) Services.Vfx.Impact(SurfaceType.Metal, d.Point, d.Normal, d.Direction, 0.6f, transform); return a * ZmRules.VestLets; }
-            Visual.PlayHit(d); Visual.Act(UndeadAct.ArmourBreaks, 0.6f); Services.Audio.PlayAt(WhCues.DetailBreak, BodyCenter, 1f, 1f, transform); _nextStagger = 0f; Stagger(1.3f, d); if (d.Attacker && d.Attacker == _mode.Hero) _mode.Earn(ZmRules.VestPoints, "Vest"); return a * ZmRules.VestLets;
+            Visual.PlayHit(d); Visual.Act(UndeadAct.ArmourBreaks, 0.6f); Services.Audio.PlayAt(WhCues.DetailBreak, BodyCenter, 1f, 1f, transform); _nextStagger = 0f; Stagger(1.3f, d); if (_mode.Of(d.Attacker) is { } by) _mode.Earn(by, ZmRules.VestPoints, "Vest"); return a * ZmRules.VestLets;
         }
 
         // ---- Burster ----
@@ -62,7 +62,7 @@ namespace Hardscope
         /// <summary>Near enough: he stops, swells, hisses higher and higher, and is gone in his own gas. Who sees it walks away from it.</summary>
         void Swell(float dt, float now)
         {
-            _agent.speed = 0f; _agent.velocity = Vector3.zero; _velocity = Vector3.zero; Show(0f, dt); Face(_mode.Hero.transform.position - transform.position, dt * 0.4f); _hiss?.Set(1f, Mathf.Lerp(1.1f, 1.8f, 1f - (_until - now) / ZmRules.SwellFor));
+            _agent.speed = 0f; _agent.velocity = Vector3.zero; _velocity = Vector3.zero; Show(0f, dt); Face(Prey.Actor.transform.position - transform.position, dt * 0.4f); _hiss?.Set(1f, Mathf.Lerp(1.1f, 1.8f, 1f - (_until - now) / ZmRules.SwellFor));
             if (now >= _until) ApplyDamage(new DamageInfo { Amount = MaxHealth * 10f, Type = DamageType.Gas, Zone = HitZone.Chest, Point = BodyCenter, Direction = Vector3.up, Normal = Vector3.up, Force = 60f });
         }
         void StartSwelling(float now) { State = Mind.Swelling; _until = now + ZmRules.SwellFor; Visual.Act(UndeadAct.Swell, ZmRules.SwellFor); Services.Audio.PlayAt(WhCues.BursterFuse, BodyCenter, 1f, 1f, transform); }
@@ -84,14 +84,14 @@ namespace Hardscope
         }
         void Wail(float dt, float now)
         {
-            Show(0f, dt); _velocity = Vector3.zero; _agent.speed = 0f; Face(_mode.Hero.transform.position - transform.position, dt * 0.6f); if (now < _until) return;
+            Show(0f, dt); _velocity = Vector3.zero; _agent.speed = 0f; Face(Prey.Actor.transform.position - transform.position, dt * 0.6f); if (now < _until) return;
             if (!_breathes) { State = Mind.Hunting; _nextPath = 0f; return; }
             _breathes = false; _until = now + ZmRules.ScreamFor; _nextWail = now + ZmRules.WailAgain; Visual.Act(UndeadAct.Scream, ZmRules.ScreamFor); Services.Audio.PlayAt(WhCues.WailerScream, EyePosition, 1f, 1f, Visual.Head); _mode.Scream(this);
         }
         /// <summary>Hit in the middle of the breath: it stays in her throat.</summary>
         void Choke(in DamageInfo d)
         {
-            _breathes = false; var now = Time.time; _nextWail = now + ZmRules.ChokeFor + ZmRules.WailAgain * 0.7f; _nextStagger = 0f; Stagger(ZmRules.ChokeFor, d); Visual.Act(UndeadAct.Choke, ZmRules.ChokeFor); Services.Audio.PlayAt(WhCues.WailerChoke, EyePosition, 1f, 1f, Visual.Head); if (d.Attacker && d.Attacker == _mode.Hero) _mode.Earn(ZmRules.HushPoints, "Hushed");
+            _breathes = false; var now = Time.time; _nextWail = now + ZmRules.ChokeFor + ZmRules.WailAgain * 0.7f; _nextStagger = 0f; Stagger(ZmRules.ChokeFor, d); Visual.Act(UndeadAct.Choke, ZmRules.ChokeFor); Services.Audio.PlayAt(WhCues.WailerChoke, EyePosition, 1f, 1f, Visual.Head); if (_mode.Of(d.Attacker) is { } by) _mode.Earn(by, ZmRules.HushPoints, "Hushed");
         }
 
         // ---- Being heard ----

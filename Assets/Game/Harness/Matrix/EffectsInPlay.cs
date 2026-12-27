@@ -27,7 +27,7 @@ namespace Hardscope
         ScenarioRunner _t; PlayerActor _me; readonly Hands _hands = new(); Vector3 _spot, _ahead; Vector3? _shooter;
         static WaitForSeconds W(float s) => new(s);
         static bool Do(string g) { var only = ScenarioRunner.Arg("-hsOnly"); return only == null || only.Split(',').Contains(g); }
-        static bool Ray(Vector3 from, Vector3 dir, out RaycastHit h, float far) => Physics.Raycast(from, dir, out h, far, 1 << Layers.Default, QueryTriggerInteraction.Ignore);
+        static bool Ray(Vector3 from, Vector3 dir, out RaycastHit h, float far) => Physics.Raycast(from, dir, out h, far, Layers.SolidMask, QueryTriggerInteraction.Ignore);
         IEnumerator Shots(string name, params float[] at) { var t0 = Time.time; foreach (var a in at) { while (Time.time - t0 < a - 0.001f) yield return null; _t.Shot($"{name}_{a * 1000:00000}"); } }
 
         void Aim(Vector3 at) { var d = Quaternion.LookRotation(at - _me.EyePosition).eulerAngles; _me.View.SetAim(d.y, -Mathf.DeltaAngle(0, d.x)); }

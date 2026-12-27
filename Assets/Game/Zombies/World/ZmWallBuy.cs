@@ -55,21 +55,25 @@ namespace Hardscope
 
         public override string Prompt(Actor user)
         {
-            if (_frag) return HudState.LethalCount < 4 ? _buy : null;
-            if (!Mode.Player.HasWeapon(_gun.id)) return _buy;
-            return !Mode.Player.NeedsAmmo(_gun.id) ? FullPrompt : _ammo[Mode.StepOf(_gun.id)];
+            var who = Mode.Who(user); if (_frag) return who.Frags < 4 ? _buy : null;
+            if (!who.Has(_gun.id)) return _buy;
+            return !who.Player.NeedsAmmo(_gun.id) ? FullPrompt : _ammo[who.StepOf(_gun.id)];
         }
 
         public override void Interact(Actor user)
         {
-            if (_frag) { if (HudState.LethalCount < 4 && Mode.Pay(_cost, "Frags")) { Mode.Player.SetGrenades(LethalType.Frag, 4, TacticalType.None, 0); Hang(); } return; }
-            if (!Mode.Player.HasWeapon(_gun.id)) { if (!Mode.Pay(_cost, _gun.displayName)) return; Mode.GivePlain(_gun); Hang(); }
-            else if (!Mode.Player.NeedsAmmo(_gun.id)) Services.Audio.Play2D(Cues.UiDeny);
-            else if (Mode.Pay(AmmoPrice, "Ammo")) Mode.Player.AddAmmo(_gun.id, 9999);
+            var who = Mode.Who(user); if (_frag) { if (who.Frags < 4 && Mode.Pay(who, _cost, "Frags")) { who.Player?.SetGrenades(LethalType.Frag, 4, TacticalType.None, 0); Hang(); } return; }
+            if (!who.Has(_gun.id)) { if (!Mode.Pay(who, _cost, _gun.displayName)) return; who.GivePlain(_gun); Hang(); }
+            else if (!who.Player.NeedsAmmo(_gun.id)) who.Deny();
+            else if (Mode.Pay(who, _ammoCost[who.StepOf(_gun.id)], "Ammo")) who.Player.AddAmmo(_gun.id, 9999);
         }
 
+        internal override void Heard(ZmStep step, ZmPerson who, string detail, int number) => Hang();
+        internal override string Stands => (_caged ? _swing >= 0f : _hung) ? "out" : "in";
+        internal override void Retell(IZmWire w) { if (_caged ? _swing >= 0f : _hung) w.Thing(this, ZmStep.Taken, null); }
         void Hang()
         {
+            if (_caged ? _swing < 0f : !_hung) Mode.Wire?.Thing(this, ZmStep.Taken, null);
             if (_caged && _hung) { if (_swing < 0f) { _swing = 0f; enabled = true; Services.Audio.PlayAt(Cues.ZmDoor, transform.position, 0.8f, 1.25f); } return; }
             if (_hung) return;
             _hung = new GameObject("Hung").transform; _hung.SetParent(transform, false); if (_frag) ZmArt.Spawn("Frags", _hung, new Vector3(0.4f, 0.2f, 0.12f)); else ZmGun.Show(_gun, _hung, false);

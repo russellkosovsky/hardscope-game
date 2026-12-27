@@ -11,14 +11,17 @@ namespace Hardscope
         public readonly List<Slot> Slots = new(); public int Current, MaxSlots = 2, Lethals; public bool Fight, Downed; public float Power = 1f, WalkSpeed = 5.3f; public string LastGesture; public int Shots, RefillCalls;
         Camera _cam; readonly PlayerModifiers _mods = new(); Vector3 _velocity; NavMeshPath _path; readonly Vector3[] _corners = new Vector3[32]; int _corner, _count; float _nextShot, _yaw, _pitch; Vector3? _look;
 
-        public static ZmTestHero Create()
+        public bool Mine = true;
+        /// <summary>mine false: a friend, whose eyes and pocket are not on this screen.</summary>
+        public static ZmTestHero Create() => Create(true);
+        public static ZmTestHero Create(bool mine, string name = "Tester")
         {
             var go = new GameObject("TestHero") { layer = Layers.Player }; var c = go.AddComponent<CapsuleCollider>(); c.height = 1.8f; c.center = Vector3.up * 0.9f; c.radius = 0.3f; var rb = go.AddComponent<Rigidbody>(); rb.isKinematic = true;
             var cam = new GameObject("Eye").AddComponent<Camera>(); cam.transform.SetParent(go.transform, false); cam.transform.localPosition = Vector3.up * 1.68f; cam.fieldOfView = 55; cam.nearClipPlane = 0.05f; cam.cullingMask = ~(1 << 5);
-            var h = go.AddComponent<ZmTestHero>(); h._cam = cam; h._path = new NavMeshPath(); h.Team = Team.Alpha; h.DisplayName = "Tester"; Local.Player = h; Local.View = cam; return h;
+            var h = go.AddComponent<ZmTestHero>(); h._cam = cam; h._path = new NavMeshPath(); h.Team = Team.Alpha; h.DisplayName = name; h.Mine = mine; if (mine) { Local.Player = h; Local.View = cam; } else cam.enabled = false; return h;
         }
 
-        public override bool IsLocalPlayer => true;
+        public override bool IsLocalPlayer => Mine;
         public override Vector3 EyePosition => _cam.transform.position;
         public override Vector3 AimDirection => _cam.transform.forward;
         public override Vector3 Velocity => _velocity;
@@ -43,7 +46,7 @@ namespace Hardscope
         public void AddAmmo(string id, int rounds) { foreach (var s in Slots) if (s.Def.id == id) s.Reserve = Mathf.Min(s.Def.reserveAmmo, s.Reserve + rounds); }
         public bool NeedsAmmo(string id) { foreach (var s in Slots) if (s.Def.id == id) return s.Reserve < s.Def.reserveAmmo; return true; }
         public void SetWeaponSlots(int n) => MaxSlots = n;
-        public void SetGrenades(LethalType l, int n, TacticalType t, int m) => Lethals = HudState.LethalCount = n;
+        public void SetGrenades(LethalType l, int n, TacticalType t, int m) { Lethals = n; if (Mine) HudState.LethalCount = n; }
         public void PlayGesture(string id, float seconds) => LastGesture = id;
         public void Flash(float a, float b) { }
         public void SetDowned(bool d) => Downed = d;

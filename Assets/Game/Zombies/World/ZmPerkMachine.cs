@@ -7,12 +7,15 @@ namespace Hardscope
     public class ZmPerkMachine : ZmUsable
     {
         public ZmPerks.Info Perk { get; private set; }
-        public int Cost => First ? Mode.Numbers.firstSecondWind : _cost;
+        public int Cost => CostFor(Mode.Me);
+        int CostFor(ZmPerson who) => First(who) ? Mode.Numbers.firstSecondWind : _cost;
         /// <summary>Some maps give the first Second Wind for less.</summary>
-        bool First => Perk.Id == ZmPerks.SecondWind && Mode.Perks.SecondWindsSold == 0 && Mode.Numbers.firstSecondWind >= 0;
+        bool First(ZmPerson who) => Perk.Id == ZmPerks.SecondWind && who.Perks.SecondWindsSold == 0 && Mode.Numbers.firstSecondWind >= 0;
         int _cost; string _buy, _buyFirst; ZmMachine _machine; IAudioLoop _hum; float _nextJingle, _woke = -9f; bool _busy;
         bool Runs => Mode.PowerOn || Perk.Id == ZmPerks.SecondWind;
-        bool SoldOut => Perk.Id == ZmPerks.SecondWind && Mode.Perks.SecondWindsSold >= ZmPerks.SecondWindLimit;
+        bool SoldTo(ZmPerson who) => Perk.Id == ZmPerks.SecondWind && who.Perks.SecondWindsSold >= ZmPerks.SecondWindLimit;
+        /// <summary>Nobody can buy here any more: its light goes out.</summary>
+        bool SoldOut { get { foreach (var p in Mode.People) if (!SoldTo(p)) return false; return Mode.People.Count > 0; } }
 
         public static ZmPerkMachine Create(MapMarker m)
         {
@@ -31,13 +34,14 @@ namespace Hardscope
         void OnPower() { if (!_machine.Powered) StartCoroutine(After(Current(transform.TransformPoint(0, 1.9f, 1f)) + 0.5f, Wake)); }
         void Wake() { if (SoldOut) return; _woke = Time.time; _nextJingle = _woke + 2.4f; _machine.Catch(); var sign = transform.TransformPoint(0, 1.85f, 0.7f); Services.Audio.PlayAt(Cues.ZmNeon, sign); Services.Vfx.Play("zm/arc_hit", sign, transform.rotation, null, 0.35f); }
 
-        public override string Prompt(Actor user) => _busy || SoldOut || Mode.Perks.Has(Perk.Id) ? null : Runs ? First ? _buyFirst : _buy : Mode.NeedsPower;
+        public override string Prompt(Actor user) { var who = Mode.Who(user); return _busy || SoldTo(who) || who.Perks.Has(Perk.Id) ? null : Runs ? First(who) ? _buyFirst : _buy : Mode.NeedsPower; }
         public override void Interact(Actor user)
         {
-            if (_busy || SoldOut || Mode.Perks.Has(Perk.Id)) return;
-            if (!Runs) { Services.Audio.Play2D(Cues.UiDeny); return; }
-            if (Mode.Pay(Cost, Perk.Name)) StartCoroutine(Serve());
+            var who = Mode.Who(user); if (_busy || SoldTo(who) || who.Perks.Has(Perk.Id)) return;
+            if (!Runs) { who.Deny(); return; }
+            if (Mode.Pay(who, CostFor(who), Perk.Name)) { Mode.Wire?.Thing(this, ZmStep.Served, who); StartCoroutine(Serve(who)); }
         }
+        internal override void Heard(ZmStep step, ZmPerson who, string detail, int number) { if (who != null && !_busy) StartCoroutine(Serve(who)); }
 
         // The model (Tools/zombies/build_art.py): bottles stand in a row on the upper shelf, 0.59 m from the wall, the shelf ends at 0.655. The one given out is the first to the right of the middle, seen from the front.
         const float ShelfHeight = 1.131f, Row = 0.59f, Edge = 0.052f, Drops = 0.27f;
@@ -45,13 +49,13 @@ namespace Hardscope
         /// <summary>Close enough to reach into the window, and looking at the machine.</summary>
         static bool InReach(Actor user, Vector3 neck) { var to = neck - user.EyePosition; return to.magnitude < 1.7f && Vector3.Dot(to.normalized, user.AimDirection) > 0.68f; }
 
-        IEnumerator Serve()
+        IEnumerator Serve(ZmPerson who)
         {
-            _busy = true; var user = Mode.Hero; var body = _machine.transform; var shelf = new Vector3(Across(), ShelfHeight, Row); var from = body.TransformPoint(shelf + Vector3.up * 0.13f);
-            var bottle = ZmBottle.Make(Perk, _machine.gameObject, user && InReach(user, from) ? shelf : null); bottle.Stand(Row); Services.Vfx.Play("zm/perk_buy", _machine.slot ? _machine.slot.position : from, transform.rotation); Mode.Player.PlayDrink(bottle);
-            var t0 = Time.time; yield return new WaitForSeconds(Drink.Given); Services.Audio.PlayAt(Cues.ZmBottleOut, from); Haptics.Play(HapticKind.Land, 0.49f); StartCoroutine(Give(bottle)); yield return new WaitForSeconds(Drink.Empty - (Time.time - t0));
-            while (!Mode.HeroUp && Mode.Phase == MatchPhase.Playing) yield return null; // knocked down mid-swallow: it works once they are back up, instead of being lost with the rest
-            if (Mode.HeroUp) Mode.Perks.Grant(Perk);
+            _busy = true; var user = who.Actor; var body = _machine.transform; var shelf = new Vector3(Across(), ShelfHeight, Row); var from = body.TransformPoint(shelf + Vector3.up * 0.13f);
+            var bottle = ZmBottle.Make(Perk, _machine.gameObject, user && InReach(user, from) ? shelf : null); bottle.Stand(Row); Services.Vfx.Play("zm/perk_buy", _machine.slot ? _machine.slot.position : from, transform.rotation); if (who.Player != null) who.Player.PlayDrink(bottle); else Destroy(bottle.gameObject);
+            var t0 = Time.time; yield return new WaitForSeconds(Drink.Given); Services.Audio.PlayAt(Cues.ZmBottleOut, from); if (who.Mine) Haptics.Play(HapticKind.Land, 0.49f); StartCoroutine(Give(bottle)); yield return new WaitForSeconds(Drink.Empty - (Time.time - t0));
+            while (!who.Up && !who.Out && Mode.People.Contains(who) && Mode.Phase == MatchPhase.Playing) yield return null; // knocked down mid-swallow: it works once they are back up, instead of being lost with the rest
+            if (who.Up && !Online.Guest) who.Perks.Grant(Perk);
             _busy = false; if (SoldOut) _machine.SetPowered(false);
         }
 

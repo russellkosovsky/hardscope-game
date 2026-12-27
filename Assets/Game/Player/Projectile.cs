@@ -6,7 +6,7 @@ namespace Hardscope
     /// <summary>One thing in flight. Parabola in closed form and swept against the world, so it bounces the same at any frame rate.</summary>
     public class Projectile : MonoBehaviour
     {
-        const float Radius = 0.05f, Gap = 0.002f, Reach = 1.2f, LongestStep = 1f / 90f, ArmDistance = 1.5f; const float Patience = 0.5f; const int Mask = 1 << Layers.Default | 1 << Layers.BulletClip | 1 << Layers.Hitbox; static readonly RaycastHit[] Along = new RaycastHit[64]; static SphereCollider _ball;
+        const float Radius = 0.05f, Gap = 0.002f, Reach = 1.2f, LongestStep = 1f / 90f, ArmDistance = 1.5f; const float Patience = 0.5f; const int Mask = Layers.SolidMask | 1 << Layers.BulletClip | 1 << Layers.Hitbox; static readonly RaycastHit[] Along = new RaycastHit[64]; static SphereCollider _ball;
 
         public Stack<Projectile> Pool; ShotFlags _flags; float _damage;
         /// <summary>Its number on every Mac, 0 when nobody else is playing. Echo: somebody else's, and that Mac says when, where and on whom.</summary>

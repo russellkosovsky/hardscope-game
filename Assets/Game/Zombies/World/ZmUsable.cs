@@ -11,6 +11,15 @@ namespace Hardscope
         public virtual float HoldSeconds => 0f;
         public virtual bool RepeatWhileHeld => false;
         public abstract void Interact(Actor user);
+        /// <summary>A guest only asks: the host does it, and what comes of it comes back over the wire.</summary>
+        void IInteractable.Interact(Actor user) { if (Online.Guest && Mode && Mode.Wire is { } w) Ask(w); else Interact(user); }
+        protected virtual void Ask(IZmWire w) => w.Use(this);
+        /// <summary>Guest: the host has done something with it. Only what is seen and heard; money, guns and tonics come by themselves.</summary>
+        internal virtual void Heard(ZmStep step, ZmPerson who, string detail, int number) { }
+        /// <summary>Host: says once more how it stands, for somebody who has come in late. Nothing when it is as it was in the beginning.</summary>
+        internal virtual void Retell(IZmWire w) { }
+        /// <summary>How it stands in a few letters, to lay two Macs side by side; null: nothing to say.</summary>
+        internal virtual string Stands => null;
 
         /// <summary>Makes the use area on this object: centre and size in local space.</summary>
         protected BoxCollider UseArea(Vector3 centre, Vector3 size)

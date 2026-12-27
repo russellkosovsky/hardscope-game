@@ -27,9 +27,18 @@ namespace Hardscope
         public static float Ember = -1f;
         public static bool Zombies; /// <summary>This round's number does not come up in the middle: the hounds announce themselves.</summary>
         public static bool QuietRound; public static int Round, Points, ZombiesLeft; public static readonly List<string> Perks = new(); public static readonly List<ActivePowerUp> PowerUps = new();
+        /// <summary>The friends in this night, without the player; empty alone. WithFriends stays true when the last of them has gone home: such a night has records of its own.</summary>
+        public static readonly List<Mate> Mates = new(); public static bool WithFriends;
+        /// <summary>The player lies there and only a friend can help. Lifted: how far one has got, 0 to 1, and who it is. Out: not helped in time, back when the next round begins; Watched: through whose eyes one sees until then.</summary>
+        public static bool NeedsHelp, Out; public static float Lifted; public static string Helper, Watched;
         // Multiplayer
-        public static int StreakKills; public static readonly List<StreakSlot> Streaks = new(); public static bool Recon; public static float RespawnIn; public static KillInfo? LastDeath;
+        public static int StreakKills; public static readonly List<StreakSlot> Streaks = new(); public static bool Recon; public static float RespawnIn; public static KillInfo? LastDeath; /// <summary>The player's own death is being shown again.</summary>
+        public static bool KillCam; /// <summary>This shot belongs to the replay. While a kill cam runs, the shots of the match that goes on are neither seen nor heard (Quiet).</summary>
+        public static bool Replaying; public static bool Quiet => KillCam && !Replaying; /// <summary>When the dead player last pressed fire, jump or use: they want to play on.</summary>
+        public static float SkipAt = -9f;
 
+        /// <summary>A friend in Zombies. Left: seconds until somebody who is down is out, Full: how many there were. Alone: they lie there and get up by themselves (Second Wind).</summary>
+        public struct Mate { public Actor Body; public string Name; public int Points; public bool Down, Out, Alone; public float Left, Full, Lifted; }
         public struct ActivePowerUp { public string Id, Title; public float Left, Duration; }
         public struct StreakSlot { public string Id, Title; public int Needed; public bool Ready; }
 
@@ -38,7 +47,7 @@ namespace Hardscope
         {
             Visible = Alive = Sliding = Upgraded = Reloading = ScopeOverlay = TargetIsEnemy = Zombies = Recon = false; Health = MaxHealth = 100; Weapon = OtherWeapon = null;
             Mag = MagSize = Reserve = LethalCount = TacticalCount = Round = Points = ZombiesLeft = StreakKills = 0; SpreadDegrees = AdsProgress = ReloadProgress = FlashAmount = PromptHold = RespawnIn = DownedLeft = 0; Zoom = BreathLeft = TacSprintLeft = 1;
-            Prompt = TargetName = Fate = null; Boss = BossBeside = default; Ember = -1f; Perks.Clear(); PowerUps.Clear(); Streaks.Clear(); LastDeath = null;
+            Prompt = TargetName = Fate = null; Boss = BossBeside = default; Ember = -1f; Perks.Clear(); PowerUps.Clear(); Mates.Clear(); WithFriends = NeedsHelp = Out = false; Lifted = 0; Helper = Watched = null; Streaks.Clear(); LastDeath = null; KillCam = false; SkipAt = -9f;
         }
     }
 

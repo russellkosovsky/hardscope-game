@@ -11,7 +11,7 @@ namespace Hardscope
     {
         public const float Eye = 1.64f, Ahead = 6f, Around = 1f, Far = 16f; const float Head = 0.2f, Side = 18f;
 
-        static float Free(PhysicsScene w, Vector3 eye, float yaw) => w.SphereCast(eye, Head, Quaternion.Euler(0, yaw, 0) * Vector3.forward, out var h, Far, Layers.SightMask, QueryTriggerInteraction.Ignore) ? h.distance + Head : Far;
+        static float Free(PhysicsScene w, Vector3 eye, float yaw) => w.SphereCast(eye, Head, Quaternion.Euler(0, yaw, 0) * Vector3.forward, out var h, Far, Layers.SolidMask, QueryTriggerInteraction.Ignore) ? h.distance + Head : Far;
         /// <summary>Metres of free view: straight ahead as wide as a head, and half as far a little to the left and to the right, so that a gap between two crates is no view.</summary>
         public static float Room(PhysicsScene w, Vector3 feet, float yaw)
         {
@@ -19,7 +19,7 @@ namespace Hardscope
         }
         static readonly Collider[] One = new Collider[1];
         /// <summary>Nothing solid within a metre of the body, floor and low kerbs left out.</summary>
-        public static bool Clear(PhysicsScene w, Vector3 feet, float around = Around) => w.OverlapSphere(feet + Vector3.up * (around + 0.12f), around, One, Layers.SightMask, QueryTriggerInteraction.Ignore) == 0;
+        public static bool Clear(PhysicsScene w, Vector3 feet, float around = Around) => w.OverlapSphere(feet + Vector3.up * (around + 0.12f), around, One, Layers.SolidMask, QueryTriggerInteraction.Ignore) == 0;
         public static bool Good(PhysicsScene w, Vector3 feet, float yaw) => Room(w, feet, yaw) >= Ahead && Clear(w, feet);
 
         /// <summary>The way to look from here: the smallest turn that gives a good view, ten metres rather than six when it costs little. home: the way to the middle of the map, for places without a direction of their own. False when there is a wall everywhere.</summary>

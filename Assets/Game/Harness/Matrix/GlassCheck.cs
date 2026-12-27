@@ -58,7 +58,7 @@ namespace Hardscope
         /// <summary>Do the pieces lie on something? Neither in the ground nor in the air.</summary>
         void Rests(GlassPane p)
         {
-            int n = 0, deep = 0, high = 0; var where = ""; GlassService.Resting(at => { if ((new Vector2(at.x, at.z) - new Vector2(p.Centre.x, p.Centre.z)).magnitude > 6f) return; n++; if (!Physics.Raycast(at + Vector3.up * 0.25f, Vector3.down, out var h, 6f, 1 << Layers.Default, QueryTriggerInteraction.Ignore)) deep++; else if (h.distance > 0.34f) { if (high++ < 4) { var d = at - p.Centre; where += $" ({Vector3.Dot(d, Vector3.Cross(Vector3.up, p.Normal)):0.00} along, {Vector3.Dot(d, p.Normal):0.00} out, {d.y:0.00} up, {h.distance - 0.25f:0.00} over {h.collider.name})"; } } else if (h.distance < 0.2f) deep++; });
+            int n = 0, deep = 0, high = 0; var where = ""; GlassService.Resting(at => { if ((new Vector2(at.x, at.z) - new Vector2(p.Centre.x, p.Centre.z)).magnitude > 6f) return; n++; if (!Physics.Raycast(at + Vector3.up * 0.25f, Vector3.down, out var h, 6f, Layers.SolidMask, QueryTriggerInteraction.Ignore)) deep++; else if (h.distance > 0.34f) { if (high++ < 4) { var d = at - p.Centre; where += $" ({Vector3.Dot(d, Vector3.Cross(Vector3.up, p.Normal)):0.00} along, {Vector3.Dot(d, p.Normal):0.00} out, {d.y:0.00} up, {h.distance - 0.25f:0.00} over {h.collider.name})"; } } else if (h.distance < 0.2f) deep++; });
             T.Log($"at rest: {n}, more than 5 cm inside something {deep}, more than 9 cm in the air {high}{where}"); T.Expect(n > 20 && deep + high < n * 0.12f, "the pieces lie on the ground");
         }
         IEnumerator Spread()

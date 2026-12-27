@@ -57,7 +57,7 @@ namespace Hardscope
                 var p = near + Quaternion.Euler(0, i * 137.5f, 0) * Vector3.forward * (0.35f * Mathf.Sqrt(i)); if (!NavMesh.SamplePosition(p, out var n, 1f, NavMesh.AllAreas) || !Down(n.position + Vector3.up * 0.5f, out var f) || f.normal.y < 0.99f) continue;
                 for (var k = 0; k < 8; k++)
                 {
-                    var way = Quaternion.Euler(0, k * 45f, 0) * Vector3.forward; if (!Physics.Raycast(f.point + Vector3.up * 0.45f, way, out var low, 1.1f, 1 << Layers.Default, QueryTriggerInteraction.Ignore) || low.distance < 0.55f || Mathf.Abs(low.normal.y) > 0.2f || Vector3.Dot(low.normal, way) > -0.9f) continue; var high = Physics.Raycast(f.point + Vector3.up * 1.7f, way, 1.6f, 1 << Layers.Default, QueryTriggerInteraction.Ignore);
+                    var way = Quaternion.Euler(0, k * 45f, 0) * Vector3.forward; if (!Physics.Raycast(f.point + Vector3.up * 0.45f, way, out var low, 1.1f, Layers.SolidMask, QueryTriggerInteraction.Ignore) || low.distance < 0.55f || Mathf.Abs(low.normal.y) > 0.2f || Vector3.Dot(low.normal, way) > -0.9f) continue; var high = Physics.Raycast(f.point + Vector3.up * 1.7f, way, 1.6f, Layers.SolidMask, QueryTriggerInteraction.Ignore);
                     if (high != (what != "prop")) continue; at = f.point; facing = what == "back" ? -way : way; return true;
                 }
             }
@@ -66,7 +66,7 @@ namespace Hardscope
         /// <summary>The middle of a flight of stairs near this place, looking up or down it.</summary>
         static bool Stairs(Vector3 near, bool up, out Vector3 at, out Vector3 facing)
         {
-            foreach (var c in Object.FindObjectsByType<MeshCollider>(FindObjectsInactive.Exclude).Where(c => c.sharedMesh && c.gameObject.layer == Layers.Default && c.sharedMesh.name.EndsWith("_Ramp")).OrderBy(c => (c.bounds.center - near).sqrMagnitude))
+            foreach (var c in Object.FindObjectsByType<MeshCollider>(FindObjectsInactive.Exclude).Where(c => c.sharedMesh && c.gameObject.layer is Layers.Default or Layers.Hull && c.sharedMesh.name.EndsWith("_Ramp")).OrderBy(c => (c.bounds.center - near).sqrMagnitude))
             {
                 var b = c.bounds; if (!Down(new Vector3(b.center.x, b.max.y + 0.3f, b.center.z), out var h, b.size.y + 1f) || h.normal.y is > 0.985f or < 0.6f || !NavMesh.SamplePosition(h.point, out var n, 0.6f, NavMesh.AllAreas)) continue; at = n.position; var way = -new Vector3(h.normal.x, 0, h.normal.z).normalized; facing = up ? way : -way; return true;
             }
@@ -106,7 +106,7 @@ namespace Hardscope
             if (_log) { foreach (var b in r.bodies) if (!b.GetComponent<LimbFeeler>()) b.gameObject.AddComponent<LimbFeeler>(); _touch.Clear(); LimbFeeler.Told = (me, it, up, dig) => _touch.Add((me, it, up, dig)); }
             for (var end = Time.time + 3f; a.IsAlive && Time.time < end;) { d.ShotId = id++; var y0 = hips.position.y; var root0 = a.transform.position.y; a.ApplyDamage(d); if (_log) _t.Log($"hips {y0 - floor:0.000} -> {hips.position.y - floor:0.000}, last picture {hips0 - floor:0.000}, root {root0 - floor:0.000} -> {a.transform.position.y - floor:0.000}, lowest {Lowest(r) - floor:0.000}"); if (a.IsAlive) yield return null; } if (a.IsAlive) { _t.Fail($"{name}: he does not die"); _see = null; yield break; } hit = Time.time; if (_strip) Picture(at, $"{_n:00}_{name.Replace(':', '_')}_{shots++:00}");
             if (_log) _t.StartCoroutine(Steps(name, r, floor)); while (Time.time < hit + Watch) yield return null; _see = null; LimbFeeler.Told = null;
-            _judge.Look(r); var ash = how == "nuke"; var gone = who.Equals("Burster", System.StringComparison.OrdinalIgnoreCase); var through = !ash && !gone && Physics.Linecast(from, hips.position + Vector3.up * 0.12f, out var w, 1 << Layers.Default, QueryTriggerInteraction.Ignore) ? w.collider.name : "";
+            _judge.Look(r); var ash = how == "nuke"; var gone = who.Equals("Burster", System.StringComparison.OrdinalIgnoreCase); var through = !ash && !gone && Physics.Linecast(from, hips.position + Vector3.up * 0.12f, out var w, Layers.SolidMask, QueryTriggerInteraction.Ignore) ? w.collider.name : "";
             _t.Log($"{name,-22} | rise {rise * 100,5:0.0} cm ({riseAt:0.00} s) | air {air * 100,5:0.0} cm ({airAt:0.00} s) | up {fast:0.0} m/s | knees {knees:0.00} | lies {lies:0.00} | rests {rests:0.00} | gifts {gifts:0.00} | {(ash || gone ? "nothing left" : (_judge.Faults.Length == 0 ? "right" : "NOT RIGHT " + _judge.Faults) + " | " + _judge)}{(through.Length > 0 ? " | BEHIND " + through : "")}");
             var flies = !Bosses.Contains(who) && (how is "frag" or "spx") || who == "Hound" || ash; _t.Expect(flies || rise < 0.03f, $"{name}: nobody rises when he dies ({rise * 100:0.0} cm)"); if (!ash && !gone) _t.Expect(_judge.Faults.Length == 0 && through.Length == 0, $"{name}: lies as the dead lie"); _n++;
         }
@@ -143,7 +143,7 @@ namespace Hardscope
         }
         void Place(Vector3 at, Vector3 facing)
         {
-            var eye = at + Vector3.up * 1.25f; var best = -1f; foreach (var a in new[] { 90f, -90f, 60f, -60f, 120f, -120f, 30f, -30f, 150f, -150f }) { var way = Quaternion.Euler(0, a, 0) * facing; var free = Physics.SphereCast(eye, 0.15f, way, out var h, 4.2f, 1 << Layers.Default, QueryTriggerInteraction.Ignore) ? h.distance : 4.2f; if (free > best + 0.4f) { best = free; _cam.transform.position = eye + way * (free - 0.05f) + Vector3.up * 0.1f; } }
+            var eye = at + Vector3.up * 1.25f; var best = -1f; foreach (var a in new[] { 90f, -90f, 60f, -60f, 120f, -120f, 30f, -30f, 150f, -150f }) { var way = Quaternion.Euler(0, a, 0) * facing; var free = Physics.SphereCast(eye, 0.15f, way, out var h, 4.2f, Layers.SolidMask, QueryTriggerInteraction.Ignore) ? h.distance : 4.2f; if (free > best + 0.4f) { best = free; _cam.transform.position = eye + way * (free - 0.05f) + Vector3.up * 0.1f; } }
             _cam.transform.LookAt(at + Vector3.up * 1.05f);
         }
         void Picture(Vector3 at, string name) { _lamp.enabled = true; File.WriteAllBytes($"{_t.OutDir}/{name}.png", Capture.Render(_cam, 360, 360, false)); _lamp.enabled = false; }

@@ -4,7 +4,7 @@ A fast, realistic-looking first-person shooter for the Mac, made to be played on
 
 - **Multiplayer** against bots: Team Deathmatch, Free-for-All, Domination, Snipers Only and Gun Game.
 - **Play together** with friends on the same Wi-Fi, each on their own Mac.
-- **Zombies**: hold out alone for as many rounds as you can, in an abandoned asylum or in the White House three weeks after the end of the world.
+- **Zombies**: hold out for as many rounds as you can, in an abandoned asylum (alone or with up to three friends on the same Wi-Fi) or in the White House three weeks after the end of the world (alone).
 
 ![The container port in the evening sun](docs/pictures/drydock.jpg)
 ![Blackstone, the asylum, at night](docs/pictures/blackstone.jpg)

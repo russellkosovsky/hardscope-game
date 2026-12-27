@@ -14,7 +14,7 @@ namespace Hardscope
         public const int UsualPort = UdpLink.GamePort, Room = 12; const int Magic = 0x31475348, Tries = 10, MostWaiting = 4 << 20;
         /// <summary>Seconds: no answer to a join; no answer from a game that we do hear, so that there is time over there to press Allow when macOS asks whether the game may accept connections; a Mac that is this late does not hold up the others; a game nobody calls out any more.</summary>
         public const double Unanswered = 5, Knocking = 25, TooLate = 60, Stale = 4;
-        enum No : byte { Version = 1, Full }
+        enum No : byte { Version = 1, Full, NightFull }
 
         // ---------------------------------------------------------------- what the world gives us
         readonly Func<ILink> _makeLink; readonly Func<IBeacon> _makeBeacon; readonly Func<double> _now; readonly string _version; readonly int _shape;
@@ -24,6 +24,8 @@ namespace Hardscope
         public int Port;
         /// <summary>macOS turns our packets away: its question about the local network is open, or was answered with no.</summary>
         public Func<ILink, bool> NoWay = _ => false; public Func<IBeacon, bool> Mute = _ => false;
+        /// <summary>For tests: a guest whose map is still not in.</summary>
+        public Func<bool> Slow = () => false;
         /// <summary>This Mac's address, to read out to somebody; "" without a network.</summary>
         public Func<string> Where = LanBeacon.MyAddress;
         /// <summary>Loads the map of this match; goes back to the menu scene.</summary>
@@ -117,7 +119,7 @@ namespace Hardscope
 
         public void Launch()
         {
-            if (Role != NetRole.Host) return; ClearMatch(); _round = (byte)(_round % 250 + 1); _launchedAt = _now(); _calmUntil = _launchedAt + 20; State = OnlineState.Loading; Trouble = ""; foreach (var s in _seats) { s.Loaded = s.Waiting = false; _people.Add(Copy(s)); }
+            if (Role != NetRole.Host || _seats.Count > Most) return; ClearMatch(); _round = (byte)(_round % 250 + 1); _launchedAt = _now(); _calmUntil = _launchedAt + 20; State = OnlineState.Loading; Trouble = ""; foreach (var s in _seats) { s.Loaded = s.Waiting = false; _people.Add(Copy(s)); }
             foreach (var p in _peers.Values) p.Begun = 0; SendLobby(); var w = Own(NetMsg.Launch).Byte(_round); Write(w, _config); foreach (var p in _peers.Values) if (p.Seat != null) _link.Send(p.Link, w.Buffer, 0, w.Length, Lane.Sure);
             _link.Flush(); _startAt = _launchedAt + 0.5; _playing = Checked(_config); CallOut(); Log($"launch {_round}: {_playing.mode} on {_playing.scene}, {_people.Count} people"); Say();
         }
@@ -154,9 +156,13 @@ namespace Hardscope
         /// <summary>The usual play of these games on these maps, whatever somebody sent or saved.</summary>
         public static MatchConfig Checked(MatchConfig c, string scene = null) => new()
         {
-            mode = c.mode is GameMode.TeamDeathmatch or GameMode.FreeForAll or GameMode.SnipersOnly ? c.mode : GameMode.TeamDeathmatch, scene = string.IsNullOrEmpty(c.scene) ? scene ?? "MP_Drydock" : c.scene, friendlyBots = Math.Clamp(c.friendlyBots, 0, Room), enemyBots = Math.Clamp(c.enemyBots, 0, Room),
+            mode = Night(c.scene) ? GameMode.Zombies : c.mode is GameMode.TeamDeathmatch or GameMode.FreeForAll or GameMode.SnipersOnly ? c.mode : GameMode.TeamDeathmatch, scene = string.IsNullOrEmpty(c.scene) ? scene ?? "MP_Drydock" : c.scene, friendlyBots = Math.Clamp(c.friendlyBots, 0, Room), enemyBots = Math.Clamp(c.enemyBots, 0, Room),
             difficulty = c.difficulty is >= BotDifficulty.Recruit and <= BotDifficulty.Veteran ? c.difficulty : BotDifficulty.Regular, scoreLimit = Math.Clamp(c.scoreLimit, 0, 1000), timeLimit = float.IsNaN(c.timeLimit) ? 600 : Math.Clamp(c.timeLimit, 0, 3600), playerTeam = c.playerTeam == Team.Bravo ? Team.Bravo : Team.Alpha, seed = c.seed
         };
+        /// <summary>A map of the undead: only Zombies is played there, and Zombies only there.</summary>
+        static bool Night(string scene) => scene != null && scene.StartsWith("ZM_", StringComparison.Ordinal);
+        /// <summary>How many people what is chosen now has room for.</summary>
+        int Most => Night(_config.scene) ? Online.NightPeople : Room;
         static void Write(NetWriter w, MatchConfig c) => w.Byte((int)c.mode).Text(c.scene).Byte(c.friendlyBots).Byte(c.enemyBots).Byte((int)c.difficulty).UShort(c.scoreLimit).Float(c.timeLimit);
         /// <summary>Null when it is not whole, or for a map this Mac does not have.</summary>
         MatchConfig ReadConfig(NetReader r)
@@ -209,7 +215,7 @@ namespace Hardscope
                 if (_frame > _deadline && (!NoWay(_link) || _frame > _joinedAt + 30)) Close(Silence(_link), false); else if (Trouble == "" && _frame > _joinedAt + 4 && !NoWay(_link)) { Trouble = Knock; Say(); } return;
             }
             if (_startAt >= 0) { _startAt = -1; Go(_playing); return; }
-            if (_people.Count > 0 && _mapIn && !_reported && Standing) { _reported = true; ToHost(Own(NetMsg.Loaded).Byte(_round).Byte(1)); Here(_me); Say(); }
+            if (_people.Count > 0 && _mapIn && !_reported && Standing && !Slow()) { _reported = true; ToHost(Own(NetMsg.Loaded).Byte(_round).Byte(1)); Here(_me); Say(); }
             var state = !Mine ? OnlineState.Lobby : Ready && _me.Loaded ? OnlineState.Playing : OnlineState.Loading; if (State != state) { State = state; Say(); }
         }
         const string Shut = "This Mac has no network, or macOS keeps the game off it. Allow HARDSCOPE in System Settings, Privacy & Security, Local Network.";
@@ -272,7 +278,7 @@ namespace Hardscope
         void Match(byte from, byte[] data, int start, int length)
         {
             if (_people.Count == 0) return; if (_open) { Hand(from, data, start, length); return; }
-            if ((NetMsg)data[start] is NetMsg.MyPose or NetMsg.World or NetMsg.GunshipPose) return; if (_waitingBytes + length > MostWaiting) { Log("too much is waiting for the map, a message was dropped"); return; }
+            if ((NetMsg)data[start] is NetMsg.MyPose or NetMsg.World or NetMsg.GunshipPose or NetMsg.UndeadPoses) return; if (_waitingBytes + length > MostWaiting) { Log("too much is waiting for the map, a message was dropped"); return; }
             var copy = new byte[length]; Buffer.BlockCopy(data, start, copy, 0, length); _waiting.Add((from, copy)); _waitingBytes += length;
         }
         void Hand(byte from, byte[] data, int start, int length)
@@ -320,7 +326,7 @@ namespace Hardscope
         void Greet(Peer p, NetReader r)
         {
             if (r.Int() != Magic) { p.DropAt = _frame; return; } var shape = r.Int(); var version = r.Text(); var name = r.Text(); if (r.Bad && (version == "" || version == _version)) { p.DropAt = _frame; return; }
-            if (version != _version || shape != _shape) { Refuse(p, No.Version); return; }
+            if (version != _version || shape != _shape) { Refuse(p, No.Version); return; } if (_seats.Count >= Most) { Refuse(p, Most < Room ? No.NightFull : No.Full); return; }
             byte id = 0; for (byte i = 2; i <= Room && id == 0; i++) if ((_usedUp >> i & 1) == 0 && Seat(_seats, i) == null) id = i; for (byte i = 2; i <= Room && id == 0; i++) if (Seat(_seats, i) == null) id = i; /* people come and go all evening: better a used number than a door that is shut with room inside */ if (id == 0) { Refuse(p, No.Full); return; }
             var alpha = _seats.Count(s => s.Team == Team.Alpha); var running = _people.Count > 0; var seat = p.Seat = new LobbySeat { Id = id, Name = NetNames.Unique(NetNames.Clean(name), Others(null)), Team = alpha * 2 > _seats.Count ? Team.Bravo : Team.Alpha, Waiting = running }; p.Begun = 0;
             _seats.Add(seat); _seats.Sort((a, b) => a.Id - b.Id); var w = Own(NetMsg.Welcome).Byte(id); _link.Send(p.Link, w.Buffer, 0, w.Length, Lane.Sure); Log($"seat {id} is taken{(running ? ", waiting for the next match" : "")}"); CallOut(); SendLobby(); Say();
@@ -356,7 +362,7 @@ namespace Hardscope
                 }
                 case NetMsg.Refused when Role == NetRole.Solo:
                 {
-                    var why = (No)r.Byte(); var theirs = Plain(r.Text()); Close(why == No.Version ? $"The other Mac has version {theirs} of the game and this one has {_version}. Both need the same." : why == No.Full ? $"This game is full: {Room} people are in it." : "The other Mac did not let us in.", false); break;
+                    var why = (No)r.Byte(); var theirs = Plain(r.Text()); Close(why == No.Version ? $"The other Mac has version {theirs} of the game and this one has {_version}. Both need the same." : why is No.Full or No.NightFull ? $"This game is full: {(why == No.Full ? Room : Online.NightPeople)} people are in it." : "The other Mac did not let us in.", false); break;
                 }
                 case NetMsg.Pong: { var asked = r.Double(); var heard = r.Double(); var answered = r.Double(); if (!r.Bad) _clock.Add(asked, heard, answered, _now()); break; }
                 case NetMsg.Lobby when Role == NetRole.Guest: ReadLobby(r); break;
@@ -394,7 +400,7 @@ namespace Hardscope
         // ---------------------------------------------------------------- calling out, and hearing others
         void CallOut()
         {
-            if (Role != NetRole.Host || _beacon == null) return; var w = Own(NetMsg.Hello).Int(Magic).Long((long)_id).Int(_shape).Text(_version).UShort(_link.Port).Text(_me.Name).Text(_config.scene).Byte((int)_config.mode).Byte(_seats.Count).Byte(Room).Bool(_people.Count > 0);
+            if (Role != NetRole.Host || _beacon == null) return; var w = Own(NetMsg.Hello).Int(Magic).Long((long)_id).Int(_shape).Text(_version).UShort(_link.Port).Text(_me.Name).Text(_config.scene).Byte((int)_config.mode).Byte(_seats.Count).Byte(Most).Bool(_people.Count > 0);
             var card = new byte[w.Length]; Array.Copy(w.Buffer, card, card.Length); _beacon.Announce(card);
         }
         readonly NetReader _card = new();

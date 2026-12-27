@@ -13,7 +13,7 @@ namespace Hardscope
 
         public void Throw(Vector3 from, Vector3 to)
         {
-            if (Physics.Raycast(to + Vector3.up * 0.6f, Vector3.down, out var h, 5f, 1 << Layers.Default, QueryTriggerInteraction.Ignore)) to = h.point; ref var o = ref _all[_next]; _next = (_next + 1) % N; Out(ref o);
+            if (Physics.Raycast(to + Vector3.up * 0.6f, Vector3.down, out var h, 5f, Layers.SolidMask, QueryTriggerInteraction.Ignore)) to = h.point; ref var o = ref _all[_next]; _next = (_next + 1) % N; Out(ref o);
             o.From = from; o.To = to; o.Lands = Time.time + Flight; o.On = true; o.Down = false; o.Ball.position = from; o.Fx = Services.Vfx.Play("boss/brand", from, Quaternion.identity, o.Ball); Services.Vfx.Play("boss/brand_mark", to + Vector3.up * 0.03f, Quaternion.identity);
         }
 

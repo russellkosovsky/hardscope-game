@@ -85,7 +85,7 @@ namespace Hardscope
         /// <summary>Somewhere to stand in front of or behind a pane with a free view of it.</summary>
         static bool Before(GlassPane g, out Vector3 at)
         {
-            foreach (var far in new[] { 3f, -3f, 5f, -5f }) if (UnityEngine.AI.NavMesh.SamplePosition(g.Centre + g.Normal * far, out var h, 5f, UnityEngine.AI.NavMesh.AllAreas) && (!Physics.Linecast(h.position + Vector3.up * 1.6f, g.Centre, out var hit, 1 << Layers.Default, QueryTriggerInteraction.Ignore) || (hit.point - g.Centre).magnitude < 0.6f)) { at = h.position; return true; }
+            foreach (var far in new[] { 3f, -3f, 5f, -5f }) if (UnityEngine.AI.NavMesh.SamplePosition(g.Centre + g.Normal * far, out var h, 5f, UnityEngine.AI.NavMesh.AllAreas) && (!Physics.Linecast(h.position + Vector3.up * 1.6f, g.Centre, out var hit, Layers.SolidMask, QueryTriggerInteraction.Ignore) || (hit.point - g.Centre).magnitude < 0.6f)) { at = h.position; return true; }
             at = default; return false;
         }
 
@@ -110,7 +110,7 @@ namespace Hardscope
             var bias = QualitySettings.lodBias; StandInScreen.Lens = 135; StandInScreen.Turn = 3;
             foreach (var at in stops) for (var side = 0; side < 3; side++) { yield return Stand(me, at, at + new Vector3(0, 1.4f, 0) + Quaternion.Euler(0, side * 120, 0) * Vector3.forward * 5f); for (var i = 0; i < 26; i++) { QualitySettings.lodBias = i < 13 ? 20 : 1; yield return null; } }
             QualitySettings.lodBias = bias; StandInScreen.Lens = 0; var near = (m ? m.Objectives.Select(f => f.Position + Vector3.up * 2f) : All<ZmPerkMachine>().Select(p => p.transform.position + Vector3.up).Concat(All<ZmForge>().Select(p => p.transform.position + Vector3.up)).Concat(z.Barriers.Take(4).Select(b => b.transform.position + Vector3.up))).ToList();
-            foreach (var p in near) for (var k = 0; k < 8; k++) if (UnityEngine.AI.NavMesh.SamplePosition(p + Quaternion.Euler(0, k * 45, 0) * Vector3.forward * 4f, out var h, 2.5f, UnityEngine.AI.NavMesh.AllAreas) && !Physics.Linecast(h.position + Vector3.up * 1.6f, p, 1 << Layers.Default, QueryTriggerInteraction.Ignore)) { yield return Stand(me, h.position, p); for (var i = 0; i < 26; i++) yield return null; break; }
+            foreach (var p in near) for (var k = 0; k < 8; k++) if (UnityEngine.AI.NavMesh.SamplePosition(p + Quaternion.Euler(0, k * 45, 0) * Vector3.forward * 4f, out var h, 2.5f, UnityEngine.AI.NavMesh.AllAreas) && !Physics.Linecast(h.position + Vector3.up * 1.6f, p, Layers.SolidMask, QueryTriggerInteraction.Ignore)) { yield return Stand(me, h.position, p); for (var i = 0; i < 26; i++) yield return null; break; }
             StandInScreen.Turn = int.Parse(ScenarioRunner.Arg("-hsTurn", "0")); _t.Log($"looked round from {stops.Count} places, {near.Count} things from close by");
         }
 
@@ -121,7 +121,7 @@ namespace Hardscope
             _t.Log($"tour: {guns.Count} guns, {cues.Count} effects"); var hold = z ? 1.6f : 2.4f; var length = Mathf.Max(guns.Count * hold, cues.Count * 4 * 0.12f) + 4; var t0 = Time.time; int gun = 0, cue = 0, streak = 0, kind = 0, other = 0;
             while (Time.time - t0 < length && Match.Current is { Phase: MatchPhase.Playing })
             {
-                var s = Time.time - t0; var eye = me.EyePosition; var see = me.AimDirection; var right = Vector3.Cross(Vector3.up, see).normalized; var spot = Physics.Raycast(eye, see, out var hit, 7f, 1 << Layers.Default, QueryTriggerInteraction.Ignore) ? hit.point - see * 0.6f : eye + see * 6f;
+                var s = Time.time - t0; var eye = me.EyePosition; var see = me.AimDirection; var right = Vector3.Cross(Vector3.up, see).normalized; var spot = Physics.Raycast(eye, see, out var hit, 7f, Layers.SolidMask, QueryTriggerInteraction.Ignore) ? hit.point - see * 0.6f : eye + see * 6f;
                 if (gun < s / hold) { var w = guns[gun % guns.Count]; var set = new GunSetup { camo = gun % 3 == 0 ? "" : Gear.Camos[gun % Gear.Camos.Length].Id }; foreach (GearSlot g in Enum.GetValues(typeof(GearSlot))) { var fits = Gear.For(w, g).ToList(); if (fits.Count > 0) set[g] = fits[gun % fits.Count].Id; } Do("gun " + w.id); me.GiveWeapon(gun % 2 == 0 ? Gear.Fit(w, set) : w, z && gun % 3 == 2); me.RefillAmmo(true); gun++; }
                 if (cue < s / 0.12f) { var id = cues[cue % cues.Count]; if (!id.Contains("nuke") || cue > cues.Count * 3) Services.Vfx.Play(id, spot + right * ((cue % 5 - 2) * 0.5f), Quaternion.LookRotation(-see)); Services.Vfx.Impact(surfaces[cue % surfaces.Length], hit.collider ? hit.point + right * (cue % 7 * 0.1f) : spot, hit.collider ? hit.normal : Vector3.up, see); Services.Vfx.Blood(spot, -see, see, zones[cue % 3], cue % 4 == 0); cue++; }
                 if (other < s / 2.5f) { other++; if (other % 4 == 1) me.Flash(0.8f, 1.2f); if (other % 4 == 2) me.Heal(1); if (other % 4 == 3) foreach (var g in Object.FindObjectsByType<GlassPane>(FindObjectsInactive.Exclude).OrderBy(g => (g.transform.position - eye).sqrMagnitude).Take(3)) Ballistics.Explode(g.transform.position, 1.5f, 20f, me, null); }

@@ -53,6 +53,7 @@ namespace Hardscope
             Header("Zombies"); var maps = Play.Maps(true); if (maps.Count == 0) { Ui.Text(Root, "None", "No Zombies map in this build yet.", 26, Style.Steel).Place(Ui.TopLeft, new Vector2(M, -220), new Vector2(700, 30)); return; }
             foreach (var map in maps) { var s = map.scene; var card = new MapCard(Root, map, () => { if (_scene == s) Play.Zombies(s); else Pick(s); }); _maps.Add((s, card, Stat(card.Root, "Best round", 0, 76), Stat(card.Root, "Best score", 220, 52))); }
             var t = Ui.Text(Root, "Brief", "Shoot for points. Points open doors, buy guns and pay for perks. Find the power. Keep moving.", 24, Style.Steel); t.Place(Ui.BottomLeft, new Vector2(M, 142), new Vector2(1300, 30)); First = Button(Root, "Start", Ui.BottomRight, new Vector2(-M, 40), new Vector2(280, 76), () => Play.Zombies(_scene), primary: true);
+            if (Online.Nights) Button(Root, "With friends", Ui.BottomRight, new Vector2(-M - 300, 40), new Vector2(240, 76), () => { Together.Last.mode = GameMode.Zombies; Together.Fit(Together.Last); Host.Open<TogetherScreen>(); });
         }
         /// <summary>Hangs under its card and moves with it.</summary>
         static TextMeshProUGUI Stat(Transform card, string name, float x, float size)

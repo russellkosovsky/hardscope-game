@@ -53,7 +53,7 @@ namespace Hardscope
     public class SettingsData
     {
         public float sensitivity = 5f, adsSensitivity = 1f, scopeSensitivity = 1f, gamepadSensitivity = 1f;
-        public bool invertY, toggleAds, toggleCrouch = true, autoSprint = true, aimAssist = true;
+        public bool invertY, toggleAds, toggleCrouch = true, autoSprint = true, aimAssist = true, killCams = true;
         public float fov = 80f;
         [Header("Trackpad (primary device)")]
         public int pointer = 0;                 // 0 automatic, 1 trackpad, 2 mouse
@@ -90,6 +90,8 @@ namespace Hardscope
         public int selectedClass;
         public int zmBestRound, zmBestScore;    // Blackridge's record, from when it was the only Zombies map; ask Record() instead
         public List<ZmRecord> zmRecords = new(); // those of the other Zombies maps
+        /// <summary>The best nights with friends, one for each map.</summary>
+        public List<ZmRecord> zmTogether = new();
         /// <summary>Zombies maps (scene names) whose secret has been solved to the end, for the golden lantern on their card.</summary>
         public List<string> zmSecrets = new();
         public long totalKills, totalQuickscopes, totalHeadshots; public int xp;
@@ -97,16 +99,17 @@ namespace Hardscope
         public List<GunCount> gunHeadshots = new();
 
         /// <summary>The best night on this Zombies map, zeros when there was none.</summary>
-        public ZmRecord Record(string map)
+        public ZmRecord Record(string map, bool together = false)
         {
+            if (together) return zmTogether.Find(r => r.map == map) ?? new ZmRecord { map = map };
             if (IsFirst(map)) return new ZmRecord { map = map, round = zmBestRound, score = zmBestScore };
             return zmRecords.Find(r => r.map == map) ?? new ZmRecord { map = map };
         }
         /// <summary>Keeps what is better than before. Does not save.</summary>
-        public void KeepRecord(string map, int round, int score)
+        public void KeepRecord(string map, int round, int score, bool together = false)
         {
-            if (IsFirst(map)) { zmBestRound = Mathf.Max(zmBestRound, round); zmBestScore = Mathf.Max(zmBestScore, score); return; }
-            var r = zmRecords.Find(x => x.map == map); if (r == null) zmRecords.Add(r = new ZmRecord { map = map }); r.round = Mathf.Max(r.round, round); r.score = Mathf.Max(r.score, score);
+            if (!together && IsFirst(map)) { zmBestRound = Mathf.Max(zmBestRound, round); zmBestScore = Mathf.Max(zmBestScore, score); return; }
+            var all = together ? zmTogether : zmRecords; var r = all.Find(x => x.map == map); if (r == null) all.Add(r = new ZmRecord { map = map }); r.round = Mathf.Max(r.round, round); r.score = Mathf.Max(r.score, score);
         }
         /// <summary>Blackridge keeps its two old fields, so that a record made before there was a second map stays, and an older build still finds it.</summary>
         static bool IsFirst(string map) => string.IsNullOrEmpty(map) || map == "ZM_Blackridge" || map == "Dev_Zombies";
@@ -130,14 +133,14 @@ namespace Hardscope
         /// Builds up to beta 1 do not know these fields, and leave them out of whatever they save. They stand once more under a key of their own, so that an evening with an old build costs nobody the record or the lantern of a later map.
         /// Whatever is saved by us has both, so nothing comes back that was thrown away on purpose.
         /// </summary>
-        [Serializable] class New { public List<ZmRecord> zmRecords = new(); public List<string> zmSecrets = new(); public string playerName = ""; }
+        [Serializable] class New { public List<ZmRecord> zmRecords = new(), zmTogether = new(); public List<string> zmSecrets = new(); public string playerName = ""; }
         /// <summary>For the second key: what Later puts back.</summary>
-        public static string Later(SettingsData d) => JsonUtility.ToJson(new New { zmRecords = d.zmRecords, zmSecrets = d.zmSecrets, playerName = d.playerName });
+        public static string Later(SettingsData d) => JsonUtility.ToJson(new New { zmRecords = d.zmRecords, zmTogether = d.zmTogether, zmSecrets = d.zmSecrets, playerName = d.playerName });
         /// <summary>Puts back what an older build has forgotten.</summary>
         public static SettingsData Later(SettingsData d, string kept)
         {
             if (string.IsNullOrEmpty(kept)) return d; New k; try { k = JsonUtility.FromJson<New>(kept); } catch (Exception e) { Debug.LogWarning("Settings: " + e.Message); return d; } if (k == null) return d;
-            foreach (var r in k.zmRecords) d.KeepRecord(r.map, r.round, r.score); foreach (var m in k.zmSecrets) if (!d.zmSecrets.Contains(m)) d.zmSecrets.Add(m); if (string.IsNullOrEmpty(d.playerName)) d.playerName = k.playerName; return d;
+            foreach (var r in k.zmRecords) d.KeepRecord(r.map, r.round, r.score); foreach (var r in k.zmTogether) d.KeepRecord(r.map, r.round, r.score, true); foreach (var m in k.zmSecrets) if (!d.zmSecrets.Contains(m)) d.zmSecrets.Add(m); if (string.IsNullOrEmpty(d.playerName)) d.playerName = k.playerName; return d;
         }
         /// <summary>What was saved; on a first launch, or when it cannot be read, a fresh start.</summary>
         public static SettingsData From(string saved)

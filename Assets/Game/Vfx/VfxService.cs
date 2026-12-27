@@ -90,6 +90,7 @@ namespace Hardscope
 
         public void MuzzleFlash(Transform muzzle, WeaponDef weapon, bool firstPerson, bool upgraded = false)
         {
+            if (HudState.Quiet) return;
             if (!muzzle || !muzzle.gameObject.activeInHierarchy || weapon && weapon.fireMode == FireMode.Stream) return;   // no flash in the scope picture, where the gun is put away; streams run weapon/flame instead
             if (!weapon || weapon.muzzleFx == null || !_muzzles.TryGetValue(weapon.muzzleFx, out var m)) m = _muzzles["muzzle/rifle"];
             // A suppressor leaves a wisp and hardly any light.
@@ -108,7 +109,7 @@ namespace Hardscope
             }
             // Other people's stands off from the gun, so that it shows the shooter instead of bleaching them.
             else _lights.Add(p + r * new Vector3(0f, 0.2f, 0.6f), light);
-            if (k.dust && !quiet && Physics.Raycast(firstPerson ? eye.TransformPoint(new Vector3(0.1f, -0.1f, 0.75f)) : p, Vector3.down, out var h, 0.95f, 1 << Layers.Default, QueryTriggerInteraction.Ignore)) Burst("muzzle/ground_dust", h.point, Quaternion.LookRotation(Vector3.ProjectOnPlane(r * Vector3.forward, h.normal) + h.normal * 0.15f, h.normal), 1f - h.distance * 0.5f, DustColor(Surface.Of(h.collider)));
+            if (k.dust && !quiet && Physics.Raycast(firstPerson ? eye.TransformPoint(new Vector3(0.1f, -0.1f, 0.75f)) : p, Vector3.down, out var h, 0.95f, Layers.SolidMask, QueryTriggerInteraction.Ignore)) Burst("muzzle/ground_dust", h.point, Quaternion.LookRotation(Vector3.ProjectOnPlane(r * Vector3.forward, h.normal) + h.normal * 0.15f, h.normal), 1f - h.distance * 0.5f, DustColor(Surface.Of(h.collider)));
         }
 
         struct Face { public Vector3 P, N; public bool Body; } readonly Face[] _near = new Face[32];
@@ -120,7 +121,7 @@ namespace Hardscope
         {
             if (Local.Player == null || Local.Player.Camera is not { } mine || mine.transform != eye) return eye.TransformPoint(new Vector3(0f, 0.6f, -0.9f));   // a replay: nobody knows how close its puppets stand, so from behind the eye
             var p = eye.position; var z = eye.forward; var y = eye.up; var n = 0;
-            for (var i = -2; i < 4; i++) { var way = i < 3 ? Quaternion.AngleAxis(i * 20f, y) * z : Quaternion.AngleAxis(22f, eye.right) * z; if (Physics.Raycast(p, way, out var h, 4f, 1 << Layers.Default, QueryTriggerInteraction.Ignore)) _near[n++] = new Face { P = h.point, N = h.normal }; }
+            for (var i = -2; i < 4; i++) { var way = i < 3 ? Quaternion.AngleAxis(i * 20f, y) * z : Quaternion.AngleAxis(22f, eye.right) * z; if (Physics.Raycast(p, way, out var h, 4f, Layers.SolidMask, QueryTriggerInteraction.Ignore)) _near[n++] = new Face { P = h.point, N = h.normal }; }
             for (var i = 0; i < Actor.All.Count && n < _near.Length; i++) { var a = Actor.All[i]; if (!a || !a.IsAlive || a.IsLocalPlayer) continue; var to = a.BodyCenter - p; var d = to.magnitude; if (d > 0.3f && d < 4.5f && Vector3.Dot(to, z) > 0f) _near[n++] = new Face { P = p + to * (1f - 0.3f / d), Body = true }; }
             for (var ahead = 1.7f; ; ahead -= 0.3f)
             {
@@ -136,6 +137,7 @@ namespace Hardscope
 
         public void Tracer(Vector3 from, Vector3 to, WeaponDef weapon)
         {
+            if (HudState.Quiet) return;
             var d = Vector3.Distance(from, to); if (d < 1.5f) return; var fx = weapon ? weapon.tracerFx : null; var sniper = fx == "tracer/sniper"; var pellets = weapon && weapon.pellets > 1;
             if (fx == "tracer/arc") { Play("weapon/arc", from, Quaternion.LookRotation(to - from), null, d); return; }
             _tracers.Add(from, to, sniper ? 620f : 380f, sniper ? 22f : pellets ? 4f : 11f, pellets ? 0.005f : sniper ? 0.016f : 0.010f, (weapon && weapon.temper != Temper.None ? (Vector4)Tempering.Of(weapon.temper).Flash : new Vector4(1f, 0.42f, 0.10f, 1f)) * (pellets ? 5f : 11f), d / (sniper ? 620f : 380f) + 0.08f);
@@ -144,6 +146,7 @@ namespace Hardscope
 
         public void Shell(Transform port, WeaponDef weapon, Vector3 inheritVelocity, bool firstPerson)
         {
+            if (HudState.Quiet) return;
             if (!port || _lib.shells.Length == 0) return; var id = weapon ? weapon.shellFx : "shell/rifle"; if (string.IsNullOrEmpty(id)) return; var k = 0; for (var i = 0; i < _lib.shells.Length; i++) if (_lib.shells[i].id == id) k = i;
             var view = Local.View; var gun = firstPerson && view ? Local.Gun : null;
             // The gun has its own field of view: find the world point that lands on the same pixel at the same size.
@@ -179,7 +182,7 @@ namespace Hardscope
             var head = zone == HitZone.Head; var big = head || fatal; var back = Exit(point, direction, attach, head, fatal);
             Burst(head ? "blood/head" : "blood/hit", back, Quaternion.LookRotation(direction, Vector3.up), fatal ? 1.2f : 1f, c); Burst("blood/entry", point + direction * (head ? 0.07f : -0.1f), Out(normal), 1f, c);   // a face lies inside its hitbox; pouches, gun and arms stand out of theirs, and the shooter has to see it
             // What the mist leaves on a wall close behind, and the heavy drops, most of them with the bullet, a few back towards the shooter.
-            if (Physics.Raycast(back, (direction + Vector3.down * 0.06f + Random.insideUnitSphere * 0.08f).normalized, out var h, big ? 3.5f : 2.2f, 1 << Layers.Default, QueryTriggerInteraction.Ignore)) Mark(h, h.normal.y > 0.6f ? Random.Range(4, 8) : Random.Range(0, 4), (big ? 0.7f : 0.42f) * Random.Range(0.8f, 1.2f), h.distance / 9f, c);
+            if (Physics.Raycast(back, (direction + Vector3.down * 0.06f + Random.insideUnitSphere * 0.08f).normalized, out var h, big ? 3.5f : 2.2f, Layers.SolidMask, QueryTriggerInteraction.Ignore)) Mark(h, h.normal.y > 0.6f ? Random.Range(4, 8) : Random.Range(0, 4), (big ? 0.7f : 0.42f) * Random.Range(0.8f, 1.2f), h.distance / 9f, c);
             Drops(back, direction, 5.5f, big ? 9 : 5, c); Drops(point, normal, 2f, big ? 3 : 2, c);
         }
         public void Stab(Vector3 point, Vector3 normal)
@@ -208,7 +211,7 @@ namespace Hardscope
                 var v = (way + Random.insideUnitSphere * 0.42f + Vector3.up * 0.1f) * (speed * Random.Range(0.25f, 1f)); var size = Random.Range(0.008f, 0.017f); var at = from; var fall = v; var life = Step * Steps;
                 for (var i = 0; i < Steps; i++)
                 {
-                    var next = at + fall * Step + Physics.gravity * (0.5f * Step * Step); if (!Physics.Linecast(at, next, out var h, 1 << Layers.Default, QueryTriggerInteraction.Ignore)) { at = next; fall += Physics.gravity * Step; continue; }
+                    var next = at + fall * Step + Physics.gravity * (0.5f * Step * Step); if (!Physics.Linecast(at, next, out var h, Layers.SolidMask, QueryTriggerInteraction.Ignore)) { at = next; fall += Physics.gravity * Step; continue; }
                     life = Step * (i + h.distance / Mathf.Max(0.001f, Vector3.Distance(at, next))); Mark(h, Random.Range(4, 8), size * Random.Range(5f, 9f), life, c, true); break;
                 }
                 _drops.Emit(new ParticleSystem.EmitParams { position = from, velocity = v, startSize = size, startLifetime = life, startColor = c * Random.Range(0.8f, 1f) }, 1);
@@ -221,7 +224,7 @@ namespace Hardscope
         }
 
         // ---- explosions
-        const int Solid = 1 << Layers.Default;
+        const int Solid = Layers.SolidMask;
         /// <summary>What an explosion tears out of a floor: explosion/frag has explosion/frag_ground; whoever has none of their own takes explosion/ground.</summary>
         string Ground(string id) { if (!_ground.TryGetValue(id, out var g)) { g = id + "_ground"; if (!_burst.ContainsKey(g)) g = "explosion/ground"; _ground[id] = g; } return g; }
         readonly Dictionary<string, string> _ground = new();

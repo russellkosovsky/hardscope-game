@@ -46,9 +46,16 @@ namespace Hardscope
         {
             Buffer.Clear();
             foreach (var m in FindObjectsByType<MapMarker>(FindObjectsInactive.Exclude)) if (m.type == t) Buffer.Add(m);
-            Buffer.Sort((a, b) => string.CompareOrdinal(a.name, b.name));
+            Buffer.Sort(ByName);
             var found = new List<MapMarker>(Buffer); Buffer.Clear(); return found;
         }
+
+        /// <summary>Those with the same name by their place: Unity gives them in another order every time, and this one has to be the same on every Mac.</summary>
+        static readonly System.Comparison<MapMarker> ByName = (a, b) =>
+        {
+            var n = string.CompareOrdinal(a.name, b.name); if (n != 0) return n; var p = a.transform.position; var q = b.transform.position;
+            n = p.x.CompareTo(q.x); if (n == 0) n = p.z.CompareTo(q.z); return n != 0 ? n : p.y.CompareTo(q.y);
+        };
 
         void OnDrawGizmos()
         {

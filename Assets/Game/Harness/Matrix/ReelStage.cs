@@ -49,7 +49,7 @@ namespace Hardscope
         }
 
         // ---- places
-        protected static bool Hit(Vector3 from, Vector3 way, float far, out RaycastHit h) => Physics.Raycast(from, way, out h, far, 1 << Layers.Default, QueryTriggerInteraction.Ignore);
+        protected static bool Hit(Vector3 from, Vector3 way, float far, out RaycastHit h) => Physics.Raycast(from, way, out h, far, Layers.SolidMask, QueryTriggerInteraction.Ignore);
         protected static Vector3 Ground(Vector3 p) => Hit(p + Vector3.up * 1.2f, Vector3.down, 4f, out var h) ? h.point : p;
         /// <summary>Where the player stands and which way the open ground lies.</summary>
         protected void Stage(float x, float y, float z, float yaw) { Spot = Ground(new Vector3(x, y, z)); Ahead = Quaternion.Euler(0, yaw, 0) * Vector3.forward; }

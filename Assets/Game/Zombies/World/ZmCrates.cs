@@ -33,12 +33,14 @@ namespace Hardscope
         {
             _pulls = 0; HasMoved = true; var old = _active; do _active = Random.Range(0, _spots.Count); while (_active == old); Active.Arrive(false);
         }
+        /// <summary>Guest: the host says where it is now.</summary>
+        internal void HearAt(ZmCrate c, bool atOnce) { var i = _spots.IndexOf(c); if (i < 0 || i == _active && c.Here) return; if (Active && Active.Here) Active.Vanish(); _active = i; HasMoved |= !atOnce; c.Arrive(atOnce); }
 
         /// <summary>A weapon the player does not own, neither in his hands nor in the Forge, by WeaponDef.boxWeight. A crate that learns (ZmShop) leans towards the better ones the later it is and the more of the house is open, and after two duds the next is none.</summary>
-        public WeaponDef Roll()
+        public WeaponDef Roll(ZmPerson who = null)
         {
             _pool.Clear(); var sum = 0f; var all = WeaponCatalog.Instance ? WeaponCatalog.Instance.weapons : null; if (all == null) return null; var learns = Mode.Numbers.shop.crateLearns; var luck = learns ? Luck : 0f;
-            for (var least = learns && _duds >= ZmRules.MostDuds ? 2 : 0; _pool.Count == 0 && least >= 0; least -= 2) foreach (var w in all) if (w && w.inCrate && w.boxWeight > 0f && w.weaponClass != WeaponClass.Melee && !Mode.Owns(w.id) && ZmRules.CrateTier(w.id) >= least) { _pool.Add(w); sum += Weight(w, luck); }
+            for (var least = learns && _duds >= ZmRules.MostDuds ? 2 : 0; _pool.Count == 0 && least >= 0; least -= 2) foreach (var w in all) if (w && w.inCrate && w.boxWeight > 0f && w.weaponClass != WeaponClass.Melee && !(who ?? Mode.Me).Owns(w.id) && ZmRules.CrateTier(w.id) >= least) { _pool.Add(w); sum += Weight(w, luck); }
             if (_pool.Count == 0) return null;
             var r = Random.value * sum; foreach (var w in _pool) { r -= Weight(w, luck); if (r <= 0f) return w; }
             return _pool[^1];

@@ -11,8 +11,11 @@ namespace Hardscope
     public static class Together
     {
         public const int LongestName = 14, Side = 6, Room = 12; public const string Nobody = "Player";
-        static readonly GameMode[] Allowed = { GameMode.TeamDeathmatch, GameMode.FreeForAll, GameMode.SnipersOnly };
-        public static readonly (GameMode mode, string name, string help, int[] limits)[] Modes = Allowed.Select(a => Play.Modes.First(m => m.mode == a)).ToArray();
+        static readonly GameMode[] Fights = { GameMode.TeamDeathmatch, GameMode.FreeForAll, GameMode.SnipersOnly }, WithNight = { GameMode.TeamDeathmatch, GameMode.FreeForAll, GameMode.SnipersOnly, GameMode.Zombies }; static GameMode[] Allowed => Online.Nights ? WithNight : Fights;
+        public static (GameMode mode, string name, string help, int[] limits)[] Modes => Allowed.Select(a => a == GameMode.Zombies ? (a, "Zombies", "Two to four of you against the undead.", null) : Play.Modes.First(m => m.mode == a)).ToArray();
+        /// <summary>Where Zombies is played with friends.</summary>
+        static readonly string[] Nights = { "ZM_Blackridge" };
+        public static List<MapEntry> Maps(GameMode mode) => mode == GameMode.Zombies ? Play.Maps(true).FindAll(m => Array.IndexOf(Nights, m.scene) >= 0) : Play.Maps(false);
         static IOnline O => Online.Current;
 
         // ---------- names
@@ -38,14 +41,18 @@ namespace Hardscope
             get
             {
                 if (_last != null) return _last; try { var s = GameSettings.Persist ? PlayerPrefs.GetString(Key, "") : ""; if (s.Length > 0) _last = JsonUtility.FromJson<MatchConfig>(s); } catch { } _last ??= new MatchConfig { friendlyBots = 4, enemyBots = 4, scoreLimit = 50 };
-                _last.spectate = false; _last.playerTeam = Team.Alpha; if (Array.IndexOf(Allowed, _last.mode) < 0) _last.mode = GameMode.TeamDeathmatch; var maps = Play.Maps(false); if (maps.Count > 0 && maps.All(m => m.scene != _last.scene)) _last.scene = maps[0].scene; return _last;
+                _last.spectate = false; _last.playerTeam = Team.Alpha; if (Array.IndexOf(Allowed, _last.mode) < 0) _last.mode = GameMode.TeamDeathmatch; Fit(_last); return _last;
             }
         }
+        /// <summary>A map on which this mode is played: the one that is set, or the one it was played on before, or the first.</summary>
+        public static void Fit(MatchConfig c) { var maps = Maps(c.mode); if (maps.Count == 0) return; if (maps.All(m => m.scene != c.scene)) c.scene = (maps.Find(m => m.scene == _day) ?? maps[0]).scene; if (c.mode != GameMode.Zombies) _day = c.scene; } static string _day;
+        /// <summary>More are here than Zombies has room for.</summary>
+        public static int TooMany => O?.Config is { mode: GameMode.Zombies } ? Mathf.Max(0, O.Seats.Count - Online.NightPeople) : 0;
         public static void Remember() { if (!GameSettings.Persist) return; PlayerPrefs.SetString(Key, JsonUtility.ToJson(Last)); PlayerPrefs.Save(); }
         public static MatchConfig Copy(MatchConfig c) => JsonUtility.FromJson<MatchConfig>(JsonUtility.ToJson(c));
         public static string MapName(string scene) => Play.Entry(scene) is { } e ? e.displayName : "an unknown map";
         /// <summary>The map after the one that was just played.</summary>
-        public static MapEntry Next { get { var maps = Play.Maps(false); if (maps.Count < 2) return null; var i = maps.FindIndex(m => m.scene == GameSession.Config.scene); return maps[(i + 1) % maps.Count]; } }
+        public static MapEntry Next { get { var maps = Maps(GameSession.Config.mode); if (maps.Count < 2) return null; var i = maps.FindIndex(m => m.scene == GameSession.Config.scene); return maps[(i + 1) % maps.Count]; } }
         /// <summary>Host: which map comes next, seen by everybody at once.</summary>
         public static void Choose(string scene) { if (O == null || O.Config is { } now && now.scene == scene) return; Last.scene = scene; var c = Copy(O.Config ?? Last); c.scene = scene; O.SetConfig(c); }
 
@@ -73,6 +80,6 @@ namespace Hardscope
             if (_alone > 0 && !h.InMenuScene && !LoadingCard.Up && (_alone -= dt) <= 0) { _alone = 0; GameSession.ToMenu(); }
             if (h.InMenuScene) { _alone = 0; if (h.Holds<LobbyScreen>() || News != "" && !h.Showing<TogetherScreen>()) h.Place(h.Page<MainMenu>(), h.Page<TogetherScreen>()); }
         }
-        [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)] static void Reset() { _last = null; _was = _left = false; _alone = 0; News = ""; }
+        [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)] static void Reset() { _last = null; _day = null; _was = _left = false; _alone = 0; News = ""; }
     }
 }

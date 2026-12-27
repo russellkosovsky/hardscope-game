@@ -48,7 +48,7 @@ namespace Hardscope
         /// <summary>Metres free of walls and furniture that way, at the height of his hips when he kneels and at that of his chest.</summary>
         static float Free(Vector3 at, Vector3 way, float far, float size)
         {
-            var r = 0.15f * size; far *= size; var free = far; for (var y = 0.34f; y < 0.8f; y += 0.38f) if (Physics.SphereCast(at + Vector3.up * (y * size) - way * 0.05f, r, way, out var hit, far, Layers.SightMask, QueryTriggerInteraction.Ignore)) free = Mathf.Min(free, hit.distance - 0.05f + r); return Mathf.Max(0f, free);
+            var r = 0.15f * size; far *= size; var free = far; for (var y = 0.34f; y < 0.8f; y += 0.38f) if (Physics.SphereCast(at + Vector3.up * (y * size) - way * 0.05f, r, way, out var hit, far, Layers.SolidMask, QueryTriggerInteraction.Ignore)) free = Mathf.Min(free, hit.distance - 0.05f + r); return Mathf.Max(0f, free);
         }
         /// <summary>Height of the floor there; what is not floor (a table, a ledge) counts as his own.</summary>
         static float Under(Vector3 p, float own, float size) => Physics.Raycast(new Vector3(p.x, own + 0.45f * size, p.z), Vector3.down, out var h, 0.95f * size, StepEdges.Mask, QueryTriggerInteraction.Ignore) && h.normal.y > 0.6f ? h.point.y : own - 0.5f * size;

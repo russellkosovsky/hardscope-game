@@ -32,7 +32,7 @@ namespace Hardscope
 
         public void Fly(Vector3 to, float speed)
         {
-            _from = Hand; var aim = to - _from; aim.y = Mathf.Clamp(aim.y, -aim.magnitude * 0.4f, aim.magnitude * 0.4f); _way = aim.normalized; _far = Mathf.Min(24f, aim.magnitude + Beyond); if (Physics.SphereCast(_from - _way * 0.2f, 0.2f, _way, out var h, _far, 1 << Layers.Default, QueryTriggerInteraction.Ignore)) _far = Mathf.Max(0.5f, h.distance - 0.2f);
+            _from = Hand; var aim = to - _from; aim.y = Mathf.Clamp(aim.y, -aim.magnitude * 0.4f, aim.magnitude * 0.4f); _way = aim.normalized; _far = Mathf.Min(24f, aim.magnitude + Beyond); if (Physics.SphereCast(_from - _way * 0.2f, 0.2f, _way, out var h, _far, Layers.SolidMask, QueryTriggerInteraction.Ignore)) _far = Mathf.Max(0.5f, h.distance - 0.2f);
             _speed = speed; _gone = 0f; _back = false; _hurtAt = 0f; Out = true; transform.position = _from; gameObject.SetActive(true); if (_held && !_second) _held.gameObject.SetActive(false); _hum = Services.Audio.PlayLoop(WhCues.TrayFly, _from, transform);
         }
 
@@ -42,7 +42,7 @@ namespace Hardscope
             var step = _speed * dt; var was = transform.position; var at = was;
             if (!_back)
             {
-                _gone += step; at = _from + _way * Mathf.Min(_gone, _far); if (_gone >= _far) { _back = true; _hurtAt = 0f; if (Physics.Raycast(at - _way * 0.1f, _way, out var h, 0.9f, 1 << Layers.Default, QueryTriggerInteraction.Ignore)) { Services.Vfx.Impact(Surface.Of(h.collider), h.point, h.normal, _way, 1.4f); Services.Audio.PlayAt(WhCues.TrayBlock, at, 1f, 0.8f); } }
+                _gone += step; at = _from + _way * Mathf.Min(_gone, _far); if (_gone >= _far) { _back = true; _hurtAt = 0f; if (Physics.Raycast(at - _way * 0.1f, _way, out var h, 0.9f, Layers.SolidMask, QueryTriggerInteraction.Ignore)) { Services.Vfx.Impact(Surface.Of(h.collider), h.point, h.normal, _way, 1.4f); Services.Audio.PlayAt(WhCues.TrayBlock, at, 1f, 0.8f); } }
             }
             else
             {

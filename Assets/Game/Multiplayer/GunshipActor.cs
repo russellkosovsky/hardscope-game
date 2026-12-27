@@ -101,7 +101,7 @@ namespace Hardscope
         void Fall(float dt)
         {
             _crash += dt; _vel += Vector3.down * (12f * dt); _vel = Vector3.Lerp(_vel, new Vector3(_vel.x * 0.6f, _vel.y, _vel.z * 0.6f), dt); _pos += _vel * dt; transform.rotation = Quaternion.AngleAxis(170f * Mathf.Min(1f, _crash) * dt, Vector3.up) * transform.rotation * Quaternion.Euler(9f * dt, 0, 14f * dt); transform.position = _pos;
-            if (_crash < 8f && _pos.y > 0.5f && !Physics.CheckSphere(_pos, 2f, Layers.SightMask, QueryTriggerInteraction.Ignore)) return;
+            if (_crash < 8f && _pos.y > 0.5f && !Physics.CheckSphere(_pos, 2f, Layers.SolidMask, QueryTriggerInteraction.Ignore)) return;
             Ballistics.Explode(_pos, 9f, 120f, null, _gun, 0, "explosion/heli"); Services.Audio.PlayAt(Cues.ExplosionNear, _pos); Services.Vfx.Shake(_pos, 1.6f, 60f); Destroy(gameObject);
         }
     }

@@ -28,7 +28,7 @@ namespace Hardscope
 
         void Update()
         {
-            var p = transform.position; _hit[_next] = Physics.Raycast(p, _dir[_next], out var h, Reach, Layers.SightMask, QueryTriggerInteraction.Ignore) ? h.distance : Reach; _next = (_next + 1) % Rays;
+            var p = transform.position; _hit[_next] = Physics.Raycast(p, _dir[_next], out var h, Reach, Layers.SolidMask, QueryTriggerInteraction.Ignore) ? h.distance : Reach; _next = (_next + 1) % Rays;
             _tick -= AudioService.Dt; if (_tick > 0f) return; _tick = 0.1f;
             var sum = 0f; for (var i = 0; i < 9; i++) sum += Mathf.Log(Mathf.Max(0.5f, _hit[i])); Size = Mathf.Exp(sum / 9f);
             var sky = 0; for (var i = 9; i < Rays; i++) if (_hit[i] >= Reach) sky++;

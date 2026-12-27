@@ -213,11 +213,11 @@ namespace Hardscope
 
         bool FindCeiling()
         {
-            if (!Physics.Raycast(_eye, Vector3.up, out var h, 5.5f, Layers.SightMask, QueryTriggerInteraction.Ignore) || h.distance < 0.6f || _eye.y > 5.4f) return false; var side = Vector3.Cross(Vector3.up, Flat(_look)).normalized * (Random.value < 0.5f ? 1f : -1f); var mid = _eye + Flat(_look).normalized * 2.6f; mid.y = h.point.y; _spot = mid - side * 3.2f; _to = mid + side * 3.2f; _place = Code(mid); return Away(mid, 2f);
+            if (!Physics.Raycast(_eye, Vector3.up, out var h, 5.5f, Layers.SolidMask, QueryTriggerInteraction.Ignore) || h.distance < 0.6f || _eye.y > 5.4f) return false; var side = Vector3.Cross(Vector3.up, Flat(_look)).normalized * (Random.value < 0.5f ? 1f : -1f); var mid = _eye + Flat(_look).normalized * 2.6f; mid.y = h.point.y; _spot = mid - side * 3.2f; _to = mid + side * 3.2f; _place = Code(mid); return Away(mid, 2f);
         }
         IEnumerator Steps()
         {
-            Services.Audio.PlayAt(WhCues.ScareRun, (_spot + _to) * 0.5f + Vector3.up * 0.4f); var side = Vector3.Cross(Vector3.up, (_to - _spot).normalized) * 0.14f; for (var i = 0; i < 8 && !Broken; i++) { var p = Vector3.Lerp(_spot, _to, (i + Random.Range(-0.35f, 0.35f)) / 7f) + side * (i % 2 == 0 ? 1f : -1f) * Random.Range(0.6f, 1.8f) + Vector3.down * 0.5f; if (Physics.Raycast(p, Vector3.up, out var h, 1.2f, Layers.SightMask, QueryTriggerInteraction.Ignore)) Trickle(h.point + Vector3.down * 0.01f); Push(p, 5f, 0.1f + 0.03f * i); yield return new WaitForSeconds(0.24f); }
+            Services.Audio.PlayAt(WhCues.ScareRun, (_spot + _to) * 0.5f + Vector3.up * 0.4f); var side = Vector3.Cross(Vector3.up, (_to - _spot).normalized) * 0.14f; for (var i = 0; i < 8 && !Broken; i++) { var p = Vector3.Lerp(_spot, _to, (i + Random.Range(-0.35f, 0.35f)) / 7f) + side * (i % 2 == 0 ? 1f : -1f) * Random.Range(0.6f, 1.8f) + Vector3.down * 0.5f; if (Physics.Raycast(p, Vector3.up, out var h, 1.2f, Layers.SolidMask, QueryTriggerInteraction.Ignore)) Trickle(h.point + Vector3.down * 0.01f); Push(p, 5f, 0.1f + 0.03f * i); yield return new WaitForSeconds(0.24f); }
             yield return new WaitForSeconds(2f);
         }
 

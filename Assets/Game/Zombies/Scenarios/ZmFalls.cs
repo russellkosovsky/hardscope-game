@@ -46,7 +46,7 @@ namespace Hardscope
         IEnumerator EachPicture() { while (!_over) { if (_see != null) _t.AtFrameEnd(_see); yield return null; } }
         void Clear() { _m.Undead.ClearAll(); _m.Undead.Pending = 0; foreach (var z in Object.FindObjectsByType<ZombieActor>(FindObjectsInactive.Exclude)) if (!z.IsAlive) z.ClearAt = 0; foreach (var x in _m.PowerUps.Live) x.Expire(); }
         void Seed(int s) { Random.InitState(s); typeof(UndeadDirector).GetField("_seed", BindingFlags.NonPublic | BindingFlags.Instance).SetValue(_m.Undead, s); }
-        static Vector3 Ground(Vector3 p) => Physics.Raycast(p + Vector3.up * 1.2f, Vector3.down, out var h, 4f, Layers.SightMask, QueryTriggerInteraction.Ignore) ? h.point : p;
+        static Vector3 Ground(Vector3 p) => Physics.Raycast(p + Vector3.up * 1.2f, Vector3.down, out var h, 4f, Layers.SolidMask, QueryTriggerInteraction.Ignore) ? h.point : p;
 
         IEnumerator Case(string[] c)
         {
@@ -135,7 +135,7 @@ namespace Hardscope
                 if (!_floor.TryGetValue(key, out var l)) _floor[key] = l = Faces((ix + 0.5f) * Cell, iy * 1.5f + 2.3f, (iz + 0.5f) * Cell);
                 var y = Top(l, p.y, sunk); return y == 999f || p.y > y - 0.015f ? y : Top(Faces(p.x, iy * 1.5f + 2.3f, p.z), p.y, sunk);
             }
-            float[] Faces(float x, float y, float z) { var n = Physics.RaycastNonAlloc(new Vector3(x, y, z), Vector3.down, _hits, 5.5f, Layers.SightMask, QueryTriggerInteraction.Ignore); return _hits.Take(n).Where(h => h.normal.y > 0.5f).Select(h => h.point.y).ToArray(); }
+            float[] Faces(float x, float y, float z) { var n = Physics.RaycastNonAlloc(new Vector3(x, y, z), Vector3.down, _hits, 5.5f, Layers.SolidMask, QueryTriggerInteraction.Ignore); return _hits.Take(n).Where(h => h.normal.y > 0.5f).Select(h => h.point.y).ToArray(); }
             static float Top(float[] l, float y, bool sunk) { var best = 999f; foreach (var f in l) if (f < y + (sunk ? 2.2f : 0.3f) && (best == 999f || f > best)) best = f; return best; }
         }
     }

@@ -11,7 +11,7 @@ namespace Hardscope
         static T[] All<T>() where T : Component => Object.FindObjectsByType<T>(FindObjectsInactive.Exclude);
         static void Stand(Transform at, float back)
         {
-            var p = at.position + at.forward * back; if (Physics.Raycast(p + Vector3.up * 0.5f, Vector3.down, out var h, 5f, 1 << Layers.Default, QueryTriggerInteraction.Ignore)) p = h.point; Local.Player.Teleport(p + Vector3.up * 0.02f, Quaternion.LookRotation(-at.forward).eulerAngles.y);
+            var p = at.position + at.forward * back; if (Physics.Raycast(p + Vector3.up * 0.5f, Vector3.down, out var h, 5f, Layers.SolidMask, QueryTriggerInteraction.Ignore)) p = h.point; Local.Player.Teleport(p + Vector3.up * 0.02f, Quaternion.LookRotation(-at.forward).eulerAngles.y);
         }
 
         public override IEnumerator Run(ScenarioRunner t)

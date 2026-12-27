@@ -58,7 +58,7 @@ namespace Hardscope
 
         List<(Vector3 at, string what)> Goals(ZombiesMode m)
         {
-            var all = new List<(Vector3 at, string what)>(); void Add(Vector3 p, string what) { if (Physics.Raycast(p + Vector3.up * 0.4f, Vector3.down, out var h, 3f, 1 << Layers.Default, QueryTriggerInteraction.Ignore)) p = h.point; if (NavMesh.SamplePosition(p, out var n, 1.2f, NavMesh.AllAreas) && !all.Any(a => (a.at - n.position).sqrMagnitude < 1f)) all.Add((n.position, what)); }
+            var all = new List<(Vector3 at, string what)>(); void Add(Vector3 p, string what) { if (Physics.Raycast(p + Vector3.up * 0.4f, Vector3.down, out var h, 3f, Layers.SolidMask, QueryTriggerInteraction.Ignore)) p = h.point; if (NavMesh.SamplePosition(p, out var n, 1.2f, NavMesh.AllAreas) && !all.Any(a => (a.at - n.position).sqrMagnitude < 1f)) all.Add((n.position, what)); }
             foreach (var k in Object.FindObjectsByType<MapMarker>(FindObjectsInactive.Exclude).OrderBy(k => k.name, System.StringComparer.Ordinal).ThenBy(k => k.transform.position.x).Where(k => k.type is MarkerType.ZmPlayerSpawn or MarkerType.ZmWallBuy or MarkerType.ZmPerk or MarkerType.ZmForge or MarkerType.ZmPower or MarkerType.ZmBox or MarkerType.ZmBarrier or MarkerType.ZmRiser or MarkerType.ZmHoundSpawn or MarkerType.ZmTrap or MarkerType.ZmQuest && k.id != "fountain")) Add(k.transform.position + (k.type is MarkerType.ZmRiser or MarkerType.ZmHoundSpawn or MarkerType.ZmPlayerSpawn ? Vector3.zero : k.transform.forward * (k.type == MarkerType.ZmForge ? 1.9f : 1.2f)), $"{k.type} {k.id} {k.zone}".Trim());
             foreach (var g in m.Gates) foreach (var side in new[] { 1.4f, -1.4f }) Add(g.transform.TransformPoint(0, 0.2f, side), $"{g.name}, {(side > 0 ? "front" : "back")}"); return all;
         }
@@ -67,7 +67,7 @@ namespace Hardscope
         /// <summary>What the body leans against, above the ankles.</summary>
         static string Touching(Actor me, Vector3 at)
         {
-            var hits = Physics.OverlapCapsule(at + Vector3.up * 0.5f, at + Vector3.up * 1.5f, 0.45f, 1 << Layers.Default | 1 << Layers.PlayerClip, QueryTriggerInteraction.Ignore).Where(c => c.transform.root != me.transform.root && c.bounds.max.y > at.y + 0.3f).ToArray();
+            var hits = Physics.OverlapCapsule(at + Vector3.up * 0.5f, at + Vector3.up * 1.5f, 0.45f, Layers.SolidMask | 1 << Layers.PlayerClip, QueryTriggerInteraction.Ignore).Where(c => c.transform.root != me.transform.root && c.bounds.max.y > at.y + 0.3f).ToArray();
             string Name(Collider c) { var x = c.transform; while (x.parent && x.parent.parent && !x.name.StartsWith("P_") && !x.name.StartsWith("Quest")) x = x.parent; return x.name.StartsWith("P_") || x.name.StartsWith("Quest") ? $"{x.name} at {x.position.x:0.0}/{x.position.z:0.0}" : $"{c.name} in {c.transform.parent?.name}"; }
             return hits.Length == 0 ? "nothing" : string.Join(", ", hits.Select(Name).Distinct().Take(4));
         }

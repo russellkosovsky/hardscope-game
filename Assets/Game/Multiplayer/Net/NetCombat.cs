@@ -43,7 +43,8 @@ namespace Hardscope
         public bool Decides(Actor victim, in DamageInfo info)
         {
             if (_g == null) return true; if (Streaks.Owns(info.Weapon)) return _g.Host;
-            if (_g.Host) return _applying || info.Attacker is not NetActor;   // what a guest's bullet, knife or grenade does comes as a claim
+            if (_g.Host) return !(_g.OwnLife && victim is NetActor) && (_applying || info.Attacker is not NetActor);   // what a guest's bullet, knife or grenade does comes as a claim
+            if (_g.OwnLife && victim.IsLocalPlayer) return true;   // my own life
             var own = info.Attacker && info.Attacker.IsLocalPlayer;
             if (own || victim.IsLocalPlayer && !info.Attacker && info.Type is DamageType.Fall or DamageType.World) Claim(victim, info); return false;
         }
@@ -88,9 +89,9 @@ namespace Hardscope
             // Shown now, not when the host has answered. A kill only when it is one by everything this Mac knows, and never by a blast: the victim may wear padding.
             var hurt = 0f; foreach (var s in _shown) if (s.Victim == victim) { if (s.Kill) return; hurt += s.Amount; }
             var left = victim.Health - hurt; var most = Mathf.Min(victim.MaxHealth, victim.Health + 6f) - hurt;   // it may have healed so much since the host last said how it is
-            var kill = info.Amount >= most && info.Type is DamageType.Bullet or DamageType.Melee; var seen = info; seen.Amount = Mathf.Min(info.Amount, Mathf.Max(1f, left)); _shown.Add(new Shown { Shot = info.ShotId, Victim = victim, Amount = seen.Amount, At = now, Kill = kill }); Count.Shown++; victim.FeelDamage(seen, kill);
+            var kill = victim.Foresee(info) >= most && info.Type is DamageType.Bullet or DamageType.Melee; var seen = info; seen.Amount = Mathf.Min(info.Amount, Mathf.Max(1f, left)); _shown.Add(new Shown { Shot = info.ShotId, Victim = victim, Amount = seen.Amount, At = now, Kill = kill }); Count.Shown++; victim.FeelDamage(seen, kill);
         }
-        void SendClaim(Actor victim, in DamageInfo info) { if (!victim) return; var w = _bus.Begin(NetMsg.Claim); NetHit.Of(victim, info).Write(w); _bus.Send(w.Double(_g.Poses.Seen), Lane.Sure); }
+        void SendClaim(Actor victim, in DamageInfo info) { if (!victim) return; var w = _bus.Begin(NetMsg.Claim); NetHit.Of(victim, info).Write(w); _bus.Send(w.Double(_g.Seen(victim)), Lane.Sure); }
 
         // ---------------------------------------------------------------- host: somebody claims
         void OnClaim(byte from, NetReader r)
@@ -105,12 +106,12 @@ namespace Hardscope
             if (h.Attacker == 0 && !(self && world)) return Verdict.Sender; if (!victim.IsAlive) return Verdict.Late;
             if (!sender.IsAlive && (!_died.TryGetValue(from, out var died) || System.Math.Min(moment, now) - died > (h.Type == DamageType.Explosion ? ClaimCheck.LastGrenade : ClaimCheck.LastShot))) return Verdict.Dead;
             if (h.Attacker == 0) return Verdict.Good; if (!self && !sender.IsHostileTo(victim)) return Verdict.Friend; var w = NetGuns.Find(h.Weapon, sender); if (!w || Streaks.Owns(w) || world) return Verdict.Weapon;
-            if (self) return Verdict.Good; if (h.Amount > ClaimCheck.Most(w, h.Type, h.Zone, h.Distance)) return Verdict.Amount;
+            if (self) return Verdict.Good; var (harder, faster) = _g.Strength?.Invoke(sender, w) ?? (1f, 1f); if (h.Amount > ClaimCheck.Most(w, h.Type, h.Zone, h.Distance) * harder) return Verdict.Amount;
             // A gunship comes from further away than a place on the wire can say (64 m), and is too large to be anywhere else. For everybody else:
             // where the victim was in the moment the shooter saw, and a little before and after: clocks and curves are never quite the same.
-            var wide = h.Type == DamageType.Bullet ? 0f : 0.8f; var speed = victim.Velocity.magnitude; var there = victim is AirTarget; moment = System.Math.Clamp(moment, now - 1.0, now);
+            var wide = h.Type == DamageType.Bullet ? 0f : 0.8f; var speed = victim.Velocity.magnitude; var there = victim is AirTarget; if (victim.IsUndead) wide += 0.35f; moment = System.Math.Clamp(moment, now - 1.0, now);
             for (var k = 0; k < 3 && !there; k++) { var known = _g.Poses.WhereWas(victim, moment + (k == 0 ? 0 : k == 1 ? -0.08 : 0.08), out var feet); there = ClaimCheck.On(h.Point, known ? feet : victim.transform.position, speed, known ? wide : wide + 2.5f); } if (!there) return Verdict.Place;
-            if (!_pace.TryGetValue(from, out var pace)) _pace[from] = pace = new ShotPace(); return pace.Allow(h.Weapon, h.Shot, ClaimCheck.Pace(w, h.Type), ClaimCheck.Hits(w, h.Type), now) ? Verdict.Good : Verdict.Rate;
+            if (!_pace.TryGetValue(from, out var pace)) _pace[from] = pace = new ShotPace(); return pace.Allow(h.Weapon, h.Shot, ClaimCheck.Pace(w, h.Type) / faster, ClaimCheck.Hits(w, h.Type), now) ? Verdict.Good : Verdict.Rate;
         }
 
         // ---------------------------------------------------------------- host: this is what happened

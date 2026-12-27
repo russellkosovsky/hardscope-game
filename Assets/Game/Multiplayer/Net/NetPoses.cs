@@ -100,7 +100,7 @@ namespace Hardscope
             var all = _g.List; NetWriter w = null;
             for (var i = 0; i < all.Count; i++)
             {
-                var a = all[i]; if (!a || !a.IsAlive || a is AirTarget || a.NetId is 0 or > 255) continue; w ??= _g.Bus.Begin(NetMsg.World).Double(now);
+                var a = all[i]; if (!a || !a.IsAlive || a is AirTarget || a.IsUndead || a.NetId is 0 or > 255) continue; w ??= _g.Bus.Begin(NetMsg.World).Double(now);
                 w.Byte(a.NetId).Byte(Mathf.Clamp(Mathf.CeilToInt(a.Health / a.MaxHealth * 255f), 1, 255)).Byte(Mathf.Clamp(Mathf.RoundToInt(a.MaxHealth), 1, 255)); Write(w, Read(a)); if (w.Length > 1000) { _g.Bus.Send(w, Lane.Loose); w = null; }
             }
             if (w != null) _g.Bus.Send(w, Lane.Loose);
@@ -111,7 +111,7 @@ namespace Hardscope
             while (r.Left > 0)
             {
                 var id = r.Byte(); var health = r.Byte() / 255f; float max = r.Byte(); if (!Read(r, out var p)) return; var a = _g.Find(id); if (!a) continue;
-                if (news && health > 0f && max > 0f) a.MirrorHealth(health * max, max); if (a is NetActor) Of(a).Way.Add(stamp, p);
+                if (news && health > 0f && max > 0f && !(_g.OwnLife && a.IsLocalPlayer)) a.MirrorHealth(health * max, max); if (a is NetActor) Of(a).Way.Add(stamp, p);
             }
         }
 

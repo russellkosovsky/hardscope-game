@@ -66,7 +66,7 @@ namespace Hardscope
         /// <summary>Is a blast's list of colliders long enough here, and does any wall get skipped because a bullet meets the same collider twice?</summary>
         public static void Census(ScenarioRunner t)
         {
-            var tri = NavMesh.CalculateTriangulation().vertices; var most = 0; var at = Vector3.zero; var over = 0; var buf = new Collider[2048]; var mask = 1 << Layers.Hitbox | 1 << Layers.Default | 1 << Layers.Ragdoll | 1 << Layers.Debris; var step = Mathf.Max(1, tri.Length / 600); var tried = 0;
+            var tri = NavMesh.CalculateTriangulation().vertices; var most = 0; var at = Vector3.zero; var over = 0; var buf = new Collider[2048]; var mask = 1 << Layers.Hitbox | Layers.SolidMask | 1 << Layers.Ragdoll | 1 << Layers.Debris; var step = Mathf.Max(1, tri.Length / 600); var tried = 0;
             for (var i = 0; i < tri.Length; i += step) { var n = Physics.OverlapSphereNonAlloc(tri[i] + Vector3.up * 0.15f, 9f, buf, mask, QueryTriggerInteraction.Ignore); tried++; if (n > 256) over++; if (n > most) { most = n; at = tri[i]; } }
             t.Expect(over == 0, $"every collider near a blast is considered: at most {most} within 9 m (at {at}), over 256 at {over} of {tried} spots");
             var twice = new Dictionary<string, int>(); var rays = 0; Random.InitState(3); var line = new RaycastHit[1024]; var longest = 0; var tooMany = 0;

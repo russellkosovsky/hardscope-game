@@ -113,7 +113,7 @@ namespace Hardscope
             for (var n = 0; n < 4 && _found < Spots; n++, _found++)
             {
                 var u = (_found + 0.5f) / Spots; var far = 6f + 74f * Mathf.Pow(u, 1.3f); var side = Mathf.Repeat(_found * 0.618f, 1) * 2 - 1; var p = _eye + Quaternion.AngleAxis(side * 50f, Vector3.up) * _way * far; p.y += _found % 2 == 0 ? 45f : 1.5f;
-                _spots[_found] = Physics.Raycast(p, Vector3.down, out var h, 100f, 1 << Layers.Default, QueryTriggerInteraction.Ignore) ? new Spot { At = h.point, Due = DueAt(Vector3.Dot(h.point - _eye, _way)) } : default;
+                _spots[_found] = Physics.Raycast(p, Vector3.down, out var h, 100f, Layers.SolidMask, QueryTriggerInteraction.Ignore) ? new Spot { At = h.point, Due = DueAt(Vector3.Dot(h.point - _eye, _way)) } : default;
             }
         }
         void Jump(float t)

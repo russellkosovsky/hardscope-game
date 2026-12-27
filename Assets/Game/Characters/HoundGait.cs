@@ -146,7 +146,7 @@ namespace Hardscope
         void Feel(Vector3 at)
         {
             _way = _v.sqrMagnitude > 0.1f ? _v.normalized : Vector3.zero; _road[0] = at.y;
-            for (var i = 1; i < _road.Length; i++) { var p = at + _way * (Mile * i); _road[i] = _way != Vector3.zero && Physics.Raycast(new Vector3(p.x, _road[i - 1] + 0.62f, p.z), Vector3.down, out var h, 1.35f, Layers.SightMask, QueryTriggerInteraction.Ignore) && h.normal.y > 0.6f ? h.point.y : _road[i - 1]; }
+            for (var i = 1; i < _road.Length; i++) { var p = at + _way * (Mile * i); _road[i] = _way != Vector3.zero && Physics.Raycast(new Vector3(p.x, _road[i - 1] + 0.62f, p.z), Vector3.down, out var h, 1.35f, Layers.SolidMask, QueryTriggerInteraction.Ignore) && h.normal.y > 0.6f ? h.point.y : _road[i - 1]; }
         }
         float Road(Vector3 off) { var d = Mathf.Clamp(Vector3.Dot(off, _way) / Mile, 0f, _road.Length - 1.001f); var i = (int)d; return Mathf.Lerp(_road[i], _road[i + 1], d - i); }
 
@@ -154,7 +154,7 @@ namespace Hardscope
         void Ground(ref Leg l, Vector3 to, float level, float yaw, float tip, float share)
         {
             var nudge = Vector3.zero; var y = level; l.Normal = Vector3.up; var p = to + l.Nudge;
-            if (Physics.Raycast(new Vector3(p.x, level + 0.4f, p.z), Vector3.down, out var h, 1.1f, Layers.SightMask, QueryTriggerInteraction.Ignore) && h.normal.y > 0.6f)
+            if (Physics.Raycast(new Vector3(p.x, level + 0.4f, p.z), Vector3.down, out var h, 1.1f, Layers.SolidMask, QueryTriggerInteraction.Ignore) && h.normal.y > 0.6f)
             {
                 if (Treads.At(h, to, out var t))
                 {
@@ -167,7 +167,7 @@ namespace Hardscope
         /// <summary>How high the ground is under shoulders and hips, against its root. On a flight that is the ramp, not the steps: a back does not rattle.</summary>
         void Slopes(Vector3 at, float yaw, float size, float dt)
         {
-            float Look(float z, float was) { var p = at + Level(yaw, 0f, z * size); return Physics.Raycast(p + Vector3.up * 0.7f, Vector3.down, out var h, 1.6f, Layers.SightMask, QueryTriggerInteraction.Ignore) && h.normal.y > 0.6f && Mathf.Abs(h.point.y - at.y) < 0.55f ? h.point.y - at.y : was; }
+            float Look(float z, float was) { var p = at + Level(yaw, 0f, z * size); return Physics.Raycast(p + Vector3.up * 0.7f, Vector3.down, out var h, 1.6f, Layers.SolidMask, QueryTriggerInteraction.Ignore) && h.normal.y > 0.6f && Mathf.Abs(h.point.y - at.y) < 0.55f ? h.point.y - at.y : was; }
             _slopeFore = Smooth.Damp(_slopeFore, Look(0.3f, _slopeFore), 0.04f, dt); _slopeHind = Smooth.Damp(_slopeHind, Look(-0.25f, _slopeHind), 0.04f, dt);
         }
 

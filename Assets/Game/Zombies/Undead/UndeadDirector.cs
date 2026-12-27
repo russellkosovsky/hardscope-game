@@ -21,7 +21,7 @@ namespace Hardscope
         public bool Hold;
         /// <summary>At most so many of the round at once while a boss is about; the map's own number counts when it is smaller.</summary>
         public int Limit = int.MaxValue;
-        public int Cap => Mathf.Min(Limit, _mode.Numbers.AtOnce(_mode.Round));
+        public int Cap => Mathf.Min(Limit, _mode.Crowded(_mode.Numbers.AtOnce(_mode.Round)));
         /// <summary>False: the round brings only ordinary ones.</summary>
         public bool Specials = true;
         /// <summary>An event's choice among the ways in, for the round's own; null = all. When none of its ways is free, nobody comes for the moment.</summary>
@@ -35,7 +35,7 @@ namespace Hardscope
         readonly ZombiesMode _mode; readonly Transform _root; readonly GameObject[] _prefabs = new GameObject[Kinds]; readonly Stack<ZombieActor>[] _free = new Stack<ZombieActor>[Kinds];
         struct Order { public UndeadKind Kind; public int Left; public string Zone; public Transform Lure; } readonly List<Order> _orders = new(); float _nextOrder, _nextWail; bool _calling;
         readonly List<ZombieActor> _corpses = new(32); readonly List<ZmSpawnPoint> _candidates = new(64); Material _standIn;
-        int _paths, _seed, _measured; float _nextVoice, _nextStrike, _nextLeap; ZmSpawnPoint _lastPoint; readonly UnityEngine.AI.NavMeshPath _way = new(); readonly Vector3[] _corners = new Vector3[64];
+        int _paths, _seed; readonly int[] _measured = new int[4]; float _nextVoice, _nextStrike, _nextLeap; ZmSpawnPoint _lastPoint; readonly UnityEngine.AI.NavMeshPath _way = new(); readonly Vector3[] _corners = new Vector3[64];
 
         public UndeadDirector(ZombiesMode mode)
         {
@@ -79,13 +79,28 @@ namespace Hardscope
         public ZombieActor Spawn(UndeadKind kind, float health, UndeadGait gait, string zone = null)
         {
             var p = (zone == null ? null : Choose(kind, zone)) ?? Choose(kind); if (p == null) return null;
-            _lastPoint = p; var z = Take(kind); z.gameObject.SetActive(true); Alive.Add(z); z.Begin(p, health, gait, _seed++); return z;
+            _lastPoint = p; var z = Take(kind); z.gameObject.SetActive(true); Alive.Add(z); z.Begin(p, health, gait, _seed++); _mode.Wire?.Born(z, p); return z;
         }
 
+        /// <summary>So many are after this one.</summary>
+        public int After(ZmPerson who) { var n = 0; foreach (var z in Alive) if (z.Prey == who) n++; return n; }
+        /// <summary>For whom the next one comes: of those on their feet whoever has the fewest after them. Alone always the one there is.</summary>
+        ZmPerson Next()
+        {
+            if (!_mode.Together) return _mode.Me; ZmPerson best = null; var least = int.MaxValue;
+            foreach (var p in _mode.People) if (p.Up && After(p) is var n && n < least) { least = n; best = p; }
+            return best ?? _mode.Me;
+        }
+        /// <summary>Somebody has left the night: whoever was after them looks for another.</summary>
+        public void Forget(ZmPerson who) { foreach (var z in Alive) if (z.Prey == who) z.Turn(_mode.Nearest(z.transform.position)); foreach (var p in _mode.SpawnPoints) if (p.For == who) p.For = null; }
+
         /// <summary>As many are here as the game can show: whoever is called now has to wait.</summary>
-        public bool Full => Alive.Count >= _mode.Numbers.maxAlive;
+        public bool Full => Alive.Count >= _mode.Crowded(_mode.Numbers.maxAlive);
         /// <summary>One steps in at a place of the caller's own (the doorway of a waiter). Nothing breaks open for him, no window is kept waiting, and it need not be a point of the map.</summary>
-        public ZombieActor Enter(ZmSpawnPoint at, UndeadKind kind, float health, UndeadGait gait) { var z = Take(kind); z.gameObject.SetActive(true); Alive.Add(z); z.Begin(at, health, gait, _seed++); return z; }
+        public ZombieActor Enter(ZmSpawnPoint at, UndeadKind kind, float health, UndeadGait gait) { var z = Take(kind); z.gameObject.SetActive(true); Alive.Add(z); z.Begin(at, health, gait, _seed++); _mode.Wire?.Born(z, at); return z; }
+        /// <summary>Guest: the host has let one in. It is only the body; NetZombies moves it.</summary>
+        public ZombieActor Puppet(UndeadKind kind) { var z = Take(kind); z.gameObject.SetActive(true); Alive.Add(z); return z; }
+        public void PuppetGone(ZombieActor z) { if (Alive.Remove(z)) { z.Leave(); Store(z); } }
 
         /// <summary>So many extra ones on top of the round, one after another as there is room; the round waits for them. zone: out of this part of the map if it is open and has a way in for them, else from the nearest. lure: what they go for.</summary>
         public void Call(UndeadKind kind, int count, string zone = null, Transform lure = null) { if (count > 0) _orders.Add(new Order { Kind = kind, Left = count, Zone = zone, Lure = lure }); }
@@ -106,20 +121,25 @@ namespace Hardscope
         /// <summary>One who only walks in must not appear before the player's eyes.</summary>
         bool Unseen(ZmSpawnPoint p)
         {
-            var view = Local.View; if (!view) return true; var eye = view.transform.position; var chest = p.At.position + Vector3.up * 1.2f; var to = chest - eye; if (to.sqrMagnitude < 25f) return false;
-            return Vector3.Dot(to.normalized, view.transform.forward) < 0.35f || Physics.Linecast(eye, chest, Layers.SightMask, QueryTriggerInteraction.Ignore) && Physics.Linecast(eye, chest + Vector3.up * 0.6f, Layers.SightMask, QueryTriggerInteraction.Ignore);
+            if (_mode.Together) foreach (var f in _mode.People) if (!f.Mine && f.Actor && !Unseen(p, f.Actor.EyePosition, f.Actor.AimDirection)) return false;
+            var view = Local.View; return !view || Unseen(p, view.transform.position, view.transform.forward);
+        }
+        static bool Unseen(ZmSpawnPoint p, Vector3 eye, Vector3 look)
+        {
+            var chest = p.At.position + Vector3.up * 1.2f; var to = chest - eye; if (to.sqrMagnitude < 25f) return false;
+            return Vector3.Dot(to.normalized, look) < 0.35f || Physics.Linecast(eye, chest, Layers.SightMask, QueryTriggerInteraction.Ignore) && Physics.Linecast(eye, chest + Vector3.up * 0.6f, Layers.SightMask, QueryTriggerInteraction.Ignore);
         }
 
         ZmSpawnPoint Choose(UndeadKind kind, string zone = null)
         {
-            _candidates.Clear(); if (_mode.Hero == null) return null; var hero = _mode.Hero.transform.position;
+            _candidates.Clear(); if (_mode.Hero == null) return null; var whom = Next(); var nr = Mathf.Max(0, _mode.People.IndexOf(whom));
             foreach (var p in _mode.SpawnPoints)
             {
-                if (!p.Takes(kind) || Way != null && !_calling && !Way(p) || zone != null && p.Zone != zone || !_mode.Zones.IsOpen(p.Zone) || p.Busy || p.Window == null && (p.Position - hero).sqrMagnitude < 16f || p.Only != 0 && !Unseen(p)) continue;
-                p.Score = p.Walk + (p == _lastPoint ? 9f : 0f) + p.Crowd * 4f + (kind == UndeadKind.Brute && p.Hounds ? 15f : 0f); _candidates.Add(p);
+                if (!p.Takes(kind) || Way != null && !_calling && !Way(p) || zone != null && p.Zone != zone || !_mode.Zones.IsOpen(p.Zone) || p.Busy || p.Window == null && _mode.Beside(p.Position, 4f) || p.Only != 0 && !Unseen(p)) continue;
+                p.For = whom; p.Score = p.WalkTo(nr) + (p == _lastPoint ? 9f : 0f) + p.Crowd * 4f + (kind == UndeadKind.Brute && p.Hounds ? 15f : 0f); _candidates.Add(p);
             }
             if (_candidates.Count == 0) return null;
-            var doors = false; if (kind > UndeadKind.Brute) { foreach (var p in _candidates) doors |= p.Only != 0 && p.Walk < 45f; if (doors) for (var i = _candidates.Count - 1; i >= 0; i--) if (_candidates[i].Only == 0) _candidates.RemoveAt(i); }
+            var doors = false; if (kind > UndeadKind.Brute) { foreach (var p in _candidates) doors |= p.Only != 0 && p.WalkTo(nr) < 45f; if (doors) for (var i = _candidates.Count - 1; i >= 0; i--) if (_candidates[i].Only == 0) _candidates.RemoveAt(i); }
             _candidates.Sort(ByScore); var reach = Mathf.Max(24f, _candidates[0].Score * 1.5f); var n = 0; while (n < _candidates.Count && n < 7 && _candidates[n].Score <= reach) n++;
             if (kind >= UndeadKind.Brute) n = Mathf.Min(n, 2); // slow as it is, it would be minutes late from further away
             if (Far > 0 && kind == UndeadKind.Walker) { Far--; n = 0; while (n < _candidates.Count && _candidates[n].Score <= 45f) n++; return _candidates[Random.Range(n / 2, Mathf.Max(1, n))]; }
@@ -129,21 +149,28 @@ namespace Hardscope
         /// <summary>One way in per frame: how far the dead would really walk from there. A window right above the player can be a long way round, and a corner nothing leads out of must never be used.</summary>
         void Measure()
         {
+            if (_mode.Together) for (var i = 0; i < _mode.People.Count; i++) Measure(i, _mode.People[i].Ground); else Measure(0, _mode.HeroGround);
+        }
+        void Measure(int nr, Vector3 ground)
+        {
             for (var i = 0; i < _mode.SpawnPoints.Count; i++)
             {
-                _measured = (_measured + 1) % _mode.SpawnPoints.Count; var p = _mode.SpawnPoints[_measured]; if (!_mode.Zones.IsOpen(p.Zone)) continue;
-                var way = 0f; var whole = UnityEngine.AI.NavMesh.SamplePosition(p.Inside, out var from, 1.5f, UnityEngine.AI.NavMesh.AllAreas) && UnityEngine.AI.NavMesh.CalculatePath(from.position, _mode.HeroGround, UnityEngine.AI.NavMesh.AllAreas, _way) && _way.status == UnityEngine.AI.NavMeshPathStatus.PathComplete;
+                var k0 = _measured[nr & 3] = (_measured[nr & 3] + 1) % _mode.SpawnPoints.Count; var p = _mode.SpawnPoints[k0]; if (!_mode.Zones.IsOpen(p.Zone)) continue;
+                var way = 0f; var whole = UnityEngine.AI.NavMesh.SamplePosition(p.Inside, out var from, 1.5f, UnityEngine.AI.NavMesh.AllAreas) && UnityEngine.AI.NavMesh.CalculatePath(from.position, ground, UnityEngine.AI.NavMesh.AllAreas, _way) && _way.status == UnityEngine.AI.NavMeshPathStatus.PathComplete;
                 if (whole) { var n = _way.GetCornersNonAlloc(_corners); for (var k = 1; k < n; k++) way += Vector3.Distance(_corners[k - 1], _corners[k]); }
-                p.Walk = whole ? way : ZmSpawnPoint.NoWay + Vector3.Distance(p.Inside, _mode.HeroGround); return;
+                p.Measured(nr, whole ? way : ZmSpawnPoint.NoWay + Vector3.Distance(p.Inside, ground)); return;
             }
         }
         static readonly System.Comparison<ZmSpawnPoint> ByScore = (a, b) => a.Score.CompareTo(b.Score);
 
         public void Tick(float dt, float now)
         {
-            using var _ = TickMarker.Auto(); _paths = PathsPerFrame; Measure(); Answer(now);
+            using var _ = TickMarker.Auto(); if (_mode.Wire is NetZombies { Host: false }) { Bury(now); return; } _paths = PathsPerFrame; Measure(); Answer(now);
             for (var i = Alive.Count - 1; i >= 0; i--) { var z = Alive[i]; z.Tick(dt, now); LongestStuck = Mathf.Max(LongestStuck, z.StuckFor); }
-            Spread(dt);
+            Spread(dt); Bury(now);
+        }
+        void Bury(float now)
+        {
             for (var i = _corpses.Count - 1; i >= 0; i--) if (now > _corpses[i].ClearAt) { Store(_corpses[i]); _corpses.RemoveAt(i); }
         }
 
@@ -159,7 +186,7 @@ namespace Hardscope
         /// <summary>For tests: told about every zombie that is pulled back, before it goes.</summary>
         public System.Action<ZombieActor> Lost;
         /// <summary>Pulls a lost zombie out of the world and owes the round another one.</summary>
-        public void Requeue(ZombieActor z) { Lost?.Invoke(z); Alive.Remove(z); if (z.Extra) Call(z.Kind, 1, null, z.Lure); else Pending++; z.Leave(); Store(z); Requeued++; }
+        public void Requeue(ZombieActor z) { Lost?.Invoke(z); Alive.Remove(z); _mode.Wire?.Gone(z); if (z.Extra) Call(z.Kind, 1, null, z.Lure); else Pending++; z.Leave(); Store(z); Requeued++; }
 
         /// <summary>Bodies that stand in the same spot ease apart, a few centimetres a frame.</summary>
         void Spread(float dt)
@@ -182,7 +209,7 @@ namespace Hardscope
         public bool TakeWail(float now) { if (now < _nextWail) return false; _nextWail = now + 5f; return true; }
         public bool TakeVoice(float now, float gap) { if (now < _nextVoice) return false; _nextVoice = now + gap / Loud; return true; }
 
-        public void ClearAll() { for (var i = Alive.Count - 1; i >= 0; i--) { var z = Alive[i]; z.Leave(); Store(z); } Alive.Clear(); _orders.Clear(); }
+        public void ClearAll() { for (var i = Alive.Count - 1; i >= 0; i--) { var z = Alive[i]; _mode.Wire?.Gone(z); z.Leave(); Store(z); } Alive.Clear(); _orders.Clear(); }
         public void ResetStats() { LongestStuck = 0; Requeued = 0; }
     }
 
@@ -191,7 +218,15 @@ namespace Hardscope
     {
         /// <summary>Walk of a point from which the player cannot be reached: far behind every other, but better than nobody when none has a way.</summary>
         public const float NoWay = 1000f;
-        public string Zone; public ZmBarrier Window; public Transform At; public ZmBreach Breach; public bool Hounds; public int Only; public float Score, ReadyAt, Walk = NoWay;
+        public string Zone; public ZmBarrier Window; public Transform At; public ZmBreach Breach; public bool Hounds; public int Only; public float Score, ReadyAt;
+        readonly float[] _walk = { NoWay, NoWay, NoWay, NoWay };
+        /// <summary>Metres the dead really walk from here to the person of this number in ZombiesMode.People.</summary>
+        public float WalkTo(int nr) => _walk[nr & 3];
+        public void Measured(int nr, float way) => _walk[nr & 3] = way;
+        /// <summary>To whoever is nearest by the way.</summary>
+        public float Walk { get { var n = _walk[0]; for (var i = 1; i < _walk.Length; i++) n = Mathf.Min(n, _walk[i]); return n; } }
+        /// <summary>For whom the next one comes in here.</summary>
+        public ZmPerson For;
         public Vector3 Position => Window ? Window.transform.position : At.position;
         /// <summary>Where one that came in stands: the floor behind the window, or the point itself.</summary>
         public Vector3 Inside => Window ? Window.JustInside : At.position;

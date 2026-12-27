@@ -68,7 +68,7 @@ namespace Hardscope
         /// <summary>Every flight of stairs once up, once down; then places at most 0.6 m from a wall, an edge, cover.</summary>
         static IEnumerable<(Vector3, Vector3, string)> Hard(string map)
         {
-            var stairs = Object.FindObjectsByType<MeshCollider>(FindObjectsInactive.Exclude).Where(c => c.sharedMesh && c.gameObject.layer == Layers.Default && c.sharedMesh.name.EndsWith("_Ramp")).OrderBy(c => c.bounds.center.x * 31f + c.bounds.center.z).ToList(); var k = 0;
+            var stairs = Object.FindObjectsByType<MeshCollider>(FindObjectsInactive.Exclude).Where(c => c.sharedMesh && c.gameObject.layer is Layers.Default or Layers.Hull && c.sharedMesh.name.EndsWith("_Ramp")).OrderBy(c => c.bounds.center.x * 31f + c.bounds.center.z).ToList(); var k = 0;
             foreach (var c in stairs.Take(6)) for (var way = 1; way >= -1; way -= 2) { var b = c.bounds; if (!Physics.Raycast(new Vector3(b.center.x, b.max.y + 0.2f, b.center.z), Vector3.down, out var h, b.size.y + 1f, Layers.MoveMask, QueryTriggerInteraction.Ignore) || h.normal.y > 0.985f) continue; var up = Vector3.ProjectOnPlane(-new Vector3(h.normal.x, 0, h.normal.z).normalized, h.normal).normalized; yield return (h.point, up * (way * (k++ % 3 == 2 ? 4.5f : 2.6f)), way > 0 ? "upstairs" : "downstairs"); }
             var tri = NavMesh.CalculateTriangulation(); var r = new System.Random(11); float R() => (float)r.NextDouble();
             for (var i = 0; i < 4000; i++)

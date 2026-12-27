@@ -141,7 +141,7 @@ namespace Hardscope
         protected override void Dying(float dt)
         {
             if (_end is not { Active: true }) return; var over = _end.Apply(Rig, transform, _watch, dt); if (_prop) HoldOnTo(_prop); Rig.Material.SetColor(GlowColor, _eyes * Eyes(_end.Share)); Body.Track(dt);
-            if (_end.Struck) { var at = _end.KneesAt; at.y -= 0.08f * Rig.Root.lossyScale.y; Services.Vfx.Dust(Physics.Raycast(at + Vector3.up * 0.4f, Vector3.down, out var h, 1f, Layers.SightMask, QueryTriggerInteraction.Ignore) ? Surface.Of(h.collider) : SurfaceType.Concrete, at, Vector3.up, 1.7f); Services.Audio.PlayAt(Cues.Land, at, 1f, 0.62f); Services.Vfx.Shake(at, 0.4f, 18f); }
+            if (_end.Struck) { var at = _end.KneesAt; at.y -= 0.08f * Rig.Root.lossyScale.y; Services.Vfx.Dust(Physics.Raycast(at + Vector3.up * 0.4f, Vector3.down, out var h, 1f, Layers.SolidMask, QueryTriggerInteraction.Ignore) ? Surface.Of(h.collider) : SurfaceType.Concrete, at, Vector3.up, 1.7f); Services.Audio.PlayAt(Cues.Land, at, 1f, 0.62f); Services.Vfx.Shake(at, 0.4f, 18f); }
             if (!over) return; _prop = null; _open = true; Fingers(0.6f); GoDown(_end.Way);
         }
         /// <summary>The light in his eyes flares when he is hit, sinks with him, comes back while he looks up, and goes out.</summary>
@@ -154,7 +154,7 @@ namespace Hardscope
             var size = Rig.Root.lossyScale.y; var left = _end is { Active: true } && Vector3.Dot(_end.Way, transform.right) > 0.25f; var from = transform.position + Vector3.up * (0.8f * size);
             foreach (var (x, z) in new[] { (0.43f, 0.40f), (0.45f, 0.14f), (0.40f, -0.10f) })
             {
-                var to = transform.TransformPoint((left ? -x : x) * size, 0f, z * size); if (Physics.Linecast(from, to + Vector3.up * 0.3f, Layers.SightMask, QueryTriggerInteraction.Ignore) || !Physics.Raycast(to + Vector3.up * 0.6f, Vector3.down, out var h, 1f, Layers.SightMask, QueryTriggerInteraction.Ignore) || h.normal.y < 0.9f || Mathf.Abs(h.point.y - transform.position.y) > 0.25f || Surface.Of(h.collider) is SurfaceType.Metal or SurfaceType.Glass) continue;
+                var to = transform.TransformPoint((left ? -x : x) * size, 0f, z * size); if (Physics.Linecast(from, to + Vector3.up * 0.3f, Layers.SolidMask, QueryTriggerInteraction.Ignore) || !Physics.Raycast(to + Vector3.up * 0.6f, Vector3.down, out var h, 1f, Layers.SolidMask, QueryTriggerInteraction.Ignore) || h.normal.y < 0.9f || Mathf.Abs(h.point.y - transform.position.y) > 0.25f || Surface.Of(h.collider) is SurfaceType.Metal or SurfaceType.Glass) continue;
                 _kept[i].Drive(t.at, h.point, to - transform.position); if (_end is { Active: true }) { _prop = _kept[i]; _propLeft = left; } return true;
             }
             return false;

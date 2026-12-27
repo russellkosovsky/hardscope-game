@@ -62,8 +62,8 @@ namespace Hardscope
             yield return Stand(new Loadout()); _p.GiveWeapon(gun); yield return W(1.2f); _h.Ads = true; Aim(); yield return W(0.6f); _h.Zoom = gun.id == "reaper"; /* its second magnification */ yield return null; _h.Zoom = false; yield return W(0.5f); Aim(); yield return null; Aim();
             var at = new List<float>(); var seen = new List<Color32[]>(); void Snap(string tag) => _t.AtFrameEnd(() => { at.Add(Time.time); seen.Add(Picture(tag + name)); });
             Snap("a_"); yield return null; _killed = false; _h.Fire = true; var from = Time.time; var burst = false; for (; Time.time < from + 2f && !(_killed && burst);) { yield return null; if (!burst && Time.time >= from + 0.1f) { burst = true; Snap("d_"); } if (gun.fireMode is not FireMode.Auto) _h.Fire = !_h.Fire; } _h.Fire = false; if (!_killed) { _t.Fail(name + ": the player did not kill"); yield break; }
-            yield return W(0.3f); _h.Ads = false; _replay.FinalKill(); if (!_replay.Playing) { _t.Fail(name + ": no replay"); yield break; } var clock = _last.Time - 2f; var differ = new float[2];
-            for (var i = 0; i < 2; i++) { while (_replay.Playing && clock < at[i] - 0.002f) { yield return null; clock += Time.deltaTime; } var k = i; _t.AtFrameEnd(() => differ[k] = Different(seen[k], Picture((k == 0 ? "b_" : "e_") + name), gun.scopeOverlay)); yield return null; clock += Time.deltaTime; }
+            yield return W(0.3f); _h.Ads = false; _replay.FinalKill(); if (!_replay.Playing) { _t.Fail(name + ": no replay"); yield break; } var clock = _replay.Clock; var differ = new float[2];
+            for (var i = 0; i < 2; i++) { while (_replay.Playing && clock < at[i] - 0.002f) { yield return null; clock = _replay.Clock; } var k = i; _t.AtFrameEnd(() => differ[k] = Different(seen[k], Picture((k == 0 ? "b_" : "e_") + name), gun.scopeOverlay)); yield return null; clock = _replay.Clock; }
             _t.Expect(differ[0] < 0.1f, $"{name}: the replay shows what the player saw ({differ[0] * 100f:0} % is different before the shot, {differ[1] * 100f:0} % while firing)"); _replay.Stop();
             void Aim() { var to = _foe.BodyCenter + Vector3.up * 0.2f - _p.EyePosition; _p.View.SetAim(Mathf.Atan2(to.x, to.z) * Mathf.Rad2Deg, Mathf.Atan2(to.y, new Vector2(to.x, to.z).magnitude) * Mathf.Rad2Deg); }
         }
@@ -74,7 +74,7 @@ namespace Hardscope
         {
             yield return Stand(kit); yield return W(0.8f); _killed = false; _p.Invulnerable = false; _foe.Frozen = false; for (var end = Time.time + 30f; !(_killed && _last.Victim == _p) && Time.time < end;) yield return null; if (_p.IsAlive) { _t.Fail(name + ": the bot did not kill"); yield break; }
             var k = _last; _foe.Frozen = true; for (var end = Time.time + 2f; !_replay.Playing && Time.time < end;) yield return null; if (!_replay.Playing) { _t.Fail(name + ": no kill cam"); yield break; }
-            var clock = k.Time - 1.7f; while (_replay.Playing && clock < k.Time - 0.02f) { yield return null; clock += Time.deltaTime; } _t.Expect(!Lies, $"{name}: killed by {k.Killer.DisplayName} from {k.Final.Distance:0} m, {k.Final.Flags}, and the player's body does not lie there yet"); _t.AtFrameEnd(() => Picture("c_" + name)); yield return null; while (_replay.Playing) yield return null; if (!_p.IsAlive && !Lies) _t.Fail(name + ": the body is gone after the kill cam");
+            var clock = _replay.Clock; while (_replay.Playing && clock < k.Time - 0.02f) { yield return null; clock = _replay.Clock; } _t.Expect(!Lies, $"{name}: killed by {k.Killer.DisplayName} from {k.Final.Distance:0} m, {k.Final.Flags}, and the player's body does not lie there yet"); _t.AtFrameEnd(() => Picture("c_" + name)); yield return null; while (_replay.Playing) yield return null; if (!_p.IsAlive && !Lies) _t.Fail(name + ": the body is gone after the kill cam");
         }
     }
 }

@@ -177,7 +177,7 @@ namespace Hardscope
             for (var i = _waiting.Count - 1; i >= 0; i--)
             {
                 var w = _waiting[i]; var gone = now - w.Since; var ready = gone >= RespawnSeconds;
-                if (w.Actor.IsLocalPlayer) { HudState.RespawnIn = Mathf.Max(0f, RespawnSeconds - gone); if (gone > 0.35f && gone < 1.2f && !_replay.Playing) _replay.KillCam(w.Actor); ready = !UiState.MenuOpen && (ready || gone >= EarlyRespawnAfter && (_wantSpawn || Bindings.Down("use"))); }
+                if (w.Actor.IsLocalPlayer) { Watch(w.Actor, gone); ready &= _replay.Left < 0.03f; ready = !UiState.MenuOpen && (ready || gone >= EarlyRespawnAfter && (_wantSpawn || Bindings.Down("use"))); }
                 else if (w.Actor is NetActor) ready = w.Asked;
                 if (!ready || now < w.Next) continue; if (w.Ready == 0f) w.Ready = now;
                 if (Deploy(w.Actor, false, now - w.Ready)) { _waiting.RemoveAt(i); continue; }
@@ -187,11 +187,17 @@ namespace Hardscope
             if (Rules.Decided || _timed && _timer <= 0f) Finish();
         }
 
+        /// <summary>The player on this Mac is dead: the kill cam, which one press ends. Not in the first moment, when the finger may still be firing.</summary>
+        void Watch(Actor me, float gone)
+        {
+            if (HudState.SkipAt > Time.time - gone + 0.6f && !_wantSpawn) { _wantSpawn = true; _replay.Stop(); } if (gone > 0.35f && gone < 1.2f && !_replay.Playing && !_wantSpawn) _replay.KillCam(me); HudState.RespawnIn = Mathf.Max(0f, RespawnSeconds - gone, _replay.Left);
+        }
+
         /// <summary>Guest: dead and waiting. When it is time, or the player cannot wait, the host is asked for a place, again if it does not answer.</summary>
         void Wait()
         {
-            if (_waiting.Count == 0) return; var w = _waiting[0]; var now = Time.time; var gone = now - w.Since; HudState.RespawnIn = Mathf.Max(0f, RespawnSeconds - gone); if (gone > 0.35f && gone < 1.2f && !_replay.Playing) _replay.KillCam(w.Actor);
-            if (UiState.MenuOpen || now < w.Next || gone < RespawnSeconds && (gone < EarlyRespawnAfter || !_wantSpawn && !Bindings.Down("use"))) return; _wantSpawn = true; w.Next = now + 1.5f; _waiting[0] = w; Net.Want(true);
+            if (_waiting.Count == 0) return; var w = _waiting[0]; var now = Time.time; var gone = now - w.Since; Watch(w.Actor, gone);
+            if (UiState.MenuOpen || now < w.Next || (gone < RespawnSeconds || _replay.Left > 0.03f) && (gone < EarlyRespawnAfter || !_wantSpawn && !Bindings.Down("use"))) return; _wantSpawn = true; w.Next = now + 1.5f; _waiting[0] = w; Net.Want(true);
         }
 
         // ---------------------------------------------------------------- kills and the end

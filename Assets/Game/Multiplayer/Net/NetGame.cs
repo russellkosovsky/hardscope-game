@@ -30,6 +30,17 @@ namespace Hardscope
         }
         /// <summary>Only the fighting, on a bus of the caller's, without a match round it: for tests of hits, deaths and grenades in one process.</summary>
         public static NetGame Fight(INetBus bus) { var g = new GameObject("Fight").AddComponent<NetGame>(); g.Bus = bus; Current = g; g._parts = new INetPart[] { g.Poses, g.Combat, g.Throws, g.Panes }; foreach (var p in g._parts) p.Begin(g); return g; }
+        /// <summary>A night against the undead: everybody is on one side, there is no match round it, and each Mac decides about its own player's life. more: the undead.</summary>
+        public static NetGame Night(GameObject on, INetPart more) { var g = on.AddComponent<NetGame>(); g.Bus = NetBus.Current; g.OwnLife = true; Current = g; g._parts = new INetPart[] { g.Poses, g.Combat, g.Throws, more, g.Panes }; foreach (var p in g._parts) p.Begin(g); return g; }
+        /// <summary>What hurts a player is judged by that player's own Mac, which tells the host how they are.</summary>
+        public bool OwnLife { get; private set; }
+        /// <summary>Host: how many times harder and faster than the gun itself this person hits with it at best. Null: not at all.</summary>
+        public Func<Actor, WeaponDef, (float hit, float pace)> Strength;
+        /// <summary>The moment at which this Mac shows the undead: they have a clock of their own. Null = that of the people.</summary>
+        public Func<double> UndeadSeen;
+        public double Seen(Actor a) => a.IsUndead && UndeadSeen != null ? UndeadSeen() : Poses.Seen;
+        /// <summary>Everything has moved, and it is noted where everybody was.</summary>
+        public event Action Moved;
         public void Add(Actor a, ushort id) { if (_actors.TryGetValue(id, out var old)) List.Remove(old); a.NetId = id; _actors[id] = a; List.Add(a); }
         public void Remove(ushort id) { if (_actors.TryGetValue(id, out var a)) List.Remove(a); _actors.Remove(id); }
         /// <summary>The same as Actors, for loops that run every frame.</summary>
@@ -41,8 +52,9 @@ namespace Hardscope
         public bool Mine(Actor a) => a && (a.IsLocalPlayer || Host && a is not NetActor);
 
         void Update() { foreach (var p in _parts) p.Tick(Time.unscaledDeltaTime); }
-        void LateUpdate() => Poses.Late();
-        void OnDestroy() { if (_parts != null) foreach (var p in _parts) p.End(); _actors.Clear(); if (Current == this) Current = null; }
+        void LateUpdate() { Poses.Late(); Moved?.Invoke(); }
+        /// <summary>In matches the bots' world empties the pool of bodies. A night against the undead has none, and the bodies of the friends would stay in memory.</summary>
+        void OnDestroy() { if (_parts != null) foreach (var p in _parts) p.End(); _actors.Clear(); if (Current == this) { Current = null; if (!BotWorld.Exists) BodyPool.Clear(); } }
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)] static void Reset() => Current = null;
     }
 }

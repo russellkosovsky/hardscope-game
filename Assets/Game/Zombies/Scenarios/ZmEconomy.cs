@@ -13,7 +13,7 @@ namespace Hardscope
         ScenarioRunner _t; ZombiesMode _m; ZmTestHero _h;
 
         void Money(int points) { _m.Refund(points - _m.Points); }
-        static Vector3 OnFloor(Vector3 p) => Physics.Raycast(p + Vector3.up * 0.5f, Vector3.down, out var h, 4f, 1 << Layers.Default, QueryTriggerInteraction.Ignore) ? h.point : p;
+        static Vector3 OnFloor(Vector3 p) => Physics.Raycast(p + Vector3.up * 0.5f, Vector3.down, out var h, 4f, Layers.SolidMask, QueryTriggerInteraction.Ignore) ? h.point : p;
         void Face(Component c, float back = 1.6f) { var p = c.transform.position; var floor = OnFloor(p + c.transform.forward * back); _h.Teleport(floor, 0); _h.LookAt(new Vector3(p.x, floor.y + 1.1f, p.z)); }
         T Find<T>(System.Func<T, bool> ok = null) where T : Component => Object.FindObjectsByType<T>(FindObjectsInactive.Exclude).FirstOrDefault(x => ok == null || ok(x));
         /// <summary>The use area must be found the way the player finds it, and cost what it says.</summary>

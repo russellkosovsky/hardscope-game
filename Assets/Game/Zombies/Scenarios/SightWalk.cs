@@ -30,7 +30,7 @@ namespace Hardscope
         /// <summary>Which thing at rest should have darkened this spot.</summary>
         string Things((Renderer r, Bounds b)[] rest, Vector2 at)
         {
-            if (!Physics.Raycast(Eye.ViewportPointToRay(at), out var h, 90, 1 << Layers.Default, QueryTriggerInteraction.Ignore)) return "nothing there"; var p = h.point + h.normal * 0.03f; var casting = new List<Light>(); ShadowBudget.Casting(casting); var found = new List<string>();
+            if (!Physics.Raycast(Eye.ViewportPointToRay(at), out var h, 90, Layers.SolidMask, QueryTriggerInteraction.Ignore)) return "nothing there"; var p = h.point + h.normal * 0.03f; var casting = new List<Light>(); ShadowBudget.Casting(casting); var found = new List<string>();
             foreach (var (r, b) in rest) { if (RenderSettings.sun && b.IntersectRay(new Ray(p, -RenderSettings.sun.transform.forward))) found.Add($"{r.transform.parent.name}/{r.name} {b.size:F1} at {b.center:F1} for the moon"); foreach (var l in casting) { var d = l.transform.position - p; if (d.magnitude < l.range && b.IntersectRay(new Ray(p, d.normalized), out var far) && far < d.magnitude) found.Add($"{r.transform.parent.name}/{r.name} {b.size:F1} at {b.center:F1} for {l.transform.parent.name}/{l.name}"); } } return $"on {h.collider.name} at {p:F1}: " + string.Join("; ", found.Take(4));
         }
 

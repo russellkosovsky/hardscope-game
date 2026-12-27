@@ -101,7 +101,7 @@ namespace Hardscope
             var sun = Object.FindObjectsByType<Light>(FindObjectsInactive.Exclude).Where(l => l.type == LightType.Directional).OrderByDescending(l => l.intensity).First().transform.forward; Vector3 at, way;
             if (where is "sun" or "shade") { var mid = Ordered(MarkerType.Flag).Select(m => m.transform.position).DefaultIfEmpty(Ground(_p.transform.position)).ToArray(); if (!Spot(mid[mid.Length / 2], sun, where == "sun", out at, out way)) { _t.Fail(name + ": no such spot"); yield break; } }
             else { var f = Numbers(where); at = Ground(new(f[0], f[1], f[2])); way = Quaternion.Euler(0, f[3], 0) * Vector3.forward; }
-            var far = Physics.Raycast(at + Vector3.up * 1.2f, way, out var h, 9f, 1 << Layers.Default, QueryTriggerInteraction.Ignore) ? Mathf.Max(3f, h.distance - 1f) : 8f; var side = Vector3.Cross(Vector3.up, way); var made = new List<GameObject>(); var men = new List<SoldierVisual>();
+            var far = Physics.Raycast(at + Vector3.up * 1.2f, way, out var h, 9f, Layers.SolidMask, QueryTriggerInteraction.Ignore) ? Mathf.Max(3f, h.distance - 1f) : 8f; var side = Vector3.Cross(Vector3.up, way); var made = new List<GameObject>(); var men = new List<SoldierVisual>();
             for (var i = 0; i < 2; i++) { var p = Ground(at + way * far + side * (0.1f + i * 1.1f)); if (_map == 'z') { var u = Object.Instantiate(Resources.Load<UndeadVisual>("Undead_Walker"), p, Quaternion.LookRotation(-way)); u.Randomize(i + 3); made.Add(u.gameObject); } else { var m = Object.Instantiate(Resources.Load<SoldierVisual>("Soldier"), p, Quaternion.LookRotation(-way)); m.SetSkin(i == 0 ? Team.Bravo : Team.Alpha, i); m.SetWeapon(WeaponCatalog.Get("carbine")); men.Add(m); made.Add(m.gameObject); } }
             IEnumerator Pose(int n) { while (n-- > 0) { foreach (var m in men) { m.SetLocomotion(Vector3.zero, true, Stance.Stand, false, false); m.SetAim(-way, 0.4f); } yield return null; } }
             yield return Stand(at, way, 1); var eye = Local.View.transform; var middle = eye.position + eye.forward * 2f - eye.right * 1.05f + eye.up * 0.1f; var toward = (-sun + (eye.position - middle).normalized).normalized; if (Vector3.Dot(toward, eye.forward) > -0.5f) toward = -eye.forward; var spots = new List<(string, Vector3)>(); var quads = new List<GameObject>();
@@ -111,17 +111,17 @@ namespace Hardscope
         }
 
         static Vector3 Ground(Vector3 p) => NavMesh.SamplePosition(p, out var h, 4f, NavMesh.AllAreas) ? h.position : p;
-        static bool Hit(Vector3 from, Vector3 way, float far) => Physics.Raycast(from, way, far, 1 << Layers.Default, QueryTriggerInteraction.Ignore);
+        static bool Hit(Vector3 from, Vector3 way, float far) => Physics.Raycast(from, way, far, Layers.SolidMask, QueryTriggerInteraction.Ignore);
         /// <summary>A place where the viewer, the cards and the people are all in the sun or all in the shade, with the light from behind the viewer.</summary>
         static bool Spot(Vector3 near, Vector3 sun, bool sunny, out Vector3 at, out Vector3 way)
         {
             var flat = Vector3.ProjectOnPlane(sun, Vector3.up).normalized; for (var r = 0f; r < 45f; r += 1.5f) for (var k = 0; k < 24; k++)
                 {
-                    at = Ground(near + Quaternion.Euler(0, k * 15f, 0) * Vector3.forward * r); if (Mathf.Abs(at.y - near.y) > 2.5f || (at - near).magnitude > r + 2f || Physics.CheckSphere(at + Vector3.up * 1.4f, 0.6f, 1 << Layers.Default, QueryTriggerInteraction.Ignore)) continue;
+                    at = Ground(near + Quaternion.Euler(0, k * 15f, 0) * Vector3.forward * r); if (Mathf.Abs(at.y - near.y) > 2.5f || (at - near).magnitude > r + 2f || Physics.CheckSphere(at + Vector3.up * 1.4f, 0.6f, Layers.SolidMask, QueryTriggerInteraction.Ignore)) continue;
                     for (var j = 0; j < 16; j++)
                     {
-                        way = Quaternion.Euler(0, j * 22.5f, 0) * Vector3.forward; if (Vector3.Dot(way, flat) < 0.6f) continue; Vector3 far = at + way * 8f, p = Ground(far), side = Vector3.Cross(Vector3.up, way); if ((p - far).magnitude > 0.5f || Physics.SphereCast(at + Vector3.up * 1.2f, 0.3f, way, out _, 9f, 1 << Layers.Default, QueryTriggerInteraction.Ignore)) continue;
-                        var eye = at + Vector3.up * 1.65f; var cards = eye + way * 2f - side * 1.05f; if (Physics.CheckCapsule(eye, cards + side * 0.55f, 0.12f, 1 << Layers.Default, QueryTriggerInteraction.Ignore) || Physics.CheckCapsule(eye, cards - side * 0.6f, 0.12f, 1 << Layers.Default, QueryTriggerInteraction.Ignore)) continue;
+                        way = Quaternion.Euler(0, j * 22.5f, 0) * Vector3.forward; if (Vector3.Dot(way, flat) < 0.6f) continue; Vector3 far = at + way * 8f, p = Ground(far), side = Vector3.Cross(Vector3.up, way); if ((p - far).magnitude > 0.5f || Physics.SphereCast(at + Vector3.up * 1.2f, 0.3f, way, out _, 9f, Layers.SolidMask, QueryTriggerInteraction.Ignore)) continue;
+                        var eye = at + Vector3.up * 1.65f; var cards = eye + way * 2f - side * 1.05f; if (Physics.CheckCapsule(eye, cards + side * 0.55f, 0.12f, Layers.SolidMask, QueryTriggerInteraction.Ignore) || Physics.CheckCapsule(eye, cards - side * 0.6f, 0.12f, Layers.SolidMask, QueryTriggerInteraction.Ignore)) continue;
                         if (new[] { at + Vector3.up * 1.5f, at + way * 2f - side * 1.05f + Vector3.up * 1.7f, p + Vector3.up * 0.4f, p + side * 1.1f + Vector3.up * 0.4f, p + Vector3.up * 1.6f }.All(x => Hit(x, -sun, 300f) != sunny)) return true;
                     }
                 }
@@ -129,7 +129,7 @@ namespace Hardscope
         }
         static Vector3 Open(Vector3 at)
         {
-            var best = Vector3.forward; var most = 0f; for (var i = 0; i < 16; i++) { var d = Quaternion.Euler(0, i * 22.5f, 0) * Vector3.forward; var free = Physics.SphereCast(at + Vector3.up * 1.2f, 0.3f, d, out var h, 25f, 1 << Layers.Default, QueryTriggerInteraction.Ignore) ? h.distance : 25f; if (free > most) { most = free; best = d; } } return best;
+            var best = Vector3.forward; var most = 0f; for (var i = 0; i < 16; i++) { var d = Quaternion.Euler(0, i * 22.5f, 0) * Vector3.forward; var free = Physics.SphereCast(at + Vector3.up * 1.2f, 0.3f, d, out var h, 25f, Layers.SolidMask, QueryTriggerInteraction.Ignore) ? h.distance : 25f; if (free > most) { most = free; best = d; } } return best;
         }
     }
 }

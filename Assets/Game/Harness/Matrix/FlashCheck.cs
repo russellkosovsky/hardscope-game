@@ -118,14 +118,14 @@ namespace Hardscope
 
         // ---- places
         static Vector3 Ground(Vector3 p) => NavMesh.SamplePosition(p, out var h, 6f, NavMesh.AllAreas) ? h.position : p;
-        static bool Hit(Vector3 from, Vector3 way, float far, out RaycastHit h) => Physics.Raycast(from, way, out h, far, 1 << Layers.Default, QueryTriggerInteraction.Ignore);
+        static bool Hit(Vector3 from, Vector3 way, float far, out RaycastHit h) => Physics.Raycast(from, way, out h, far, Layers.SolidMask, QueryTriggerInteraction.Ignore);
         /// <summary>The nearest place to a point where the player stands in the sun, or under a roof out of it.</summary>
         static bool Spot(Vector3 near, bool sunny, out Vector3 at)
         {
             var sun = Object.FindObjectsByType<Light>(FindObjectsInactive.Exclude).Where(l => l.type == LightType.Directional).OrderByDescending(l => l.intensity).First().transform.forward;
             for (var r = 0f; r < 40f; r += 1.5f) for (var k = 0; k < 24; k++)
                 {
-                    at = Ground(near + Quaternion.Euler(0, k * 15f, 0) * Vector3.forward * r); if (Mathf.Abs(at.y - near.y) > 2.5f || (at - near).magnitude > r + 2f) continue; var head = at + Vector3.up * 1.5f; var lit = !Hit(head, -sun, 300f, out _); var roof = Hit(head, Vector3.up, 9f, out _); if (Physics.CheckSphere(head, 0.6f, 1 << Layers.Default, QueryTriggerInteraction.Ignore)) continue;
+                    at = Ground(near + Quaternion.Euler(0, k * 15f, 0) * Vector3.forward * r); if (Mathf.Abs(at.y - near.y) > 2.5f || (at - near).magnitude > r + 2f) continue; var head = at + Vector3.up * 1.5f; var lit = !Hit(head, -sun, 300f, out _); var roof = Hit(head, Vector3.up, 9f, out _); if (Physics.CheckSphere(head, 0.6f, Layers.SolidMask, QueryTriggerInteraction.Ignore)) continue;
                     if (sunny ? lit : roof && !lit && !Hit(head, Open(at), 7f, out _)) return true;
                 }
             at = near; return false;
@@ -133,7 +133,7 @@ namespace Hardscope
         /// <summary>Direction with the most free room.</summary>
         static Vector3 Open(Vector3 at)
         {
-            var best = Vector3.forward; var most = 0f; for (var i = 0; i < 16; i++) { var d = Quaternion.Euler(0, i * 22.5f, 0) * Vector3.forward; var free = Physics.SphereCast(at + Vector3.up * 1.2f, 0.3f, d, out var h, 25f, 1 << Layers.Default, QueryTriggerInteraction.Ignore) ? h.distance : 25f; if (free > most) { most = free; best = d; } } return best;
+            var best = Vector3.forward; var most = 0f; for (var i = 0; i < 16; i++) { var d = Quaternion.Euler(0, i * 22.5f, 0) * Vector3.forward; var free = Physics.SphereCast(at + Vector3.up * 1.2f, 0.3f, d, out var h, 25f, Layers.SolidMask, QueryTriggerInteraction.Ignore) ? h.distance : 25f; if (free > most) { most = free; best = d; } } return best;
         }
         /// <summary>Half a metre from the nearest wall, looking along it.</summary>
         static bool Wall(Vector3 from, out Vector3 at, out Vector3 along)

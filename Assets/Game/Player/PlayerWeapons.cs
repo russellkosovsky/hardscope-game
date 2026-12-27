@@ -22,7 +22,7 @@ namespace Hardscope
             public void Fill() { Mag = MagSize; Reserve = MaxReserve; Chamber = 0f; Spent = false; }
         }
 
-        const float QuickscopeWindow = 0.4f, MeleeHit = 0.12f, MeleeTime = 0.52f, MeleeReach = 1.7f, LungeReach = 3f, PinTime = 0.32f, ReleaseTime = 0.1f, ThrowTime = 0.42f, GunBack = 0.22f, FragFuse = 3.5f, BreathTime = 4f;
+        const float QuickscopeWindow = 0.4f, MeleeHit = 0.12f, MeleeTime = 0.45f, KnifeClip = 0.52f, MeleeReach = 1.7f, LungeReach = 3.1f, PinTime = 0.32f, ReleaseTime = 0.1f, ThrowTime = 0.42f, GunBack = 0.22f, FragFuse = 3.5f, BreathTime = 4f;
 
         readonly PlayerActor _p; readonly List<Slot> _slots = new(); int _current = -1, _next = -1, _previous = -1, _limit = 2;
         double _now, _nextShot, _adsStart = -9, _pressed = -9, _lastShot = -9; float _handTime, _handLength; bool _queued, _latchAim, _committed, _meleeDone, _released;
@@ -420,23 +420,26 @@ namespace Hardscope
         {
             FinishSwap(); Interrupt(); Gun.Lower(0f, 0.08f); _queued = _latchAim = false; Set(Hand.Melee, MeleeTime); _meleeDone = false; Services.Audio.Play2D(Cues.Melee); Haptics.Play(HapticKind.Melee, 0.5f);
             // The knife stabs first; whoever goes on at once slashes and stabs by turns. A gun strikes with its butt.
-            _slash = Knife && !_slash && _now - _lastBlow < 1.2; _lastBlow = _now; if (!Gun.Play(Knife && !_slash ? VmAction.Fire : VmAction.Melee, MeleeTime, 0.03f)) Gun.Push(new Vector3(-0.09f, 0.02f, 0.2f), new Vector3(8f, -38f, 26f)); if (Knife) View.Jolt(new Vector3(-0.35f, 0.3f, 0.4f));
+            _slash = Knife && !_slash && _now - _lastBlow < 1.2; _lastBlow = _now; Gun.Play(Knife && !_slash ? VmAction.Fire : VmAction.Melee, Knife ? KnifeClip : MeleeTime, 0.03f); Gun.Swing(Knife ? _slash ? Blows.Slash : Blows.Stab : OneHand(Def) ? Blows.Pistol : Blows.Butt); View.Jolt(new Vector3(-0.35f, 0.3f, 0.4f));
             // A short lunge at whoever is in front, and a nudge of the view to face them.
-            Actor best = null; var bestScore = 0.86f; var eye = View.EyePosition;
+            Actor best = null; var bestScore = 0f; var eye = View.EyePosition;
             foreach (var a in Actor.All)
             {
                 if (!a.IsAlive || !_p.IsHostileTo(a)) continue;
-                var to = a.BodyCenter - eye; var d = to.magnitude; if (d > LungeReach || Mathf.Abs(to.y) > 1.8f) continue; var dot = Vector3.Dot(Curve.Flat(to).normalized, Curve.Flat(View.Forward).normalized);
-                if (dot > bestScore && !Physics.Linecast(eye, a.BodyCenter, Layers.SightMask, QueryTriggerInteraction.Ignore)) { bestScore = dot; best = a; }
+                var to = a.BodyCenter - eye; var d = Curve.Flat(to).magnitude; if (d > LungeReach || Mathf.Abs(to.y) > 1.8f) continue; var dot = Vector3.Dot(Curve.Flat(to).normalized, Curve.Flat(View.Forward).normalized); var score = dot - 0.05f * d;   // of two in the way the nearer one
+                if (dot > 0.86f && score > bestScore && !Physics.Linecast(eye, a.BodyCenter, Layers.SightMask, QueryTriggerInteraction.Ignore)) { bestScore = score; best = a; }
             }
             _prey = best; Act(BodyAct.Melee, MeleeTime, best); if (!best) return;
-            var flat = Curve.Flat(best.transform.position - Motor.Position); var gap = flat.magnitude - 0.9f; if (gap > 0.05f) Motor.Lunge(flat.normalized * Mathf.Min(gap / MeleeHit, 14f), MeleeHit);
+            var flat = Curve.Flat(best.transform.position - Motor.Position); var gap = flat.magnitude - 0.9f; if (gap > 0.05f) Motor.Lunge(flat.normalized * Mathf.Min(gap / MeleeHit, 14f), MeleeHit, AfterLunge);
             View.Look(new Vector2(Mathf.Clamp(Mathf.DeltaAngle(View.AimYaw, Mathf.Atan2(flat.x, flat.z) * Mathf.Rad2Deg), -12f, 12f) * 0.6f, 0f));
         }
 
+        /// <summary>What is left of the run after a lunge, metres a second: one stops in front of the man instead of running through him. Whoever goes on running is at full speed again at once.</summary>
+        const float AfterLunge = 2f;
+
         void MeleeStrike()
         {
-            _meleeDone = true; if (Knife) View.Jolt(_slash ? new Vector3(0.3f, -0.9f, 1.1f) : new Vector3(1.1f, -0.3f, -0.8f)); Physics.SyncTransforms(); var knife = Def && Def.weaponClass == WeaponClass.Melee ? Def : WeaponCatalog.Get("knife"); var eye = View.EyePosition; var dir = View.Forward; var damage = knife ? knife.DamageAt(0f) : 135f;
+            _meleeDone = true; View.Jolt(Knife && !_slash ? new Vector3(1.1f, -0.3f, -0.8f) : new Vector3(0.3f, -0.9f, 1.1f)); Physics.SyncTransforms(); var knife = Def && Def.weaponClass == WeaponClass.Melee ? Def : WeaponCatalog.Get("knife"); var eye = View.EyePosition; var dir = View.Forward; var damage = knife ? knife.DamageAt(0f) : 135f;
             // A window gives way, and the blade goes on to whoever stands behind it.
             var glass = Glass.Current != null && Physics.Raycast(eye, dir, out var pane, MeleeReach, Layers.BulletMask, QueryTriggerInteraction.Ignore) && Glass.Current.Strike(pane.collider, pane.point, dir * 6f, 1f, _p); if (glass) { Haptics.Play(HapticKind.MeleeHit, 0.45f); View.Jolt(new Vector3(-0.3f, 0.3f, 0.4f)); }
             var target = Stab(eye, dir, out var hit, out var zone);
@@ -446,14 +449,14 @@ namespace Hardscope
             {
                 var point = hit.distance > 0f ? hit.point : hit.collider.bounds.center; if (Physics.Linecast(eye, point, out var wall, Layers.SightMask, QueryTriggerInteraction.Ignore) && wall.collider != hit.collider) return;
                 target.ApplyDamage(new DamageInfo { Amount = damage * Mods.Damage, Type = DamageType.Melee, Zone = zone, Point = point, Direction = dir, Normal = -dir, Attacker = _p, Weapon = knife, Flags = ShotFlags.FirstPerson | (Motor.Sliding ? ShotFlags.Sliding : 0) | (Motor.Grounded ? 0 : ShotFlags.Airborne), Distance = hit.distance, ShotId = Ballistics.NextShotId(), Collider = hit.collider, Force = 90f });
-                Stuck(1f); Services.Audio.Play2D(Cues.MeleeHit); if (target is Actor v) { if (v.Skin == SurfaceType.Flesh) Services.Vfx.Blood(point, -dir, dir, zone, !v.IsAlive, hit.collider.transform); else Services.Vfx.Impact(v.Skin, point, -dir, dir, 0.7f, hit.collider.transform); } View.Jolt(new Vector3(0.8f, -0.6f, 1.2f)); Haptics.Play(HapticKind.MeleeHit, target.IsAlive ? 0.75f : 1f);
+                Stuck(1f); Services.Audio.Play2D(Cues.MeleeHit); if (target is Actor v) { if (v.Skin == SurfaceType.Flesh) Services.Vfx.Blood(point, -dir, dir, zone, !v.IsAlive, hit.collider.transform); else Services.Vfx.Impact(v.Skin, point, -dir, dir, 0.7f, hit.collider.transform); } View.Jolt(new Vector3(1.3f, -0.9f, 1.9f)); Haptics.Play(HapticKind.MeleeHit, target.IsAlive ? 0.75f : 1f);
             }
             else if (!glass && Physics.Raycast(eye, dir, out var w, MeleeReach, Layers.BulletMask, QueryTriggerInteraction.Ignore) && !w.collider.GetComponent<Hitbox>()) { Stuck(0.6f); var surface = Surface.Of(w.collider); Services.Vfx.Impact(surface, w.point, w.normal, dir, 0.5f, w.collider.transform); Services.Audio.PlayImpact(surface, w.point); Haptics.Play(HapticKind.MeleeHit, 0.45f); View.Jolt(new Vector3(-0.4f, 0.4f, 0.6f)); }
         }
 
         bool Knife => Def && Def.weaponClass == WeaponClass.Melee;
-        /// <summary>The blade has met something: it stops there, and the hand feels the shock.</summary>
-        void Stuck(float hard) { if (!Knife) return; Gun.Halt(0.07f * hard); Gun.Push(new Vector3(0.004f, 0.006f, -0.02f) * hard, new Vector3(-2.5f, 1.5f, 3f) * hard); }
+        /// <summary>Blade or butt has met something: it stops there for three or four pictures, and the hand feels the shock.</summary>
+        void Stuck(float hard) { Gun.Halt(0.06f * hard); Gun.Push(new Vector3(0.004f, 0.006f, -0.02f) * hard, new Vector3(-2.5f, 1.5f, 3f) * hard); }
 
         /// <summary>The nearest living enemy, or thing that breaks, within a blade's reach along a line.</summary>
         IDamageable Stab(Vector3 eye, Vector3 dir, out RaycastHit hit, out HitZone zone)

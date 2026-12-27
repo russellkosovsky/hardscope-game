@@ -31,7 +31,7 @@ namespace Hardscope
             _always = Ui.Fill(Ui.Rect(root, "Always")); _scoped = Ui.Fill(Ui.Rect(root, "HiddenWhileScoped")); _scopedFade = _scoped.Fader(); _scopedFade.blocksRaycasts = false;
             // Hidden while looking through a scope.
             Add(new Minimap(Ui.Group(_scoped, "Map"))); var quiet = Ui.Group(_scoped, "Status"); Add(new ScoreBar(quiet)); Add(new StanceBlock(quiet)); Add(new StreakScale(quiet)); Add(new ObjectiveMarkers(Ui.Group(_scoped, "Objectives")));
-            var zm = Ui.Group(_scoped, "Zombies"); Add(new RoundTally(zm)); var boss = Ui.Group(_scoped, "Boss"); Add(new BossPlate(boss, 0)); Add(new BossPlate(boss, 1)); Add(new PointsBlock(Ui.Group(_scoped, "Points"))); Add(new PerkRow(zm)); Add(new PowerUpRow(Ui.Group(_scoped, "PowerUps")));
+            var zm = Ui.Group(_scoped, "Zombies"); Add(new RoundTally(zm)); var boss = Ui.Group(_scoped, "Boss"); Add(new BossPlate(boss, 0)); Add(new BossPlate(boss, 1)); Add(new PointsBlock(Ui.Group(_scoped, "Points"))); Add(new PerkRow(zm)); Add(new PowerUpRow(Ui.Group(_scoped, "PowerUps"))); Add(new MatesPart(Ui.Group(_scoped, "Mates"), Ui.Group(_scoped, "Mate marks")));
             // Hidden while looking through somebody else's eyes.
             _mine = Ui.Fill(Ui.Rect(root, "Mine")); _mineFade = _mine.Fader(); _mineFade.blocksRaycasts = false; _mine.SetSiblingIndex(_always.GetSiblingIndex()); Add(new AmmoBlock(Ui.Group(_mine, "Ammo"))); Add(new EmberPart(Ui.Group(_mine, "Ember"))); Add(new AimPart(Ui.Group(_mine, "Aim")));
             // Always there.
@@ -57,7 +57,7 @@ namespace Hardscope
             if (!show) return;
             using (TickMark.Auto())
             {
-                var dt = Time.deltaTime; var away = Elsewhere; var hide = HudState.ScopeOverlay || away; _scopedFade.Alpha(Mathf.MoveTowards(_scopedFade.alpha, hide ? 0 : 1, dt / (hide ? 0.06f : 0.14f))); _mineFade.Alpha(Mathf.MoveTowards(_mineFade.alpha, away ? 0 : 1, dt / 0.08f));
+                var dt = Time.deltaTime; var away = Elsewhere; var hide = HudState.ScopeOverlay || away; _scopedFade.Alpha(Mathf.MoveTowards(_scopedFade.alpha, hide ? 0 : 1, dt / (hide ? 0.06f : 0.14f))); _mineFade.Alpha(Mathf.MoveTowards(_mineFade.alpha, away || HudState.Out ? 0 : 1, dt / 0.08f));
                 foreach (var p in _parts) p.Tick(dt);
                 // Blinded, there is nothing the words must stand out from: their shades would be smudges on the white.
                 var dark = 1 - Ease.InOut(Ease.Ramp(HudState.FlashAmount, 0.1f, 0.6f)); if (dark != _dark) { _dark = dark; foreach (var g in _grounds) g.SetAlpha(dark); }

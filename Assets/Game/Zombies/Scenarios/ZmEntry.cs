@@ -69,7 +69,7 @@ namespace Hardscope
         {
             var i = 0; foreach (var p in _m.SpawnPoints.Where(x => x.At && !x.Hounds))
             {
-                var at = p.At.position; var hit = Physics.Raycast(at + Vector3.up * 1.2f, Vector3.down, out var h, 4f, 1 << Layers.Default, QueryTriggerInteraction.Ignore); var best = Vector3.forward; var far = 0f; for (var a = 0; a < 360; a += 30) { var way = Quaternion.Euler(0, a, 0) * Vector3.forward; var f = Free(at + Vector3.up * 1.5f, way); if (f > far + 0.05f) { far = f; best = way; } }
+                var at = p.At.position; var hit = Physics.Raycast(at + Vector3.up * 1.2f, Vector3.down, out var h, 4f, Layers.SolidMask, QueryTriggerInteraction.Ignore); var best = Vector3.forward; var far = 0f; for (var a = 0; a < 360; a += 30) { var way = Quaternion.Euler(0, a, 0) * Vector3.forward; var f = Free(at + Vector3.up * 1.5f, way); if (f > far + 0.05f) { far = f; best = way; } }
                 _cam.transform.position = at + best * Mathf.Min(far, 2.7f) + Vector3.up * 1.6f; _cam.transform.LookAt(at + Vector3.up * 0.1f); yield return null; Take($"place_{i:00}");
                 _t.Log($"{i} {p.Zone} {at} ground {(hit ? h.point.y - at.y : 99):0.000} {(hit ? h.collider.name + " " + Surface.Of(h.collider) : "none")} free {far:0.0}"); i++;
             }

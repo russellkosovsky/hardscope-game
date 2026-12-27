@@ -12,7 +12,11 @@ namespace Hardscope
         // the match (NetMatch)
         Roster = 96, Phase, Score, SpawnAt, WantSpawn, Points, Medal, Announce, Result, StreakReady, UseStreak, Streak, StreakShell, GunshipPose, Nuke,
         // the map (NetPanes)
-        Pane = 160, Panes
+        Pane = 160, Panes,
+        // the undead (NetUndead)
+        UndeadPoses = 192, UndeadBorn, UndeadDoes, UndeadStruck, MyHealth,
+        // the house and the night (NetZombies)
+        HouseSays, HouseAsks, Hands
     }
 
     /// <summary>Loose: may get lost, may be overtaken; for what the next one replaces. Sure: arrives, once, and in order among all Sure messages.</summary>

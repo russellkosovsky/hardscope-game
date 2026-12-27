@@ -45,7 +45,7 @@ namespace Hardscope
             }
             for (var i = 0; i < 1500 && m.Undead.Alive.Count < 24; i++) { m.Undead.Spawn(UndeadKind.Walker, 5000f, UndeadGait.Walk); yield return null; }
             var horde = new List<ZombieActor>(); for (var i = 0; i < m.Undead.Alive.Count && i < ring.Count; i++) { var z = m.Undead.Alive[i]; z.ResetHealth(5000f); z.HuntFrom(ring[i]); horde.Add(z); }
-            yield return null; yield return null; Physics.SyncTransforms(); var near = Physics.OverlapSphere(centre + Vector3.up * 0.1f, 6.5f, 1 << Layers.Hitbox | 1 << Layers.Default | 1 << Layers.Ragdoll | 1 << Layers.Debris, QueryTriggerInteraction.Ignore).Length;
+            yield return null; yield return null; Physics.SyncTransforms(); var near = Physics.OverlapSphere(centre + Vector3.up * 0.1f, 6.5f, 1 << Layers.Hitbox | Layers.SolidMask | 1 << Layers.Ragdoll | 1 << Layers.Debris, QueryTriggerInteraction.Ignore).Length;
             Ballistics.Explode(centre + Vector3.up * 0.1f, 6.5f, 50f, p, WeaponCatalog.Get("frag")); var spared = horde.Count(z => z.IsAlive && z.Health >= z.MaxHealth); t.Expect(horde.Count >= 16 && spared == 0, $"a frag among {horde.Count} walkers hurts all of them ({spared} untouched, {near} colliders in reach)");
 
             // The knife again, now with the horde around the player: the walker in front must not get lost among the others' colliders.

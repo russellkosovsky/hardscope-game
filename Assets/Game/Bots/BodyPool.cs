@@ -27,9 +27,12 @@ namespace Hardscope
             b.Revive(); if (team == Team.None) { team = skin % 2 == 0 ? Team.Alpha : Team.Bravo; skin /= 2; } // free-for-all: a mixed crowd
             b.SetSkin(team, skin); b.SetVisible(true); return b;
         }
+        /// <summary>How many have been left lying so far.</summary>
+        public static int Falls { get; private set; }
         /// <summary>Lets a body fall and stay a while.</summary>
         public static void Leave(SoldierVisual b, in KillInfo kill)
         {
+            Falls++;
             if (!BotWorld.Exists || !Boxes.TryGetValue(b, out var boxes)) { Object.Destroy(b.gameObject); return; }
             foreach (var h in boxes) h.Owner = null; b.transform.SetParent(BotWorld.Instance.transform, true); b.Die(kill); Corpses.Add(new Corpse { Body = b, Until = Time.time + CorpseSeconds });
             if (Corpses.Count > MaxCorpses) { Return(Corpses[0].Body); Corpses.RemoveAt(0); }

@@ -4,6 +4,7 @@
     "references": [
         "Hardscope.Core",
         "Hardscope.Harness",
+        "Hardscope.Net", "Hardscope.Multiplayer", "Hardscope.UI",
         "Hardscope.Zombies", "Hardscope.Characters", "Hardscope.Characters.Scenarios",
         "Hardscope.Player", "Hardscope.Vfx", "Hardscope.Vfx.Gallery", "Hardscope.Rendering",
         "Unity.AI.Navigation",

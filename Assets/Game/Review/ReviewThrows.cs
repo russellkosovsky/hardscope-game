@@ -11,7 +11,7 @@ namespace Hardscope
     /// <summary>Whatever is thrown or launched stays on this side of what stands right in front of you: every centimetre from 0.30 to 0.90 m, standing, crouched and lying. Only friends let it pass.</summary>
     public class ReviewThrows : Scenario
     {
-        const BindingFlags Own = BindingFlags.NonPublic | BindingFlags.Instance; const float Size = 0.05f; const int Solid = 1 << Layers.Default | 1 << Layers.BulletClip | 1 << Layers.Hitbox;
+        const BindingFlags Own = BindingFlags.NonPublic | BindingFlags.Instance; const float Size = 0.05f; const int Solid = Layers.SolidMask | 1 << Layers.BulletClip | 1 << Layers.Hitbox;
         public override string Scene => ReviewRange.Ground;
         static readonly Collider[] Near = new Collider[32];
         readonly List<GameObject> _things = new(); readonly List<(string name, Projectile it)> _out = new(); Actor _friend, _enemy;

@@ -24,14 +24,14 @@ namespace Hardscope
                 var c = _live[i]; if (!c.Burst) { c.Burst = true; Burst(c); c.Next = now + 0.5f; continue; }
                 if (now > c.From + ZmRules.GasFor) { End(c); _live.RemoveAt(i); continue; }
                 if (now < c.Next) continue; c.Next += 0.5f; var reach = Mathf.Lerp(1.8f, ZmRules.GasReach, (now - c.From) / 0.8f); Eat(c, reach, ZmRules.GasOnDead * 0.5f, DamageType.Gas, 0f);
-                var hero = _mode.Hero; if (_mode.HeroUp && In(c, hero.BodyCenter, reach)) { _mode.SlowHero(ZmRules.GasSlow, 0.7f); Hurt(c, hero, ZmRules.GasDamage * 0.5f, DamageType.Gas); }
+                foreach (var p in _mode.People) if (p.Here && p.Up && In(c, p.Actor.BodyCenter, reach)) { _mode.SlowDown(p, ZmRules.GasSlow, 0.7f); Hurt(c, p, ZmRules.GasDamage * 0.5f, DamageType.Gas); }
             }
         }
 
         void Burst(Cloud c)
         {
             Services.Audio.PlayAt(WhCues.BursterBurst, c.At); Services.Vfx.Play("zm/burst", c.At, Quaternion.identity); Services.Vfx.Shake(c.At, 0.5f, 12f); c.Look = Services.Vfx.Play("zm/gas", c.At - Vector3.up * 0.9f, Quaternion.identity); c.Sound = Services.Audio.PlayLoop(WhCues.BursterGas, c.At);
-            var hero = _mode.Hero; if (_mode.HeroUp && In(c, hero.BodyCenter, ZmRules.BurstReach)) Hurt(c, hero, ZmRules.Burst(Flat(hero.BodyCenter - c.At)), DamageType.Explosion); Eat(c, ZmRules.BurstReach, ZmRules.BurstOnDead, DamageType.Explosion, 130f);
+            foreach (var p in _mode.People) if (p.Here && p.Up && In(c, p.Actor.BodyCenter, ZmRules.BurstReach)) Hurt(c, p, ZmRules.Burst(Flat(p.Actor.BodyCenter - c.At)), DamageType.Explosion); Eat(c, ZmRules.BurstReach, ZmRules.BurstOnDead, DamageType.Explosion, 130f);
         }
 
         /// <summary>In healths of an ordinary one of this round, so it stays worth it all night and a Brute or a Detail is not simply gone.</summary>
@@ -42,10 +42,10 @@ namespace Hardscope
             foreach (var z in _near)
             {
                 var away = (z.BodyCenter - c.At).normalized; z.ApplyDamage(new DamageInfo { Amount = amount, Type = type, Zone = HitZone.Chest, Point = z.BodyCenter, Direction = away, Normal = -away, Attacker = c.By, Force = force });
-                if (!z.IsAlive && c.By == _mode.Hero && c.By && ++c.Took == 3) { _mode.Earn(ZmRules.CloudPoints, "Gassed"); _mode.PowerUps.Consider(c.At, ZmRules.CleanDrop); }
+                if (!z.IsAlive && _mode.Of(c.By) is { } by && ++c.Took == 3) { _mode.Earn(by, ZmRules.CloudPoints, "Gassed"); _mode.PowerUps.Consider(c.At, ZmRules.CleanDrop); }
             }
         }
-        void Hurt(Cloud c, Actor hero, float amount, DamageType type) { var away = (hero.BodyCenter - c.At).normalized; _mode.Harm(new DamageInfo { Amount = amount, Type = type, Zone = HitZone.Chest, Point = hero.BodyCenter, Direction = away, Normal = -away, Force = 40f }, type == DamageType.Gas ? ZmHarm.Gas : ZmHarm.Burst); }
+        void Hurt(Cloud c, ZmPerson who, float amount, DamageType type) { var hero = who.Actor; var away = (hero.BodyCenter - c.At).normalized; _mode.Harm(who, new DamageInfo { Amount = amount, Type = type, Zone = HitZone.Chest, Point = hero.BodyCenter, Direction = away, Normal = -away, Force = 40f }, type == DamageType.Gas ? ZmHarm.Gas : ZmHarm.Burst); }
 
         static float Flat(Vector3 v) { v.y = 0f; return v.magnitude; }
         /// <summary>It fills a room, but it does not go through walls or floors.</summary>

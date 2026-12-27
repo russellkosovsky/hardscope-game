@@ -42,7 +42,7 @@ namespace Hardscope
         {
             if (!_watch) { _watch = new GameObject("Watch").AddComponent<Camera>(); _watch.enabled = false; _watch.nearClipPlane = 0.05f; _watch.fieldOfView = 60; UnityEngine.Rendering.Universal.CameraExtensions.GetUniversalAdditionalCameraData(_watch).renderPostProcessing = true; }
             var eye = at + Vector3.up * 1.1f; var best = eye; var most = 0f;
-            for (var i = 0; i < 8; i++) { var d = Quaternion.Euler(0, i * 45f, 0) * Vector3.forward * distance + Vector3.up * height; var free = Physics.SphereCast(eye, 0.15f, d.normalized, out var h, d.magnitude, 1 << Layers.Default, QueryTriggerInteraction.Ignore) ? h.distance : d.magnitude; if (free > most + 0.01f) { most = free; best = eye + d.normalized * (free - 0.1f); } }
+            for (var i = 0; i < 8; i++) { var d = Quaternion.Euler(0, i * 45f, 0) * Vector3.forward * distance + Vector3.up * height; var free = Physics.SphereCast(eye, 0.15f, d.normalized, out var h, d.magnitude, Layers.SolidMask, QueryTriggerInteraction.Ignore) ? h.distance : d.magnitude; if (free > most + 0.01f) { most = free; best = eye + d.normalized * (free - 0.1f); } }
             _watch.transform.SetPositionAndRotation(best, Quaternion.LookRotation(eye - Vector3.up * 0.2f - best)); t.Shot(name, _watch);
         }
         public static ZombiesMode Mode => ZombiesMode.Current;

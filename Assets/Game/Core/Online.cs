@@ -53,6 +53,10 @@ namespace Hardscope
         public static NetRole Role => Current?.Role ?? NetRole.Solo;
         /// <summary>Other people are in it: the clock never stops, not for a menu either.</summary>
         public static bool Active => Role != NetRole.Solo;
+        /// <summary>The way into Zombies with friends. Open since 26 December 2026; -hsNoNights shuts it for one run.</summary>
+        public static bool Nights = !Array.Exists(Environment.GetCommandLineArgs(), a => a == "-hsNoNights");
+        /// <summary>So many people at most play Zombies together.</summary>
+        public const int NightPeople = 4;
         public static bool Host => Role == NetRole.Host;
         public static bool Guest => Role == NetRole.Guest;
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)] static void Reset() => Current = null;

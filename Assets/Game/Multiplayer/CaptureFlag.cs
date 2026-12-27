@@ -48,7 +48,7 @@ namespace Hardscope
         {
             _metal = Resources.Load<Material>("Flag/M_FlagPole");
             // Under a roof (Outpost's A) the pole ends below it and carries a smaller flag.
-            if (Physics.Raycast(Position + Vector3.up * 1.2f, Vector3.up, out var roof, 2.5f, Layers.SightMask, QueryTriggerInteraction.Ignore)) { _top = Mathf.Max(2.2f, roof.point.y - Position.y - 0.12f); _size = Mathf.Clamp01((_top - 0.35f) / 3.15f); }
+            if (Physics.Raycast(Position + Vector3.up * 1.2f, Vector3.up, out var roof, 2.5f, Layers.SolidMask, QueryTriggerInteraction.Ignore)) { _top = Mathf.Max(2.2f, roof.point.y - Position.y - 0.12f); _size = Mathf.Clamp01((_top - 0.35f) / 3.15f); }
             Bar("Pole", new Vector3(0, _top / 2, 0), new Vector3(0.05f, _top / 2, 0.05f), PrimitiveType.Cylinder); Bar("Base", new Vector3(0, 0.04f, 0), new Vector3(0.55f, 0.04f, 0.55f), PrimitiveType.Cylinder); Bar("Cap", new Vector3(0, _top + 0.02f, 0), Vector3.one * 0.09f, PrimitiveType.Sphere);
             var wind = Resources.Load<TextAsset>("Flag/FlagWind"); _bare = !wind; if (_flying++ == 0 && wind) { _flight = new Texture3D(Nx, Ny, Pictures, TextureFormat.RGBAHalf, false) { name = "Flight", filterMode = FilterMode.Trilinear, wrapModeU = TextureWrapMode.Clamp, wrapModeV = TextureWrapMode.Clamp, wrapModeW = TextureWrapMode.Repeat }; _flight.SetPixelData(wind.bytes, 0); _flight.Apply(false, true); }
             var v = new Vector3[Nx * Ny]; var uv = new Vector2[v.Length]; var n = new Vector3[v.Length]; var tri = new int[(Nx - 1) * (Ny - 1) * 6]; for (var i = 0; i < v.Length; i++) { uv[i] = new Vector2(i % Nx / (Nx - 1f), i / Nx / (Ny - 1f)); v[i] = new Vector3(uv[i].x * Long, uv[i].y * High); n[i] = Vector3.back; }
@@ -60,7 +60,7 @@ namespace Hardscope
         /// <summary>The wind blows the same way on all flags, unless a wall is there.</summary>
         float Lee(float wind)
         {
-            for (var i = 0; i < 24; i++) { var yaw = wind + (i + 1) / 2 * (i % 2 == 0 ? 15f : -15f); var way = Quaternion.Euler(0, yaw, 0) * Vector3.right; var mid = Position + Vector3.up * (_top - 0.62f * _size); if (!Physics.CheckCapsule(mid + way * 0.5f, mid + way * 1.25f * _size, 0.4f * _size, Layers.SightMask, QueryTriggerInteraction.Ignore)) return yaw; }
+            for (var i = 0; i < 24; i++) { var yaw = wind + (i + 1) / 2 * (i % 2 == 0 ? 15f : -15f); var way = Quaternion.Euler(0, yaw, 0) * Vector3.right; var mid = Position + Vector3.up * (_top - 0.62f * _size); if (!Physics.CheckCapsule(mid + way * 0.5f, mid + way * 1.25f * _size, 0.4f * _size, Layers.SolidMask, QueryTriggerInteraction.Ignore)) return yaw; }
             return wind;
         }
         void Bar(string n, Vector3 at, Vector3 size, PrimitiveType type) { var g = GameObject.CreatePrimitive(type); g.name = n; Destroy(g.GetComponent<Collider>()); g.transform.SetParent(transform, false); g.transform.localPosition = at; g.transform.localScale = size; g.GetComponent<Renderer>().sharedMaterial = _metal; }

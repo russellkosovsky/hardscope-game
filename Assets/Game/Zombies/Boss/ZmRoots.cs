@@ -37,7 +37,7 @@ namespace Hardscope
         public void Grow(Vector3 at, float seconds, float wide) => Sow(at, seconds, wide);
         int Sow(Vector3 at, float seconds, float wide)
         {
-            if (!Physics.Raycast(at + Vector3.up * 0.6f, Vector3.down, out var h, 3f, 1 << Layers.Default, QueryTriggerInteraction.Ignore)) return -1; var mine = _next; ref var p = ref _all[mine]; _next = (_next + 1) % N; if (p.On) End(ref p);
+            if (!Physics.Raycast(at + Vector3.up * 0.6f, Vector3.down, out var h, 3f, Layers.SolidMask, QueryTriggerInteraction.Ignore)) return -1; var mine = _next; ref var p = ref _all[mine]; _next = (_next + 1) % N; if (p.On) End(ref p);
             p.At = h.point; p.Falls = Time.time + seconds; p.Wide = wide; p.On = true; p.Out = p.Told = p.Hedge = false; p.Lies = Quaternion.FromToRotation(Vector3.up, h.normal.y > 0.7f ? h.normal : Vector3.up); if (p.Ring) p.Ring.gameObject.SetActive(false); Services.Vfx.Play("boss/root_stirs", p.At, Quaternion.identity, null, wide); return mine;
         }
 

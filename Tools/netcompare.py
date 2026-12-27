@@ -145,18 +145,128 @@ def compare(views, lag=0.0, jitter=0.0):
     row['booms'] = booms
     row.update(secs=h.end - begin if h.end < 1e17 else 0, score='-'.join(h.by['S'][-1][1:]) if h.by['S'] else '', winner=h.title, late50=q(late, .5), late99=q(late, .99), err50=q(errs, .5), err99=q(errs, .99), errmax=max(errs or [0]), shown=q(lags, .5), claims=claims, conf=refused, mark50=q(delays, .5), mark99=worst, jump=jump[0], up=max((x[1] / a[0] for x, a in list(zip(l, n))[1:]), default=0) / 1024, down=max((x[0] / a[0] for x, a in list(zip(l, n))[1:]), default=0) / 1024, hostup=l[0][1] / n[0][0] / 1024, again=sum(x[2] for x in l), fps=min(a[1] / a[0] for a in n), garbage=max(a[2] for a in n) / 1024, errors=int(sum(a[4] for a in n)), stalls=int(sum(a[3] for a in n)))
     return row, bad
+# ---------------------------------------------------------------- Zombies: the notes of NightWatch
+class Night:
+    """One night as one Mac saw it."""
+    def __init__(s, path):
+        s.by = defaultdict(list); s.state = defaultdict(list); s.pos = defaultdict(list); s.dead = defaultdict(list); s.kind = {}
+        for l in open(path, errors='replace'):
+            f = l.rstrip('\n').split('\t')
+            if len(f) < 2: continue
+            t = float(f[1])
+            if f[0] == 'S': s.state[f[2], f[3]].append((t, f[4]))
+            elif f[0] == 'O': s.pos[int(f[2])].append((t, *map(float, f[3:7])))
+            else:
+                s.by[f[0]].append((t, *f[2:]))
+                if f[0] == 'B': s.dead[int(f[2])].append((t, f[3])); s.kind[int(f[2])] = f[3]
+                if f[0] == 'G': s.dead[int(f[2])].append((t, ''))
+        m = s.by['M'][0]; s.scene, s.role, s.me = m[2], int(m[3]), int(m[4]); s.play = next((t for t, p in s.by['F'] if p == 'Playing'), None); s.over = next((t for t, p in s.by['F'] if p == 'Ended'), 1e18); s.left = s.by['Z'][0][0] if s.by['Z'] else 1e18
+        s.stalls = [(t, float(x)) for t, x in s.by['T']]
+    def stood(s, a, b): return sum(max(0, min(b, at) - max(a, at - took)) for at, took in s.stalls if took >= 0.1)
+    def name(s, n): return next((v for t, v in s.state.get(('person', str(n)), [])), s.kind.get(n, '?')).replace('You', 'Host') + f'#{n}'
+def spans(line, a, b, start=None):
+    """[(from, to, value)] between a and b out of [(moment, value)]."""
+    out = []; now = start; at = a
+    for t, x in line:
+        if t <= a: now = x; continue
+        if t >= b: break
+        if x != now: out.append((at, t, now)); at, now = t, x
+    out.append((at, b, now)); return out
+def strange(there, here, room, brief=0.0):
+    """What one Mac believed longer than `room` seconds before or after the host did: [(from, seconds, what it believed)]. Being late is allowed, and so is being ahead by as much. brief: what is only looked at four times a second may be missed when it lasts no longer."""
+    out = []
+    for a, b, x in there:
+        free = a
+        for c, d, y in here:
+            if y != x or d + room <= free: continue
+            if c - room > free and c - room < b and c - room - free > 0.05 and b - a > brief: out.append((free, c - room - free, x))
+            free = max(free, d + room)
+        if b - free > 0.05 and b - a > brief: out.append((free, b - free, x))
+    return out
+def night(views, lag=0.0, jitter=0.0):
+    """views[0] is the host. Returns (one dict for the table, list of differences in words)."""
+    h = views[0]; bad = []; begin = h.play or 0; T = lambda t: f'{t - begin:7.2f} s'; room = base = 0.6 + 2 * (lag + jitter) / 1000; reach = 0.35 + (lag + jitter) / 1000; errs = []; undead = lambda v: {n for n in v.dead if n}
+    row = dict(night=True, map=h.scene, players=len(views), rounds=int(h.state['round', ''][-1][1]) if h.state.get(('round', '')) else 0, born=len(h.by['B']), killed=0, downs=0, shown=0, late=[])
+    if h.play is None: return dict(row, note='never began on the host'), ['the night never began on the host']
+    killsH = [(t, int(k[0]), *k[1:4]) for t, *k in h.by['K'] if int(k[0]) in h.dead]; row['killed'] = len(killsH)
+    for (what, who), line in h.state.items():
+        if what == 'life': row['downs'] += sum(x == 'down' for t, x in line)
+    for v in views[1:]:
+        me = f'Mac {v.me}'; stop = min(v.left, h.left)
+        if v.play is None: bad.append(f'{me}: the night never began there'); continue
+        # somebody who loads late hears everything when they are in: judged from then on
+        first = max(begin, v.play, next((t for t, r in v.state.get(('round', ''), []) if r != '0'), 0)) + 4; till = min(stop, h.over, v.over) - room
+        if h.over < stop - 2 and v.over > 1e17: bad.append(f'{me}: the night is over on the host at {T(h.over)}, not there')
+        if v.over < 1e17 and h.over > 1e17 and v.over < stop - 2: bad.append(f'{me}: the night is over there at {T(v.over)}, not on the host')
+        # rounds, windows, doors, power, power-ups, points, who is down
+        for key in sorted(set(h.state) | set(v.state)):
+            what, who = key
+            if what == 'person' or what == 'holds' and who != str(v.me): continue  # everybody is "You" on their own Mac, and what somebody carries only they and the host know
+            zero = '0' if what in ('powerup', 'hounds') else None; room = 0.9 + 2 * (lag + jitter) / 1000 if what in ('thing', 'floor', 'holds') else base; label = f'{what} {h.name(int(who)) if what in ("points", "life", "tonics", "holds") else who}'.strip()
+            if key not in v.state and zero is None: bad.append(f'{me}: {label} is not known there'); continue
+            if key not in h.state and zero is None: bad.append(f'{me}: {label} is known only there'); continue
+            H = spans(h.state.get(key, []), 0, till + room, zero); odd = strange(spans(v.state.get(key, []), first, till, zero), H, room, 0.6 if room > base else 0.0); odd = [(t, s, x) for t, s, x in odd if s > max(h.stood(t - room, t + s), v.stood(t - room, t + s)) + 0.05]
+            on = lambda t: next((x for a, b, x in H if a <= t < b), '?')
+            for t, s, x in odd[:3]: bad.append(f'{me}: {label} is {x} there, {on(t + s / 2)} on the host, for {s:.2f} s from {T(t)}')
+            if len(odd) > 3: bad.append(f'{me}: {label}: {len(odd) - 3} more')
+        room = base
+        # the dead: the same ones, alive as long
+        n = 0
+        for z in sorted(undead(h) | undead(v)):
+            H = spans(h.dead.get(z, []), 0, till + room, ''); V = spans(v.dead.get(z, []), 0, till + room, ''); cut = lambda l: [(max(a, first), min(b, till), x) for a, b, x in l if min(b, till) > max(a, first)]
+            for A, B, where, other in ((cut(V), H, 'there', 'on the host'), (cut(H), V, 'on the host', 'there')):
+                for t, s, x in strange(A, B, room):
+                    if s <= max(h.stood(t - room, t + s), v.stood(t - room, t + s)) + 0.05 or not x: continue
+                    n += 1; n <= 8 and bad.append(f'{me}: {x}#{z} is about {where} but not {other} for {s:.2f} s from {T(t)}')
+        if n > 8: bad.append(f'{me}: {n - 8} more of the dead who are only on one side')
+        # who died of what
+        ks = [(t, int(k[0]), *k[1:4]) for t, *k in v.by['K'] if int(k[0]) in v.dead]; used = set(); n = 0
+        for a in killsH:
+            if not first < a[0] < till: continue
+            i = min((i for i, b in enumerate(ks) if i not in used and b[1] == a[1] and abs(b[0] - a[0]) < 2 + room), key=lambda i: abs(ks[i][0] - a[0]), default=None)
+            if i is None: n += 1; n <= 5 and bad.append(f'{me}: the death of {a[2]}#{a[1]} at {T(a[0])} (by {h.name(int(a[3]))}, {a[4]}) is missing'); continue
+            used.add(i); row['late'].append(ks[i][0] - a[0])
+            if ks[i][3:5] != a[3:5]: n += 1; n <= 5 and bad.append(f'{me}: {a[2]}#{a[1]} at {T(a[0])} died by {v.name(int(ks[i][3]))} with {ks[i][4]} there, by {h.name(int(a[3]))} with {a[4]} on the host')
+        extra = [k for i, k in enumerate(ks) if i not in used and first + room < k[0] < till - 2]
+        for k in extra[:3]: bad.append(f'{me}: {k[2]}#{k[1]} dies at {T(k[0])} only there ({len(extra)} such)')
+        if n > 5: bad.append(f'{me}: {n - 5} more deaths that differ')
+        # where they are
+        far = Counter()
+        for z in undead(h) & undead(v):
+            real = [(p[0], p[1], p[2], p[3]) for p in h.pos.get(z, [])]; times = [p[0] for p in real]
+            for p in v.pos.get(z, []):
+                if not first < p[0] < till or not times or min(abs(times[k] - p[0]) for k in (max(0, bisect.bisect_left(times, p[0]) - 1), min(len(times) - 1, bisect.bisect_left(times, p[0])))) > 0.5: continue
+                r, at = near(real, times, p[0] - reach - 0.4, p[0] + 0.05, p[1:4])
+                if r > 1e8: continue
+                errs.append(r)
+                if r > 1.0 and h.stood(p[0] - 1, p[0]) + v.stood(p[0] - 1, p[0]) < 0.1: far[z] += 1; far[z] == 2 and len([1 for x in far.values() if x > 1]) <= 5 and bad.append(f'{me}: {v.kind.get(z)}#{z} shown {r:.2f} m from its way at {T(p[0])}, ({p[1]:.1f} {p[2]:.1f} {p[3]:.1f})')
+        if len([1 for x in far.values() if x > 1]) > 5: bad.append(f'{me}: {len([1 for x in far.values() if x > 1]) - 5} more of the dead out of place')
+    for v in views:
+        for e in v.by['E'][:5]: bad.append(f'Mac {v.me}: error in the log at {T(e[0])}: {" ".join(e[1:])[:220]}')
+        for e in v.by['X'][:3]: bad.append(f'Mac {v.me}: {" ".join(e[1:])} at {T(e[0])}')
+    n = [tuple(map(float, v.by['N'][0][1:])) if v.by['N'] else (1, 0, 0, 0, 0) for v in views]; alive = [len({z for z, l in h.dead.items() for a, b, x in spans(l, t, t + 0.01, '') if x}) for t in range(int(begin) + 5, int(min(h.left, h.over)), 5)]
+    if not errs and len(views) > 1 and row['born']: bad.append('not one of the dead was seen on two Macs at once')
+    row.update(secs=min(h.left, h.over) - begin, late50=q(row['late'], .5), late99=q(row['late'], .99), err50=q(errs, .5), err99=q(errs, .99), errmax=max(errs or [0]), alive=sum(alive) / max(1, len(alive)), most=max(alive or [0]), fps=min(a[1] / a[0] for a in n), down=max((a[3] / a[0] for a in n[1:]), default=0) / 1024, up=max((a[4] / a[0] for a in n[1:]), default=0) / 1024, hostup=n[0][4] / n[0][0] / 1024, longest=max((x for v in views for t, x in v.stalls if t > begin), default=0.0)); del row['late']
+    return row, bad
+def nights(rows):
+    print(f'{"night":18}{"Macs":>5}{"secs":>5}{"round":>6}{"born":>5}{"killed":>7}{"alive/most":>11}{"downs":>6} {"fall late":>10} {"place off":>14} {"KB/s up/down/host":>18} {"fps":>4} {"longest":>8} {"wrong":>5}')
+    for r, bad in rows:
+        if 'note' in r: print(f'{r["map"][3:]:18} {r["note"]}'); continue
+        print(f'{r["map"][3:]:18}{r["players"]:5}{r["secs"]:5.0f}{r["rounds"]:6}{r["born"]:5}{r["killed"]:7}{r["alive"]:7.1f}/{r["most"]:<3}{r["downs"]:6} {r["late50"]*1000:4.0f}/{r["late99"]*1000:4.0f}  {r["err50"]:4.2f}/{r["err99"]:4.2f}/{r["errmax"]:4.1f} {r["up"]:5.1f}/{r["down"]:5.1f}/{r["hostup"]:5.1f} {r["fps"]:4.0f} {r["longest"]:6.2f} s {len(bad):5}')
 def table(rows):
     print(f'{"match":24}{"Macs":>5}{"secs":>5}{"kills":>6}{"blasts":>7} {"score":>7} {"kill late":>10} {"place off":>12} {"behind":>6} {"refused":>8} {"host word":>10} {"jump":>5} {"KB/s up/down/host":>18} {"again":>5} {"fps":>4} {"KB/f":>5} {"longest":>7} {"wrong":>5}')
     for r, bad in rows:
         if 'note' in r: print(f'{r["mode"][:9]+" "+r["map"][3:]:24} {r["note"]}'); continue
         print(f'{r["mode"][:9]+" "+r["map"][3:]:24}{r["players"]:5}{r["secs"]:5.0f}{r["kills"]:6}{r["booms"]:7} {r["score"]:>7} {r["late50"]*1000:4.0f}/{r["late99"]*1000:4.0f} {r["err50"]:4.2f}/{r["err99"]:4.2f}/{r["errmax"]:4.1f} {r["shown"]*1000:4.0f} {r["conf"]:4}/{r["claims"]:<4} {r["mark50"]*1000:4.0f}/{r["mark99"]*1000:4.0f} {r["jump"]:5.2f} {r["up"]:5.1f}/{r["down"]:5.1f}/{r["hostup"]:5.1f} {r["again"]:5} {r["fps"]:4.0f} {r["garbage"]:5.1f} {r["longest"]:5.2f} s {len(bad):5}')
 def run(folder, lag=0.0, jitter=0.0):
-    rows = []; names = sorted({os.path.basename(f) for f in glob.glob(f'{folder}/p*/match*.tsv')})
+    rows = []; names = sorted({os.path.basename(f) for f in glob.glob(f'{folder}/p*/match*.tsv') + glob.glob(f'{folder}/p*/night*.tsv')})
     for n in names:
-        fs = sorted(glob.glob(f'{folder}/p*/{n}')); views = sorted((View(f) for f in fs), key=lambda v: v.me)
+        fs = sorted(glob.glob(f'{folder}/p*/{n}')); dark = n.startswith('night'); views = sorted(((Night if dark else View)(f) for f in fs), key=lambda v: v.me)
         if views[0].role != 1: rows.append((dict(mode=n, map='   ', note='the host wrote nothing'), ['no notes from the host'])); continue
-        rows.append(compare(views, lag, jitter))
-    if rows: table(rows)
+        rows.append((night if dark else compare)(views, lag, jitter))
+    dark = [r for r, n in zip(rows, names) if n.startswith('night')]; day = [r for r in rows if r not in dark]
+    if day: table(day)
+    if dark: nights([r for r in dark])
     for (r, bad), n in zip(rows, names):
         for b in bad[:40]: print(f'  {n[:-4]}: {b}')
         if len(bad) > 40: print(f'  {n[:-4]}: ... {len(bad) - 40} more')

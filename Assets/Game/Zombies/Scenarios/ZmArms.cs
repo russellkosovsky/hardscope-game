@@ -54,7 +54,7 @@ namespace Hardscope
 
         // ---- walls
 
-        void Stand(Transform at, float back, float side = 0f) { var p = at.position + at.forward * back + at.right * side; if (Physics.Raycast(p + Vector3.up * 0.3f, Vector3.down, out var h, 6f, 1 << Layers.Default, QueryTriggerInteraction.Ignore)) p = h.point; _me.Teleport(p + Vector3.up * 0.02f, Quaternion.LookRotation(at.position - p).eulerAngles.y); }
+        void Stand(Transform at, float back, float side = 0f) { var p = at.position + at.forward * back + at.right * side; if (Physics.Raycast(p + Vector3.up * 0.3f, Vector3.down, out var h, 6f, Layers.SolidMask, QueryTriggerInteraction.Ignore)) p = h.point; _me.Teleport(p + Vector3.up * 0.02f, Quaternion.LookRotation(at.position - p).eulerAngles.y); }
         IEnumerator Eye(Vector3 at) { for (var i = 0; i < 3; i++) yield return null; var d = at - _me.EyePosition; _me.View.SetAim(Mathf.Atan2(d.x, d.z) * Mathf.Rad2Deg, Mathf.Asin(d.normalized.y) * Mathf.Rad2Deg); yield return null; }
 
         IEnumerator Walls()
@@ -62,8 +62,8 @@ namespace Hardscope
             while (_me.Weapons.Current != null) _me.RemoveCurrentWeapon(); _m.Forged.Clear(); _m.Tempered.Clear(); _me.GiveWeapon(WeaponCatalog.Get("p9")); _me.SetGrenades(LethalType.Frag, 1, TacticalType.None, 0); yield return W(0.6f); var walls = All<ZmWallBuy>().OrderBy(w => w.Cost).ToArray(); if (Shop.walls.Length > 0) _t.Expect(walls.Length == Shop.walls.Length, $"{walls.Length} of {Shop.walls.Length} wall guns stand");
             foreach (var w in walls)
             {
-                var f = w.transform; var id = w.Gun ? w.Gun.id : "frag"; var want = Shop.Of(id); if (want != null) _t.Expect(w.Cost == want.cost, $"{id} costs {w.Cost}"); if (want?.look != "stand") { var behind = 0; foreach (var x in new[] { -0.45f, 0f, 0.45f }) if (Physics.Raycast(f.position + f.right * x + f.forward * 0.12f, -f.forward, 0.32f, 1 << Layers.Default, QueryTriggerInteraction.Ignore)) behind++; _t.Expect(behind == 3, $"{id}: wall behind all of it ({behind} of 3)"); }
-                var free = !Physics.CheckBox(f.position + f.forward * 0.32f, new Vector3(0.45f, 0.18f, 0.12f), f.rotation, 1 << Layers.Default, QueryTriggerInteraction.Ignore); _t.Expect(free, $"{id}: nothing stands in front of it"); Stand(f, 1.35f); yield return Eye(f.position); yield return W(0.35f);
+                var f = w.transform; var id = w.Gun ? w.Gun.id : "frag"; var want = Shop.Of(id); if (want != null) _t.Expect(w.Cost == want.cost, $"{id} costs {w.Cost}"); if (want?.look != "stand") { var behind = 0; foreach (var x in new[] { -0.45f, 0f, 0.45f }) if (Physics.Raycast(f.position + f.right * x + f.forward * 0.12f, -f.forward, 0.32f, Layers.SolidMask, QueryTriggerInteraction.Ignore)) behind++; _t.Expect(behind == 3, $"{id}: wall behind all of it ({behind} of 3)"); }
+                var free = !Physics.CheckBox(f.position + f.forward * 0.32f, new Vector3(0.45f, 0.18f, 0.12f), f.rotation, Layers.SolidMask, QueryTriggerInteraction.Ignore); _t.Expect(free, $"{id}: nothing stands in front of it"); Stand(f, 1.35f); yield return Eye(f.position); yield return W(0.35f);
                 _t.Expect(HudState.Prompt != null && HudState.Prompt.Contains($"{w.Cost} points"), $"{id}: \"{HudState.Prompt}\""); Stand(f, 2.3f, 0.5f); yield return Eye(f.position); yield return W(0.25f); _t.Shot("wall_" + id); if (!w.Gun) continue;
                 Stand(f, 1.35f); yield return Eye(f.position); Money(w.Cost); w.Interact(_me); yield return W(1.2f); _t.Expect(_m.Points == 0 && _me.CurrentWeapon.id == id, $"{id} bought"); _me.Weapons.Current.Reserve = 1; Money(w.AmmoPrice); w.Interact(_me); _t.Expect(_m.Points == 0 && !_me.NeedsAmmo(id), $"{id} filled up for {w.AmmoPrice}"); if (want?.look is "cage" or "stand") { Stand(f, 2.3f, 0.5f); yield return Eye(f.position); yield return W(0.4f); _t.Shot("wall_" + id + "_bought"); }
             }

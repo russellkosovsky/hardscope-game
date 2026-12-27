@@ -31,8 +31,8 @@ namespace Hardscope
         public void Consider(Vector3 at, float chance = ZmRules.DropChance)
         {
             if (_dropsThisRound >= ZmRules.DropsPerRound) return;
-            var due = _mode.Hero.Stats.Score >= _forceAt; if (!due && Random.value > chance) return;
-            if (due) { _forceStep *= 1.14f; _forceAt = _mode.Hero.Stats.Score + _forceStep; }
+            var earned = 0; foreach (var o in _mode.People) earned += o.Score; earned /= Mathf.Max(1, _mode.People.Count); var due = earned >= _forceAt; if (!due && Random.value > chance) return;
+            if (due) { _forceStep *= 1.14f; _forceAt = earned + _forceStep; }
             _dropsThisRound++; Drop(Next(), at);
         }
 
@@ -52,18 +52,23 @@ namespace Hardscope
         {
             at = _mode.Reachable(at);
             var pool = _free[(int)p] ??= new Stack<ZmPowerUpToken>(); var t = pool.Count > 0 ? pool.Pop() : ZmPowerUpToken.Create(p, _mode.WorldRoot);
-            t.Show(at); _live.Add(t); return t;
+            t.Show(at); _live.Add(t); _mode.Wire?.Dropped(t); return t;
         }
+        /// <summary>Seconds it still runs.</summary>
+        internal float Left(ZmPowerUp p) => _until[(int)p] - Time.time;
+        // ---- on the Mac of a friend
+        internal ZmPowerUpToken HearDrop(ZmPowerUp p, Vector3 at) { var pool = _free[(int)p] ??= new Stack<ZmPowerUpToken>(); var t = pool.Count > 0 ? pool.Pop() : ZmPowerUpToken.Create(p, _mode.WorldRoot); t.Show(at); _live.Add(t); return t; }
+        internal void HearCollected(ZmPowerUpToken t, ZmPowerUp p, Vector3 at) { if (t && _live.Remove(t)) { t.Hide(true); _free[(int)p].Push(t); } Collect(p, at); }
+        internal void HearRunning(ZmPowerUp p, float left) => _until[(int)p] = Time.time + left;
 
         public void Tick(float dt, float now)
         {
-            var hero = _mode.Hero;
             for (var i = _live.Count - 1; i >= 0; i--)
             {
-                var t = _live[i]; var taken = _mode.HeroUp && t.Touches(hero); if (taken) Collect(t.Kind, t.transform.position); if (!taken && !t.Tick(dt, now)) continue;
+                var t = _live[i]; ZmPerson by = null; if (!Online.Guest) foreach (var o in _mode.People) if (o.Up && t.Touches(o.Actor)) { by = o; break; } var taken = by != null; if (taken) _mode.Wire?.Collected(t, by); if (taken) Collect(t.Kind, t.transform.position); if (!taken && !t.Tick(dt, now)) continue;
                 t.Hide(taken); _live.RemoveAt(i); _free[(int)t.Kind].Push(t);
             }
-            if (Deathblow != _shownDeathblow) { _shownDeathblow = Deathblow; _mode.Perks.Apply(); }
+            if (Deathblow != _shownDeathblow) { _shownDeathblow = Deathblow; foreach (var o in _mode.People) o.Perks.Apply(); }
             var list = HudState.PowerUps; list.Clear();
             for (var i = 0; i < 6; i++) if (_until[i] > now) list.Add(new HudState.ActivePowerUp { Id = Ids[i], Title = Titles[i], Left = _until[i] - now, Duration = ZmRules.PowerUpSeconds });
         }
@@ -73,9 +78,10 @@ namespace Hardscope
             Collected++; if (p != ZmPowerUp.Nuke) GameEvents.RaiseMoment(WorldMoment.PowerUp, at); Services.Audio.Play2D(Cues.ZmPowerUpGrab); Services.Vfx.Play("zm/powerup_grab", at + Vector3.up, Quaternion.identity); GameEvents.Announce(Titles[(int)p].ToUpperInvariant(), Lines[(int)p], AnnounceKind.Good);
             switch (p)
             {
-                case ZmPowerUp.Resupply: _mode.Player.RefillAmmo(true); break;
+                case ZmPowerUp.Resupply when Online.Guest: case ZmPowerUp.Barricade when Online.Guest: break;
+                case ZmPowerUp.Resupply: foreach (var o in _mode.People) o.Player?.RefillAmmo(true); break;
                 case ZmPowerUp.Nuke: _mode.Detonate(at); break;
-                case ZmPowerUp.Barricade: foreach (var b in _mode.Barriers) b.NailAll(); _mode.Earn(ZmRules.BarricadePoints, "Barricade"); break;
+                case ZmPowerUp.Barricade: foreach (var b in _mode.Barriers) b.NailAll(); foreach (var o in _mode.People) _mode.Earn(o, ZmRules.BarricadePoints, "Barricade"); break;
                 default: _until[(int)p] = Time.time + ZmRules.PowerUpSeconds; break;
             }
         }

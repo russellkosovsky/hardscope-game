@@ -77,7 +77,7 @@ namespace Hardscope
         {
             var c = _engine ? _engine.position : transform.position; for (var i = 0; i < 9; i++)
             {
-                var a = i * 2.4f; var p = c + new Vector3(Mathf.Cos(a), 0f, Mathf.Sin(a)) * (0.6f + 0.55f * i) + Vector3.up; if (Physics.Raycast(p, Vector3.up, out var vault, 5f, Layers.SightMask, QueryTriggerInteraction.Ignore)) { if (!Services.Vfx.Play("zm/vault_dust", vault.point, Quaternion.Euler(0f, i * 73f, 0f), null, 1.2f - 0.05f * i)) Services.Vfx.Dust(SurfaceType.Concrete, vault.point, Vector3.down, 2.6f - 0.15f * i); }
+                var a = i * 2.4f; var p = c + new Vector3(Mathf.Cos(a), 0f, Mathf.Sin(a)) * (0.6f + 0.55f * i) + Vector3.up; if (Physics.Raycast(p, Vector3.up, out var vault, 5f, Layers.SolidMask, QueryTriggerInteraction.Ignore)) { if (!Services.Vfx.Play("zm/vault_dust", vault.point, Quaternion.Euler(0f, i * 73f, 0f), null, 1.2f - 0.05f * i)) Services.Vfx.Dust(SurfaceType.Concrete, vault.point, Vector3.down, 2.6f - 0.15f * i); }
                 yield return new WaitForSeconds(0.11f + 0.05f * i);
             }
         }

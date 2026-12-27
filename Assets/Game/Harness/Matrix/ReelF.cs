@@ -66,7 +66,7 @@ namespace Hardscope
             var wall = Object.FindObjectsByType<Collider>(FindObjectsInactive.Exclude).First(c => c.name == "Morgue_S").bounds; for (var i = 0; i < 24; i++)
             {
                 var from = new Vector3(wall.center.x + (i % 2 == 0 ? 1 : -1) * 0.3f * (i / 2), 1.55f, wall.max.z + 2.2f); var bare = true; for (var k = -2; k <= 2; k++) bare &= Hit(from + Vector3.right * (0.35f * k), Vector3.back, 3, out var h) && h.collider.name == "Morgue_S"; var at = new Vector3(from.x, 1.55f, wall.max.z); var cam = at + new Vector3(1, 0.1f, 0.95f);
-                if (!bare || Physics.CheckSphere(cam, 0.2f, 1 << Layers.Default, QueryTriggerInteraction.Ignore)) continue; T.Log($"tiles at {at}"); yield return Burst("F06", "Bullet hits on tiles", at, Vector3.forward, cam); yield break;
+                if (!bare || Physics.CheckSphere(cam, 0.2f, Layers.SolidMask, QueryTriggerInteraction.Ignore)) continue; T.Log($"tiles at {at}"); yield return Burst("F06", "Bullet hits on tiles", at, Vector3.forward, cam); yield break;
             }
             T.Fail("F06: no bare tiles");
         }

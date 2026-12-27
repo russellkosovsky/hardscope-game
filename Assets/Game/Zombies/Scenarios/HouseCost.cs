@@ -43,7 +43,7 @@ namespace Hardscope
         {
             var sum = 0; var hits = 0; var most = 0; var sun = RenderSettings.sun; for (var i = 0; i < 40; i++) for (var j = 0; j < 26; j++)
             {
-                if (!Physics.Raycast(Eye.ViewportPointToRay(new Vector3((i + 0.5f) / 40, (j + 0.5f) / 26)), out var h, 90, 1 << Layers.Default, QueryTriggerInteraction.Ignore)) continue; var n = 0;
+                if (!Physics.Raycast(Eye.ViewportPointToRay(new Vector3((i + 0.5f) / 40, (j + 0.5f) / 26)), out var h, 90, Layers.SolidMask, QueryTriggerInteraction.Ignore)) continue; var n = 0;
                 foreach (var l in _lights) if (l && l != sun && l.isActiveAndEnabled && l.intensity > 0.001f) { var d = h.point - l.transform.position; if (l.range > 0.1f && d.sqrMagnitude < l.range * l.range && (l.type != LightType.Spot || Vector3.Angle(l.transform.forward, d) < l.spotAngle / 2)) n++; } sum += n; hits++; most = Mathf.Max(most, n);
             }
             var view = GeometryUtility.CalculateFrustumPlanes(Eye); var p = Eye.transform.position; return (sum / Mathf.Max(1f, hits), most, _decals.Count(d => d && d.isActiveAndEnabled && (d.transform.position - p).magnitude < d.drawDistance && GeometryUtility.TestPlanesAABB(view, new Bounds(d.transform.position, d.size))));
@@ -111,7 +111,7 @@ namespace Hardscope
             // What stands in rooms that cannot be seen from here: the most that switching off room by room could bring.
             var p = Eye.transform.position; var far = mesh.Where(r => r.enabled && !Clear(r) && r.bounds.size.magnitude < 6 && Hidden(p, r.bounds)).ToArray(); yield return Row($"{far.Length} things behind walls", () => { foreach (var r in far) r.enabled = false; }, () => { foreach (var r in far) if (r) r.enabled = true; });
         }
-        static bool Hidden(Vector3 eye, Bounds b) { foreach (var x in new[] { -0.9f, 0, 0.9f }) foreach (var y in new[] { -0.9f, 0, 0.9f }) foreach (var z in new[] { -0.9f, 0, 0.9f }) { var q = b.center + Vector3.Scale(b.extents, new Vector3(x, y, z)); if (!Physics.Linecast(eye, q, out var h, 1 << Layers.Default, QueryTriggerInteraction.Ignore) || (h.point - q).magnitude < 0.6f) return false; } return true; }
+        static bool Hidden(Vector3 eye, Bounds b) { foreach (var x in new[] { -0.9f, 0, 0.9f }) foreach (var y in new[] { -0.9f, 0, 0.9f }) foreach (var z in new[] { -0.9f, 0, 0.9f }) { var q = b.center + Vector3.Scale(b.extents, new Vector3(x, y, z)); if (!Physics.Linecast(eye, q, out var h, Layers.SolidMask, QueryTriggerInteraction.Ignore) || (h.point - q).magnitude < 0.6f) return false; } return true; }
         internal static string Memory() { long M(string n) { using var r = Unity.Profiling.ProfilerRecorder.StartNew(Unity.Profiling.ProfilerCategory.Memory, n); return r.LastValue >> 20; } return $"memory MB: textures {Texture.currentTextureMemory >> 20} (wanted {Texture.desiredTextureMemory >> 20}, all of them in full {Texture.totalTextureMemory >> 20}), graphics {UnityEngine.Profiling.Profiler.GetAllocatedMemoryForGraphicsDriver() >> 20}, engine {UnityEngine.Profiling.Profiler.GetTotalAllocatedMemoryLong() >> 20}, scripts {UnityEngine.Profiling.Profiler.GetMonoUsedSizeLong() >> 20}, whole game {M("App Resident Memory")}"; }
     }
 }

@@ -33,14 +33,18 @@ namespace Hardscope
     public static class Layers
     {
         public const int Default = 0, Player = 6, Actor = 7, Hitbox = 8, Viewmodel = 9, Ragdoll = 10, Debris = 11,
-            Projectile = 12, PlayerClip = 13, BulletClip = 14, Interact = 15;
+            Projectile = 12, PlayerClip = 13, BulletClip = 14, Interact = 15,
+            /// <summary>Hull: a plain shape around something with gaps (ramp of a stair, box of a railing), for bodies and whatever falls. Drawn: its picture, for bullets and eyes. See ShotShapes.</summary>
+            Hull = 17, Drawn = 18;
 
         /// <summary>Static world that blocks movement (geometry + invisible player clips).</summary>
-        public const int MoveMask = 1 << Default | 1 << PlayerClip;
+        public const int MoveMask = 1 << Default | 1 << Hull | 1 << PlayerClip;
+        /// <summary>Floors, walls and ceilings for whatever stands, falls or lies on them.</summary>
+        public const int SolidMask = 1 << Default | 1 << Hull;
         /// <summary>What a bullet can strike.</summary>
-        public const int BulletMask = 1 << Default | 1 << Hitbox | 1 << BulletClip;
+        public const int BulletMask = 1 << Default | 1 << Drawn | 1 << Hitbox | 1 << BulletClip;
         /// <summary>What blocks line of sight (AI vision, explosions).</summary>
-        public const int SightMask = 1 << Default;
+        public const int SightMask = 1 << Default | 1 << Drawn;
         public const int InteractMask = 1 << Interact;
 
         public static readonly (int layer, string name)[] Names =

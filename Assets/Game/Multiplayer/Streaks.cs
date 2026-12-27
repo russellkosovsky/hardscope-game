@@ -107,7 +107,7 @@ namespace Hardscope
         IEnumerator Shell(Actor owner, Vector3 at)
         {
             Services.Audio.PlayAt(Cues.StreakMortar, at + Vector3.up * 6f); yield return new WaitForSeconds(1.1f); if (!_running) yield break;
-            var top = new Vector3(at.x, 70f, at.z); if (Physics.Raycast(top, Vector3.down, out var h, 120f, Layers.SightMask, QueryTriggerInteraction.Ignore)) at = h.point; // a roof stops it
+            var top = new Vector3(at.x, 70f, at.z); if (Physics.Raycast(top, Vector3.down, out var h, 120f, Layers.SolidMask, QueryTriggerInteraction.Ignore)) at = h.point; // a roof stops it
             Ballistics.Explode(at + Vector3.up * 0.15f, 7f, 170f, owner, _mortar, 0, "explosion/mortar"); Services.Audio.PlayAt(Cues.ExplosionNear, at); Services.Vfx.Shake(at, 1f, 32f);
         }
         IEnumerator Nuke(Actor owner)

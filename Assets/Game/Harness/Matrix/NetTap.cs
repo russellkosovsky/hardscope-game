@@ -34,6 +34,7 @@ namespace Hardscope
                 if (_handlers[k] == null || !ending && (NetMsg)k is NetMsg.Phase or NetMsg.Result) continue; byte[] b; var way = _dice.Next(3); var real = _real[k];
                 if (way == 0 || real == null || real.Length == 0) { b = new byte[_dice.Next(120)]; _dice.NextBytes(b); if (b.Length > 1 && _dice.Next(2) == 0) { b[0] = (byte)_dice.Next(48); b[1] = 0; } }
                 else { b = (byte[])real.Clone(); if (way == 1) for (var i = _dice.Next(1, 5); i > 0; i--) b[_dice.Next(b.Length)] = (byte)_dice.Next(256); else Array.Resize(ref b, _dice.Next(b.Length)); }
+                if (!ending && (NetMsg)k == NetMsg.HouseSays && b.Length > 0 && b[0] == 10) b[0] = 0; // "the night is over"
                 n++; try { _handlers[k](from, _bad.Set(b, 0, b.Length)); } catch (Exception e) { UnityEngine.Debug.LogError($"rubbish {(NetMsg)k} from {from} threw {e.GetType().Name}: {e.Message} [{BitConverter.ToString(b)}]"); UnityEngine.Debug.LogException(e); }
             }
             return n;

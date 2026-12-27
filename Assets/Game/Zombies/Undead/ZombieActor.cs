@@ -24,6 +24,8 @@ namespace Hardscope
         public float ClearAt;
         /// <summary>Past the windows and in the same space as the player, so what it drops can be reached.</summary>
         public bool Inside { get; private set; }
+        /// <summary>Whom he is after. Alone always the one there is; with friends the nearest on their feet, looked at again twice a second (Choose).</summary>
+        public ZmPerson Prey { get; private set; }
 
         ZmPlank _board; float _boardAt, _boardOff; ZombiesMode _mode; UndeadDirector _director; NavMeshAgent _agent; CapsuleCollider _body; NavMeshPath _path; readonly Vector3[] _corners = new Vector3[24]; int _corner, _cornerCount;
         float _speed, _natural, _shownPace, _turn, _pitch, _fan, _cutOff, _startReach, _hitReach, _stop, _damage, _plate;
@@ -57,9 +59,9 @@ namespace Hardscope
         public void Begin(ZmSpawnPoint p, float health, UndeadGait gait, int seed)
         {
             // Whoever has died goes back to the pool without Leave: nothing of the last life may come along.
-            Lure = null; Extra = false; ResetHealth(health); Invulnerable = Ashes = false; Visual.Revive(); Visual.Randomize(seed, _mode.Numbers.Clothes(p.Zone)); Inside = false; Crawling = false; _burning = false; Visual.SetBurning(false);
+            Lure = null; Extra = false; Prey = p.For ?? _mode.Nearest(p.Position); _nextChoice = 0f; ResetHealth(health); Invulnerable = Ashes = false; Visual.Revive(); Visual.Randomize(seed, _mode.Numbers.Clothes(p.Zone)); Inside = false; Crawling = false; _burning = false; Visual.SetBurning(false);
             _pitch = Random.Range(0.86f, 1.14f); _fan = Random.Range(-75f, 75f); _cutOff = Random.value < 0.35f ? Random.Range(0.5f, 1f) : 0f; _plate = Kind == UndeadKind.Brute ? health * 0.22f : 0f;
-            _nextAttack = _nextFlinch = _nextStagger = _nextBurnPay = _hitAt = _plankAt = _armHurt = _legHurt = _shownPace = _steadyAt = 0f; _lastShot = 0; _velocity = Vector3.zero; _frame = seed; _chilledUntil = 0f; _frosted = false;
+            _nextAttack = _nextFlinch = _nextStagger = _nextBurnPay = _hitAt = _plankAt = _armHurt = _legHurt = _shownPace = _steadyAt = 0f; _lastShot = 0; _velocity = Vector3.zero; _frame = Seed = seed; Puppet = false; _chilledUntil = 0f; _frosted = false;
             var now = BornAt = Time.time; _nextVoice = now + Random.Range(0.5f, 4f); _seenAt = now; _squeezeUntil = 0; StuckFor = 0;
             Fit(Kind == UndeadKind.Hound ? 0.95f : Kind == UndeadKind.Brute ? 2.3f : Kind == UndeadKind.Detail ? 1.95f : 1.75f, Kind == UndeadKind.Brute ? 0.5f : Kind == UndeadKind.Hound ? 0.4f : Kind is UndeadKind.Detail or UndeadKind.Burster ? 0.34f : 0.27f); _body.enabled = true; SetGait(gait); BeginSpecial(health, gait, now);
             if (p.Window)
@@ -69,7 +71,7 @@ namespace Hardscope
             else if (p.Only != 0) { p.ReadyAt = now + 2f; Place(p.At.position, p.At.forward); StartHunting(); }
             else
             {
-                var strike = Kind == UndeadKind.Hound; p.ReadyAt = now + (strike ? 1.2f : 3f); var toHero = _mode.Hero.transform.position - p.At.position; toHero.y = 0;
+                var strike = Kind == UndeadKind.Hound; p.ReadyAt = now + (strike ? 1.2f : 3f); var toHero = Prey.Actor.transform.position - p.At.position; toHero.y = 0;
                 Place(p.At.position, toHero.sqrMagnitude > 0.1f ? toHero.normalized : p.At.forward); State = Mind.Rising;
                 if (strike) { _until = now + 0.45f; Services.Vfx.Play("zm/hound_spawn", p.At.position, Quaternion.identity); GameEvents.RaiseMoment(WorldMoment.HoundStrike, p.At.position); Services.Audio.PlayAt(Cues.ZmArc, p.At.position, 1f, 0.7f); Services.Audio.PlayAt(Cues.ZmHound, p.At.position, 1f, _pitch); }
                 else
@@ -108,7 +110,7 @@ namespace Hardscope
 
         public void Tick(float dt, float now)
         {
-            _frame++;
+            _frame++; if (_mode.Together && now >= _nextChoice && State is not (Mind.Attacking or Mind.Swelling or Mind.Wailing)) Choose(now);
             switch (State)
             {
                 case Mind.Rising: Show(0, dt); if (now >= _until) { StartHunting(); Stumble(now); } break;
@@ -121,13 +123,28 @@ namespace Hardscope
                 case Mind.Falling: Slide(dt, now); break;
                 case Mind.Swelling: Swell(dt, now); break;
                 case Mind.Wailing: Wail(dt, now); break;
-                case Mind.Stunned: _agent.speed = 0; Show(0, dt); if (now >= _until) State = Window ? Mind.ToWindow : Mind.Hunting; break;
+                case Mind.Stunned: _agent.speed = 0; if (_shove.sqrMagnitude > 0.01f && _agent.enabled && _agent.isOnNavMesh) { _agent.Move(_shove * dt); _shove *= Mathf.Exp(-dt / 0.14f); } Show(0, dt); if (now >= _until) State = Window ? Mind.ToWindow : Mind.Hunting; break;
             }
             if (_height > 0f && State != Mind.Attacking) Sink(dt);
             if (_burning && now > _burnUntil) { _burning = false; Visual.SetBurning(false); }
             if (_frosted && !Chilled) { _frosted = false; Visual.SetFrost(false); }
             if (State == Mind.Dead) return; TickSpecial(now); Speak(now);
         }
+
+        // ---- Whom ----
+
+        float _nextChoice;
+        /// <summary>Only among friends. The nearest on their feet counts, a storey more as far as a room; whoever he is after already has to be clearly further away than another, and the many go for whoever has fewer of them.</summary>
+        void Choose(float now)
+        {
+            _nextChoice = now + 0.5f; var best = Prey; var least = float.MaxValue; var at = transform.position;
+            foreach (var p in _mode.People)
+            {
+                if (!p.Up) continue; var to = p.Actor.transform.position - at; var far = Mathf.Abs(to.y) * 3f; to.y = 0f; far += to.magnitude; if (p != Prey) far = far * 1.25f + 1f + 0.25f * _director.After(p); if (far < least) { least = far; best = p; }
+            }
+            if (best != Prey) Turn(best);
+        }
+        public void Turn(ZmPerson to) { Prey = to; _nextPath = 0f; }
 
         // ---- Getting in ----
 
@@ -146,7 +163,7 @@ namespace Hardscope
                 Show(0, dt); Face(Window.transform.forward, dt); if (Window.IsFront(this)) State = Mind.AtWindow; StuckFor = 0; return;
             }
             var step = Mathf.Min(d, _speed * (Chilled ? ZmTempers.ChillPace : 1f) * dt); at += to / Mathf.Max(d, 1e-4f) * step;
-            if ((_frame & 3) == 0 && Physics.Raycast(at + Vector3.up * 1.1f, Vector3.down, out var h, 3f, 1 << Layers.Default, QueryTriggerInteraction.Ignore)) _groundY = h.point.y;
+            if ((_frame & 3) == 0 && Physics.Raycast(at + Vector3.up * 1.1f, Vector3.down, out var h, 3f, Layers.SolidMask, QueryTriggerInteraction.Ignore)) _groundY = h.point.y;
             at.y = Mathf.MoveTowards(at.y, _groundY, dt * 4f); transform.position = at; _velocity = to.normalized * _speed; Show(step / Mathf.Max(dt, 1e-4f), dt); Face(d < 0.4f && goal == place ? Window.transform.forward : to, dt);
         }
 
@@ -157,22 +174,22 @@ namespace Hardscope
             if (now < _until)
             {
                 if (_board) Pull(now); if (_plankAt > 0 && now >= _plankAt) { _plankAt = 0; Window.Tear(this); }
-                if (_hitAt > 0 && now >= _hitAt) { _hitAt = 0; if (Window.InReach(_mode.Hero) && _director.TakeStrike(now)) Strike(_mode.Hero); }
+                if (_hitAt > 0 && now >= _hitAt) { _hitAt = 0; if (_mode.AtWindow(Window) is { } who && _director.TakeStrike(now)) Strike(who); }
                 return;
             }
-            if (now >= _nextAttack && Window.PlanksLeft < ZmRules.Planks && _mode.HeroUp && Window.InReach(_mode.Hero))
+            if (now >= _nextAttack && Window.PlanksLeft < ZmRules.Planks && _mode.AtWindow(Window) is { Up: true } near)
             {
-                _nextAttack = now + Random.Range(1.6f, 2.6f); _hitAt = now + Visual.PlayAttack(); _until = _hitAt + 0.4f; Say(Cues.ZmAttack, now, 1f);
+                _nextAttack = now + Random.Range(1.6f, 2.6f); _hitAt = now + Visual.PlayAttack(); _until = _hitAt + 0.4f; _mode.Wire?.Did(this, ZmDeed.Swing, near); Say(Cues.ZmAttack, now, 1f);
             }
             else if (Window.PlanksLeft > 0)
             {
                 // One board, one pair of hands: whoever finds none left waits for his turn.
                 PutDown(); if (!Crawling && !(_board = Window.Claim(this))) { _until = now + 0.25f; return; }
-                var t = Mathf.Max(0.5f, Visual.PlayTearBoard()); _boardAt = now; _boardOff = t * 0.62f; _plankAt = now + _boardOff; _until = now + t;
+                var t = Mathf.Max(0.5f, Visual.PlayTearBoard()); _boardAt = now; _boardOff = t * 0.62f; _plankAt = now + _boardOff; _until = now + t; _mode.Wire?.Did(this, ZmDeed.Tear);
             }
             else if (Window.TakeTurn(now))
             {
-                _climbStart = now; PutDown(); _climbTime = Mathf.Max(0.6f, Visual.PlayClimb(Window.SillFor(this), Window.transform.forward, Window.Thick, transform.position.y, Window.FloorInside)); _from = transform.position; _to = Window.Landing(this); State = Mind.Climbing;
+                _climbStart = now; PutDown(); _climbTime = Mathf.Max(0.6f, Visual.PlayClimb(Window.SillFor(this), Window.transform.forward, Window.Thick, transform.position.y, Window.FloorInside)); _from = transform.position; _to = Window.Landing(this); State = Mind.Climbing; _mode.Wire?.Did(this, ZmDeed.Climb);
             }
         }
 
@@ -209,10 +226,10 @@ namespace Hardscope
         {
             if (Kind == UndeadKind.Hound && Prowl(dt, now)) return;
             if (_steadyAt > 0f && now >= _steadyAt) { _steadyAt = 0f; _agent.acceleration = 22f; }
-            var hero = _mode.Hero; var at = transform.position; _velocity = _agent.velocity; var pace = _velocity.magnitude; Show(pace, dt);
+            var hero = Prey.Actor; var at = transform.position; _velocity = _agent.velocity; var pace = _velocity.magnitude; Show(pace, dt);
             if (_agent.isOnOffMeshLink) { StartDrop(now); return; }
-            if (!_mode.HeroUp) { Drift(dt, now); return; }
-            var to = hero.transform.position - at; var dy = Mathf.Abs(to.y); to.y = 0; var d = to.magnitude; var perch = _mode.HeroPerch;
+            if (!Prey.Up) { Drift(dt, now); return; }
+            var to = hero.transform.position - at; var dy = Mathf.Abs(to.y); to.y = 0; var d = to.magnitude; var perch = Prey.Perch;
             var lured = Lure && (d > LureKeep || dy > 2f); if (lured) { to = Lure.position - at; dy = Mathf.Abs(to.y); to.y = 0; d = to.magnitude; perch = 0.25f; }
             if (Kind == UndeadKind.Burster && !lured && d < ZmRules.SwellFrom + perch && dy < 1.7f + perch && CanTouch(hero)) { StartSwelling(now); return; }
             if (Kind == UndeadKind.Wailer && !lured && KeepAway(hero, to, d, dt, now)) return;
@@ -242,7 +259,7 @@ namespace Hardscope
         /// <summary>Some cut the player off, the rest fan out, so a horde arrives as a front and not as a queue.</summary>
         Vector3 ChaseGoal(Actor hero, Vector3 to, float d)
         {
-            var ground = _mode.HeroGround; if (d < 2.2f) return ground;
+            var ground = Prey.Ground; if (d < 2.2f) return ground;
             var lead = hero.Velocity * (_cutOff * Mathf.Min(d / _speed, 1.5f)); lead.y = 0; var goal = ground + lead - Quaternion.AngleAxis(_fan, Vector3.up) * to * Mathf.Min(0.3f, 2.4f / d);
             return NavMesh.Raycast(ground, goal, out var hit, NavMesh.AllAreas) ? hit.position : goal;
         }
@@ -253,14 +270,14 @@ namespace Hardscope
             StuckFor = 0; _anchorAt = now; _seenAt = now; _agent.speed = Mathf.Min(_speed, 1.5f);
             if (_velocity.sqrMagnitude > 0.05f) Face(_velocity, dt);
             if (now < _nextPath || !_director.TakePath()) return;
-            _nextPath = now + Random.Range(1.5f, 3.5f); var away = transform.position - _mode.HeroGround; away.y = 0;
-            var goal = _mode.HeroGround + Quaternion.AngleAxis(Random.Range(-60f, 60f), Vector3.up) * away.normalized * Random.Range(5f, 9f); if (NavMesh.SamplePosition(goal, out var hit, 3f, NavMesh.AllAreas)) _agent.SetDestination(hit.position);
+            _nextPath = now + Random.Range(1.5f, 3.5f); var away = transform.position - Prey.Ground; away.y = 0;
+            var goal = Prey.Ground + Quaternion.AngleAxis(Random.Range(-60f, 60f), Vector3.up) * away.normalized * Random.Range(5f, 9f); if (NavMesh.SamplePosition(goal, out var hit, 3f, NavMesh.AllAreas)) _agent.SetDestination(hit.position);
         }
 
         void WatchForJams(float now, float d, Vector3 at)
         {
             // Waiting behind the front row is not being stuck.
-            if (d < 2.6f + _mode.HeroPerch + 0.13f * _director.Alive.Count || (at - _anchor).sqrMagnitude > 0.7f) { _anchor = at; _anchorAt = now; StuckFor = 0; } else StuckFor = now - _anchorAt;
+            if (d < 2.6f + Prey.Perch + 0.13f * _director.Alive.Count || (at - _anchor).sqrMagnitude > 0.7f) { _anchor = at; _anchorAt = now; StuckFor = 0; } else StuckFor = now - _anchorAt;
             if (_squeezeUntil > 0 && now > _squeezeUntil) { _squeezeUntil = 0; _agent.obstacleAvoidanceType = ObstacleAvoidanceType.LowQualityObstacleAvoidance; _agent.radius = _body.radius + 0.05f; }
             // Jammed in a doorway: stop being polite for a moment and push through.
             if (StuckFor > 0.9f && _squeezeUntil <= 0) { _squeezeUntil = now + 1.6f; _agent.obstacleAvoidanceType = ObstacleAvoidanceType.NoObstacleAvoidance; _agent.radius = 0.12f; _nextPath = 0; }
@@ -288,64 +305,65 @@ namespace Hardscope
         // ---- Hurting ----
 
         /// <summary>Nothing solid between them. Someone up on the furniture is reached over its edge.</summary>
-        bool CanTouch(Actor hero) => Clear(transform.position, Crawling ? 0.5f : 1.1f, hero.BodyCenter) || _mode.HeroPerch > 0.2f && Clear(transform.position, 2f, hero.BodyCenter);
+        bool CanTouch(Actor hero) => Clear(transform.position, Crawling ? 0.5f : 1.1f, hero.BodyCenter) || Prey.Perch > 0.2f && Clear(transform.position, 2f, hero.BodyCenter);
         public static bool Clear(Vector3 at, float height, Vector3 chest) => !Physics.Linecast(at + Vector3.up * height, chest, Layers.SightMask, QueryTriggerInteraction.Ignore);
 
         void StartAttack(float now)
         {
-            State = Mind.Attacking; _struck = false; _hitAt = now + Mathf.Max(Visual.PlayAttack(), Kind == UndeadKind.Detail ? ZmRules.DetailWarn : 0f); _until = _hitAt + (Kind == UndeadKind.Brute ? 0.9f : 0.45f); Say(Kind == UndeadKind.Brute ? Cues.ZmBruteRoar : Kind == UndeadKind.Hound ? Cues.ZmHound : Cues.ZmAttack, now, 1f);
+            State = Mind.Attacking; _mode.Wire?.Did(this, ZmDeed.Swing, _atLure ? null : Prey); _struck = false; _hitAt = now + Mathf.Max(Visual.PlayAttack(), Kind == UndeadKind.Detail ? ZmRules.DetailWarn : 0f); _until = _hitAt + (Kind == UndeadKind.Brute ? 0.9f : 0.45f); Say(Kind == UndeadKind.Brute ? Cues.ZmBruteRoar : Kind == UndeadKind.Hound ? Cues.ZmHound : Cues.ZmAttack, now, 1f);
         }
 
         void Attack(float dt, float now)
         {
-            var hero = _mode.Hero; var to = (_atLure ? _atLure.position : hero.transform.position) - transform.position; var dy = Mathf.Abs(to.y); to.y = 0; var d = to.magnitude; _velocity = _agent.velocity; Show(_velocity.magnitude, dt);
+            var hero = Prey.Actor; var to = (_atLure ? _atLure.position : hero.transform.position) - transform.position; var dy = Mathf.Abs(to.y); to.y = 0; var d = to.magnitude; _velocity = _agent.velocity; Show(_velocity.magnitude, dt);
             // Keeps stepping in while winding up, so backing off in a straight line is not a free dodge; sidestepping is.
-            var set = _struck || Kind == UndeadKind.Detail && now > _hitAt - ZmRules.DetailSet; Pace(set ? 0f : d, _speed * 0.7f); if (!set) { _agent.SetDestination(_atLure ? _atLure.position : _mode.HeroGround); Face(to, dt * 0.6f); }
+            var set = _struck || Kind == UndeadKind.Detail && now > _hitAt - ZmRules.DetailSet; Pace(set ? 0f : d, _speed * 0.7f); if (!set) { _agent.SetDestination(_atLure ? _atLure.position : Prey.Ground); Face(to, dt * 0.6f); }
             if (!_struck && now >= _hitAt)
             {
                 _struck = true;
                 if (Kind == UndeadKind.Brute) { Services.Vfx.Shake(transform.position, 0.9f, 14f); Services.Audio.PlayAt(Cues.ZmBruteStep, transform.position, 1f, 0.8f); Services.Vfx.Dust(SurfaceType.Concrete, transform.position + transform.forward * 1.3f, Vector3.up, 3f); }
                 if (_atLure) _director.LureStruck?.Invoke(this, _atLure);
-                else if (_mode.HeroUp && d < _hitReach + _mode.HeroPerch && dy < 1.7f + _mode.HeroPerch && Vector3.Dot(transform.forward, to) > (Kind == UndeadKind.Detail ? 0.75f : 0.45f) * d && CanTouch(hero) && _director.TakeStrike(now)) Strike(hero);
+                else if (Prey.Up && d < _hitReach + Prey.Perch && dy < 1.7f + Prey.Perch && Vector3.Dot(transform.forward, to) > (Kind == UndeadKind.Detail ? 0.75f : 0.45f) * d && CanTouch(hero) && _director.TakeStrike(now)) Strike(Prey);
             }
             if (now < _until) return;
             _nextAttack = now + Random.Range(0.1f, 0.45f); _nextPath = 0; State = Mind.Hunting;
         }
 
-        void Strike(Actor hero)
+        void Strike(ZmPerson who)
         {
-            var dir = (hero.BodyCenter - transform.position - Vector3.up).normalized;
-            hero.ApplyDamage(new DamageInfo { Amount = (Crawling ? _damage * 0.7f : _damage) * _mode.Numbers.Hurt(_mode.Round), Type = DamageType.Melee, Zone = HitZone.Chest, Point = hero.BodyCenter - dir * 0.3f, Direction = dir, Normal = -dir, Attacker = this, Distance = Vector3.Distance(transform.position, hero.transform.position), Force = 60f });
+            var hero = who.Actor; var dir = (hero.BodyCenter - transform.position - Vector3.up).normalized;
+            _mode.Struck(this, who, new DamageInfo { Amount = (Crawling ? _damage * 0.7f : _damage) * _mode.Numbers.Hurt(_mode.Round), Type = DamageType.Melee, Zone = HitZone.Chest, Point = hero.BodyCenter - dir * 0.3f, Direction = dir, Normal = -dir, Attacker = this, Distance = Vector3.Distance(transform.position, hero.transform.position), Force = 60f });
         }
 
         // ---- Being hurt ----
 
         protected override float ModifyIncomingDamage(in DamageInfo d)
         {
-            var byHero = d.Attacker && d.Attacker == _mode.Hero; var a = d.Amount;
-            if ((d.Flags & ShotFlags.Deathblow) != 0 || byHero && _mode.PowerUps.Deathblow) return Kind == UndeadKind.Brute ? MaxHealth * 0.2f : MaxHealth * 4f;
-            if (d.Weapon) a *= _mode.Against(d.Weapon);
-            if (d.Type == DamageType.Melee && byHero) a = Mathf.Max(a, 150f);
+            var by = _mode.Of(d.Attacker); var a = d.Amount;
+            if ((d.Flags & ShotFlags.Deathblow) != 0 || by != null && _mode.PowerUps.Deathblow) return Kind == UndeadKind.Brute ? MaxHealth * 0.2f : MaxHealth * 4f;
+            if (d.Weapon) a *= _mode.Against(d.Weapon, by);
+            if (d.Type == DamageType.Melee && by != null) a = Mathf.Max(a, 150f);
             if (d.Zone == HitZone.Head && d.Type == DamageType.Bullet)
             {
                 if (_plate <= 0f) a *= ZmRules.HeadMul;
-                else { _plate -= a; a *= 0.45f; if (_plate <= 0f) { Visual.Dismember(HitZone.Head, d); Services.Audio.PlayAt(Cues.ZmBruteRoar, EyePosition, 1f, 1.15f, transform); _nextStagger = 0; Stagger(1.1f, d); } }
+                else { _plate -= a; a *= 0.45f; if (_plate <= 0f) { Off(HitZone.Head, d); Services.Audio.PlayAt(Cues.ZmBruteRoar, EyePosition, 1f, 1.15f, transform); _nextStagger = 0; Stagger(1.1f, d); } }
             }
             return Kind == UndeadKind.Detail ? Vest(d, a) : a;
         }
 
         protected override void OnDamaged(in DamageInfo d, bool killed)
         {
+            if (Puppet) { PuppetHurt(d, killed); return; }
             var now = Time.time;
             if (d.Type == DamageType.Fire && !(killed && (d.Flags & ShotFlags.Ash) != 0)) { _burnUntil = now + 2.5f; if (!_burning) { _burning = true; Visual.SetBurning(true); } }
             if (_breathes) { if (killed) Clean = true; else Choke(d); } if (killed) return;
             if (d.Type == DamageType.Gas) { if (now >= _nextFlinch) { _nextFlinch = now + 0.8f; Visual.PlayHit(d); } return; }
-            if (d.Attacker && d.Attacker == _mode.Hero && (d.Flags & ShotFlags.Temper) == 0 && (d.ShotId == 0 || d.ShotId != _lastShot) && (d.Type != DamageType.Fire || now >= _nextBurnPay)) { _lastShot = d.ShotId; _nextBurnPay = now + 0.6f; _mode.Earn(ZmRules.HitPoints, "Hit"); }
+            if (_mode.Of(d.Attacker) is { } by && (d.Flags & ShotFlags.Temper) == 0 && (d.ShotId == 0 || d.ShotId != _lastShot) && (d.Type != DamageType.Fire || now >= _nextBurnPay)) { _lastShot = d.ShotId; _nextBurnPay = now + 0.6f; _mode.Earn(by, ZmRules.HitPoints, "Hit"); }
             var share = d.Amount / MaxHealth;
             if (Kind == UndeadKind.Walker)
             {
-                if (d.Zone == HitZone.Arm) { _armHurt += share; if (_armHurt > 0.3f && Visual.Dismember(HitZone.Arm, d)) _armHurt = 0; }
-                else if (d.Zone == HitZone.Leg || d.Type == DamageType.Explosion && share > 0.3f) { _legHurt += share; if (_legHurt > 0.36f && Visual.Dismember(HitZone.Leg, d)) { _legHurt = 0; if (Visual.LegsGone) Crawl(); } }
+                if (d.Zone == HitZone.Arm) { _armHurt += share; if (_armHurt > 0.3f && Off(HitZone.Arm, d)) _armHurt = 0; }
+                else if (d.Zone == HitZone.Leg || d.Type == DamageType.Explosion && share > 0.3f) { _legHurt += share; if (_legHurt > 0.36f && Off(HitZone.Leg, d)) { _legHurt = 0; if (Visual.LegsGone) Crawl(); } }
             }
             if (share > (Kind == UndeadKind.Brute ? 0.14f : 0.3f) || d.Type == DamageType.Melee || d.Type == DamageType.Explosion || d.Type == DamageType.Electric) Stagger(d.Type == DamageType.Bullet ? 0.45f : 0.85f, d);
             else if (now >= _nextFlinch) { _nextFlinch = now + 0.12f; Visual.PlayHit(d); }
@@ -355,8 +373,11 @@ namespace Hardscope
         void Stagger(float seconds, in DamageInfo d)
         {
             var now = Time.time; Visual.PlayHit(d); if (now < _nextStagger || State is Mind.Climbing or Mind.Dropping or Mind.Rising or Mind.Falling or Mind.Dead) return;
-            _nextStagger = now + seconds + (Kind == UndeadKind.Brute ? 3f : 0.9f); _until = now + seconds; _plankAt = _hitAt = 0; _breathes = false; PutDown(); State = Mind.Stunned;
+            _nextStagger = now + seconds + (Kind == UndeadKind.Brute ? 3f : 0.9f); _until = now + seconds; _plankAt = _hitAt = 0; _breathes = false; PutDown(); State = Mind.Stunned; _mode.Wire?.Did(this, ZmDeed.Stagger);
+            // A blow at arm's length throws whoever stays on his feet half a step back.
+            _shove = d.Type == DamageType.Melee && Kind != UndeadKind.Brute ? new Vector3(d.Direction.x, 0f, d.Direction.z).normalized * 3.2f : default;
         }
+        Vector3 _shove;
 
         float _chilledUntil; bool _frosted;
         /// <summary>Slow with cold (ZmTempers): walks, does not run. His blows are as quick as ever.</summary>
@@ -378,20 +399,21 @@ namespace Hardscope
         {
             if (now >= _until) { State = Window ? Mind.ToWindow : Mind.Hunting; _nextPath = 0f; _anchor = transform.position; _anchorAt = now; return; }
             if (!_agent.enabled) { _velocity = Vector3.zero; return; }
-            var u = Mathf.InverseLerp(_fallStart, _until, now); _velocity = _slide * (1f - u * u); var to = _mode.Hero.transform.position - transform.position; to.y = 0f; if (to.magnitude < _stop + 0.25f && Vector3.Dot(to, _slide) > 0f) _velocity = _slide = Vector3.zero;
+            var u = Mathf.InverseLerp(_fallStart, _until, now); _velocity = _slide * (1f - u * u); var to = Prey.Actor.transform.position - transform.position; to.y = 0f; if (to.magnitude < _stop + 0.25f && Vector3.Dot(to, _slide) > 0f) _velocity = _slide = Vector3.zero;
             _agent.speed = 0f; _agent.velocity = Vector3.zero; _agent.Move(_velocity * dt);
         }
 
         protected override void OnDeath(in KillInfo k)
         {
+            if (Puppet) { PuppetDied(k); return; }
             Quiet(); LetGoOfWindow(); StopAgent(); _body.enabled = false; State = Mind.Dead; StuckFor = 0; var d = k.Final; Ashes = (d.Flags & ShotFlags.Ash) != 0; ClearAt = Time.time + (Ashes ? 4.5f : 8f); var at = EyePosition; var fall = k; Clean |= Kind == UndeadKind.Detail && d.Zone == HitZone.Head && d.Type == DamageType.Bullet;
-            if (Kind == UndeadKind.Burster && !Ashes) { Visual.Act(UndeadAct.Burst, 0f); _mode.Gas.Release(transform.position, d.Attacker && d.Attacker == _mode.Hero ? d.Attacker : null); }
+            if (Kind == UndeadKind.Burster && !Ashes) { Visual.Act(UndeadAct.Burst, 0f); _mode.Gas.Release(transform.position, _mode.Of(d.Attacker) != null ? d.Attacker : null); }
             else if (Kind is not (UndeadKind.Brute or UndeadKind.Hound))
             {
                 if (Near(d) > 0.3f) { Shred(d); if (d.Zone != HitZone.Head) fall.Final.Zone = HitZone.Chest; }      // the whole load, not the one pellet that happened to kill
-                if (d.Zone == HitZone.Head && d.Type == DamageType.Bullet) Visual.Dismember(HitZone.Head, d);
-                else if (d.Type == DamageType.Explosion) { Visual.Dismember(Random.value < 0.6f ? HitZone.Leg : HitZone.Arm, d); if (Random.value < 0.35f) Visual.Dismember(HitZone.Head, d); }
-                else if (d.Zone is HitZone.Arm or HitZone.Leg && d.Amount > MaxHealth * 0.5f) Visual.Dismember(d.Zone, d);
+                if (d.Zone == HitZone.Head && d.Type == DamageType.Bullet) Off(HitZone.Head, d);
+                else if (d.Type == DamageType.Explosion) { Off(Random.value < 0.6f ? HitZone.Leg : HitZone.Arm, d); if (Random.value < 0.35f) Off(HitZone.Head, d); }
+                else if (d.Zone is HitZone.Arm or HitZone.Leg && d.Amount > MaxHealth * 0.5f) Off(d.Zone, d);
             }
             Visual.Die(fall); Services.Audio.PlayAt(Kind == UndeadKind.Brute ? Cues.ZmBruteRoar : Kind == UndeadKind.Hound ? Cues.ZmHound : Cues.ZmDeath, at, 1f, Kind is UndeadKind.Walker or UndeadKind.Wailer ? _pitch : _pitch * 0.75f);
             _director.OnDeath(this); _mode.OnUndeadKilled(this, k);
@@ -406,7 +428,7 @@ namespace Hardscope
             var box = d.Collider ? d.Collider.transform : Visual.Head; var side = Vector3.Cross(Vector3.up, d.Direction).normalized; var chest = BodyCenter + Vector3.up * 0.15f;
             for (var i = 0; i < 4; i++) { var x = (i - 1.5f) * 0.08f; var y = Random.Range(-0.16f, 0.18f); Services.Vfx.Blood(chest + side * x + Vector3.up * y - d.Direction * 0.12f, -d.Direction, (d.Direction + side * (x * 1.1f) + Vector3.up * (y * 0.7f)).normalized, HitZone.Chest, true, box); }
             Services.Vfx.Dust(SurfaceType.Fabric, chest - d.Direction * 0.15f, -d.Direction, 1.6f); Services.Vfx.Dust(SurfaceType.Fabric, chest + d.Direction * 0.2f, d.Direction, 2f);
-            if (d.Zone == HitZone.Head) return; var luck = Random.value; if (luck < 0.14f) Visual.Dismember(HitZone.Head, d); else if (luck < 0.46f) Visual.Dismember(HitZone.Arm, d);
+            if (d.Zone == HitZone.Head || Puppet) return; var luck = Random.value; if (luck < 0.14f) Off(HitZone.Head, d); else if (luck < 0.46f) Off(HitZone.Arm, d);
         }
 
         // ---- Being heard ----

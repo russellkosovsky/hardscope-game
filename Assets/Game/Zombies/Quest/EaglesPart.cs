@@ -48,7 +48,7 @@ namespace Hardscope
         void Shoot(int i)
         {
             var rt = new RenderTexture(256, 456, 24, RenderTextureFormat.ARGBHalf); _shots.Add(rt); var e = All[i]; var g = new GameObject("Photographer"); var cam = g.AddComponent<Camera>(); cam.enabled = false; cam.fieldOfView = 62f; cam.nearClipPlane = 0.1f; cam.farClipPlane = 50f; cam.cullingMask = ~(1 << Layers.Viewmodel | 1 << Layers.Actor | 1 << Layers.Ragdoll | 1 << Layers.Player | 1 << 5); cam.GetUniversalAdditionalCameraData().renderPostProcessing = false;
-            var from = e.At.Point(0, 1.5f, 0.9f); var way = e.At.Turn * new Vector3(0.9f, 0.25f, 2.6f); var far = Physics.SphereCast(from, 0.2f, way.normalized, out var h, way.magnitude, Layers.SightMask, QueryTriggerInteraction.Ignore) ? h.distance : way.magnitude; g.transform.position = from + way.normalized * far; g.transform.LookAt(e.At.Point(0, 1.35f, 0.4f)); var lamp = QuestArt.Lamp(g.transform, Vector3.zero, Color.white, 5f, 10f);
+            var from = e.At.Point(0, 1.5f, 0.9f); var way = e.At.Turn * new Vector3(0.9f, 0.25f, 2.6f); var far = Physics.SphereCast(from, 0.2f, way.normalized, out var h, way.magnitude, Layers.SolidMask, QueryTriggerInteraction.Ignore) ? h.distance : way.magnitude; g.transform.position = from + way.normalized * far; g.transform.LookAt(e.At.Point(0, 1.35f, 0.4f)); var lamp = QuestArt.Lamp(g.transform, Vector3.zero, Color.white, 5f, 10f);
             cam.targetTexture = rt; cam.Render(); cam.targetTexture = null; Object.Destroy(lamp.gameObject); Object.Destroy(g); if (_own.Count > i) _own[i].SetTexture("_BaseMap", rt);
         }
 

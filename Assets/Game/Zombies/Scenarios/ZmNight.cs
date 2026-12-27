@@ -22,7 +22,9 @@ namespace Hardscope
     {
         /// <summary>Which night, and how it shops; null: as -hsSeed and -hsShop say. Written by ZmNights.</summary>
         public string Seed, Shops;
-        public override MatchConfig Config => ZmKit.Real();
+        public override MatchConfig Config { get { if (Same) ZombiesMode.TestSeed = int.Parse(Seed ?? ScenarioRunner.Arg("-hsSeed", "1")); return ZmKit.Real(); } }
+        /// <summary>-hsSame 1, with -hsBlind 1 and -hsFixed 60: chance falls the same way every time, and a TRACK line says every second where everybody is. Two versions that play the same way write the same lines.</summary>
+        static bool Same => ScenarioRunner.Arg("-hsSame", "0") == "1";
         sealed class Tally { public int Shots, Hits, Heads, Kills; }
         sealed class Wish { public string What; public int Cost; public ZmUsable Use; public Func<bool> Done; public string Hold; /// <summary>Only at the end of a round: nobody carries a gun to the Forge through a horde.</summary>
             public bool Late; }
@@ -57,7 +59,7 @@ namespace Hardscope
             // -hsAt "44 -1.2 5": the night goes on from this place, a narrow room for example.
             if (ScenarioRunner.Arg("-hsAt", "") is { Length: > 0 } spot) { var (stand, yaw) = ZmShop.Place(spot + " 0"); yield return new WaitForSeconds(1f); if (NavMesh.SamplePosition(stand, out var floor, 2f, NavMesh.AllAreas)) { _me.Teleport(floor.position + Vector3.up * 0.05f, yaw); _hands.Forget(); } else t.Fail("no floor at " + spot); }
             t.Log("ROW\tround\tkind\tundead\thealth\tseconds\tnobody\tlongest\tnear5\tearned\tpoints\thits\tdamage\tdowns\tdead\tpeak\tboth\tguns\tbought");
-            _blind = ScenarioRunner.Arg("-hsBlind", "0") == "1"; if (_blind) Services.Mute(); var shop = Shop(); var began = Time.time; var wall = Time.realtimeSinceStartup; var cpu = System.Diagnostics.Process.GetCurrentProcess().TotalProcessorTime.TotalSeconds;
+            _blind = ScenarioRunner.Arg("-hsBlind", "0") == "1"; if (_blind) Services.Mute(); if (Same) { Random.InitState(int.Parse(Seed ?? ScenarioRunner.Arg("-hsSeed", "1"))); _m.StartCoroutine(Track()); } var shop = Shop(); var began = Time.time; var wall = Time.realtimeSinceStartup; var cpu = System.Diagnostics.Process.GetCurrentProcess().TotalProcessorTime.TotalSeconds;
             for (var r = from; r <= last; r++)
             {
                 yield return t.Until(() => _m.Round >= r, 30, $"round {r} began"); if (_m.Round < r) break; Reset(); var start = Time.time; var hounds = _m.HoundRound; var nobody = 0f; var gap = 0f; var longest = 0f; var peak = 0; var look = 0f; var seen = false; var ended = 0f; var pressed = 0f; var many = 0f; var low = 0f; var faint = 0f; var worst = 1f;
@@ -79,6 +81,16 @@ namespace Hardscope
                 if (_m.Phase != MatchPhase.Playing || _dead && _mortal) break;
             }
             t.Log($"cost: {System.Diagnostics.Process.GetCurrentProcess().TotalProcessorTime.TotalSeconds - cpu:0} s of processor and {Time.realtimeSinceStartup - wall:0} s by the clock for {Time.time - began:0} s of the game"); _news.Sum(); t.Log($"night of {(Time.time - began) / 60f:0.0} minutes; caught {_hands.Caught.Count}: {string.Join("; ", _hands.Caught)}"); foreach (var b in _hands.Blocked.OrderByDescending(b => b.Value.times)) t.Log($"BLOCKED\t{b.Value.times}\t{b.Key}\t{b.Value.at:0.0}"); GameEvents.ShotFired -= Shot; GameEvents.ActorDamaged -= Hurt; GameEvents.ActorKilled -= Killed; GameEvents.ScoreAwarded -= Money;
+        }
+
+        IEnumerator Track()
+        {
+            var from = Time.time; var n = 0;
+            while (_m && _m.Phase == MatchPhase.Playing)
+            {
+                if (Time.time - from >= n) { n++; var line = $"TRACK\t{n}\t{_m.Round}\t{_m.Points}\t{_me.Health:0}\t{_me.transform.position:0.000}"; foreach (var z in _m.Undead.Alive) line += $"\t{z.State} {z.Health:0} {z.transform.position:0.00}"; _t.Log(line); }
+                yield return null;
+            }
         }
 
         /// <summary>The night would be over here. It goes on far from everybody, with full health and the same guns, so that the next rounds are measured too.</summary>

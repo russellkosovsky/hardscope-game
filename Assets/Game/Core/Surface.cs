@@ -28,7 +28,8 @@ namespace Hardscope
         public static float Resistance(SurfaceType s) => s switch
         {
             SurfaceType.Glass or SurfaceType.Fabric or SurfaceType.Water => 0.2f,
-            SurfaceType.Wood or SurfaceType.Plaster => 1f,
+            SurfaceType.Wood => 1f,
+            SurfaceType.Plaster => 0.7f,
             SurfaceType.Metal => 6f,
             SurfaceType.Tile or SurfaceType.Brick => 3.5f,
             SurfaceType.Concrete => 5f,

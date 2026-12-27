@@ -50,14 +50,16 @@ namespace Hardscope
         public override void Interact(Actor user)
         {
             if (IsOpen) return;
-            if (Key == Lock.Power || Key == Lock.Inside && WrongSide(user)) { Services.Audio.Play2D(Cues.UiDeny); return; }
-            if (Cost == 0 || FreeBehind && !WrongSide(user) || Mode.Pay(Cost, _door ? "Door" : "Debris")) Open(user.transform.position);
+            if (Key == Lock.Power || Key == Lock.Inside && WrongSide(user)) { Mode.Who(user).Deny(); return; }
+            if (Cost == 0 || FreeBehind && !WrongSide(user) || Mode.Pay(Mode.Who(user), Cost, _door ? "Door" : "Debris")) Open(user.transform.position);
         }
 
+        internal override string Stands => IsOpen ? "open" : "shut";
+        Vector3 _openedFrom; internal override void Retell(IZmWire w) { if (IsOpen) w.Opened(this, _openedFrom); }
         public void Open(Vector3 from)
         {
             if (IsOpen) return;
-            IsOpen = true; Mode.Zones.Open(Zones); _block.SetActive(false); GetComponent<Collider>().enabled = false;
+            IsOpen = true; _openedFrom = from; Mode.Wire?.Opened(this, from); Mode.Zones.Open(Zones); _block.SetActive(false); GetComponent<Collider>().enabled = false;
             var push = Vector3.Dot(transform.position - from, transform.forward) >= 0 ? transform.forward : -transform.forward; Services.Audio.PlayAt(_door ? Cues.ZmDoor : Cues.ZmDebris, transform.position + Vector3.up);
             GameEvents.RaiseNoise(new NoiseEvent { Position = transform.position, Radius = 40f }); Services.Vfx.Shake(transform.position, 0.45f, 12f);
             foreach (var p in _pieces) foreach (var c in p.GetComponentsInChildren<Collider>()) c.enabled = false;

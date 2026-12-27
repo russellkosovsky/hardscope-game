@@ -35,7 +35,7 @@ namespace Hardscope
             var rng = new System.Random((m.id ?? m.name).GetHashCode()); for (var i = 0; i < _planks.Length; i++) _planks[i] = ZmPlank.Create(this, i, _size, _floorIn - SillY, rng);
         }
 
-        static float Floor(Vector3 from, float fallback) => Physics.Raycast(from, Vector3.down, out var h, 4f, 1 << Layers.Default, QueryTriggerInteraction.Ignore) ? h.point.y : fallback;
+        static float Floor(Vector3 from, float fallback) => Physics.Raycast(from, Vector3.down, out var h, 4f, Layers.SolidMask, QueryTriggerInteraction.Ignore) ? h.point.y : fallback;
 
         // ---- For the undead ----
 
@@ -76,7 +76,7 @@ namespace Hardscope
             for (var i = mine >= 0 ? mine : _planks.Length - 1; i >= 0; i--)
             {
                 if (!_planks[i].Nailed) continue;
-                PlanksLeft--; _planks[i].TearOff(); var at = _planks[i].transform.position; Services.Audio.PlayAt(Cues.ZmBoardBreak, at, 1f, Random.Range(0.9f, 1.1f)); Services.Vfx.Play("zm/board", at, transform.rotation); return;
+                PlanksLeft--; _planks[i].TearOff(); Mode.Wire?.Board(this, i, false); var at = _planks[i].transform.position; Services.Audio.PlayAt(Cues.ZmBoardBreak, at, 1f, Random.Range(0.9f, 1.1f)); Services.Vfx.Play("zm/board", at, transform.rotation); return;
             }
         }
 
@@ -85,19 +85,26 @@ namespace Hardscope
         public override string Prompt(Actor user) => PlanksLeft < ZmRules.Planks ? RepairPrompt : null;
         public override float HoldSeconds => 0.55f;
         public override bool RepeatWhileHeld => true;
-        public override void Interact(Actor user) { if (Nail()) Mode.PayForRepair(); }
+        public override void Interact(Actor user) { if (Nail()) Mode.PayForRepair(Mode.Who(user)); }
 
         /// <summary>Puts one plank back. False when the window is whole.</summary>
         public bool Nail()
         {
-            foreach (var p in _planks)
+            for (var i = 0; i < _planks.Length; i++)
             {
-                if (p.Nailed) continue;
-                PlanksLeft++; p.NailUp(); return true;
+                var p = _planks[i]; if (p.Nailed) continue;
+                PlanksLeft++; p.NailUp(); Mode.Wire?.Board(this, i, true); return true;
             }
             return false;
         }
         /// <summary>Barricade: all of it, quickly, one plank after another.</summary>
-        public void NailAll() { var n = 0; foreach (var p in _planks) if (!p.Nailed) { p.NailUp(0.09f * n++); PlanksLeft++; } }
+        public void NailAll() { var n = 0; for (var i = 0; i < _planks.Length; i++) if (!_planks[i].Nailed) { Mode.Wire?.Board(this, i, true, 0.09f * n); _planks[i].NailUp(0.09f * n++); PlanksLeft++; } }
+        internal void HearBoard(int i, bool nailed, float delay)
+        {
+            if (i >= _planks.Length || _planks[i].Nailed == nailed) return; PlanksLeft += nailed ? 1 : -1; if (nailed) { _planks[i].NailUp(delay); return; }
+            _planks[i].TearOff(); var at = _planks[i].transform.position; Services.Audio.PlayAt(Cues.ZmBoardBreak, at, 1f, Random.Range(0.9f, 1.1f)); Services.Vfx.Play("zm/board", at, transform.rotation);
+        }
+        internal override string Stands { get { var s = ""; foreach (var p in _planks) s += p.Nailed ? "#" : "."; return s; } }
+        internal override void Retell(IZmWire w) { for (var i = 0; i < _planks.Length; i++) if (!_planks[i].Nailed) w.Board(this, i, false); }
     }
 }

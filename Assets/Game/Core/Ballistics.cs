@@ -60,7 +60,7 @@ namespace Hardscope
             for (var i = 0; i < n; i++)
             {
                 var h = Buf[i];
-                if (h.distance < skipUntil) { Buf[i].distance = -1f; continue; } // a limb inside the wall was not hit, see AlreadyHit
+                if (h.distance < skipUntil) { Buf[i].distance = -1f; n = Again(s, h.collider, skipUntil, i, n); continue; } // a limb inside the wall was not hit, see AlreadyHit
                 var box = h.collider.GetComponent<Hitbox>();
                 if (box && box.Owner)
                 {
@@ -105,15 +105,39 @@ namespace Hardscope
                 if (float.IsInfinity(cost)) break;
                 var reach = power / cost * 0.01f;
                 if (reach < 0.01f) break;
-                var back = new Ray(h.point + s.Direction * (reach + 0.01f), -s.Direction);
-                if (!h.collider.Raycast(back, out var exit, reach + 0.01f)) break;
-                var thick = Vector3.Distance(h.point, exit.point);
-                power -= thick * 100f * cost; mul *= Mathf.Lerp(0.85f, 0.5f, thick / Mathf.Max(0.01f, reach)); walls++;
-                skipUntil = h.distance + thick - 0.005f;
+                if (!Through(h, s.Direction, reach, cost, out var exit, out var thick))
+                {
+                    if (surface != SurfaceType.Metal || power < Tin || !Hollow(h, s.Direction, out exit, out thick)) break; power -= Tin; mul *= 0.5f;
+                }
+                else { power -= Mathf.Max(thick, 0.003f) * 100f * cost; mul *= Mathf.Lerp(0.85f, 0.5f, thick / Mathf.Max(0.01f, reach)); }
+                walls++; Services.Vfx.Dust(surface, exit.point + s.Direction * 0.04f, s.Direction, 0.7f);
+                skipUntil = h.distance + Mathf.Max(0.001f, thick - 0.005f); n = Again(s, h.collider, h.distance + thick + 0.003f, i, n);
                 Services.Vfx.Impact(surface, exit.point, exit.normal, s.Direction, 0.7f, h.collider.transform);
             }
             if (s.ShowTracer) Services.Vfx.Tracer(s.VisualOrigin, res.End, w);
             return res;
+        }
+
+        /// <summary>
+        /// Where the bullet leaves what it struck. A mesh can be many plates with air between them (a stair, a crate): the first way out counts, not the last.
+        /// A sheet with no back at all (cloth, tin drawn from one side) is as good as nothing.
+        /// </summary>
+        static bool Through(in RaycastHit h, Vector3 way, float reach, float cost, out RaycastHit exit, out float thick)
+        {
+            var c = h.collider; var far = reach + 0.01f; RaycastHit next = default; var more = c is MeshCollider { convex: false } && c.Raycast(new Ray(h.point + way * 0.002f, way), out next, far); if (more) far = Mathf.Max(0.002f, next.distance + 0.001f);
+            if (c.Raycast(new Ray(h.point + way * far, -way), out exit, far + 0.001f)) { thick = Mathf.Max(0f, far - exit.distance); return true; }
+            exit = h; exit.normal = -h.normal; thick = 0.003f; return c is MeshCollider { convex: false } && cost <= 6f && (more || !c.Raycast(new Ray(h.point + way * 4f, -way), out _, 4f));
+        }
+
+        /// <summary>Containers, cabinets and tanks are tin with air in it, however thick they look: both skins together cost this much, as centimetres of wood. Enough for rifles, too much for pistols.</summary>
+        const float Tin = 24f;
+        static bool Hollow(in RaycastHit h, Vector3 way, out RaycastHit exit, out float thick) { thick = h.collider.Raycast(new Ray(h.point + way * 3.2f, -way), out exit, 3.2f) ? 3.2f - exit.distance : 0f; return thick > 0.6f; }
+
+        /// <summary>A ray meets every mesh only once. After the first plate it is asked again, and the answer takes its place in the list.</summary>
+        static int Again(in Shot s, Collider c, float from, int i, int n)
+        {
+            if (n >= Buf.Length || c is not MeshCollider { convex: false } || !c.Raycast(new Ray(s.Origin + s.Direction * from, s.Direction), out var h, s.Weapon.maxRange - from)) return n;
+            h.distance += from; var at = n; while (at > i + 1 && Buf[at - 1].distance > h.distance) { Buf[at] = Buf[at - 1]; at--; } Buf[at] = h; return n + 1;
         }
 
         static bool AlreadyHit(int i, Actor a)
@@ -134,7 +158,7 @@ namespace Hardscope
             GameEvents.RaiseNoise(new NoiseEvent { Position = point, Radius = 80f, Source = attacker });
             GameEvents.RaiseExploded(new ExplosionEvent { Position = point, Radius = radius, Source = attacker, Weapon = weapon });
             var kills = 0; Seen.Clear(); var id = NextShotId();
-            var n = Physics.OverlapSphereNonAlloc(point, radius, Near, 1 << Layers.Hitbox | 1 << Layers.Default | 1 << Layers.Ragdoll | 1 << Layers.Debris, QueryTriggerInteraction.Ignore);
+            var n = Physics.OverlapSphereNonAlloc(point, radius, Near, 1 << Layers.Hitbox | Layers.SolidMask | 1 << Layers.Ragdoll | 1 << Layers.Debris, QueryTriggerInteraction.Ignore);
             for (var i = 0; i < n; i++)
             {
                 var c = Near[i];

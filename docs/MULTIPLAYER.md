@@ -107,6 +107,24 @@ All of it on one Mac over a made-up network; what the games saw is compared kill
 - What it needs: 8 to 16 KB a second to each guest; out of the host 27 to 50 for four people, about 140 for twelve.
 - **Never tried:** two real Macs on a real Wi-Fi. Only they can say what macOS really asks and when, whether its two questions come up over a game in full screen, whether Allow works at once, how much Wi-Fi jitters with AirDrop on, and how twelve Macs share one router. More than two of the games with a window and a graphics chip of their own, above four people, was never tried either.
 
+## Zombies with friends (being built, 26 December 2026)
+Open in the menus since 26 December 2026 (`Online.Nights`; `-hsNoNights` shuts it for one run). The Zombies page has "With friends" and the lobby a fourth mode; four people at most (`Online.NightPeople`, watched by NetSession), Blackstone only (`Together.Maps`).
+The HUD reads `HudState.Mates`, `NeedsHelp`, `Out`, `Lifted`, `Helper`; `ZmMates` fills them from `ZombiesMode.People`. Nights with friends have records of their own (`Record(map, true)`).
+A game started with `-hsNotes` writes down what it believes about a night (`NightWatch`); `Tools/netplay.py --plan "zm@ZM_Blackridge"` and `Tools/netcompare.py` lay the notes of all Macs side by side. Pages and HUD in pictures: scenarios NightLobby, NightHud, ZmFriendsHud.
+
+**What is proven** (26 December, evening; several games on one Mac, a made-up network, never two real Macs): two to four people on Blackstone at 60 ms with 2 % loss and at 120 ms with 5 %, 80 to 230 s each, from round 1, 2, 5, 8 and 10, up to 32 undead at once. Every Mac agrees on rounds, windows, doors, power, crate, Forge, wall guns, tonics, power-ups, points, who is down or out, who died of what, and where the undead are (at most 1.2 m off).
+Down, helped up, out and back; everybody down; a guest who goes, one who vanishes, a host who goes or vanishes; a map that is in only after 75 s; spoilt messages. The way through the menus with keys only: `python3 -I Tools/netmenus.py <out> --night [--vanish]`.
+**Not proven:** two real Macs; a whole long night (over ten rounds in one piece); the White House with friends.
+More switches of `netplay.py` for nights: `--from 5 --mortal [--clumsy] --house --full --falls --drops --slow 3:75 --leave 2:30 --kill 0:30 --rubbish 1 --meter 26`; its head says what they do.
+
+How it travels (`Zombies/Net`; alone `ZombiesMode.Wire` is null and nothing of it runs):
+- `NetGame.Night` instead of a match: poses, hits, grenades and glass as in a match, and `NetZombies` for the rest. `OwnLife`: whether a blow lands and what it costs is decided by the Mac of whoever is struck, by its own picture. By the host's picture the hand would still be up to 1.2 m away at 120 ms.
+- **The dead** think on the host. A guest has their bodies (`ZombieActor.Puppet`): births, 11 bytes each 30 times a second on a clock of their own, deeds (swing, tear, climb), limbs, and deaths by NetCombat. A sure kill falls at once on the shooter's Mac; if the host has not said so within a second, it stands up again.
+- **The house:** a guest says "I use thing 17", the host does it with that friend's purse and hands (`FarHands`, told by their Mac what they hold) and says what has come of it: `ZmUsable.Heard`. `Retell` says it again to somebody whose map was in late. `NetZombies.Picture()` is the whole state in lines, the same on every Mac when nothing is on its way.
+- **Life:** `Fell` to the host, `Life` to everybody.
+- `NetNight` plays it with test hands: fights, a full house (`-hsFull`), a walk to every machine (`-hsHouse`), falling and helping (`-hsFalls`), a map that is in late (`-hsNetSlow`).
+- What it needs: about 12 KB a second to each guest with 21 undead about, 6 with five.
+
 ## Try it
 `python3 -I Tools/netplay.py` starts one host and several guests on this Mac without windows, with made-up lag and loss, and compares what each of them saw at the end. `--crowd 8` adds pretend guests, whole on the wire but without a game round them, for matches of up to twelve.
 `python3 -I Tools/netmenus.py <folder>` starts a host and a guest who have nothing but the menus and a keyboard: finding the game, lobby, three matches, Esc in the middle of one, next map, back to the lobby, the host gone. `--shut 25`: the guest's Mac sees the game for the first time, and macOS asks. Pictures of every step.

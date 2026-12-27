@@ -16,7 +16,8 @@ namespace Hardscope
         }
 
         public override string Prompt(Actor user) => _thrown || Mode.PowerOn ? null : "Restore the power";
-        public override void Interact(Actor user) { if (!_thrown && !Mode.PowerOn) StartCoroutine(Throw()); }
+        public override void Interact(Actor user) { if (_thrown || Mode.PowerOn) return; Mode.Wire?.Thing(this, ZmStep.Running, Mode.Who(user)); StartCoroutine(Throw()); }
+        internal override void Heard(ZmStep step, ZmPerson who, string detail, int number) { if (!_thrown && !Mode.PowerOn) StartCoroutine(Throw()); }
 
         IEnumerator Throw()
         {
@@ -25,7 +26,7 @@ namespace Hardscope
             for (var t = 0f; t < 1f; t += Time.deltaTime / 0.42f) { if (_panel.mover) _panel.mover.localRotation = home * Quaternion.Euler(Mathf.Lerp(0, 118f, t * t), 0, 0); yield return null; }
             if (_panel.mover) _panel.mover.localRotation = home * Quaternion.Euler(118f, 0, 0);
             // The blow goes through the walls: dust trickles from the vault.
-            for (var i = -1; i <= 1; i++) if (Physics.Raycast(transform.TransformPoint(i * 1.1f, 1.5f, 1.8f - 0.7f * i * i), Vector3.up, out var vault, 6f, Layers.SightMask, QueryTriggerInteraction.Ignore)) Services.Vfx.Dust(SurfaceType.Concrete, vault.point, Vector3.down, 2.5f);
+            for (var i = -1; i <= 1; i++) if (Physics.Raycast(transform.TransformPoint(i * 1.1f, 1.5f, 1.8f - 0.7f * i * i), Vector3.up, out var vault, 6f, Layers.SolidMask, QueryTriggerInteraction.Ignore)) Services.Vfx.Dust(SurfaceType.Concrete, vault.point, Vector3.down, 2.5f);
             Services.Vfx.Play("zm/power_on", at, transform.rotation); GameEvents.RaiseMoment(WorldMoment.PowerOn, at); var mains = Mode.Numbers.power; Mode.TurnPowerOn(true); if (mains.engine) StartCoroutine(After(ZmGenerator.Catches, _panel.Catch)); else _panel.Catch(); yield return new WaitForSeconds(mains.tells);
             GameEvents.Announce("POWER RESTORED", mains.news, AnnounceKind.Good);
         }

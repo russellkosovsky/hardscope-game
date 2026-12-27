@@ -13,20 +13,21 @@ namespace Hardscope
             Solid(g.transform, new Vector3(0, 0.85f, 0.225f), new Vector3(1.1f, 1.7f, 0.45f)); l.UseArea(new Vector3(0, 1f, 0.95f), new Vector3(1.6f, 1.8f, 1.2f)); return l;
         }
 
-        WeaponDef Held => Mode.Player.CurrentWeapon is { } w && w && w.weaponClass != WeaponClass.Melee ? w : null;
+        static WeaponDef Held(ZmPerson who) => who.Player?.CurrentWeapon is { } w && w && w.weaponClass != WeaponClass.Melee ? w : null;
         /// <summary>Points for filling up this gun as it is now; 0: nothing to fill.</summary>
-        public int PriceFor(WeaponDef gun) => gun && gun.weaponClass != WeaponClass.Melee && Mode.Player.NeedsAmmo(gun.id) ? _shop.Ammo(gun, Mode.StepOf(gun.id)) : 0;
+        public int PriceFor(WeaponDef gun) => PriceFor(gun, Mode.Me);
+        int PriceFor(WeaponDef gun, ZmPerson who) => gun && gun.weaponClass != WeaponClass.Melee && who.Player.NeedsAmmo(gun.id) ? _shop.Ammo(gun, who.StepOf(gun.id)) : 0;
 
         public override string Prompt(Actor user)
         {
-            var w = Held; if (!w) return null; if (!Mode.Player.NeedsAmmo(w.id)) return "Ammunition is full"; var step = Mode.StepOf(w.id);
-            if (w != _for || step != _step) { _for = w; _step = step; _said = Priced((step > 0 && !string.IsNullOrEmpty(w.forgeName) ? w.forgeName : w.displayName) + " ammo", PriceFor(w)); }
+            var who = Mode.Who(user); var w = Held(who); if (!w) return null; if (!who.Player.NeedsAmmo(w.id)) return "Ammunition is full"; var step = who.StepOf(w.id);
+            if (w != _for || step != _step) { _for = w; _step = step; _said = Priced((step > 0 && !string.IsNullOrEmpty(w.forgeName) ? w.forgeName : w.displayName) + " ammo", PriceFor(w, who)); }
             return _said;
         }
         public override void Interact(Actor user)
         {
-            var w = Held; var cost = PriceFor(w); if (cost == 0) { Services.Audio.Play2D(Cues.UiDeny); return; }
-            if (Mode.Pay(cost, "Ammo")) Mode.Player.AddAmmo(w.id, 9999);
+            var who = Mode.Who(user); var w = Held(who); var cost = PriceFor(w, who); if (cost == 0) { who.Deny(); return; }
+            if (Mode.Pay(who, cost, "Ammo")) who.Player.AddAmmo(w.id, 9999);
         }
     }
 }

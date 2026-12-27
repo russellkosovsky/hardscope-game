@@ -36,7 +36,7 @@ namespace Hardscope
         /// <summary>Whether a wall stands right beside the player toward the sun. A post or the edge of a door does not count: all three rays must meet something.</summary>
         static bool Walled(Vector3 eye, Vector3 sun)
         {
-            var side = Vector3.Cross(sun, Vector3.up).normalized * 0.25f; for (var i = -1; i <= 1; i++) if (!Physics.Raycast(eye + side * i, sun, Beside, 1 << Layers.Default, QueryTriggerInteraction.Ignore)) return false; return true;
+            var side = Vector3.Cross(sun, Vector3.up).normalized * 0.25f; for (var i = -1; i <= 1; i++) if (!Physics.Raycast(eye + side * i, sun, Beside, Layers.SolidMask, QueryTriggerInteraction.Ignore)) return false; return true;
         }
 
         public override void RecordRenderGraph(RenderGraph graph, ContextContainer frame)

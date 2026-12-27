@@ -21,8 +21,8 @@ namespace Hardscope
         public const float MightCap = 3f;
         const float Beat = 0.5f;
 
-        struct Hit { public Actor Who; public WeaponDef Gun; public Vector3 At; public bool Killed; }
-        struct Fire { public Actor Who; public WeaponDef Gun; public float Until, Next, Each; public Vector3 At; }
+        struct Hit { public Actor Who; public ZmPerson By; public WeaponDef Gun; public Vector3 At; public bool Killed; }
+        struct Fire { public Actor Who; public ZmPerson By; public WeaponDef Gun; public float Until, Next, Each; public Vector3 At; }
         readonly ZombiesMode _mode; readonly List<Hit> _hits = new(32); readonly List<Fire> _fires = new(32); readonly List<ZombieActor> _near = new(32); float _nextJump, _nextShatter, _nextBurst, _nextSound, _nextBoss;
         /// <summary>For tests: strikes so far, by effect.</summary>
         public readonly int[] Struck = new int[5]; public int Burning => _fires.Count;
@@ -39,13 +39,13 @@ namespace Hardscope
             var one = (w.blastDamage > 0f ? w.blastDamage : w.DamageAt(0f) * Mathf.Max(1, w.pellets)) * against * w.forgeDamageMul; var n = Mathf.Max(1, Mathf.RoundToInt(w.magSize * w.forgeMagMul));
             var reload = w.shellReload ? w.shellStartTime + n * w.shellLoopTime + w.shellEndTime : w.reloadEmptyTime; return one * n / (n * w.ShotInterval + reload);
         }
-        float Share(WeaponDef gun, float share) => share * Mathf.Min(Might(gun, _mode.Against(gun)), MightCap * _mode.Numbers.Health(Mathf.Max(1, _mode.Round)));
+        float Share(WeaponDef gun, float share, ZmPerson by) => share * Mathf.Min(Might(gun, _mode.Against(gun, by)), MightCap * _mode.Numbers.Health(Mathf.Max(1, _mode.Round)));
 
         void Note(DamageEvent e)
         {
-            var d = e.Info; if (!d.Weapon || d.Weapon.temper == Temper.None || (d.Flags & ShotFlags.Temper) != 0 || d.Type == DamageType.Melee || !d.Attacker || d.Attacker != _mode.Hero || !e.Victim.IsUndead) return;
+            var d = e.Info; if (!d.Weapon || d.Weapon.temper == Temper.None || (d.Flags & ShotFlags.Temper) != 0 || d.Type == DamageType.Melee || !e.Victim.IsUndead || _mode.Of(d.Attacker) is not { } by) return;
             for (var i = 0; i < _hits.Count; i++) if (_hits[i].Who == e.Victim) { if (e.Killed) { var h = _hits[i]; h.Killed = true; _hits[i] = h; } return; }      // pellets
-            _hits.Add(new Hit { Who = e.Victim, Gun = d.Weapon, At = e.Victim.BodyCenter, Killed = e.Killed });
+            _hits.Add(new Hit { Who = e.Victim, By = by, Gun = d.Weapon, At = e.Victim.BodyCenter, Killed = e.Killed });
         }
 
         public void Tick(float now)
@@ -54,7 +54,7 @@ namespace Hardscope
             for (var i = _fires.Count - 1; i >= 0; i--)
             {
                 var f = _fires[i]; if (!f.Who || !f.Who.IsAlive || !f.Who.gameObject.activeInHierarchy) { _fires.RemoveAt(i); if (f.Who) Pass(f, now); continue; }
-                f.At = f.Who.BodyCenter; if (now >= f.Next) { f.Next += Beat; Harm(f.Who, f.Each, DamageType.Fire, Vector3.up); }
+                f.At = f.Who.BodyCenter; if (now >= f.Next) { f.Next += Beat; Harm(f.By, f.Who, f.Each, DamageType.Fire, Vector3.up); }
                 // Whoever fell of this very beat is seen to in the next frame.
                 if (now >= f.Until && f.Who.IsAlive) _fires.RemoveAt(i); else _fires[i] = f;
             }
@@ -65,23 +65,23 @@ namespace Hardscope
             var z = h.Who as ZombieActor; if (!z && !(h.Who is ZmBoss)) return;
             switch (h.Gun.temper)
             {
-                case Temper.Fire: if (h.Killed) { if (!Burns(h.Who)) Pass(new Fire { Gun = h.Gun, At = h.At, Each = Share(h.Gun, BurnShare) * Beat / BurnFor }, now); break; } Light(h.Who, h.Gun, Share(h.Gun, BurnShare) * Beat / BurnFor, now); break;
-                case Temper.Lightning: if (now < _nextJump) break; _nextJump = now + JumpEvery; if (!z) { Shock(h.Who, h.At, 1f); break; } Jump(h, now); break;
+                case Temper.Fire: if (h.Killed) { if (!Burns(h.Who)) Pass(new Fire { By = h.By, Gun = h.Gun, At = h.At, Each = Share(h.Gun, BurnShare, h.By) * Beat / BurnFor }, now); break; } Light(h.By, h.Who, h.Gun, Share(h.Gun, BurnShare, h.By) * Beat / BurnFor, now); break;
+                case Temper.Lightning: if (now < _nextJump) break; _nextJump = now + JumpEvery; if (!z) { Shock(h.By, h.Who, h.At, 1f); break; } Jump(h, now); break;
                 case Temper.Frost: Freeze(z, h, now); break;
-                case Temper.Burst: if (!z) { if (now >= _nextBoss) { _nextBoss = now + Beat; Boom(h.At, 0.6f, now); Harm(h.Who, 1f, DamageType.Explosion, Vector3.up); } } else if (h.Killed && now >= _nextBurst) { _nextBurst = now + BurstEvery; Boom(h.At, 1f, now); Around(h.At, BurstReach, 99, z); foreach (var o in _near) Harm(o, Share(h.Gun, BurstShare), DamageType.Explosion, (o.BodyCenter - h.At).normalized); } break;
+                case Temper.Burst: if (!z) { if (now >= _nextBoss) { _nextBoss = now + Beat; Boom(h.At, 0.6f, now); Harm(h.By, h.Who, 1f, DamageType.Explosion, Vector3.up); } } else if (h.Killed && now >= _nextBurst) { _nextBurst = now + BurstEvery; Boom(h.At, 1f, now); Around(h.At, BurstReach, 99, z); foreach (var o in _near) Harm(h.By, o, Share(h.Gun, BurstShare, h.By), DamageType.Explosion, (o.BodyCenter - h.At).normalized); } break;
             }
         }
 
         // ---- fire
 
-        void Light(Actor who, WeaponDef gun, float each, float now)
+        void Light(ZmPerson by, Actor who, WeaponDef gun, float each, float now)
         {
-            for (var i = 0; i < _fires.Count; i++) if (_fires[i].Who == who) { var f = _fires[i]; f.Until = now + BurnFor; f.Each = each; _fires[i] = f; return; }
-            _fires.Add(new Fire { Who = who, Gun = gun, Until = now + BurnFor, Next = now, Each = each, At = who.BodyCenter }); Struck[1]++; Sound(WhCues.ShotFire, who.BodyCenter, now);
+            for (var i = 0; i < _fires.Count; i++) if (_fires[i].Who == who) { var f = _fires[i]; f.Until = now + BurnFor; f.Each = each; f.By = by; _fires[i] = f; return; }
+            _fires.Add(new Fire { Who = who, By = by, Gun = gun, Until = now + BurnFor, Next = now, Each = each, At = who.BodyCenter }); Struck[1]++; Sound(WhCues.ShotFire, who.BodyCenter, now);
         }
         void Pass(in Fire f, float now)
         {
-            Around(f.At, PassReach, PassTo, null, true); foreach (var o in _near) Light(o, f.Gun, f.Each, now);
+            Around(f.At, PassReach, PassTo, null, true); foreach (var o in _near) Light(f.By, o, f.Gun, f.Each, now);
         }
         bool Burns(Actor a) { foreach (var f in _fires) if (f.Who == a) return true; return false; }
 
@@ -89,12 +89,12 @@ namespace Hardscope
 
         void Jump(in Hit h, float now)
         {
-            var from = h.At; Around(from, JumpReach, JumpTo, h.Who as ZombieActor); if (_near.Count == 0) return; Struck[2]++; Sound(WhCues.ShotLightning, from, now); var each = Share(h.Gun, JumpShare);
-            foreach (var o in _near) { Shock(o, from, each); from = o.BodyCenter; }
+            var from = h.At; Around(from, JumpReach, JumpTo, h.Who as ZombieActor); if (_near.Count == 0) return; Struck[2]++; Sound(WhCues.ShotLightning, from, now); var each = Share(h.Gun, JumpShare, h.By);
+            foreach (var o in _near) { Shock(h.By, o, from, each); from = o.BodyCenter; }
         }
-        void Shock(Actor who, Vector3 from, float damage)
+        void Shock(ZmPerson by, Actor who, Vector3 from, float damage)
         {
-            var at = who.BodyCenter; var way = at - from; if (way.magnitude > 0.3f) Services.Vfx.Play("weapon/arc", from, Quaternion.LookRotation(way), null, way.magnitude); Services.Vfx.Play("zm/arc_hit", at, Quaternion.identity); Harm(who, damage, DamageType.Electric, way.sqrMagnitude > 0.01f ? way.normalized : Vector3.up);
+            var at = who.BodyCenter; var way = at - from; if (way.magnitude > 0.3f) Services.Vfx.Play("weapon/arc", from, Quaternion.LookRotation(way), null, way.magnitude); Services.Vfx.Play("zm/arc_hit", at, Quaternion.identity); Harm(by, who, damage, DamageType.Electric, way.sqrMagnitude > 0.01f ? way.normalized : Vector3.up);
         }
 
         // ---- frost
@@ -102,7 +102,7 @@ namespace Hardscope
         void Freeze(ZombieActor z, in Hit h, float now)
         {
             if (!z) return; if (!h.Killed) { if (!z.Chilled) { Struck[3]++; Services.Vfx.Play("zm/frost", h.At, Quaternion.identity); Sound(WhCues.ShotFrost, h.At, now); } z.Chill(ChillFor); return; }
-            if (now < _nextShatter) return; _nextShatter = now + ShatterEvery; Services.Vfx.Play("zm/frost_break", h.At, Quaternion.identity); Services.Audio.PlayAt(WhCues.FrostBreak, h.At); Around(h.At, ShatterReach, 99, z); var each = Share(h.Gun, ShatterShare); foreach (var o in _near) { o.Chill(ChillFor); Harm(o, each, DamageType.Gas, (o.BodyCenter - h.At).normalized); }
+            if (now < _nextShatter) return; _nextShatter = now + ShatterEvery; Services.Vfx.Play("zm/frost_break", h.At, Quaternion.identity); Services.Audio.PlayAt(WhCues.FrostBreak, h.At); Around(h.At, ShatterReach, 99, z); var each = Share(h.Gun, ShatterShare, h.By); foreach (var o in _near) { o.Chill(ChillFor); Harm(h.By, o, each, DamageType.Gas, (o.BodyCenter - h.At).normalized); }
         }
 
         // ---- burst
@@ -119,7 +119,7 @@ namespace Hardscope
             for (var i = _near.Count - 1; i >= 0; i--) if (Physics.Linecast(at, _near[i].BodyCenter, Layers.SightMask, QueryTriggerInteraction.Ignore)) _near.RemoveAt(i);
         }
         static Vector3 _from; static readonly System.Comparison<ZombieActor> ByDistance = (a, b) => (a.BodyCenter - _from).sqrMagnitude.CompareTo((b.BodyCenter - _from).sqrMagnitude);
-        void Harm(Actor who, float amount, DamageType type, Vector3 way) => who.ApplyDamage(new DamageInfo { Amount = amount, Type = type, Zone = HitZone.Chest, Point = who.BodyCenter, Direction = way, Normal = -way, Attacker = _mode.Hero, Flags = ShotFlags.Temper, ShotId = Ballistics.NextShotId(), Force = type == DamageType.Explosion ? 90f : 30f });
+        void Harm(ZmPerson by, Actor who, float amount, DamageType type, Vector3 way) => who.ApplyDamage(new DamageInfo { Amount = amount, Type = type, Zone = HitZone.Chest, Point = who.BodyCenter, Direction = way, Normal = -way, Attacker = by.Actor, Flags = ShotFlags.Temper, ShotId = Ballistics.NextShotId(), Force = type == DamageType.Explosion ? 90f : 30f });
         /// <summary>At most about five a second.</summary>
         void Sound(string cue, Vector3 at, float now) { if (now < _nextSound) return; _nextSound = now + 0.2f; Services.Audio.PlayAt(cue, at); }
     }

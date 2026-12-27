@@ -18,10 +18,10 @@ namespace Hardscope
         /// <summary>Near the player and in sight of them: leaps when it is its turn, circles until then. False: it has yet to get there.</summary>
         bool Prowl(float dt, float now)
         {
-            var hero = _mode.Hero; var perch = _mode.HeroPerch; var to = hero.transform.position - transform.position; var dy = Mathf.Abs(to.y); to.y = 0f; var d = Mathf.Max(0.01f, to.magnitude); to /= d;
+            var hero = Prey.Actor; var perch = Prey.Perch; var to = hero.transform.position - transform.position; var dy = Mathf.Abs(to.y); to.y = 0f; var d = Mathf.Max(0.01f, to.magnitude); to /= d;
             // Where the player will be when the jaws close: it leaps early at one who runs into it, and has to come closer to one who runs away.
             var then = d + Vector3.Dot(hero.Velocity, to) * 0.41f;
-            var near = _mode.HeroUp && !_agent.isOnOffMeshLink && Mathf.Min(d, then) < LeapFrom + perch && then < LeapAfter + perch && dy < 1.7f + perch && CanTouch(hero); if (near) Visual.Watch(hero.EyePosition);
+            var near = Prey.Up && !_agent.isOnOffMeshLink && Mathf.Min(d, then) < LeapFrom + perch && then < LeapAfter + perch && dy < 1.7f + perch && CanTouch(hero); if (near) Visual.Watch(hero.EyePosition);
             if (near && now >= _nextAttack)
             {
                 if (_director.TakeLeap(now)) { StartAttack(now); _leapAt = now; _leapHeight = Mathf.Clamp(hero.EyePosition.y - transform.position.y - 1.42f, 0f, 1.3f); Leap(dt, now); return true; }
@@ -42,10 +42,10 @@ namespace Hardscope
 
         void Leap(float dt, float now)
         {
-            var hero = _mode.Hero; var perch = _mode.HeroPerch; var to = hero.transform.position - transform.position; var dy = Mathf.Abs(to.y); to.y = 0f; var d = Mathf.Max(0.01f, to.magnitude); to /= d;
+            var hero = Prey.Actor; var perch = Prey.Perch; var to = hero.transform.position - transform.position; var dy = Mathf.Abs(to.y); to.y = 0f; var d = Mathf.Max(0.01f, to.magnitude); to /= d;
             if (!_struck && now >= _hitAt)
             {
-                _struck = true; _flight = Past(hero, to); if (_mode.HeroUp && (to * d - transform.forward * Jaws).magnitude < Bite + perch && dy < 1.7f + perch && CanTouch(hero)) { _director.TakeStrike(now); Strike(hero); }
+                _struck = true; _flight = Past(hero, to); if (Prey.Up && (to * d - transform.forward * Jaws).magnitude < Bite + perch && dy < 1.7f + perch && CanTouch(hero)) { _director.TakeStrike(now); Strike(Prey); }
             }
             if (!_struck)
             {

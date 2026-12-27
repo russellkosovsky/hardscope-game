@@ -96,7 +96,7 @@ namespace Hardscope
         void Update()
         {
             if (!IsAlive) return; if (_protectedUntil > 0f && Time.time >= _protectedUntil) EndProtection();
-            if (!Online.Guest && Health < MaxHealth && Time.time - LastDamageTime > RegenDelay) Heal(RegenRate * Time.deltaTime); Dress();
+            if (!Online.Guest && !(NetGame.Current && NetGame.Current.OwnLife) && Health < MaxHealth && Time.time - LastDamageTime > RegenDelay) Heal(RegenRate * Time.deltaTime); Dress();
         }
         void Dress() { if (!Body) return; Body.SetLocomotion(Now.Velocity, Now.Grounded, Now.Stance, Now.Sprinting, Now.Sliding); Body.SetAim(Now.Aim, Now.Up); }
 

@@ -65,7 +65,7 @@ namespace Hardscope
         {
             var l = new List<Place>(); var path = new NavMeshPath(); var floors = Floors(n * 6).Select(p => p.At).ToList(); for (var tries = 0; tries < n * 400 && l.Count < n; tries++)
             {
-                var from = floors[Random.Range(0, floors.Count)] + Quaternion.Euler(0, Random.value * 360f, 0) * Vector3.forward * Random.Range(0.4f, 3f); if (!Physics.Raycast(from + Vector3.up * 1.7f, Vector3.down, out var h, 1.4f, 1 << Layers.Default, QueryTriggerInteraction.Ignore) || h.normal.y < 0.9f) continue; var up = h.point.y - from.y; if (up is < 0.35f or > 1.4f || !Fits(h.point) || Terrace(h.point)) continue;
+                var from = floors[Random.Range(0, floors.Count)] + Quaternion.Euler(0, Random.value * 360f, 0) * Vector3.forward * Random.Range(0.4f, 3f); if (!Physics.Raycast(from + Vector3.up * 1.7f, Vector3.down, out var h, 1.4f, Layers.SolidMask, QueryTriggerInteraction.Ignore) || h.normal.y < 0.9f) continue; var up = h.point.y - from.y; if (up is < 0.35f or > 1.4f || !Fits(h.point) || Terrace(h.point)) continue;
                 if (!NavMesh.SamplePosition(new Vector3(h.point.x, from.y, h.point.z), out var floor, 1.6f, NavMesh.AllAreas) || Mathf.Abs(floor.position.y - from.y) > 0.4f || !NavMesh.CalculatePath(M.HeroGround, floor.position, NavMesh.AllAreas, path) || path.status != NavMeshPathStatus.PathComplete || l.Any(x => (x.At - h.point).sqrMagnitude < 2.5f)) continue; l.Add(new Place { At = h.point, What = $"{up:0.0} m up on {h.collider.name}" });
             }
             return l;

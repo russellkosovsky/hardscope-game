@@ -39,7 +39,7 @@ namespace Hardscope
             _o = f.O; _n = Mathf.Abs(f.N.y) > 0.7f ? Vector3.Cross(f.U, Vector3.up) : new Vector3(f.N.x, 0, f.N.z).normalized; _u = f.U; _w = f.W; var bottom = f.O.y - f.H * 0.5f * Mathf.Abs(f.V.y); Sill = Mathf.Abs(f.N.y) > 0.7f ? None : bottom; SillDeep = Mathf.Max(0.03f, f.T * 0.5f + 0.03f);
             for (var s = 0; s < 2; s++)
             {
-                var way = s == 0 ? _n : -_n; _clear[s] = Physics.Raycast(f.O + way * 0.08f, way, out var wall, 5f, 1 << Layers.Default, QueryTriggerInteraction.Ignore) ? wall.distance : 5f; if (bottom < f.O.y - 0.3f && Physics.Raycast(new Vector3(f.O.x, bottom + 0.05f, f.O.z) + way * 0.12f, way, out wall, _clear[s], 1 << Layers.Default, QueryTriggerInteraction.Ignore)) _clear[s] = Mathf.Max(0.15f, wall.distance);
+                var way = s == 0 ? _n : -_n; _clear[s] = Physics.Raycast(f.O + way * 0.08f, way, out var wall, 5f, Layers.SolidMask, QueryTriggerInteraction.Ignore) ? wall.distance : 5f; if (bottom < f.O.y - 0.3f && Physics.Raycast(new Vector3(f.O.x, bottom + 0.05f, f.O.z) + way * 0.12f, way, out wall, _clear[s], Layers.SolidMask, QueryTriggerInteraction.Ignore)) _clear[s] = Mathf.Max(0.15f, wall.distance);
                 for (var j = 0; j < Out; j++) for (var i = 0; i < Along; i++)
                 {
                     var at = j > 0 && Far[j] > _clear[s] ? None * 2 : 0f; var k = (s * Out + j) * Along + i; if (at < 0) { _y[k] = _y[k - Along]; continue; }
@@ -54,7 +54,7 @@ namespace Hardscope
         /// <summary>The first thing below that glass can lie on. Rails, posts and pipes are not.</summary>
         public static float Under(Vector3 p)
         {
-            for (var i = 0; i < 4; i++) { if (!Physics.Raycast(p, Vector3.down, out var h, 30f, 1 << Layers.Default, QueryTriggerInteraction.Ignore)) break; var s = h.collider.bounds.size; if (Mathf.Min(s.x, s.z) > 0.17f && h.normal.y > 0.35f) return h.point.y; p = h.point + Vector3.down * 0.02f; }
+            for (var i = 0; i < 4; i++) { if (!Physics.Raycast(p, Vector3.down, out var h, 30f, Layers.SolidMask, QueryTriggerInteraction.Ignore)) break; var s = h.collider.bounds.size; if (Mathf.Min(s.x, s.z) > 0.17f && h.normal.y > 0.35f) return h.point.y; p = h.point + Vector3.down * 0.02f; }
             return None;
         }
         public float Clear(float n) => _clear[n >= 0 ? 0 : 1]; /// <summary>The same height everywhere on that side.</summary>

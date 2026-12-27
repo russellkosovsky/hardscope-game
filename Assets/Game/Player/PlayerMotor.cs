@@ -92,10 +92,10 @@ namespace Hardscope
         }
 
         /// <summary>Throws the body at something for a moment: the melee lunge.</summary>
-        public void Lunge(Vector3 velocity, float seconds)
+        public void Lunge(Vector3 velocity, float seconds, float after = 99f)
         {
             if (Mantling) return;
-            _lungeExit = Mathf.Clamp(Speed, T.run, T.slideJumpCap); _lunge = Curve.Flat(velocity); _lungeLeft = seconds; if (Sliding) EndSlide(true);
+            _lungeExit = Mathf.Min(after, Mathf.Clamp(Speed, T.run, T.slideJumpCap)); _lunge = Curve.Flat(velocity); _lungeLeft = seconds; if (Sliding) EndSlide(true);
         }
 
         /// <summary>The lunge drives the body while it lasts and leaves only the speed that was there before it.</summary>

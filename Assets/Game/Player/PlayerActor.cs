@@ -107,6 +107,7 @@ namespace Hardscope
 
         // ---------------------------------------------------------------- frame
 
+        bool _letGo;
         void Update()
         {
             // Read even while paused, so nothing piles up and jerks the view on return.
@@ -117,7 +118,8 @@ namespace Hardscope
 
             if (UiState.MenuOpen) Controls.Current?.ClearLatches();   // clicks in a menu do not aim a gun
             var c = Command; var blocked = UiState.MenuOpen || _frozen; if (blocked) c = new PlayerCommand { Look = _frozenLook && !UiState.MenuOpen ? c.Look : Vector2.zero, Gamepad = c.Gamepad }; if (blocked && !(_frozenLook && !UiState.MenuOpen)) pad = Vector2.zero;
-            if (!IsAlive) { View.DeathTick(dt); Weapons.Idle(dt); SpecialFire.Tick(this, dt); Scope.Tick(null, 0f, 1f, Vector2.zero, dt); Fade(dt); WriteHud(); return; }
+            if (_letGo && !c.Fire.Held) _letGo = false; if (_letGo) c.Fire = default; // the press that ended the kill cam is not a shot
+            if (!IsAlive) { if (c.Fire.Down || c.Jump.Down || c.Use.Down) { HudState.SkipAt = Time.time; _letGo = c.Fire.Held; } View.DeathTick(dt); Weapons.Idle(dt); SpecialFire.Tick(this, dt); Scope.Tick(null, 0f, 1f, Vector2.zero, dt); Fade(dt); WriteHud(); return; }
 
             // 1. Look. Trackpad degrees come ready to use; mouse and stick are slowed here by the zoom.
             var look = pad;

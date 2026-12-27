@@ -86,7 +86,7 @@ namespace Hardscope
         {
             if (said == null) return false; var words = new[] { "", "one", "two", "three", "four", "five", "six" }; int Number(string w) => w is "a" ? 1 : Mathf.Max(0, Array.IndexOf(words, w)); var named = said.ToLowerInvariant().Trim('.').Split(' ').Sum(Number);
             var all = _struck.Where(s => s.at >= Time.time - ZmFate.Window - 0.1f).Select(s => s.who).Distinct().Count(); T.Log($"counted: {all} have struck in the last five seconds, {_about} stood about");
-            return said.StartsWith("Reloading") ? named == _about && said.Contains(Physics.Raycast(Me.transform.position + Vector3.up, Vector3.up, 9, 1 << Layers.Default) ? "in the room" : "around you") : all == 1 ? said.EndsWith("One was enough.") : named == all && said.StartsWith("Torn down by");
+            return said.StartsWith("Reloading") ? named == _about && said.Contains(Physics.Raycast(Me.transform.position + Vector3.up, Vector3.up, 9, Layers.SolidMask) ? "in the room" : "around you") : all == 1 ? said.EndsWith("One was enough.") : named == all && said.StartsWith("Torn down by");
         }
 
         // ---- the ways
@@ -111,7 +111,7 @@ namespace Hardscope
         }
         IEnumerator Hold(Action<ScriptedInput> press) { Me.ResetHealth(150); Me.Invulnerable = false; press(Hands); while (true) yield return null; }
         IEnumerator Feet() { Me.ResetHealth(35); Look(Spot + Ahead * 0.35f); Hands.Lethal = true; yield return W(3.1f); Hands.Lethal = false; Me.Invulnerable = false; while (true) yield return null; }
-        IEnumerator Drop() { Me.ResetHealth(150); T.Expect(!Physics.Raycast(Spot + Vector3.up, Vector3.up, 16, 1 << Layers.Default), "nothing but sky above"); Me.Teleport(Spot + Vector3.up * 13, 0); Me.Invulnerable = false; while (true) yield return null; }
+        IEnumerator Drop() { Me.ResetHealth(150); T.Expect(!Physics.Raycast(Spot + Vector3.up, Vector3.up, 16, Layers.SolidMask), "nothing but sky above"); Me.Teleport(Spot + Vector3.up * 13, 0); Me.Invulnerable = false; while (true) yield return null; }
         IEnumerator Boss(string who, float ahead, float health)
         {
             var b = ZmBosses.Summon(who, G(ahead), Quaternion.LookRotation(-Ahead)); if (!b) { T.Fail(who + " did not come"); yield break; } Me.ResetHealth(health); var tray = who == "butler" && ahead > 5 ? b as ZmButler : null; var side = 0;

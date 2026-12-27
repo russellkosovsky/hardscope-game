@@ -32,7 +32,7 @@ namespace Hardscope
                     if (!Read.TryGetValue(f.sharedMesh, out var mesh)) Read[f.sharedMesh] = mesh = new GlassMesh(f.sharedMesh); sheet ??= new GlassSheet(r, f, mesh);
                     foreach (var fit in mesh.Panes(s, r.localToWorldMatrix))
                     {
-                        BoxCollider box = null; var solid = false; var hits = Physics.OverlapBoxNonAlloc(fit.O, new Vector3(0.01f, 0.01f, 0.01f), Near, Quaternion.identity, 1 << Layers.Default | 1 << Layers.BulletClip, QueryTriggerInteraction.Ignore);
+                        BoxCollider box = null; var solid = false; var hits = Physics.OverlapBoxNonAlloc(fit.O, new Vector3(0.01f, 0.01f, 0.01f), Near, Quaternion.identity, Layers.SolidMask | 1 << Layers.BulletClip, QueryTriggerInteraction.Ignore);
                         for (var i = 0; i < hits; i++) if (Near[i] is BoxCollider b && Surface.Of(b) == SurfaceType.Glass) box = b; else solid = true;
                         if (box ? Stays(box.transform) : solid || Stays(r.transform)) { if (!box) hidden++; continue; }
                         var hint = r.GetComponentInParent<GlassHint>(); if (box && !hint) hint = box.GetComponentInParent<GlassHint>(); if (hint && hint.kind == GlassHint.Kind.Never) continue;

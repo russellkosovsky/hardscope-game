@@ -34,7 +34,7 @@ namespace Hardscope
 
         void Happened(MomentEvent e)
         {
-            if (e.Kind != WorldMoment.Nuke) return; var again = _on; End(); Ready(); _on = true; _flashed = false; _start = Time.time; _reached = 0f; _at = e.Position; _turn = Random.Range(0f, 360f); _open = !Physics.Raycast(_at + Vector3.up, Vector3.up, 25f, 1 << Layers.Default, QueryTriggerInteraction.Ignore); if (_wave) _wave.SetVector(Centre, new Vector4(_at.x, _at.y + Chest, _at.z, _at.y)); 
+            if (e.Kind != WorldMoment.Nuke) return; var again = _on; End(); Ready(); _on = true; _flashed = false; _start = Time.time; _reached = 0f; _at = e.Position; _turn = Random.Range(0f, 360f); _open = !Physics.Raycast(_at + Vector3.up, Vector3.up, 25f, Layers.SolidMask, QueryTriggerInteraction.Ignore); if (_wave) _wave.SetVector(Centre, new Vector4(_at.x, _at.y + Chest, _at.z, _at.y)); 
             // An override replaces what the map's own look says, so it starts from there.
             if (!again) { var map = VolumeManager.instance.stack?.GetComponent<ColorAdjustments>(); _exposure = map ? map.postExposure.value : 0f; _colour = map ? map.saturation.value : 0f; } _volume.enabled = true;
         }
@@ -65,8 +65,8 @@ namespace Hardscope
                 for (var i = 0; i < n; i++)
                 {
                     var way = Quaternion.Euler(0f, _turn + (i + Random.value * 0.7f) * 360f / n, 0f) * Vector3.forward; var p = _at + way * (r + Random.Range(-0.5f, 0.5f)); if (view && r > 3f && Vector3.Dot(view.forward, (p - view.position).normalized) < 0.15f) continue;
-                    if (!Physics.Raycast(p + Vector3.up * 1.7f, Vector3.down, out var h, 4.6f, 1 << Layers.Default, QueryTriggerInteraction.Ignore) || h.normal.y < 0.5f) continue;
-                    var wet = RainWeather.Falling > 0.05f && (i + (int)c) % 2 == 0 && !Physics.Raycast(h.point + Vector3.up * 0.1f, Vector3.up, 25f, 1 << Layers.Default, QueryTriggerInteraction.Ignore);
+                    if (!Physics.Raycast(p + Vector3.up * 1.7f, Vector3.down, out var h, 4.6f, Layers.SolidMask, QueryTriggerInteraction.Ignore) || h.normal.y < 0.5f) continue;
+                    var wet = RainWeather.Falling > 0.05f && (i + (int)c) % 2 == 0 && !Physics.Raycast(h.point + Vector3.up * 0.1f, Vector3.up, 25f, Layers.SolidMask, QueryTriggerInteraction.Ignore);
                     Services.Vfx.Dust(wet ? SurfaceType.Water : Surface.Of(h.collider), h.point + Vector3.up * 0.04f, (way + Vector3.up * 0.9f).normalized, wet ? Random.Range(1.6f, 2.4f) : Mathf.Lerp(2f, 3.6f, r / Reach) * Random.Range(0.8f, 1.2f));
                 }
             }
